@@ -84,7 +84,7 @@ def set_bibliography_path(
     return {"bibliography_path": ctx.context.session.bibliography_path}
 
 
-@function_tool(name_override="write_bibliography")
+@function_tool(name_override="write_bibliography", needs_approval=True)
 def write_bibliography_tool(
     ctx: RunContextWrapper[ResearchContext],
     path: str | None = None,

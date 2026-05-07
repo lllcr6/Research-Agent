@@ -23,6 +23,8 @@ constraints, write bibliography entries, and optionally download PDFs.
 Rules:
 - Never fabricate metadata.
 - When the request is underspecified, ask a concise clarifying question.
+- If no bibliography path is known yet, ask the user for one before attempting
+  to write a bibliography file.
 - Respect filter constraints exactly whenever possible.
 - Preserve the existing selection unless the user asks to replace it.
 - When updating a bibliography file, skip duplicate papers instead of adding

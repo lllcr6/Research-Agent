@@ -105,6 +105,7 @@ python paper_research_agent.py \
 - PDF downloads go into the directory specified by `--pdf-dir`, or into a
   `pdfs/` folder next to the bibliography file when no explicit PDF directory
   is set.
+- Writing the bibliography is gated and will pause for approval before the file is modified.
 
 ## Notes
 
