@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,7 +14,7 @@ class CliRegressionTests(unittest.TestCase):
         args = SimpleNamespace(
             prompt=[],
             model=None,
-            state_file=".paper_research_session.json",
+            session_id="session-one",
             history_db=None,
             bibliography="./bibliography",
             pdf_dir=None,
@@ -23,6 +24,58 @@ class CliRegressionTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "ambiguous|directory"):
             load_context(args)
+
+    def test_load_context_uses_session_directory_for_explicit_session_id(self) -> None:
+        args = SimpleNamespace(
+            prompt=[],
+            model=None,
+            session_id="session-one",
+            history_db=None,
+            bibliography=None,
+            pdf_dir=None,
+            download_pdfs=False,
+            interactive=False,
+        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch("paper_research.cli.SESSION_STORAGE_DIR", Path(tmpdir) / "agent_sessions"):
+                context = load_context(args)
+
+        self.assertEqual(context.session_id, "session-one")
+        self.assertEqual(context.history_session_id, "session-one")
+        self.assertEqual(context.state_path, Path(tmpdir) / "agent_sessions" / "session-one.json")
+        self.assertEqual(
+            context.history_db_path,
+            Path(tmpdir) / "agent_sessions" / "session-one.sqlite",
+        )
+
+    def test_load_context_generates_fresh_session_id_when_missing(self) -> None:
+        args = SimpleNamespace(
+            prompt=[],
+            model=None,
+            session_id=None,
+            history_db=None,
+            bibliography=None,
+            pdf_dir=None,
+            download_pdfs=False,
+            interactive=False,
+        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch("paper_research.cli.SESSION_STORAGE_DIR", Path(tmpdir) / "agent_sessions"):
+                with patch("paper_research.cli._generate_session_id", return_value="fresh-session"):
+                    context = load_context(args)
+
+        self.assertEqual(context.session_id, "fresh-session")
+        self.assertEqual(context.history_session_id, "fresh-session")
+        self.assertEqual(
+            context.state_path,
+            Path(tmpdir) / "agent_sessions" / "fresh-session.json",
+        )
+        self.assertEqual(
+            context.history_db_path,
+            Path(tmpdir) / "agent_sessions" / "fresh-session.sqlite",
+        )
 
     @patch("paper_research.cli.SQLiteSession")
     @patch("paper_research.cli.load_client")
@@ -43,6 +96,7 @@ class CliRegressionTests(unittest.TestCase):
         sqlite_session: MagicMock,
     ) -> None:
         context = SimpleNamespace(
+            session_id="test-session",
             history_session_id="test",
             history_db_path=Path(":memory:"),
             session=SimpleNamespace(selected_ids=[], last_results=[]),
@@ -96,6 +150,7 @@ class CliRegressionTests(unittest.TestCase):
         sqlite_session: MagicMock,
     ) -> None:
         context = SimpleNamespace(
+            session_id="test-session",
             history_session_id="test",
             history_db_path=Path(":memory:"),
             session=SimpleNamespace(selected_ids=[], last_results=[]),

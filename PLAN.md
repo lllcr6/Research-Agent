@@ -25,7 +25,10 @@ client. The code is split across the `paper_research/` package, with
 - Deterministic filtering by keywords, categories, year, and recency.
 - BibTeX generation with duplicate detection and update/append behavior.
 - Optional PDF download with per-paper success/failure reporting.
-- Persistent session state for follow-up turns.
+- Explicit session management with unique `session_id` values.
+- Conversation state persisted under `./agent_sessions/` with opt-in resume via
+  `--session_id`.
+- Interactive startup now prints the active `session_id`.
 - Interactive and one-shot CLI entry points.
 
 ### Still To Do
@@ -34,7 +37,6 @@ client. The code is split across the `paper_research/` package, with
 - Pass@k or similar metrics for evaluation runs.
 - Run artifact capture for evaluation debugging.
 - Comparison harness across model, instruction, and tool variants.
-- Manual multi-turn evaluation replay harness.
 
 ## Architecture
 
@@ -58,8 +60,12 @@ client. The code is split across the `paper_research/` package, with
   - bibliography writing,
   - PDF download,
   - and session inspection/reset.
-- Preserve conversation state so follow-up turns can refine the search, expand
-  or narrow the result set, or append to an existing bibliography.
+- Preserve conversation state within a session so follow-up turns can refine
+  the search, expand or narrow the result set, or append to an existing
+  bibliography.
+- Make session boundaries explicit so a new interactive run starts cleanly by
+  default, while existing state is only reused when the user passes
+  `--session_id`.
 
 ### 3. arXiv retrieval pipeline
 
@@ -113,6 +119,8 @@ client. The code is split across the `paper_research/` package, with
   previous results with only theory papers".
 - Make the agent ask for missing essentials only when needed, such as a
   destination bibliography path.
+- Treat session persistence as opt-in via an explicit session identifier rather
+  than an implicit carry-over from previous interactive runs.
 
 ## Evaluation Plan
 
@@ -159,6 +167,8 @@ Add a small interactive or replayable harness for manual multi-turn evaluation.
   reason.
 - The implementation supports multi-turn refinement of the search without
   losing prior context.
+- A new interactive run starts in a fresh session unless `--session_id` is
+  provided, and the active session ID is shown to the user.
 - Evaluation artifacts, metrics, and comparisons remain to be implemented.
 
 ## Notes

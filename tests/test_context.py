@@ -11,6 +11,7 @@ from paper_research.session import ResearchSession
 class ResearchContextPathTests(unittest.TestCase):
     def make_context(self) -> ResearchContext:
         return ResearchContext(
+            session_id="test",
             session=ResearchSession(),
             state_path=None,
             history_db_path=None,
