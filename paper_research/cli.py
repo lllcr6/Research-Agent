@@ -80,13 +80,32 @@ def format_session_state(context: ResearchContext) -> str:
     return "\n".join(lines)
 
 
-def run_once(context: ResearchContext, prompt: str, model_name: str | None) -> str:
+def _prompt_for_approval(item) -> bool:
+    tool_name = item.qualified_name or item.name or item.tool_name or "tool"
+    arguments = item.arguments or "{}"
+    prompt = f"Approve {tool_name} with args {arguments}? [y/N] "
+    try:
+        answer = input(prompt).strip().lower()
+    except EOFError:
+        return False
+    return answer in {"y", "yes"}
+
+
+def run_with_interruptions(context: ResearchContext, prompt: str, model_name: str | None) -> str:
     agent = build_agent(model_name=resolve_model_name(model_name), client=load_client())
     history = SQLiteSession(
         session_id=context.history_session_id,
         db_path=context.history_db_path or ":memory:",
     )
     result = Runner.run_sync(agent, prompt, context=context, session=history)
+    while getattr(result, "interruptions", None):
+        state = result.to_state()
+        for item in result.interruptions:
+            if _prompt_for_approval(item):
+                state.approve(item)
+            else:
+                state.reject(item, rejection_message="User rejected the bibliography write.")
+        result = Runner.run_sync(agent, state, context=context, session=history)
     context.save()
     return str(getattr(result, "final_output", "") or "")
 
@@ -118,6 +137,14 @@ def run_interactive(context: ResearchContext, model_name: str | None) -> None:
             continue
         try:
             result = Runner.run_sync(agent, user_input, context=context, session=history)
+            while getattr(result, "interruptions", None):
+                state = result.to_state()
+                for item in result.interruptions:
+                    if _prompt_for_approval(item):
+                        state.approve(item)
+                    else:
+                        state.reject(item, rejection_message="User rejected the bibliography write.")
+                result = Runner.run_sync(agent, state, context=context, session=history)
             context.save()
             print(str(getattr(result, "final_output", "") or ""))
         except Exception as exc:  # noqa: BLE001
@@ -131,4 +158,4 @@ def main() -> None:
     if args.interactive or not prompt:
         run_interactive(context, args.model)
         return
-    print(run_once(context, prompt, args.model))
+    print(run_with_interruptions(context, prompt, args.model))
