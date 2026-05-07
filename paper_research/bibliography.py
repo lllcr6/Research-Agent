@@ -96,4 +96,3 @@ def write_bibliography(path: Path, papers: list[Paper], *, append: bool = True) 
         "skipped_ids": skipped_ids,
         "entry_count": len(new_entries),
     }
-

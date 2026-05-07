@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
 from agents import RunContextWrapper, function_tool
 
 from .arxiv import arxiv_query, format_paper_summary, normalize_arxiv_id
-from .bibliography import write_bibliography
+from .bibliography import write_bibliography as write_bibtex_file
 from .context import ResearchContext
 from .downloads import download_pdfs
 
@@ -78,7 +77,7 @@ def set_bibliography_path(
 ) -> dict[str, Any]:
     """Set the bibliography output path for the current session."""
 
-    resolved = Path(path).expanduser()
+    resolved = ctx.context.normalize_bibliography_path(path)
     ctx.context.session.bibliography_path = str(resolved)
     ctx.context.save()
     return {"bibliography_path": ctx.context.session.bibliography_path}
@@ -87,13 +86,22 @@ def set_bibliography_path(
 @function_tool(name_override="write_bibliography", needs_approval=True)
 def write_bibliography_tool(
     ctx: RunContextWrapper[ResearchContext],
-    path: str | None = None,
+    path: str,
     append: bool = True,
     download_pdfs: bool | None = None,
 ) -> dict[str, Any]:
-    """Write the selected papers to BibTeX at the given path or the session path."""
+    """Write the selected papers to BibTeX at the exact user-provided .bib or .bibtex file path.
 
-    bibliography_path = ctx.context.resolve_bibliography_path(path)
+    Always pass the explicit file path from the user or from a prior set_bibliography_path call.
+    Never pass null for path.
+    """
+
+    if not path:
+        raise ValueError(
+            "write_bibliography requires an explicit .bib or .bibtex file path. "
+            "Call set_bibliography_path first or pass the exact user-provided path."
+        )
+    bibliography_path = ctx.context.normalize_bibliography_path(path)
     papers = ctx.context.session.selected_papers()
     if not papers:
         raise ValueError("No papers are currently selected.")
@@ -106,7 +114,7 @@ def write_bibliography_tool(
     if download_pdfs is None and ctx.context.session.download_pdfs:
         download_flag = True
 
-    write_result = write_bibliography(bibliography_path, papers, append=append)
+    write_result = write_bibtex_file(bibliography_path, papers, append=append)
     ctx.context.session.bibliography_path = str(bibliography_path)
     ctx.context.session.download_pdfs = bool(download_flag)
     download_result: list[dict[str, Any]] = []

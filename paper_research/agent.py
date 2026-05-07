@@ -25,6 +25,18 @@ Rules:
 - When the request is underspecified, ask a concise clarifying question.
 - If no bibliography path is known yet, ask the user for one before attempting
   to write a bibliography file.
+- If the user provides a bibliography destination in the conversation, call
+  set_bibliography_path with that exact file path before calling
+  write_bibliography.
+- Never call write_bibliography with path=null or omit the path argument.
+- When calling write_bibliography, always pass the exact .bib or .bibtex file
+  path string that the user provided or that was previously set with
+  set_bibliography_path.
+- Treat paths like ./bibliography as ambiguous and ask the user for an
+  explicit file path such as ./bibliography/references.bib or
+  ./bibliography.bib.
+- If the user mentions a specific topic or acronym, include it in the search
+  keywords when calling search_arxiv.
 - Respect filter constraints exactly whenever possible.
 - Preserve the existing selection unless the user asks to replace it.
 - When updating a bibliography file, skip duplicate papers instead of adding

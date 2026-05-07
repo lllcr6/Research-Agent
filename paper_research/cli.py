@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from agents import Runner
+from agents import Runner, set_tracing_disabled
 from agents.memory.sqlite_session import SQLiteSession
 
 from .agent import build_agent
@@ -56,7 +56,7 @@ def load_context(args: argparse.Namespace) -> ResearchContext:
         state_path.with_suffix(".sqlite") if state_path else None
     )
     history_session_id = (state_path.stem if state_path else "paper_research").replace(".", "_")
-    return ResearchContext(
+    context = ResearchContext(
         session=session,
         state_path=state_path,
         history_db_path=history_db_path,
@@ -65,6 +65,11 @@ def load_context(args: argparse.Namespace) -> ResearchContext:
         default_pdf_dir=pdf_dir,
         download_pdfs_default=args.download_pdfs,
     )
+    if context.default_bibliography_path is not None:
+        context.default_bibliography_path = context.normalize_bibliography_path(
+            context.default_bibliography_path
+        )
+    return context
 
 
 def format_session_state(context: ResearchContext) -> str:
@@ -80,15 +85,56 @@ def format_session_state(context: ResearchContext) -> str:
     return "\n".join(lines)
 
 
+def format_search_results(context: ResearchContext) -> str:
+    papers = context.session.last_results
+    if not papers:
+        return "No search results are currently stored."
+    lines = [f"Found {len(papers)} paper(s):"]
+    for paper in papers:
+        year = paper.year or "unknown"
+        lines.append(f"- {paper.normalized_id} | {paper.title} | {year}")
+    return "\n".join(lines)
+
+
+def format_selected_papers(context: ResearchContext) -> str:
+    papers = context.session.selected_papers()
+    if not papers:
+        return "No papers are currently selected."
+    lines = [f"Selected {len(papers)} paper(s):"]
+    for paper in papers:
+        year = paper.year or "unknown"
+        lines.append(f"- {paper.normalized_id} | {paper.title} | {year}")
+    return "\n".join(lines)
+
+
 def _prompt_for_approval(item) -> bool:
-    tool_name = item.qualified_name or item.name or item.tool_name or "tool"
-    arguments = item.arguments or "{}"
+    tool_name = (
+        getattr(item, "qualified_name", None)
+        or getattr(item, "name", None)
+        or getattr(item, "tool_name", None)
+        or "tool"
+    )
+    arguments = getattr(item, "arguments", None) or "{}"
     prompt = f"Approve {tool_name} with args {arguments}? [y/N] "
     try:
         answer = input(prompt).strip().lower()
     except EOFError:
         return False
     return answer in {"y", "yes"}
+
+
+def _handle_interruptions(result) -> tuple[object, str | None]:
+    state = result.to_state()
+    interruptions = list(getattr(result, "interruptions", []) or [])
+
+    for item in interruptions:
+        if _prompt_for_approval(item):
+            state.approve(item)
+        else:
+            state.reject(item, rejection_message="User rejected the bibliography write.")
+            return state, "Bibliography write cancelled because approval was denied."
+
+    return state, None
 
 
 def run_with_interruptions(context: ResearchContext, prompt: str, model_name: str | None) -> str:
@@ -99,15 +145,20 @@ def run_with_interruptions(context: ResearchContext, prompt: str, model_name: st
     )
     result = Runner.run_sync(agent, prompt, context=context, session=history)
     while getattr(result, "interruptions", None):
-        state = result.to_state()
-        for item in result.interruptions:
-            if _prompt_for_approval(item):
-                state.approve(item)
-            else:
-                state.reject(item, rejection_message="User rejected the bibliography write.")
-        result = Runner.run_sync(agent, state, context=context, session=history)
+        next_input, denial_message = _handle_interruptions(result)
+        if denial_message is not None:
+            context.save()
+            return denial_message
+        result = Runner.run_sync(agent, next_input, session=history)
     context.save()
-    return str(getattr(result, "final_output", "") or "")
+    final_output = str(getattr(result, "final_output", "") or "")
+    if final_output.strip():
+        return final_output
+    if context.session.selected_ids:
+        return format_selected_papers(context)
+    if context.session.last_results:
+        return format_search_results(context)
+    return "No final text was produced, but the run completed."
 
 
 def run_interactive(context: ResearchContext, model_name: str | None) -> None:
@@ -138,20 +189,30 @@ def run_interactive(context: ResearchContext, model_name: str | None) -> None:
         try:
             result = Runner.run_sync(agent, user_input, context=context, session=history)
             while getattr(result, "interruptions", None):
-                state = result.to_state()
-                for item in result.interruptions:
-                    if _prompt_for_approval(item):
-                        state.approve(item)
-                    else:
-                        state.reject(item, rejection_message="User rejected the bibliography write.")
-                result = Runner.run_sync(agent, state, context=context, session=history)
+                next_input, denial_message = _handle_interruptions(result)
+                if denial_message is not None:
+                    context.save()
+                    print(denial_message)
+                    break
+                result = Runner.run_sync(agent, next_input, session=history)
+            else:
+                context.save()
+                final_output = str(getattr(result, "final_output", "") or "")
+                if final_output.strip():
+                    print(final_output)
+                elif context.session.selected_ids:
+                    print(format_selected_papers(context))
+                elif context.session.last_results:
+                    print(format_search_results(context))
+                else:
+                    print("No final text was produced, but the run completed.")
             context.save()
-            print(str(getattr(result, "final_output", "") or ""))
         except Exception as exc:  # noqa: BLE001
             print(f"Error: {exc}")
 
 
 def main() -> None:
+    set_tracing_disabled(True)
     args = build_arg_parser().parse_args()
     context = load_context(args)
     prompt = " ".join(args.prompt).strip()
