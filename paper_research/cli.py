@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
+from uuid import uuid4
 
 from agents import Runner, set_tracing_disabled
 from agents.memory.sqlite_session import SQLiteSession
@@ -11,15 +13,17 @@ from .config import load_client, resolve_model_name
 from .context import ResearchContext
 from .session import ResearchSession
 
+SESSION_STORAGE_DIR = Path("agent_sessions")
+SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
+
 
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Triton-backed paper research agent")
     parser.add_argument("prompt", nargs="*", help="User request to start the session")
     parser.add_argument("--model", default=None, help="Triton model name")
     parser.add_argument(
-        "--state-file",
-        default=".paper_research_session.json",
-        help="Where to persist the research state",
+        "--session-id",
+        help="Reuse an existing session ID or set the ID for a new session",
     )
     parser.add_argument(
         "--history-db",
@@ -47,20 +51,43 @@ def build_arg_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _generate_session_id() -> str:
+    return uuid4().hex[:12]
+
+
+def _normalize_session_id(raw_session_id: str) -> str:
+    session_id = raw_session_id.strip()
+    if not session_id:
+        raise ValueError("session_id cannot be empty.")
+    if session_id in {".", ".."}:
+        raise ValueError("session_id must not be '.' or '..'.")
+    if not SESSION_ID_PATTERN.fullmatch(session_id):
+        raise ValueError(
+            "session_id must contain only letters, numbers, dots, dashes, or underscores."
+        )
+    return session_id
+
+
+def _session_paths(session_id: str) -> tuple[Path, Path]:
+    state_path = SESSION_STORAGE_DIR / f"{session_id}.json"
+    history_db_path = SESSION_STORAGE_DIR / f"{session_id}.sqlite"
+    return state_path, history_db_path
+
+
 def load_context(args: argparse.Namespace) -> ResearchContext:
-    state_path = Path(args.state_file).expanduser() if args.state_file else None
+    session_id = _normalize_session_id(args.session_id) if args.session_id else _generate_session_id()
+    SESSION_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+    state_path, default_history_db_path = _session_paths(session_id)
     session = ResearchSession.load(state_path)
     bibliography_path = Path(args.bibliography).expanduser() if args.bibliography else None
     pdf_dir = Path(args.pdf_dir).expanduser() if args.pdf_dir else None
-    history_db_path = Path(args.history_db).expanduser() if args.history_db else (
-        state_path.with_suffix(".sqlite") if state_path else None
-    )
-    history_session_id = (state_path.stem if state_path else "paper_research").replace(".", "_")
+    history_db_path = Path(args.history_db).expanduser() if args.history_db else default_history_db_path
     context = ResearchContext(
+        session_id=session_id,
         session=session,
         state_path=state_path,
         history_db_path=history_db_path,
-        history_session_id=history_session_id,
+        history_session_id=session_id,
         default_bibliography_path=bibliography_path,
         default_pdf_dir=pdf_dir,
         download_pdfs_default=args.download_pdfs,
@@ -74,6 +101,7 @@ def load_context(args: argparse.Namespace) -> ResearchContext:
 
 def format_session_state(context: ResearchContext) -> str:
     lines = [
+        f"Session ID: {context.session_id}",
         f"Selected papers: {len(context.session.selected_ids)}",
         f"Bibliography path: {context.session.bibliography_path or '(unset)'}",
         f"PDF directory: {context.session.pdf_dir or '(unset)'}",
@@ -162,7 +190,10 @@ def run_with_interruptions(context: ResearchContext, prompt: str, model_name: st
 
 
 def run_interactive(context: ResearchContext, model_name: str | None) -> None:
-    print("Paper research agent ready. Type a request, or ':state', ':reset', ':quit'.")
+    print(
+        f"Paper research agent ready. Session ID: {context.session_id}. "
+        "Type a request, or ':state', ':reset', ':quit'."
+    )
     agent = build_agent(model_name=resolve_model_name(model_name), client=load_client())
     history = SQLiteSession(
         session_id=context.history_session_id,

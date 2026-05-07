@@ -158,6 +158,7 @@ def get_state(ctx: RunContextWrapper[ResearchContext]) -> dict[str, Any]:
     """Inspect the current session state."""
 
     return {
+        "session_id": ctx.context.session_id,
         "selected_ids": ctx.context.session.selected_ids,
         "bibliography_path": ctx.context.session.bibliography_path,
         "pdf_dir": ctx.context.session.pdf_dir,

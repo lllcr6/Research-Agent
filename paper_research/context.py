@@ -10,6 +10,7 @@ VALID_BIBLIOGRAPHY_SUFFIXES = {".bib", ".bibtex"}
 
 @dataclasses.dataclass
 class ResearchContext:
+    session_id: str
     session: ResearchSession
     state_path: Path | None
     history_db_path: Path | None
