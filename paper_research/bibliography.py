@@ -64,7 +64,7 @@ def paper_to_bibtex(paper: Paper) -> str:
 
 def write_bibliography(path: Path, papers: list[Paper], *, append: bool = True) -> dict[str, object]:
     path.parent.mkdir(parents=True, exist_ok=True)
-    existing_ids = existing_bib_arxiv_ids(path)
+    existing_ids = existing_bib_arxiv_ids(path) if append else set()
     new_entries: list[str] = []
     written_ids: list[str] = []
     skipped_ids: list[str] = []
