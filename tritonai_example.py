@@ -5,8 +5,8 @@ import os
 load_dotenv()
 
 client = OpenAI(
-    base_url="https://tritonai-api.ucsd.edu/v1",
-    api_key=os.environ["TRITON_API_KEY"],
+    base_url=os.getenv("OPENAI_BASE_URL", os.getenv("TRITON_BASE_URL", "https://tritonai-api.ucsd.edu/v1")),
+    api_key=os.getenv("OPENAI_API_KEY", os.getenv("TRITON_API_KEY")),
 )
 
 import base64

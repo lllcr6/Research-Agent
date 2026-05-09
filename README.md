@@ -1,132 +1,145 @@
 # Assignment 3: Agents
 
-This repo contains a Triton-backed paper research agent built with the OpenAI
-Agents SDK. It can search arXiv, filter papers, write BibTeX entries,
-optionally download PDFs, and keep state across follow-up turns within an
-explicit session.
+## Project description
 
-## Files
+This project is a paper research agent built with the OpenAI Agents SDK and an OpenAI-compatible API backend. It searches arXiv, keeps conversational state across turns, lets users refine and curate a paper set, writes BibTeX entries, and can optionally download PDFs for the selected papers. The default configuration in this repo uses UCSD Triton because it was convenient for our course setup, but any compatible base URL and API key can be used.
 
-- `paper_research_agent.py`: thin command-line launcher.
-- `paper_research/`: package with the agent, tools, and helpers.
-- `tritonai_example.py`: minimal Triton/OpenAI client example.
-- `PLAN.md`: implementation status and remaining work.
-- `requirements.txt`: runtime dependencies.
+## Repository structure
+
+- `paper_research_agent.py`: top-level CLI entrypoint for the research pipeline.
+- `paper_research/`: agent implementation, tools, session handling, and config.
+- `evaluation/`: evaluation harness and scenario runners.
+- `evaluation/artifacts/`: per-model evaluation outputs and summaries.
+- `transcripts/`: exported AI conversation transcripts.
 
 ## Setup
 
-1. Create and activate a Python environment.
-2. Install dependencies:
+### 1. Create a conda environment
+
+```bash
+conda create -n paper-research-agent python=3.12 -y
+conda activate paper-research-agent
+```
+
+### 2. Install dependencies from `requirements.txt`
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Set your Triton API key:
+### 3. Configure API keys
+
+Copy the example file and fill in your real credentials locally:
 
 ```bash
-export TRITON_API_KEY="your-key-here"
+cp .env.example .env
 ```
 
-If you prefer a `.env` file, add:
+`.env.example`:
 
-```bash
-TRITON_API_KEY=your-key-here
+```dotenv
+OPENAI_API_KEY=your-openai-compatible-api-key-here
+OPENAI_BASE_URL=https://tritonai-api.ucsd.edu/v1
+OPENAI_MODEL=api-llama-4-scout
 ```
 
-Optional environment variable:
+Environment variable notes:
 
-- `TRITON_BASE_URL`: override the Triton API base URL. The default is
-  `https://tritonai-api.ucsd.edu/v1`.
-- `TRITON_MODEL`: override the default model name. The default is
-  `api-llama-4-scout`.
+- `OPENAI_API_KEY`: required; used to authenticate to the OpenAI-compatible endpoint.
+- `OPENAI_BASE_URL`: optional; defaults to `https://tritonai-api.ucsd.edu/v1` in this repo.
+- `OPENAI_MODEL`: optional; sets the default model if `--model` is not passed on the CLI.
+- `TRITON_API_KEY`, `TRITON_BASE_URL`, and `TRITON_MODEL` are still accepted as backward-compatible aliases.
 
-## Run
+## How to run
 
-### Interactive mode
-
-Start a conversational session and keep refining the search:
+### Run the paper research pipeline
 
 ```bash
 python paper_research_agent.py --interactive
 ```
 
-By default, each run starts a fresh session and prints a generated session ID
-in the interactive banner. To resume a previous session, pass the same
-`--session-id` value:
+Interactive mode starts a conversational research session that keeps context across follow-up turns. The agent prints a session ID at startup; you can reuse it later to continue the same session state.
+
+Resume a previous interactive session:
 
 ```bash
-python paper_research_agent.py --interactive --session-id my-session
+python paper_research_agent.py --interactive --session-id demo-session
 ```
 
-Useful interactive commands:
+Pipeline CLI arguments:
 
-- `:state` shows the current session ID, selected papers, and output paths.
+| Argument | Meaning |
+| --- | --- |
+| `prompt` | Optional. Free-form user request. If omitted, the program enters interactive mode. Default: none. |
+| `--model` | Optional. Overrides the model name for this run. Default: uses `OPENAI_MODEL` from `.env`, otherwise `TRITON_MODEL`, then falls back to `api-llama-4-scout`. |
+| `--session-id` | Optional. Reuses an existing session or assigns a fixed ID to a new one. Default: starts a new session with an auto-generated session ID. |
+| `--history-db` | Optional. Custom SQLite path for SDK conversation history. Default: `agent_sessions/<session-id>.sqlite`. |
+| `--bibliography` | Optional. Default output path for BibTeX writes. Default: unset until provided by the user or tool flow. |
+| `--pdf-dir` | Optional. Default directory for downloaded PDFs. Default: unset; the agent derives a directory when needed. |
+| `--download-pdfs` / `--no-download-pdfs` | Optional. Enables or disables automatic PDF download when writing the bibliography. Default: `False`. |
+| `--interactive` | Optional flag. Keeps the pipeline running for follow-up turns. Default: `False`, but interactive mode still starts automatically when no prompt is provided. |
+
+Interactive commands:
+
+- `:state` prints the current session ID, selected paper list, and output paths.
 - `:reset` clears the selected-paper list.
-- `:quit` or `:exit` leaves the session.
+- `:quit` or `:exit` leaves the interactive session.
 
-### One-shot mode
+### Run the evaluation harness
 
-Send a single request from the command line:
-
-```bash
-python paper_research_agent.py "Find 5 recent arXiv papers on diffusion models"
-```
-
-### Writing a bibliography
-
-Choose an output file and let the agent append BibTeX entries there:
+Run multiple trials for one model:
 
 ```bash
-python paper_research_agent.py \
-  --bibliography refs.bib \
-  "Find 5 papers on transformer interpretability and save them"
+python -m evaluation \
+  --artifacts-dir evaluation/artifacts \
+  --output evaluation/report.json \
+  --variant api-gemma-4-26b \
+  --model api-gemma-4-26b \
+  --trials 5
 ```
 
-### Downloading PDFs
+Evaluation CLI arguments:
 
-Enable automatic PDF download when the bibliography is written:
+| Argument | Meaning |
+| --- | --- |
+| `--output` | Optional. Path for the combined JSON report. Default: `evaluation/report.json`. |
+| `--artifacts-dir` | Optional. Directory for per-scenario artifacts and intermediate reports. Default: `evaluation/artifacts`. |
+| `--model` | Optional. Overrides the model used for every evaluation scenario. Default: uses `OPENAI_MODEL` from `.env`, otherwise `TRITON_MODEL`, then falls back to `api-llama-4-scout`. |
+| `--variant` | Optional, repeatable. Label for a model/configuration variant. If omitted, the harness uses `baseline`. Default: `baseline`. |
+| `--trials` | Optional. Number of runs per scenario for each variant. Default: `1`. |
+| `--bibliography` | Optional. Bibliography path used in grounding-related scenarios. Default: none. |
+| `--max-turns` | Optional. Maximum dialogue turns allowed in each scenario. Default: `20`. |
 
-```bash
-python paper_research_agent.py \
-  --bibliography refs.bib \
-  --download-pdfs \
-  "Find 3 papers on graph neural networks from 2024 and save them"
-```
+Evaluation outputs:
 
-You can also set a custom PDF directory:
+- Per-run artifacts are written under `evaluation/artifacts/<variant>/<scenario>/trial-xx/`.
+- Combined reports are written to the path passed with `--output`.
+- The currently completed summary available in this repo is `evaluation/artifacts/api-gpt-oss-120b/summary.json`.
 
-```bash
-python paper_research_agent.py \
-  --bibliography refs.bib \
-  --pdf-dir downloads/pdfs \
-  --download-pdfs \
-  "Find 3 recent papers on alignment"
-```
+## Demo video
 
-## State and Outputs
+YouTube unlisted link: `PLACEHOLDER`
 
-- Session state is saved under `./agent_sessions/<session-id>.json`.
-- Conversation history is saved under `./agent_sessions/<session-id>.sqlite`
-  unless you override it with `--history-db`.
-- Use `--session-id` to resume an existing session. If you omit it, the agent
-  creates a fresh session automatically.
-- The interactive startup banner prints the active session ID so you can refer
-  back to it later.
-- BibTeX entries are written to the path you pass with `--bibliography` or
-  set during the conversation.
-- PDF downloads go into the directory specified by `--pdf-dir`, or into a
-  `pdfs/` folder next to the bibliography file when no explicit PDF directory
-  is set.
-- Writing the bibliography is gated and will pause for approval before the file is modified.
+Suggested contents for the 3-5 minute demo:
 
-## Notes
+- show the pipeline running end-to-end
+- show evaluation results
+- walk through the core code and prompting logic
 
-- The arXiv search uses the public arXiv API, so network access is required.
-- The bibliography writer skips duplicate arXiv IDs when appending to an
-  existing file.
-- Session state and conversation history are both scoped to the session ID so
-  follow-up turns only reuse state when you explicitly choose to continue the
-  same session.
-- Evaluation tooling is not implemented yet; see `PLAN.md` for the remaining
-  work.
+## Eval results
+
+Detailed cross-model analysis is still running and will be added after all experiments finish.
+
+Current model comparison snapshot:
+
+| Model | Status | Overall score | Notes |
+| --- | --- | --- | --- |
+| `api-gpt-oss-120b` | complete | `0.9048` avg across 8 scenarios | See `evaluation/artifacts/api-gpt-oss-120b/summary.json`; lowest scenario scores were `duplicate_bib` (`0.5714`) and `ai_agents_grounding` (`0.6667`). |
+| `api-gemma-4-26b` | in progress | `PLACEHOLDER` | Partial artifacts are present across multiple scenarios, but there is no final `summary.json` yet. |
+| `other model(s)` | pending | `PLACEHOLDER` | Add rows here after the remaining runs finish. |
+
+Final results table and discussion: `PLACEHOLDER`
+
+## AI transcripts
+
+AI conversation transcripts are stored in the `transcripts/` folder. The raw rollout logs used to produce them are in `codex_sessions/`, and helper conversion code lives in `jsonl_to_transcript.py`.
