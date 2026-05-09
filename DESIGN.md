@@ -1,0 +1,16 @@
+# DESIGN
+
+## 1. Use a modular package built on a real agent framework
+
+One of the earliest design corrections I made was to reject the initial single-file implementation. I explicitly asked the coding agent not to put everything in one file, because that would hurt maintainability and readability. I also asked it to use an agent framework instead of rolling its own agent loop, and I specifically suggested something like the OpenAI Agents SDK. This was primarily my design decision. I set the architectural direction: no monolith, and no hand-rolled agent runtime. The coding agent then turned that requirement into a concrete implementation plan. It refactored the code into a small package, separated the agent logic, CLI, tools, and supporting utilities, and rewired the orchestration around the OpenAI Agents SDK. 
+
+
+## 2. Put guardrails around bibliography writes with a gated tool
+
+Another major decision was to treat bibliography writing as a sensitive action that should not happen silently. I raised the idea of marking `write_bibliography_tool` as a gated tool with approval, and I explained the expected interaction model: when the agent wants to write to a bibliography file, the run should pause, surface an interruption, and only continue if the outer loop explicitly approves the action and resumes from saved state. This design direction came from me. I was the one who identified bibliography writing as the operation that needed a stronger safety boundary, and I described the intended approval-resume semantics in detail. The coding agent was responsible for translating that into implementation details. It updated the tool configuration, adjusted the CLI interruption flow, and later refined the behavior when I noticed repeated approval loops and confusing path handling. The coding agent also added stricter validation and clearer prompting so that the model had to pass an explicit `.bib` path instead of falling back to `null` or ambiguous destinations.
+
+
+## 3. Make session management explicit, isolated, and user-visible
+
+The third major design decision came from a mismatch between my expectations and the actual behavior of the interactive agent. I expected a fresh run of `python paper_research_agent.py --interactive` to start a new conversation, but the system retained enough prior state that an old paper selection leaked into a later bibliography write. That made it clear that the session model was too implicit. I proposed the fix at the design level: save conversations under an `./agent_sessions/` directory, assign each one a unique `session_id`, allow users to continue a session with `--session_id`, start a fresh conversation by default when no session ID is provided, and display the active session ID so the user always knows which conversation they are in. This was also primarily my design decision. I defined the user-facing session model and the desired semantics around fresh versus resumed conversations. The coding agent then implemented the mechanics: explicit `session_id` support in the CLI and context, per-session storage paths, startup banners that show the active session, and updated docs and tests. In other words, I identified the conceptual problem and specified the desired behavior, while the coding agent handled the concrete wiring.
+
