@@ -12,14 +12,12 @@ from .runner import evaluate_all
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run the full paper-research evaluation suite in one command")
-    parser.add_argument("--output", default="evaluation/report.json", help="Single combined JSON report path")
     parser.add_argument(
         "--artifacts-dir",
         default="evaluation/artifacts",
         help="Directory for per-scenario run artifacts and intermediate suite reports",
     )
     parser.add_argument("--model", default=None, help="Optional model override for all evaluation scenarios")
-    parser.add_argument("--variant", action="append", dest="variants", help="Variant label to compare")
     parser.add_argument("--trials", type=int, default=1, help="How many times to run each scenario per variant")
     parser.add_argument(
         "--bibliography",
@@ -33,16 +31,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
     model_name = resolve_model_name(args.model)
-    variants = [
-        VariantSpec(name=name, model=model_name, tool_profile="real-model")
-        for name in (args.variants or ["baseline"])
-    ]
-    report = evaluate_all(
-        variants,
+    summary = evaluate_all(
+        VariantSpec(name="baseline", model=model_name, tool_profile="real-model"),
         trials=args.trials,
         artifacts_dir=Path(args.artifacts_dir),
-        output_path=Path(args.output),
         bibliography_path=Path(args.bibliography).expanduser() if args.bibliography else None,
         max_turns=args.max_turns,
     )
-    print(json.dumps(report, indent=2, sort_keys=True))
+    print(json.dumps(summary, indent=2, sort_keys=True))

@@ -3,10 +3,10 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Iterable, Any
+from typing import Any
 
 from .live.runner import evaluate_suite as evaluate_grounding_suite
-from .models import VariantSpec, to_jsonable
+from .models import VariantSpec
 from .progress import EvaluationProgress
 from .live.scenarios import default_live_scenarios
 from .static.runner import evaluate_suite as evaluate_workflow_suite
@@ -19,32 +19,31 @@ def _slug(value: str) -> str:
     return value.strip("-") or "run"
 
 
-def _variant_key(variant: dict[str, Any]) -> str:
-    return str(variant.get("model") or variant.get("name") or "")
+def _variant_artifact_slug(variant: VariantSpec) -> str:
+    return _slug(variant.model or variant.name or "run")
 
 
-def _report_variant(variant: dict[str, Any]) -> dict[str, Any]:
-    return {key: value for key, value in variant.items() if key != "name"}
+def _overall_score_summary(scenarios: list[dict[str, Any]]) -> dict[str, float]:
+    if not scenarios:
+        return {"avg": 0.0, "max": 0.0, "min": 0.0}
 
-
-def _variant_artifact_slug_from_dict(variant: dict[str, Any]) -> str:
-    return _slug(str(variant.get("model") or variant.get("name") or "run"))
-
-
-def _scenario_scores(entry: dict[str, Any]) -> list[float]:
-    return [
+    avg_scores = [
         float(scenario.get("score_summary", {}).get("avg", 0.0) or 0.0)
-        for scenario in entry.get("scenarios", [])
+        for scenario in scenarios
+    ]
+    min_scores = [
+        float(scenario.get("score_summary", {}).get("min", 0.0) or 0.0)
+        for scenario in scenarios
+    ]
+    max_scores = [
+        float(scenario.get("score_summary", {}).get("max", 0.0) or 0.0)
+        for scenario in scenarios
     ]
 
-
-def _score_summary(scores: list[float]) -> dict[str, float]:
-    if not scores:
-        return {"avg": 0.0, "max": 0.0, "min": 0.0}
     return {
-        "avg": sum(scores) / len(scores),
-        "max": max(scores),
-        "min": min(scores),
+        "avg_of_avg": sum(avg_scores) / len(avg_scores),
+        "avg_of_max": sum(max_scores) / len(max_scores),
+        "avg_of_min": sum(min_scores) / len(min_scores),
     }
 
 
@@ -62,87 +61,55 @@ def _overall_average_duration_seconds(scenarios: list[dict[str, Any]]) -> float:
     )
     return weighted_total / total_trials
 
-def _merge_variant_entries(
-    workflow_variants: list[dict[str, Any]],
-    grounding_variants: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-    workflow_by_name = {
-        _variant_key(entry["variant"]): entry
-        for entry in workflow_variants
-    }
-    grounding_by_name = {
-        _variant_key(entry["variant"]): entry
-        for entry in grounding_variants
-    }
 
-    merged: list[dict[str, Any]] = []
-    for variant_name in sorted(set(workflow_by_name) | set(grounding_by_name)):
-        workflow_entry = workflow_by_name.get(variant_name, {"variant": {"model": variant_name}, "scenarios": []})
-        grounding_entry = grounding_by_name.get(variant_name, {"variant": {"model": variant_name}, "scenarios": []})
-        variant = workflow_entry.get("variant") or grounding_entry.get("variant") or {"model": variant_name}
-        scenarios = list(workflow_entry.get("scenarios", [])) + list(grounding_entry.get("scenarios", []))
-        merged.append(
+def _write_model_summary(artifacts_dir: Path, variant: VariantSpec, scenarios: list[dict[str, Any]]) -> dict[str, Any]:
+    model_dir = artifacts_dir / _variant_artifact_slug(variant)
+    model_dir.mkdir(parents=True, exist_ok=True)
+    summary = {
+        "summary": {
+            "overall_scenarios": len(scenarios),
+            "overall_score_summary": _overall_score_summary(scenarios),
+            "overall_average_duration_seconds": _overall_average_duration_seconds(scenarios),
+            "total_input_tokens": _scenario_total_metric(scenarios, "total_input_tokens"),
+            "total_output_tokens": _scenario_total_metric(scenarios, "total_output_tokens"),
+        },
+        "scenarios": [
             {
-                "variant": _report_variant(variant),
-                "scenarios": scenarios,
-                "summary": {
-                    "overall_scenarios": len(scenarios),
-                    "overall_score_summary": _score_summary(_scenario_scores({"scenarios": scenarios})),
-                    "overall_average_duration_seconds": _overall_average_duration_seconds(scenarios),
-                    "total_input_tokens": _scenario_total_metric(scenarios, "total_input_tokens"),
-                    "total_output_tokens": _scenario_total_metric(scenarios, "total_output_tokens"),
-                },
+                "scenario_id": scenario["scenario_id"],
+                "score_summary": scenario["score_summary"],
+                "average_duration_seconds": scenario.get("average_duration_seconds", 0.0),
+                "total_input_tokens": scenario.get("total_input_tokens", 0),
+                "total_output_tokens": scenario.get("total_output_tokens", 0),
             }
-        )
-    return merged
-
-
-def _write_model_summaries(artifacts_dir: Path, merged_variants: list[dict[str, Any]]) -> None:
-    for entry in merged_variants:
-        variant = entry["variant"]
-        model_dir = artifacts_dir / _variant_artifact_slug_from_dict(variant)
-        model_dir.mkdir(parents=True, exist_ok=True)
-        summary = {
-            "variant": variant,
-            "summary": entry["summary"],
-            "scenarios": [
-                {
-                    "scenario_id": scenario["scenario_id"],
-                    "score_summary": scenario["score_summary"],
-                    "average_duration_seconds": scenario.get("average_duration_seconds", 0.0),
-                    "total_input_tokens": scenario.get("total_input_tokens", 0),
-                    "total_output_tokens": scenario.get("total_output_tokens", 0),
-                }
-                for scenario in entry["scenarios"]
-            ],
-        }
-        (model_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
+            for scenario in scenarios
+        ],
+    }
+    (model_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
+    return summary
 
 
 def evaluate_all(
-    variants: Iterable[VariantSpec],
+    variant: VariantSpec,
     *,
     trials: int = 1,
     artifacts_dir: Path,
-    output_path: Path,
     bibliography_path: Path | None = None,
     max_turns: int = 20,
 ) -> dict[str, Any]:
-    variant_list = list(variants)
     artifacts_dir.mkdir(parents=True, exist_ok=True)
-    total_steps = len(variant_list) * trials * (len(default_workflow_scenarios()) + len(default_live_scenarios()))
+    total_steps = trials * (len(default_workflow_scenarios()) + len(default_live_scenarios()))
     progress = EvaluationProgress(total=max(total_steps, 1))
 
     try:
         workflow_report = evaluate_workflow_suite(
-            variant_list,
+            [variant],
             trials=trials,
             output_dir=artifacts_dir,
             progress=progress,
             write_comparison=False,
         )
         grounding_report = evaluate_grounding_suite(
-            variant_list,
+            [variant],
             trials=trials,
             output_dir=artifacts_dir,
             bibliography_path=bibliography_path,
@@ -153,16 +120,7 @@ def evaluate_all(
     finally:
         progress.close()
 
-    merged_variants = _merge_variant_entries(
-        list(workflow_report.get("variants", [])),
-        list(grounding_report.get("variants", [])),
-    )
-    _write_model_summaries(artifacts_dir, merged_variants)
-
-    report = {
-        "artifacts_dir": str(artifacts_dir),
-        "variants": merged_variants,
-    }
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(to_jsonable(report), indent=2, sort_keys=True), encoding="utf-8")
-    return report
+    workflow_entry = (workflow_report.get("variants") or [{}])[0]
+    grounding_entry = (grounding_report.get("variants") or [{}])[0]
+    scenarios = list(workflow_entry.get("scenarios", [])) + list(grounding_entry.get("scenarios", []))
+    return _write_model_summary(artifacts_dir, variant, scenarios)

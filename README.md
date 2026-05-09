@@ -1,4 +1,4 @@
-# Assignment 3: Agents
+# Paper Research Agent
 
 ## Project description
 
@@ -92,8 +92,6 @@ Run multiple trials for one model:
 ```bash
 python -m evaluation \
   --artifacts-dir evaluation/artifacts \
-  --output evaluation/report.json \
-  --variant api-gemma-4-26b \
   --model api-gemma-4-26b \
   --trials 5
 ```
@@ -102,18 +100,16 @@ Evaluation CLI arguments:
 
 | Argument | Meaning |
 | --- | --- |
-| `--output` | Optional. Path for the combined JSON report. Default: `evaluation/report.json`. |
 | `--artifacts-dir` | Optional. Directory for per-scenario artifacts and intermediate reports. Default: `evaluation/artifacts`. |
 | `--model` | Optional. Overrides the model used for every evaluation scenario. Default: uses `OPENAI_MODEL` from `.env`, otherwise `TRITON_MODEL`, then falls back to `api-llama-4-scout`. |
-| `--variant` | Optional, repeatable. Label for a model/configuration variant. If omitted, the harness uses `baseline`. Default: `baseline`. |
-| `--trials` | Optional. Number of runs per scenario for each variant. Default: `1`. |
+| `--trials` | Optional. Number of runs per scenario for the model. Default: `1`. |
 | `--bibliography` | Optional. Bibliography path used in grounding-related scenarios. Default: none. |
 | `--max-turns` | Optional. Maximum dialogue turns allowed in each scenario. Default: `20`. |
 
 Evaluation outputs:
 
-- Per-run artifacts are written under `evaluation/artifacts/<variant>/<scenario>/trial-xx/`.
-- Combined reports are written to the path passed with `--output`.
+- Per-run artifacts are written under `evaluation/artifacts/<model>/<scenario>/trial-xx/`.
+- Each model writes its summary to `evaluation/artifacts/<model>/summary.json`.
 - The currently completed summary available in this repo is [evaluation/artifacts/api-gpt-oss-120b/summary.json](evaluation/artifacts/api-gpt-oss-120b/summary.json).
 
 ## Demo video
@@ -200,4 +196,4 @@ Each scenario row aggregates the five trials for that scenario.
 
 ## AI transcripts
 
-AI conversation transcripts are stored in the [transcripts/](transcripts/) folder. The raw rollout logs used to produce them are in [codex_sessions/](codex_sessions/), and the conversion helper is [jsonl_to_transcript.py](jsonl_to_transcript.py).
+AI conversation transcripts are stored in the [transcripts/](transcripts/) folder.
