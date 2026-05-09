@@ -151,14 +151,19 @@ class LiveEvaluationTests(unittest.TestCase):
 
             scenario_report = report["variants"][0]["scenarios"][0]
             self.assertEqual(scenario_report["scenario_id"], "ai_agents_grounding")
-            self.assertEqual(scenario_report["pass_at_k"]["1"], 1.0)
+            self.assertEqual(scenario_report["score_summary"]["avg"], 1.0)
             self.assertEqual(scenario_report["trials"][0]["required_tool_calls"], ["search_arxiv"])
             run_path = Path(tmpdir) / "live" / "ai_agents_grounding" / "trial-01" / "run.json"
             self.assertTrue(run_path.exists())
+            history_path = Path(tmpdir) / "live" / "ai_agents_grounding" / "trial-01" / "history.json"
+            self.assertTrue(history_path.exists())
             run_data = json.loads(run_path.read_text(encoding="utf-8"))
+            history_data = json.loads(history_path.read_text(encoding="utf-8"))
             self.assertEqual(run_data["trial"], 1)
             self.assertEqual(run_data["execution_mode"], "agent_live")
-            self.assertEqual(run_data["pass_at_k"]["1"], 1.0)
+            self.assertEqual(run_data["normalized_score"], 1.0)
+            self.assertIn("message_count", history_data)
+            self.assertIn("messages", history_data)
 
 
 if __name__ == "__main__":

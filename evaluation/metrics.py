@@ -1,26 +1,18 @@
 from __future__ import annotations
 
-import math
 
-def pass_at_k(trials: list[bool], k: int) -> float:
-    """Estimate pass@k from n samples with c successes.
-
-    Uses the standard HumanEval-style estimator:
-
-        pass@k = 1 - C(n - c, k) / C(n, k)
-
-    where n is the number of trials and c is the number of successful trials.
-    """
-    if k <= 0:
-        raise ValueError("k must be positive")
-    if not trials:
+def normalized_score(passed_checks: int, total_checks: int) -> float:
+    if total_checks <= 0:
         return 0.0
-    n = len(trials)
-    c = sum(1 for trial in trials if trial)
-    if c == 0:
-        return 0.0
-    if k > n:
-        k = n
-    if n - c < k:
-        return 1.0
-    return 1.0 - (math.comb(n - c, k) / math.comb(n, k))
+    bounded_passed = min(max(passed_checks, 0), total_checks)
+    return bounded_passed / total_checks
+
+
+def summarize_scores(scores: list[float]) -> dict[str, float]:
+    if not scores:
+        return {"avg": 0.0, "max": 0.0, "min": 0.0}
+    return {
+        "avg": sum(scores) / len(scores),
+        "max": max(scores),
+        "min": min(scores),
+    }

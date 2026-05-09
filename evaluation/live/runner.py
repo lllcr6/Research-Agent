@@ -18,13 +18,15 @@ from paper_research.config import load_client, resolve_model_name
 from paper_research.context import ResearchContext
 from paper_research.session import ResearchSession
 
-from ..metrics import pass_at_k
-from ..models import VariantSpec, accumulate_usage, to_jsonable, usage_from_value
+from ..history_export import export_history_sqlite_to_json
+from ..metrics import normalized_score, summarize_scores
+from ..models import VariantSpec, accumulate_usage, to_jsonable
 from ..progress import EvaluationProgress
 from .scenarios import LiveScenarioSpec, default_live_scenarios
 from .grounding import (
     compare_claim_to_metadata,
     fetch_arxiv_metadata,
+    normalize_arxiv_id,
     parse_bibliography_claims,
     parse_response_claims,
     url_is_accessible,
@@ -42,7 +44,7 @@ def _variant_artifact_slug(variant: VariantSpec) -> str:
 
 
 def _reset_trial_session_artifacts(trial_dir: Path) -> None:
-    for name in ("history.sqlite", "history.sqlite-shm", "history.sqlite-wal", "state.json", "run.json"):
+    for name in ("history.sqlite", "history.sqlite-shm", "history.sqlite-wal", "history.json", "state.json", "run.json"):
         path = trial_dir / name
         if path.exists():
             path.unlink()
@@ -89,32 +91,79 @@ def _final_output_text(result) -> str:
     return str(final_output)
 
 
-def _compute_metrics(
+def _result_usage(result: Any) -> Any:
+    context_wrapper = getattr(result, "context_wrapper", None)
+    if context_wrapper is not None:
+        usage = getattr(context_wrapper, "usage", None)
+        if usage is not None:
+            return usage
+    return getattr(result, "usage", None)
+
+
+def _claim_check_score(
+    claim: Any,
+    paper: Any | None,
     *,
-    claims: list[Any],
-    comparisons: list[dict[str, Any]],
-    fallback_checks: list[dict[str, Any]],
-    tool_calls: list[dict[str, Any]],
-    notes: list[str],
-) -> dict[str, Any]:
-    exact_matches = sum(1 for item in comparisons if not item["mismatches"])
-    fallback_successes = sum(1 for item in fallback_checks if item["accessible"])
-    tool_names = {
-        str(call.get("tool_name") or call.get("raw_item", {}).get("name") or "")
-        for call in tool_calls
-        if call.get("tool_name") or call.get("raw_item")
-    }
+    fallback_accessible: bool | None = None,
+) -> tuple[int, int]:
+    total = 0
+    passed = 0
+
+    if claim.arxiv_id is not None:
+        total += 1
+        passed += 1
+
+    total += 1
+    if paper is not None or fallback_accessible is not None:
+        passed += 1
+
+    if paper is not None:
+        if claim.arxiv_id is not None:
+            total += 1
+            if normalize_arxiv_id(claim.arxiv_id) == paper.normalized_id:
+                passed += 1
+        if claim.title:
+            total += 1
+            if not compare_claim_to_metadata(
+                dataclasses.replace(claim, authors=[], year=None, url=None, arxiv_id=None),
+                paper,
+            ):
+                passed += 1
+        if claim.year is not None:
+            total += 1
+            if claim.year == paper.year:
+                passed += 1
+        if claim.authors:
+            total += 1
+            if not compare_claim_to_metadata(
+                dataclasses.replace(claim, title=None, year=None, url=None, arxiv_id=None),
+                paper,
+            ):
+                passed += 1
+        if claim.url:
+            total += 1
+            if paper.normalized_id in claim.url:
+                passed += 1
+    elif claim.url:
+        total += 1
+        if fallback_accessible:
+            passed += 1
+    return passed, total
+
+
+def _trial_token_totals(trials: list[dict[str, Any]]) -> dict[str, int]:
+    usage = accumulate_usage(*(trial.get("usage") for trial in trials))
     return {
-        "claim_count": len(claims),
-        "grounded_claim_count": len(comparisons),
-        "exact_match_count": exact_matches,
-        "grounding_precision": (exact_matches / len(claims)) if claims else 0.0,
-        "tool_call_count": len(tool_calls),
-        "unique_tool_call_count": len({name for name in tool_names if name}),
-        "fallback_check_count": len(fallback_checks),
-        "fallback_success_count": fallback_successes,
-        "validation_note_count": len(notes),
+        "total_input_tokens": usage.input_tokens,
+        "total_output_tokens": usage.output_tokens,
     }
+
+
+def _average_trial_duration(trials: list[dict[str, Any]]) -> float:
+    if not trials:
+        return 0.0
+    total_duration = sum(float(trial.get("duration_seconds", 0.0) or 0.0) for trial in trials)
+    return total_duration / len(trials)
 
 
 def _tool_outputs_indicate_rate_limit(tool_outputs: list[dict[str, Any]]) -> bool:
@@ -123,20 +172,6 @@ def _tool_outputs_indicate_rate_limit(tool_outputs: list[dict[str, Any]]) -> boo
         if "429" in text or "Too Many Requests" in text or "rate-limit" in text.lower():
             return True
     return False
-
-
-def _trial_usage_totals(trials: list[dict[str, Any]]) -> dict[str, int]:
-    usage = accumulate_usage(*(usage_from_value(trial.get("usage")) for trial in trials))
-    return {
-        "total_requests": usage.requests,
-        "total_input_tokens": usage.input_tokens,
-        "total_output_tokens": usage.output_tokens,
-        "total_tokens": usage.total_tokens,
-    }
-
-
-def _trial_duration_total(trials: list[dict[str, Any]]) -> float:
-    return sum(float(trial.get("duration_seconds", 0.0) or 0.0) for trial in trials)
 
 
 def _evaluate_live_scenario(
@@ -158,7 +193,7 @@ def _evaluate_live_scenario(
     result = None
     max_turns_exceeded = False
     rate_limit_retries_used = 0
-    usage_entries: list[Any] = []
+    attempt_usages: list[Any] = []
     for attempt in range(retries_on_rate_limit + 1):
         session_key = f"{_slug(variant.name)}-{spec.scenario_id}-attempt-{attempt + 1}"
         agent = build_agent(
@@ -180,14 +215,14 @@ def _evaluate_live_scenario(
 
         try:
             result = Runner.run_sync(agent, spec.prompt, context=context, session=session, max_turns=max_turns)
-            usage_entries.append(getattr(result, "usage", None))
             while getattr(result, "interruptions", None):
                 result = Runner.run_sync(agent, _approve_interruptions(result), session=session, max_turns=max_turns)
-                usage_entries.append(getattr(result, "usage", None))
         except MaxTurnsExceeded:
             max_turns_exceeded = True
             result = None
             break
+
+        attempt_usages.append(_result_usage(result))
 
         tool_outputs = _collect_tool_outputs(getattr(result, "new_items", []) or []) if result is not None else []
         if _tool_outputs_indicate_rate_limit(tool_outputs) and attempt < retries_on_rate_limit:
@@ -267,14 +302,29 @@ def _evaluate_live_scenario(
         notes.append("one or more fallback URL checks failed")
     blocking_notes = [note for note in notes if not note.startswith("INFO:")]
     passed = not blocking_notes and len(claims) >= spec.min_claims
-    metrics = _compute_metrics(
-        claims=claims,
-        comparisons=comparisons,
-        fallback_checks=fallback_checks,
-        tool_calls=tool_calls,
-        notes=notes,
-    )
-    usage = accumulate_usage(*usage_entries)
+    total_checks = 2 + len(spec.required_tool_calls)
+    passed_checks = 0
+    if len(claims) >= spec.min_claims:
+        passed_checks += 1
+    passed_checks += len(spec.required_tool_calls) - len(missing_required_tools)
+    if not max_turns_exceeded:
+        passed_checks += 1
+
+    fallback_by_id = {
+        str(item["claim"].get("arxiv_id")): bool(item["accessible"])
+        for item in fallback_checks
+        if item.get("claim")
+    }
+    for claim in claims:
+        paper = metadata.get(claim.arxiv_id) if claim.arxiv_id else None
+        claim_passed, claim_total = _claim_check_score(
+            claim,
+            paper,
+            fallback_accessible=fallback_by_id.get(claim.arxiv_id) if claim.arxiv_id else None,
+        )
+        passed_checks += claim_passed
+        total_checks += claim_total
+    usage = accumulate_usage(*attempt_usages)
     artifact = {
         "scenario_id": spec.scenario_id,
         "scenario_title": spec.title,
@@ -297,16 +347,18 @@ def _evaluate_live_scenario(
         "infra_failure": infra_failure,
         "duration_seconds": time.perf_counter() - started_at,
         "usage": to_jsonable(usage),
-        "metrics": metrics,
         "max_turns_exceeded": max_turns_exceeded,
         "max_turns": max_turns,
         "rate_limit_retries_used": rate_limit_retries_used,
         "blocking_validation_notes": blocking_notes,
         "validation_notes": notes,
         "passed": passed,
-        "pass_at_k": {"1": pass_at_k([passed], 1), "5": pass_at_k([passed], 5)},
+        "passed_checks": passed_checks,
+        "total_checks": total_checks,
+        "normalized_score": normalized_score(passed_checks, total_checks),
     }
     (trial_dir / "run.json").write_text(json.dumps(artifact, indent=2, sort_keys=True), encoding="utf-8")
+    export_history_sqlite_to_json(trial_dir / "history.sqlite", trial_dir / "history.json")
     return artifact
 
 
@@ -350,7 +402,6 @@ def evaluate_suite(
     for variant in variant_list:
         variant_entry: dict[str, Any] = {"variant": to_jsonable(variant), "scenarios": []}
         for spec in scenario_list:
-            trial_results: list[bool] = []
             trial_artifacts: list[dict[str, Any]] = []
             for trial in range(1, trials + 1):
                 artifact = evaluate_live_scenario(
@@ -361,17 +412,18 @@ def evaluate_suite(
                     bibliography_path=bibliography_path,
                     max_turns=max_turns,
                 )
-                trial_results.append(bool(artifact["passed"]))
                 trial_artifacts.append(artifact)
                 if progress is not None:
                     progress.update(f"grounding:{variant.name}:{spec.scenario_id}:trial-{trial:02d}")
+            trial_scores = [float(trial.get("normalized_score", 0.0) or 0.0) for trial in trial_artifacts]
             variant_entry["scenarios"].append(
                 {
                     "scenario_id": spec.scenario_id,
                     "title": spec.title,
-                    "pass_at_k": {"1": pass_at_k(trial_results, 1), "5": pass_at_k(trial_results, 5)},
-                    "total_duration_seconds": _trial_duration_total(trial_artifacts),
-                    **_trial_usage_totals(trial_artifacts),
+                    "score_summary": summarize_scores(trial_scores),
+                    "average_duration_seconds": _average_trial_duration(trial_artifacts),
+                    "trial_count": len(trial_artifacts),
+                    **_trial_token_totals(trial_artifacts),
                     "trials": trial_artifacts,
                 }
             )

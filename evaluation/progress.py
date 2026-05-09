@@ -18,7 +18,7 @@ class EvaluationProgress:
         self._count = 0
         self._bar = None
         if self.enabled and tqdm is not None:
-            self._bar = tqdm(total=self.total, desc="Evaluation", unit="scenario", dynamic_ncols=True)
+            self._bar = tqdm(total=self.total, desc="Evaluation", unit="trial", dynamic_ncols=True)
 
     def update(self, description: str) -> None:
         self._count += 1

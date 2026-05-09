@@ -8,9 +8,9 @@ from typing import Iterable, Any
 from .live.runner import evaluate_suite as evaluate_grounding_suite
 from .models import VariantSpec, to_jsonable
 from .progress import EvaluationProgress
+from .live.scenarios import default_live_scenarios
 from .static.runner import evaluate_suite as evaluate_workflow_suite
 from .static.scenarios import default_scenarios as default_workflow_scenarios
-from .live.scenarios import default_live_scenarios
 
 
 def _slug(value: str) -> str:
@@ -31,29 +31,36 @@ def _variant_artifact_slug_from_dict(variant: dict[str, Any]) -> str:
     return _slug(str(variant.get("model") or variant.get("name") or "run"))
 
 
-def _annotate_scenarios(scenarios: list[dict[str, Any]], evaluation_type: str) -> list[dict[str, Any]]:
-    annotated: list[dict[str, Any]] = []
-    for scenario in scenarios:
-        enriched = dict(scenario)
-        enriched["evaluation_type"] = evaluation_type
-        annotated.append(enriched)
-    return annotated
+def _scenario_scores(entry: dict[str, Any]) -> list[float]:
+    return [
+        float(scenario.get("score_summary", {}).get("avg", 0.0) or 0.0)
+        for scenario in entry.get("scenarios", [])
+    ]
 
 
-def _scenario_passes(entry: dict[str, Any]) -> tuple[int, int]:
-    scenarios = entry.get("scenarios", [])
-    total = len(scenarios)
-    passed = sum(1 for scenario in scenarios if float(scenario.get("pass_at_k", {}).get("1", 0.0)) >= 1.0)
-    return passed, total
-
-
-def _scenario_total_duration(scenarios: list[dict[str, Any]]) -> float:
-    return sum(float(scenario.get("total_duration_seconds", 0.0) or 0.0) for scenario in scenarios)
+def _score_summary(scores: list[float]) -> dict[str, float]:
+    if not scores:
+        return {"avg": 0.0, "max": 0.0, "min": 0.0}
+    return {
+        "avg": sum(scores) / len(scores),
+        "max": max(scores),
+        "min": min(scores),
+    }
 
 
 def _scenario_total_metric(scenarios: list[dict[str, Any]], key: str) -> int:
     return sum(int(scenario.get(key, 0) or 0) for scenario in scenarios)
 
+
+def _overall_average_duration_seconds(scenarios: list[dict[str, Any]]) -> float:
+    total_trials = sum(int(scenario.get("trial_count", 0) or 0) for scenario in scenarios)
+    if total_trials <= 0:
+        return 0.0
+    weighted_total = sum(
+        float(scenario.get("average_duration_seconds", 0.0) or 0.0) * int(scenario.get("trial_count", 0) or 0)
+        for scenario in scenarios
+    )
+    return weighted_total / total_trials
 
 def _merge_variant_entries(
     workflow_variants: list[dict[str, Any]],
@@ -73,27 +80,17 @@ def _merge_variant_entries(
         workflow_entry = workflow_by_name.get(variant_name, {"variant": {"model": variant_name}, "scenarios": []})
         grounding_entry = grounding_by_name.get(variant_name, {"variant": {"model": variant_name}, "scenarios": []})
         variant = workflow_entry.get("variant") or grounding_entry.get("variant") or {"model": variant_name}
-        workflow_scenarios = _annotate_scenarios(list(workflow_entry.get("scenarios", [])), "workflow")
-        grounding_scenarios = _annotate_scenarios(list(grounding_entry.get("scenarios", [])), "grounding")
-        scenarios = workflow_scenarios + grounding_scenarios
-        workflow_passed, workflow_total = _scenario_passes({"scenarios": workflow_scenarios})
-        grounding_passed, grounding_total = _scenario_passes({"scenarios": grounding_scenarios})
+        scenarios = list(workflow_entry.get("scenarios", [])) + list(grounding_entry.get("scenarios", []))
         merged.append(
             {
                 "variant": _report_variant(variant),
                 "scenarios": scenarios,
                 "summary": {
-                    "workflow_passed": workflow_passed,
-                    "workflow_total": workflow_total,
-                    "grounding_passed": grounding_passed,
-                    "grounding_total": grounding_total,
-                    "overall_passed": workflow_passed + grounding_passed,
-                    "overall_total": workflow_total + grounding_total,
-                    "total_duration_seconds": _scenario_total_duration(scenarios),
-                    "total_requests": _scenario_total_metric(scenarios, "total_requests"),
+                    "overall_scenarios": len(scenarios),
+                    "overall_score_summary": _score_summary(_scenario_scores({"scenarios": scenarios})),
+                    "overall_average_duration_seconds": _overall_average_duration_seconds(scenarios),
                     "total_input_tokens": _scenario_total_metric(scenarios, "total_input_tokens"),
                     "total_output_tokens": _scenario_total_metric(scenarios, "total_output_tokens"),
-                    "total_tokens": _scenario_total_metric(scenarios, "total_tokens"),
                 },
             }
         )
@@ -111,13 +108,10 @@ def _write_model_summaries(artifacts_dir: Path, merged_variants: list[dict[str, 
             "scenarios": [
                 {
                     "scenario_id": scenario["scenario_id"],
-                    "evaluation_type": scenario.get("evaluation_type"),
-                    "pass_at_k": scenario["pass_at_k"],
-                    "total_duration_seconds": scenario.get("total_duration_seconds", 0.0),
-                    "total_requests": scenario.get("total_requests", 0),
+                    "score_summary": scenario["score_summary"],
+                    "average_duration_seconds": scenario.get("average_duration_seconds", 0.0),
                     "total_input_tokens": scenario.get("total_input_tokens", 0),
                     "total_output_tokens": scenario.get("total_output_tokens", 0),
-                    "total_tokens": scenario.get("total_tokens", 0),
                 }
                 for scenario in entry["scenarios"]
             ],

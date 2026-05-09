@@ -9,28 +9,25 @@ from unittest.mock import MagicMock, patch
 
 from agents.exceptions import MaxTurnsExceeded
 
-from evaluation.metrics import pass_at_k
+from evaluation.metrics import normalized_score, summarize_scores
 from evaluation.models import RunResult, TurnResult, VariantSpec
 from evaluation.static.runner import evaluate_suite
 from evaluation.static.scenarios import ScenarioSpec, default_scenarios
 
 
-class PassAtKTests(unittest.TestCase):
-    def test_pass_at_k_matches_single_sample_case(self) -> None:
-        self.assertEqual(pass_at_k([True], 1), 1.0)
-        self.assertEqual(pass_at_k([False], 1), 0.0)
+class NormalizedScoreTests(unittest.TestCase):
+    def test_normalized_score_handles_basic_cases(self) -> None:
+        self.assertEqual(normalized_score(1, 1), 1.0)
+        self.assertEqual(normalized_score(0, 1), 0.0)
+        self.assertEqual(normalized_score(2, 4), 0.5)
 
-    def test_pass_at_k_uses_humaneval_estimator(self) -> None:
-        # n = 5, c = 2, k = 2 => 1 - C(3,2) / C(5,2) = 0.7
-        self.assertAlmostEqual(pass_at_k([True, False, True, False, False], 2), 0.7)
+    def test_normalized_score_bounds_inputs(self) -> None:
+        self.assertEqual(normalized_score(-1, 4), 0.0)
+        self.assertEqual(normalized_score(10, 4), 1.0)
+        self.assertEqual(normalized_score(0, 0), 0.0)
 
-    def test_pass_at_k_caps_k_at_n(self) -> None:
-        self.assertEqual(pass_at_k([True, False, False], 5), 1.0)
-        self.assertEqual(pass_at_k([False, False, False], 5), 0.0)
-
-    def test_pass_at_k_returns_one_when_k_exceeds_failures(self) -> None:
-        # n = 4, c = 3, k = 2 => impossible to choose 2 all-failure samples.
-        self.assertEqual(pass_at_k([True, True, True, False], 2), 1.0)
+    def test_summarize_scores_reports_avg_max_min(self) -> None:
+        self.assertEqual(summarize_scores([0.25, 0.75, 1.0]), {"avg": 2.0 / 3.0, "max": 1.0, "min": 0.25})
 
 
 class EvaluationSuiteTests(unittest.TestCase):
@@ -62,15 +59,24 @@ class EvaluationSuiteTests(unittest.TestCase):
 
             scenario_report = report["variants"][0]["scenarios"][0]
             self.assertEqual(scenario_report["scenario_id"], "multimodal_clarify")
-            self.assertEqual(scenario_report["pass_at_k"]["1"], 1.0)
-            self.assertIn("total_duration_seconds", scenario_report)
+            self.assertEqual(scenario_report["score_summary"]["avg"], 1.0)
+            self.assertEqual(scenario_report["score_summary"]["max"], 1.0)
+            self.assertEqual(scenario_report["score_summary"]["min"], 1.0)
+            self.assertIn("average_duration_seconds", scenario_report)
             self.assertIn("total_input_tokens", scenario_report)
             self.assertIn("total_output_tokens", scenario_report)
 
             run_path = Path(tmpdir) / "fixture-model" / "multimodal_clarify" / "trial-01" / "run.json"
             run_data = json.loads(run_path.read_text(encoding="utf-8"))
             self.assertTrue(run_data["passed"])
-            self.assertTrue(run_data["trials"] if "trials" in run_data else True)
+            self.assertEqual(run_data["normalized_score"], 1.0)
+            self.assertEqual(run_data["passed_checks"], 2)
+            self.assertEqual(run_data["total_checks"], 2)
+            history_path = Path(tmpdir) / "fixture-model" / "multimodal_clarify" / "trial-01" / "history.json"
+            self.assertTrue(history_path.exists())
+            history_data = json.loads(history_path.read_text(encoding="utf-8"))
+            self.assertGreaterEqual(history_data["message_count"], 1)
+            self.assertEqual(history_data["messages"][0]["message"]["role"], "user")
             self.assertTrue(run_data["turns"][0]["clarification_requested"])
             self.assertIn("duration_seconds", run_data)
             self.assertIn("usage", run_data)
@@ -127,8 +133,8 @@ class EvaluationSuiteTests(unittest.TestCase):
         def ok_runner(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
             del output_dir
             return RunResult(
-                scenario_id="ok_case",
-                scenario_title="OK Case",
+                scenario_id="multimodal_clarify",
+                scenario_title="Multimodal Clarify",
                 variant=variant,
                 trial=trial,
                 turns=[
@@ -143,15 +149,16 @@ class EvaluationSuiteTests(unittest.TestCase):
                     )
                 ],
                 passed=True,
-                pass_at_k={1: 1.0, 5: 1.0},
+                normalized_score=1.0,
+                passed_checks=1,
+                total_checks=1,
                 execution_mode="agent_static",
-                metrics={},
                 validation_notes=[],
             )
 
         scenarios = [
             ScenarioSpec("failing_case", "Failing Case", fail_runner),
-            ScenarioSpec("ok_case", "OK Case", ok_runner),
+            ScenarioSpec("multimodal_clarify", "Multimodal Clarify", ok_runner),
         ]
         with tempfile.TemporaryDirectory() as tmpdir:
             report = evaluate_suite([VariantSpec(name="baseline")], scenarios=scenarios, output_dir=Path(tmpdir))
@@ -159,9 +166,9 @@ class EvaluationSuiteTests(unittest.TestCase):
             scenario_reports = report["variants"][0]["scenarios"]
             self.assertEqual(len(scenario_reports), 2)
             self.assertEqual(scenario_reports[0]["scenario_id"], "failing_case")
-            self.assertEqual(scenario_reports[0]["pass_at_k"]["1"], 0.0)
-            self.assertEqual(scenario_reports[1]["scenario_id"], "ok_case")
-            self.assertEqual(scenario_reports[1]["pass_at_k"]["1"], 1.0)
+            self.assertEqual(scenario_reports[0]["score_summary"]["avg"], 0.0)
+            self.assertEqual(scenario_reports[1]["scenario_id"], "multimodal_clarify")
+            self.assertEqual(scenario_reports[1]["score_summary"]["avg"], 1.0)
 
     @patch("evaluation.static.scenarios.load_client")
     @patch("evaluation.static.scenarios.resolve_model_name", side_effect=lambda model: model or "resolved-model")
@@ -177,7 +184,7 @@ class EvaluationSuiteTests(unittest.TestCase):
         scenario = next(spec for spec in default_scenarios() if spec.scenario_id == "ai_agents_two")
         load_client.return_value = object()
         build_agent.return_value = object()
-        
+
         def fake_run_sync(agent, prompt, *, context, session, max_turns):
             del agent, session, max_turns
             context.session.selected_ids = ["2601.00001", "2601.00002"]
@@ -222,7 +229,7 @@ class EvaluationSuiteTests(unittest.TestCase):
                 output_dir=Path(tmpdir),
             )
 
-            self.assertEqual(report["variants"][0]["scenarios"][0]["pass_at_k"]["1"], 1.0)
+            self.assertEqual(report["variants"][0]["scenarios"][0]["score_summary"]["avg"], 1.0)
             self.assertTrue(build_agent.called)
             self.assertEqual(resolve_model_name.call_args[0][0], "model-a")
 

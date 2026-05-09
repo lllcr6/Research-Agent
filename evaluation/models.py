@@ -55,6 +55,13 @@ class TurnResult:
     notes: list[str] = dataclasses.field(default_factory=list)
 
 
+@dataclasses.dataclass(frozen=True)
+class EvaluationCheck:
+    name: str
+    passed: bool
+    detail: str | None = None
+
+
 @dataclasses.dataclass
 class RunResult:
     scenario_id: str
@@ -63,12 +70,22 @@ class RunResult:
     trial: int
     turns: list[TurnResult]
     passed: bool
-    pass_at_k: dict[int, float]
+    normalized_score: float = 0.0
+    passed_checks: int = 0
+    total_checks: int = 0
+    checks: list[EvaluationCheck] = dataclasses.field(default_factory=list)
     execution_mode: str = "workflow"
     duration_seconds: float = 0.0
     usage: UsageSummary = dataclasses.field(default_factory=UsageSummary)
-    metrics: dict[str, Any] = dataclasses.field(default_factory=dict)
     validation_notes: list[str] = dataclasses.field(default_factory=list)
+
+
+def score_from_checks(checks: list[EvaluationCheck]) -> tuple[float, int, int]:
+    total_checks = len(checks)
+    if total_checks == 0:
+        return 0.0, 0, 0
+    passed_checks = sum(1 for check in checks if check.passed)
+    return passed_checks / total_checks, passed_checks, total_checks
 
 
 def usage_from_value(value: Any) -> UsageSummary:

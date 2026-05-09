@@ -26,12 +26,11 @@ class EvaluationRunnerTests(unittest.TestCase):
                     "scenarios": [
                         {
                             "scenario_id": "workflow-a",
-                            "pass_at_k": {"1": 1.0, "5": 1.0},
-                            "total_duration_seconds": 1.5,
-                            "total_requests": 2,
+                            "score_summary": {"avg": 1.0, "max": 1.0, "min": 1.0},
+                            "average_duration_seconds": 1.5,
+                            "trial_count": 2,
                             "total_input_tokens": 120,
                             "total_output_tokens": 30,
-                            "total_tokens": 150,
                             "trials": [],
                         }
                     ],
@@ -45,12 +44,11 @@ class EvaluationRunnerTests(unittest.TestCase):
                     "scenarios": [
                         {
                             "scenario_id": "grounding-a",
-                            "pass_at_k": {"1": 0.0, "5": 0.0},
-                            "total_duration_seconds": 2.5,
-                            "total_requests": 3,
+                            "score_summary": {"avg": 0.0, "max": 0.0, "min": 0.0},
+                            "average_duration_seconds": 2.5,
+                            "trial_count": 1,
                             "total_input_tokens": 200,
                             "total_output_tokens": 40,
-                            "total_tokens": 240,
                             "trials": [],
                         }
                     ],
@@ -72,13 +70,11 @@ class EvaluationRunnerTests(unittest.TestCase):
             self.assertEqual(len(saved["variants"]), 1)
             self.assertEqual(len(saved["variants"][0]["scenarios"]), 2)
             self.assertNotIn("name", saved["variants"][0]["variant"])
-            self.assertEqual(saved["variants"][0]["scenarios"][0]["evaluation_type"], "workflow")
-            self.assertEqual(saved["variants"][0]["scenarios"][1]["evaluation_type"], "grounding")
-            self.assertEqual(report["variants"][0]["summary"]["overall_total"], 2)
-            self.assertEqual(report["variants"][0]["summary"]["total_duration_seconds"], 4.0)
+            self.assertEqual(report["variants"][0]["summary"]["overall_scenarios"], 2)
+            self.assertEqual(report["variants"][0]["summary"]["overall_score_summary"]["avg"], 0.5)
+            self.assertAlmostEqual(report["variants"][0]["summary"]["overall_average_duration_seconds"], (1.5 * 2 + 2.5) / 3)
             self.assertEqual(report["variants"][0]["summary"]["total_input_tokens"], 320)
             self.assertEqual(report["variants"][0]["summary"]["total_output_tokens"], 70)
-            self.assertEqual(report["variants"][0]["summary"]["total_tokens"], 390)
             self.assertNotIn("workflow_report_path", saved)
             self.assertNotIn("grounding_report_path", saved)
             self.assertEqual(Path(saved["artifacts_dir"]), artifacts_dir)
@@ -87,10 +83,13 @@ class EvaluationRunnerTests(unittest.TestCase):
             summary = json.loads(summary_path.read_text(encoding="utf-8"))
             self.assertEqual(len(summary["scenarios"]), 2)
             self.assertNotIn("name", summary["variant"])
-            self.assertEqual(summary["summary"]["total_duration_seconds"], 4.0)
+            self.assertEqual(summary["summary"]["overall_score_summary"]["avg"], 0.5)
+            self.assertAlmostEqual(summary["summary"]["overall_average_duration_seconds"], (1.5 * 2 + 2.5) / 3)
             self.assertEqual(summary["summary"]["total_input_tokens"], 320)
             self.assertEqual(summary["summary"]["total_output_tokens"], 70)
-            self.assertEqual(summary["summary"]["total_tokens"], 390)
+            self.assertEqual(summary["scenarios"][0]["score_summary"]["avg"], 1.0)
+            self.assertEqual(summary["scenarios"][0]["average_duration_seconds"], 1.5)
+            self.assertEqual(summary["scenarios"][0]["total_input_tokens"], 120)
 
     def test_cli_parser_uses_single_command_interface(self) -> None:
         parser = build_parser()

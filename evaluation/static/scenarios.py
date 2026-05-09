@@ -27,7 +27,7 @@ from paper_research.models import DownloadResult, Paper
 from paper_research.session import ResearchSession
 
 from ..corpus import build_corpus
-from ..metrics import pass_at_k
+from ..metrics import normalized_score
 from ..models import PDFStatus, RunResult, ToolCall, TurnResult, VariantSpec, accumulate_usage, usage_from_value
 
 
@@ -500,7 +500,7 @@ def _make_context(output_dir: Path, session_key: str) -> ResearchContext:
 
 
 def _reset_trial_session_artifacts(output_dir: Path) -> None:
-    for name in ("history.sqlite", "history.sqlite-shm", "history.sqlite-wal", "state.json", "run.json", "references.bib"):
+    for name in ("history.sqlite", "history.sqlite-shm", "history.sqlite-wal", "history.json", "state.json", "run.json", "references.bib"):
         path = output_dir / name
         if path.exists():
             path.unlink()
@@ -581,28 +581,13 @@ def _final_output_text(result: Any) -> str:
     return "" if final_output is None else str(final_output)
 
 
-def _turn_metrics(turns: list[TurnResult]) -> dict[str, int | float]:
-    tool_calls = [tool for turn in turns for tool in turn.tool_calls]
-    write_calls = [tool for tool in tool_calls if tool.name == "write_bibliography"]
-    final_turn = turns[-1]
-    return {
-        "turn_count": len(turns),
-        "tool_call_count": len(tool_calls),
-        "search_call_count": sum(1 for tool in tool_calls if tool.name == "search_arxiv"),
-        "selection_count": len(final_turn.selected_ids),
-        "clarification_count": sum(1 for turn in turns if turn.clarification_requested),
-        "bibliography_write_calls": len(write_calls),
-        "bibliography_entries_written": sum(
-            len((tool.output.get("bibliography") or {}).get("written_ids", []) or tool.output.get("written_ids", []))
-            for tool in write_calls
-        ),
-        "duplicate_skip_count": sum(
-            len((tool.output.get("bibliography") or {}).get("skipped_ids", []) or tool.output.get("skipped_ids", []))
-            for tool in write_calls
-        ),
-        "download_success_count": sum(1 for status in final_turn.pdf_statuses if status.status == "ok"),
-        "download_failure_count": sum(1 for status in final_turn.pdf_statuses if status.status != "ok"),
-    }
+def _result_usage(result: Any) -> Any:
+    context_wrapper = getattr(result, "context_wrapper", None)
+    if context_wrapper is not None:
+        usage = getattr(context_wrapper, "usage", None)
+        if usage is not None:
+            return usage
+    return getattr(result, "usage", None)
 
 
 def _run_turn(
@@ -615,12 +600,9 @@ def _run_turn(
     set_tracing_disabled(True)
     starting_downloads = len(context.session.download_log)
     started_at = time.perf_counter()
-    usage_entries: list[UsageSummary] = []
     result = Runner.run_sync(agent, prompt.prompt, context=context, session=session, max_turns=10)
-    usage_entries.append(usage_from_value(getattr(result, "usage", None)))
     while getattr(result, "interruptions", None):
         result = Runner.run_sync(agent, _approve_interruptions(result), session=session, max_turns=10)
-        usage_entries.append(usage_from_value(getattr(result, "usage", None)))
     tool_calls = _extract_tool_calls(getattr(result, "new_items", []) or [])
     turn = TurnResult(
         prompt=prompt.prompt,
@@ -635,7 +617,7 @@ def _run_turn(
         ],
         clarification_requested="explicit bibliography file path" in _final_output_text(result),
         duration_seconds=time.perf_counter() - started_at,
-        usage=accumulate_usage(*usage_entries),
+        usage=usage_from_value(_result_usage(result)),
         notes=[],
     )
     return turn
@@ -658,11 +640,12 @@ def _finalize(
         trial=trial,
         turns=turns,
         passed=passed,
-        pass_at_k={1: pass_at_k([passed], 1), 5: pass_at_k([passed], 5)},
+        normalized_score=normalized_score(int(passed), 1),
+        passed_checks=int(passed),
+        total_checks=1,
         execution_mode=execution_mode,
         duration_seconds=sum(turn.duration_seconds for turn in turns),
         usage=usage,
-        metrics=_turn_metrics(turns),
         validation_notes=[],
     )
 
