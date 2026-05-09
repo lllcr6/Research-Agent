@@ -1,0 +1,53 @@
+{
+  "checks": [],
+  "duration_seconds": 1.178661874961108,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.125,
+  "passed": false,
+  "passed_checks": 1,
+  "scenario_id": "rag_write_bib",
+  "scenario_title": "Write 3 RAG papers to BibTeX",
+  "total_checks": 8,
+  "trial": 4,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 1.178661874961108,
+      "final_answer": "[search_arxiv(query=\"RAG\", max_results=10, keywords=[\"RAG\"], categories=null, year_min=2024, year_max=null, recent_years=null, sort_by=\"relevance\"), select_papers(arxiv_ids=[\"arxiv_id_1\", \"arxiv_id_2\", \"arxiv_id_3\"]), set_bibliography_path(path=\"./references.bib\"), write_bibliography(path=\"./references.bib\", append=true, download_pdfs=null)]",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Find 3 papers about RAG after 2024 and append them to ./references.bib.",
+      "selected_ids": [],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 2424,
+        "output_tokens": 97,
+        "requests": 1,
+        "total_tokens": 2521
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 2424,
+    "output_tokens": 97,
+    "requests": 1,
+    "total_tokens": 2521
+  },
+  "validation_notes": [
+    "expected the model to search arXiv",
+    "expected the model to select papers",
+    "expected the model to persist the explicit bibliography path",
+    "expected the model to write the bibliography",
+    "bibliography path was not the requested file path",
+    "missing bibliography write output",
+    "bibliography file was not written to the artifact directory"
+  ],
+  "variant": {
+    "model": "api-llama-4-scout",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

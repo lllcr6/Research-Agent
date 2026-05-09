@@ -1,0 +1,71 @@
+{
+  "checks": [],
+  "duration_seconds": 2.0819733750540763,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.3,
+  "passed": false,
+  "passed_checks": 3,
+  "scenario_id": "ai_agents_append",
+  "scenario_title": "Append bibliography across turns",
+  "total_checks": 10,
+  "trial": 2,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 1.1458497908897698,
+      "final_answer": "[search_arxiv(query=\"AI agents\", max_results=2, keywords=[\"artificial intelligence\", \"agents\"], categories=null, year_min=null, year_max=null, recent_years=null, sort_by=\"relevance\"), select_papers(arxiv_ids=[\"arxiv_id_1\", \"arxiv_id_2\"]), set_bibliography_path(path=\"./references.bib\"), write_bibliography(path=\"./references.bib\", append=true, download_pdfs=null)]",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Find 2 papers about AI agents and append them to ./references.bib.",
+      "selected_ids": [],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 2420,
+        "output_tokens": 93,
+        "requests": 1,
+        "total_tokens": 2513
+      }
+    },
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 0.9361235841643065,
+      "final_answer": "[search_arxiv(query=\"tool-using LLMs\", max_results=1, keywords=[\"large language models\", \"tool use\"], categories=null, year_min=null, year_max=null, recent_years=null, sort_by=\"relevance\"), select_papers(arxiv_ids=[\"arxiv_id_3\"]), write_bibliography(path=\"./references.bib\", append=true, download_pdfs=null)]",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Add 1 more paper about tool-using LLMs and append it to the same bibliography.",
+      "selected_ids": [],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 2540,
+        "output_tokens": 79,
+        "requests": 1,
+        "total_tokens": 2619
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 4960,
+    "output_tokens": 172,
+    "requests": 2,
+    "total_tokens": 5132
+  },
+  "validation_notes": [
+    "expected the model to search arXiv",
+    "expected the model to select papers",
+    "expected bibliography writes across both turns",
+    "first turn should persist the requested bibliography path",
+    "second turn should keep using the same bibliography path",
+    "expected one bibliography write per turn",
+    "bibliography file was not written"
+  ],
+  "variant": {
+    "model": "api-llama-4-scout",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

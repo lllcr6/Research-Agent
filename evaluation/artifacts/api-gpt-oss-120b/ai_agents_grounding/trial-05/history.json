@@ -1,0 +1,984 @@
+{
+  "message_count": 61,
+  "messages": [
+    {
+      "created_at": "2026-05-09 06:38:39",
+      "id": 1,
+      "message": {
+        "content": "Find 2 recent arXiv papers about AI agents, preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+        "role": "user"
+      },
+      "raw_message_data": "{\"content\": \"Find 2 recent arXiv papers about AI agents, preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:41",
+      "id": 2,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bb3cb65511fb0918"
+        },
+        "summary": [
+          {
+            "text": "The user wants 2 recent arXiv papers about AI agents, preferably from 2024 or later. Provide each paper line with title | authors | year | arXiv ID | URL.\n\nWe need to search arXiv with query \"AI agents\" and year >= 2024. Use search_arxiv. Then select 2 papers. Then we can output the info. No need to write bibliography unless they ask. Just return formatted lines.\n\nWe'll call search_arxiv with query \"AI agents\", year_min 2024, max_results maybe 10.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 2 recent arXiv papers about AI agents, preferably from 2024 or later. Provide each paper line with title | authors | year | arXiv ID | URL.\\n\\nWe need to search arXiv with query \\\"AI agents\\\" and year >= 2024. Use search_arxiv. Then select 2 papers. Then we can output the info. No need to write bibliography unless they ask. Just return formatted lines.\\n\\nWe'll call search_arxiv with query \\\"AI agents\\\", year_min 2024, max_results maybe 10.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bb3cb65511fb0918\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:41",
+      "id": 3,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-93cb96d03e88455e",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bb3cb65511fb0918"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-93cb96d03e88455e\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bb3cb65511fb0918\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:41",
+      "id": 4,
+      "message": {
+        "call_id": "chatcmpl-tool-93cb96d03e88455e",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-93cb96d03e88455e\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:42",
+      "id": 5,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a242a8097636c929"
+        },
+        "summary": [
+          {
+            "text": "The search tool expects parameters: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. We passed year_min incorrectly? It's fine. But error indicates query formatting: \"AI agents\" might need URL encoding? The tool likely expects keywords and other fields separate. Query param is the raw query string. Could need to specify \"AI agents\" without spaces? Maybe use keywords. Let's try using query \"AI agents\" as keywords? The tool's doc: query is a string, keywords any, categories any, year_min any, etc. Let's just use query \"AI agents\" and don't set year_min? Could rely on year filters after. Let's try simpler: query \"AI agents\", year_min 2024.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool expects parameters: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. We passed year_min incorrectly? It's fine. But error indicates query formatting: \\\"AI agents\\\" might need URL encoding? The tool likely expects keywords and other fields separate. Query param is the raw query string. Could need to specify \\\"AI agents\\\" without spaces? Maybe use keywords. Let's try using query \\\"AI agents\\\" as keywords? The tool's doc: query is a string, keywords any, categories any, year_min any, etc. Let's just use query \\\"AI agents\\\" and don't set year_min? Could rely on year filters after. Let's try simpler: query \\\"AI agents\\\", year_min 2024.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a242a8097636c929\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:42",
+      "id": 6,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-9d8977771650c4e8",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a242a8097636c929"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-9d8977771650c4e8\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a242a8097636c929\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:42",
+      "id": 7,
+      "message": {
+        "call_id": "chatcmpl-tool-9d8977771650c4e8",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9d8977771650c4e8\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:43",
+      "id": 8,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a98271481965c712"
+        },
+        "summary": [
+          {
+            "text": "The search tool errors with query format. We need correct parameters: the tool expects fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. We likely need to specify keywords separately? Maybe query is full string but the API tries to construct search_query=all:... The error due to space? In examples, they'd use query string like \"AI agents\". We could try without spaces? Might need to use '+' encoding? The tool should handle. Maybe need to include quotes? Or use only keywords param.\n\nLet's try using keywords parameter: keywords: \"AI agents\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool errors with query format. We need correct parameters: the tool expects fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. We likely need to specify keywords separately? Maybe query is full string but the API tries to construct search_query=all:... The error due to space? In examples, they'd use query string like \\\"AI agents\\\". We could try without spaces? Might need to use '+' encoding? The tool should handle. Maybe need to include quotes? Or use only keywords param.\\n\\nLet's try using keywords parameter: keywords: \\\"AI agents\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a98271481965c712\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:43",
+      "id": 9,
+      "message": {
+        "arguments": "{\"query\": \"\", \"keywords\": \"AI agents\", \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-ad7ff9c048de9675",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a98271481965c712"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\", \\\"keywords\\\": \\\"AI agents\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-ad7ff9c048de9675\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a98271481965c712\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:43",
+      "id": 10,
+      "message": {
+        "call_id": "chatcmpl-tool-ad7ff9c048de9675",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-ad7ff9c048de9675\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\\nkeywords\\n  Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:45",
+      "id": 11,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ad4ac2f9bbfd7682"
+        },
+        "summary": [
+          {
+            "text": "We need to call search_arxiv correctly. The schema: query (string), max_results, keywords (any), categories, year_min, year_max, recent_years, sort_by.\n\nkeywords expects a list? Probably a list of strings. Let's pass keywords as [\"AI agents\"] and maybe also query empty. Or better use query \"AI agents\" and not use keywords. Let's call with query \"AI agents\", year_min 2024, max_results 20, sort_by \"date\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need to call search_arxiv correctly. The schema: query (string), max_results, keywords (any), categories, year_min, year_max, recent_years, sort_by.\\n\\nkeywords expects a list? Probably a list of strings. Let's pass keywords as [\\\"AI agents\\\"] and maybe also query empty. Or better use query \\\"AI agents\\\" and not use keywords. Let's call with query \\\"AI agents\\\", year_min 2024, max_results 20, sort_by \\\"date\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ad4ac2f9bbfd7682\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:45",
+      "id": 12,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"year_min\": 2024, \"max_results\": 20, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-b8643f5361df32e5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ad4ac2f9bbfd7682"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-b8643f5361df32e5\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ad4ac2f9bbfd7682\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:45",
+      "id": 13,
+      "message": {
+        "call_id": "chatcmpl-tool-b8643f5361df32e5",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=60&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b8643f5361df32e5\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=60&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:46",
+      "id": 14,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b8f252a0e842641d"
+        },
+        "summary": [
+          {
+            "text": "The tool errors due to query syntax; probably need to separate query terms correctly. The tool's parameters: query string likely used directly as search_query. Must provide proper query like \"ai agents\". The API expects spaces encoded as +? The tool builds query as `all:{query}` maybe. Using \"ai+agents\"? Let's try \"ai agents\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool errors due to query syntax; probably need to separate query terms correctly. The tool's parameters: query string likely used directly as search_query. Must provide proper query like \\\"ai agents\\\". The API expects spaces encoded as +? The tool builds query as `all:{query}` maybe. Using \\\"ai+agents\\\"? Let's try \\\"ai agents\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b8f252a0e842641d\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:46",
+      "id": 15,
+      "message": {
+        "arguments": "{\"query\": \"ai agents\", \"year_min\": 2024, \"max_results\": 15, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-801c57a61b4a20a7",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b8f252a0e842641d"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"ai agents\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 15, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-801c57a61b4a20a7\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b8f252a0e842641d\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:46",
+      "id": 16,
+      "message": {
+        "call_id": "chatcmpl-tool-801c57a61b4a20a7",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aai%2BAND%2Ball%3Aagents&start=0&max_results=45&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-801c57a61b4a20a7\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aai%2BAND%2Ball%3Aagents&start=0&max_results=45&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:47",
+      "id": 17,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-abe39eb02c403786"
+        },
+        "summary": [
+          {
+            "text": "The search tool is failing due to maybe wrong query syntax. The API expects search_query param with fields like \"all:keyword\". The tool constructs query string as \"all:keyword AND all:other\" maybe incorrectly. Our query \"ai agents\" leads to \"all:ai+AND+all:agents\" which is fine but maybe the API requires proper encoding. But earlier attempts with query \"AI agents\" cause same error. Maybe need to use categories or specify query without spaces? Could use \"ai+agents\". Or combine as \"ai+agents\". Let's try \"ai+agents\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool is failing due to maybe wrong query syntax. The API expects search_query param with fields like \\\"all:keyword\\\". The tool constructs query string as \\\"all:keyword AND all:other\\\" maybe incorrectly. Our query \\\"ai agents\\\" leads to \\\"all:ai+AND+all:agents\\\" which is fine but maybe the API requires proper encoding. But earlier attempts with query \\\"AI agents\\\" cause same error. Maybe need to use categories or specify query without spaces? Could use \\\"ai+agents\\\". Or combine as \\\"ai+agents\\\". Let's try \\\"ai+agents\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-abe39eb02c403786\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:47",
+      "id": 18,
+      "message": {
+        "arguments": "{\"query\": \"ai+agents\", \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-ad14572049e1ea99",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-abe39eb02c403786"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"ai+agents\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-ad14572049e1ea99\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-abe39eb02c403786\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:47",
+      "id": 19,
+      "message": {
+        "call_id": "chatcmpl-tool-ad14572049e1ea99",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aai%2Bagents&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-ad14572049e1ea99\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aai%2Bagents&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:49",
+      "id": 20,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b12f29b112b23224"
+        },
+        "summary": [
+          {
+            "text": "The tool is failing with query string formatting issues; maybe need to supply categories or other parameters, or avoid spaces? The API expects query formatted with plus etc. The tool probably constructs query as \"all:<query>\" and encodes, but the AND causing errors? Possibly need to use separate fields? Might need to supply just plain query without spaces and use '+' for spaces? Already attempted 'ai+agents' but still fails. Maybe the API requires specifying quotes? Might be bug; we could try using keywords param list instead of query. According to spec, search_arxiv supports fields: query, keywords, categories, year_min, year_max, recent_years, sort_by. So we can supply keywords list, leaving query empty. Let's try with keywords list [\"AI\", \"agents\"].\n\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing with query string formatting issues; maybe need to supply categories or other parameters, or avoid spaces? The API expects query formatted with plus etc. The tool probably constructs query as \\\"all:<query>\\\" and encodes, but the AND causing errors? Possibly need to use separate fields? Might need to supply just plain query without spaces and use '+' for spaces? Already attempted 'ai+agents' but still fails. Maybe the API requires specifying quotes? Might be bug; we could try using keywords param list instead of query. According to spec, search_arxiv supports fields: query, keywords, categories, year_min, year_max, recent_years, sort_by. So we can supply keywords list, leaving query empty. Let's try with keywords list [\\\"AI\\\", \\\"agents\\\"].\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b12f29b112b23224\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:49",
+      "id": 21,
+      "message": {
+        "arguments": "{\"query\": \"\", \"keywords\": [\"AI\", \"agents\"], \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-99da84bfa1bdd49b",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b12f29b112b23224"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\", \\\"keywords\\\": [\\\"AI\\\", \\\"agents\\\"], \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-99da84bfa1bdd49b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b12f29b112b23224\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:49",
+      "id": 22,
+      "message": {
+        "call_id": "chatcmpl-tool-99da84bfa1bdd49b",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3A%2A&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-99da84bfa1bdd49b\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3A%2A&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:51",
+      "id": 23,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-be97921c9804c45e"
+        },
+        "summary": [
+          {
+            "text": "The tool seems to have trouble with query syntax. The search arxiv expects parameters: query (string), max_results, keywords (any), categories (any), year_min, year_max, recent_years, sort_by.\n\nWe need to provide a proper query string. Usually query expects arXiv search syntax combining terms, e.g., \"AI agents\". Perhaps need to encode as just a string, not with AND.\n\nLet's try simple query \"AI agents\". Also we need to set year_min. It builds URL with search_query=all%3AAI%20agents?? previously gave error using space encoded as %20? The earlier formatted \"AI agents\" gave \"all%3AAI%2BAND%2Ball%3Aagents\" which uses AND incorrectly. Maybe the tool automatically adds AND when spaces? Actually our query string \"AI agents\" should become \"all:AI%20agents\"? But tool seems to split on spaces and treat as AND. The API might not allow AND? Actually arXiv API expects \"all:ai+agents\" maybe with +? Our earlier attempts with \"ai+agents\" gave error.\n\nMaybe need to use \"ti:AI agents\" for title? Could try \"ti:\\\"AI agents\\\"\" but not sure.\n\nSimplify: search for \"agent\" and filter? Let's try query \"agent\" with year_min 2024.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool seems to have trouble with query syntax. The search arxiv expects parameters: query (string), max_results, keywords (any), categories (any), year_min, year_max, recent_years, sort_by.\\n\\nWe need to provide a proper query string. Usually query expects arXiv search syntax combining terms, e.g., \\\"AI agents\\\". Perhaps need to encode as just a string, not with AND.\\n\\nLet's try simple query \\\"AI agents\\\". Also we need to set year_min. It builds URL with search_query=all%3AAI%20agents?? previously gave error using space encoded as %20? The earlier formatted \\\"AI agents\\\" gave \\\"all%3AAI%2BAND%2Ball%3Aagents\\\" which uses AND incorrectly. Maybe the tool automatically adds AND when spaces? Actually our query string \\\"AI agents\\\" should become \\\"all:AI%20agents\\\"? But tool seems to split on spaces and treat as AND. The API might not allow AND? Actually arXiv API expects \\\"all:ai+agents\\\" maybe with +? Our earlier attempts with \\\"ai+agents\\\" gave error.\\n\\nMaybe need to use \\\"ti:AI agents\\\" for title? Could try \\\"ti:\\\\\\\"AI agents\\\\\\\"\\\" but not sure.\\n\\nSimplify: search for \\\"agent\\\" and filter? Let's try query \\\"agent\\\" with year_min 2024.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-be97921c9804c45e\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:51",
+      "id": 24,
+      "message": {
+        "arguments": "{\"query\": \"agent\", \"year_min\": 2024, \"max_results\": 20, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-810740e1fefce641",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-be97921c9804c45e"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"agent\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-810740e1fefce641\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-be97921c9804c45e\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:51",
+      "id": 25,
+      "message": {
+        "call_id": "chatcmpl-tool-810740e1fefce641",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aagent&start=0&max_results=60&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-810740e1fefce641\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aagent&start=0&max_results=60&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:53",
+      "id": 26,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8161f61fd08146d7"
+        },
+        "summary": [
+          {
+            "text": "The tool keeps failing likely due to missing required fields? The tool spec: search_arxiv args: query:string, max_results:number default10, keywords:any, categories:any, year_min:any, year_max:any, recent_years:any, sort_by:string default:\"relevance\". The error is 400 maybe because query string cannot be empty? In first attempts, query with spaces \"AI agents\" cause query URL with spaces encoded but also \"AND\"? The API expects query to be URL encoded with \"AND\"? Actually arXiv search query uses syntax: search_query=all:\"AI agents\". The tool likely builds query incorrectly if we put spaces. We need to use quotes? Maybe we should set query to \"\\\"AI agents\\\"\" or something. But safer: using keywords list might work: keywords: [\"AI\", \"agents\"]. That might be used to construct search query correctly. But previous attempt with keywords list gave error for query empty: it used all:* which might be okay but maybe need query param non-empty? Maybe we need to provide a generic query string like \"all\". Let's try query: \"all\". Or maybe query = \"*\". Try query=\"*\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool keeps failing likely due to missing required fields? The tool spec: search_arxiv args: query:string, max_results:number default10, keywords:any, categories:any, year_min:any, year_max:any, recent_years:any, sort_by:string default:\\\"relevance\\\". The error is 400 maybe because query string cannot be empty? In first attempts, query with spaces \\\"AI agents\\\" cause query URL with spaces encoded but also \\\"AND\\\"? The API expects query to be URL encoded with \\\"AND\\\"? Actually arXiv search query uses syntax: search_query=all:\\\"AI agents\\\". The tool likely builds query incorrectly if we put spaces. We need to use quotes? Maybe we should set query to \\\"\\\\\\\"AI agents\\\\\\\"\\\" or something. But safer: using keywords list might work: keywords: [\\\"AI\\\", \\\"agents\\\"]. That might be used to construct search query correctly. But previous attempt with keywords list gave error for query empty: it used all:* which might be okay but maybe need query param non-empty? Maybe we need to provide a generic query string like \\\"all\\\". Let's try query: \\\"all\\\". Or maybe query = \\\"*\\\". Try query=\\\"*\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8161f61fd08146d7\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:53",
+      "id": 27,
+      "message": {
+        "arguments": "{\"query\": \"*\", \"keywords\": [\"AI\", \"agents\"], \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-8163ec352cd14e62",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8161f61fd08146d7"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"*\\\", \\\"keywords\\\": [\\\"AI\\\", \\\"agents\\\"], \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-8163ec352cd14e62\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8161f61fd08146d7\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:53",
+      "id": 28,
+      "message": {
+        "call_id": "chatcmpl-tool-8163ec352cd14e62",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3A%2A&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8163ec352cd14e62\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3A%2A&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:54",
+      "id": 29,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a506c8a949f1b9a6"
+        },
+        "summary": [
+          {
+            "text": "The tool is failing; perhaps the API requires query to be specified differently? The tool expects a 'query' string; earlier attempts gave 400. Possibly need to include 'search_query' syntax? The tool might combine query param into all:... hmm.\n\nMaybe the tool expects query to be something like \"ai agents\" and it automatically escapes spaces? The previous attempts used that and fail. Could be that year_min is causing issues? Try without year_min perhaps.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing; perhaps the API requires query to be specified differently? The tool expects a 'query' string; earlier attempts gave 400. Possibly need to include 'search_query' syntax? The tool might combine query param into all:... hmm.\\n\\nMaybe the tool expects query to be something like \\\"ai agents\\\" and it automatically escapes spaces? The previous attempts used that and fail. Could be that year_min is causing issues? Try without year_min perhaps.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a506c8a949f1b9a6\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:54",
+      "id": 30,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-b49c14864248127f",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a506c8a949f1b9a6"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-b49c14864248127f\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a506c8a949f1b9a6\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:54",
+      "id": 31,
+      "message": {
+        "call_id": "chatcmpl-tool-b49c14864248127f",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b49c14864248127f\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:57",
+      "id": 32,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8e5fb5a0734a0d36"
+        },
+        "summary": [
+          {
+            "text": "The tool keeps failing. Possibly the API expects encoded queries; we may need to use categories or separate fields. The function signature: query (string) is the search query; it probably expects arXiv API query syntax, like \"all:deep learning\". The examples likely need to include \"AND\". The error indicates 400 because of query string format. The previously tried \"AI agents\" turned into \"all:AI+AND+all:agents\". That might be okay but error still. Maybe need to include quotes? Or just use \"ai agents\" without AND? The function maybe expects a simple term? Could try query \"ai agents\" (with space) results in encoded plus etc. That gave error. Maybe need to omit spaces? But we need proper query.\n\nAlternative: we can search by \"ti:\\\"AI agents\\\"\" but not sure.\n\nGiven repeated failures, perhaps the tool requires specifying categories etc. There's also fields: categories, keywords, etc. Use keywords list instead of query. The function spec says keywords: any. Probably a list of strings. Let's try with keywords list only; query empty? The earlier attempt with query empty and keywords list gave \"all:*\"? That's not right.\n\nMaybe we need to set query as \"ai agents\" but also include year constraints via year_min; maybe the API does not support year filter? But tool probably processes.\n\nIt may be failing because of year_min > current year? Year 2024 is future? Current date is 2026, so 2024 is okay.\n\nProbably the error due to spaces? Let's try query \"ai+agents\" gave error. Maybe need to encode with %20? The tool does encoding automatically. Something else wrong: the API endpoint expects max_results param as integer; we passed correctly.\n\nMaybe the tool expects query to be a valid arXiv API query, like \"ai+agents\". The default seems to build \"all:ai+AND+all:agents\". That should be fine. But maybe the API rejects due to too many results (max_results 30)? It passed.\n\nCould be the tool does not support year filter leading to error; maybe we omit year_min and filter manually later.\n\nLet's try a simple query \"agents\" without year filter.\n\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool keeps failing. Possibly the API expects encoded queries; we may need to use categories or separate fields. The function signature: query (string) is the search query; it probably expects arXiv API query syntax, like \\\"all:deep learning\\\". The examples likely need to include \\\"AND\\\". The error indicates 400 because of query string format. The previously tried \\\"AI agents\\\" turned into \\\"all:AI+AND+all:agents\\\". That might be okay but error still. Maybe need to include quotes? Or just use \\\"ai agents\\\" without AND? The function maybe expects a simple term? Could try query \\\"ai agents\\\" (with space) results in encoded plus etc. That gave error. Maybe need to omit spaces? But we need proper query.\\n\\nAlternative: we can search by \\\"ti:\\\\\\\"AI agents\\\\\\\"\\\" but not sure.\\n\\nGiven repeated failures, perhaps the tool requires specifying categories etc. There's also fields: categories, keywords, etc. Use keywords list instead of query. The function spec says keywords: any. Probably a list of strings. Let's try with keywords list only; query empty? The earlier attempt with query empty and keywords list gave \\\"all:*\\\"? That's not right.\\n\\nMaybe we need to set query as \\\"ai agents\\\" but also include year constraints via year_min; maybe the API does not support year filter? But tool probably processes.\\n\\nIt may be failing because of year_min > current year? Year 2024 is future? Current date is 2026, so 2024 is okay.\\n\\nProbably the error due to spaces? Let's try query \\\"ai+agents\\\" gave error. Maybe need to encode with %20? The tool does encoding automatically. Something else wrong: the API endpoint expects max_results param as integer; we passed correctly.\\n\\nMaybe the tool expects query to be a valid arXiv API query, like \\\"ai+agents\\\". The default seems to build \\\"all:ai+AND+all:agents\\\". That should be fine. But maybe the API rejects due to too many results (max_results 30)? It passed.\\n\\nCould be the tool does not support year filter leading to error; maybe we omit year_min and filter manually later.\\n\\nLet's try a simple query \\\"agents\\\" without year filter.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8e5fb5a0734a0d36\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:57",
+      "id": 33,
+      "message": {
+        "arguments": "{\"query\": \"agents\", \"max_results\": 5, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-b73f6f802ec84e29",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8e5fb5a0734a0d36"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"agents\\\", \\\"max_results\\\": 5, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-b73f6f802ec84e29\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8e5fb5a0734a0d36\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:57",
+      "id": 34,
+      "message": {
+        "call_id": "chatcmpl-tool-b73f6f802ec84e29",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aagents&start=0&max_results=15&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b73f6f802ec84e29\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aagents&start=0&max_results=15&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:59",
+      "id": 35,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b958da9684f94f04"
+        },
+        "summary": [
+          {
+            "text": "The search tool failing due to perhaps incorrect parameters. The required fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. At minimum query must be a string. My attempts gave query \"agents\". That should be fine. Why 400? Maybe need to encode spaces? However the API seems to be built in tool to generate correct query.\n\nPerhaps the tool expects query without spaces? But earlier we used \"AI agents\". It fails. Could be that we need to include category filter like cs.AI? The error indicates \"Bad Request\". Might be because year_min expects numeric but we gave integer? we gave 2024; that's fine.\n\nMaybe the tool disallows \"max_results\" > something? We used 5, okay.\n\nCould be that the tool expects \"query\" as a single keyword, not phrase? But \"agents\" should work.\n\nLet's try minimal: query \"machine learning\". but maybe fails.\n\nLet's test with no constraints: just query \"quantum\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool failing due to perhaps incorrect parameters. The required fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. At minimum query must be a string. My attempts gave query \\\"agents\\\". That should be fine. Why 400? Maybe need to encode spaces? However the API seems to be built in tool to generate correct query.\\n\\nPerhaps the tool expects query without spaces? But earlier we used \\\"AI agents\\\". It fails. Could be that we need to include category filter like cs.AI? The error indicates \\\"Bad Request\\\". Might be because year_min expects numeric but we gave integer? we gave 2024; that's fine.\\n\\nMaybe the tool disallows \\\"max_results\\\" > something? We used 5, okay.\\n\\nCould be that the tool expects \\\"query\\\" as a single keyword, not phrase? But \\\"agents\\\" should work.\\n\\nLet's try minimal: query \\\"machine learning\\\". but maybe fails.\\n\\nLet's test with no constraints: just query \\\"quantum\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b958da9684f94f04\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:59",
+      "id": 36,
+      "message": {
+        "arguments": "{\"query\": \"quantum\", \"max_results\": 5, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-8ec38a9230361dcd",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b958da9684f94f04"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"quantum\\\", \\\"max_results\\\": 5, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-8ec38a9230361dcd\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b958da9684f94f04\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:59",
+      "id": 37,
+      "message": {
+        "call_id": "chatcmpl-tool-8ec38a9230361dcd",
+        "output": "{'count': 5, 'papers': [{'arxiv_id': '2512.10504', 'title': 'Tianyan: Cloud services with quantum advantage', 'authors': ['Tianyan Quantum Group'], 'published': '2025-12-11T10:23:39Z', 'updated': '2025-12-16T01:28:55Z', 'summary': 'Tianyan Quantum Cloud Platform offers cloud services demonstrating quantum advantage capabilities with a Zuchongzhi 3.0-like superconducting quantum processor. This cloud-accessible superconducting quantum prototype, named Tianyan-287, features 105 qubits and achieves high operational fidelities, with single-qubit gates, two-qubit gates, and readout fidelity at 99.90%, 99.56%, 98.7%, respectively. For a specific benchmark task involving random circuit sampling on a 74-qubit system over 24 cycles, the platform completes one million samples in just 18.4 minutes. In contrast, state-of-the-art classical supercomputers would require approximately 16,000 years to complete the equivalent calculation. To facilitate this, the platform provides access via Cqlib, an open-source SDK designed for working with quantum systems at the level of extended quantum circuits, operators, and primitives. The cloud service aims to democratize access to high-performance quantum hardware, enabling the community to validate and explore practical quantum advantages.', 'categories': ['quant-ph'], 'abs_url': 'https://arxiv.org/abs/2512.10504v2', 'pdf_url': 'https://arxiv.org/pdf/2512.10504v2'}, {'arxiv_id': '2307.02593', 'title': 'Superpositions of thermalisations in relativistic quantum field theory', 'authors': ['Joshua Foo', 'Magdalena Zych'], 'published': '2023-07-05T18:42:17Z', 'updated': '2025-02-04T23:33:19Z', 'summary': 'Recent results in relativistic quantum information and quantum thermodynamics have independently shown that in the quantum regime, a system may fail to thermalise when subject to quantum-controlled application of the same, single thermalisation channel. For example, an accelerating system with fixed proper acceleration is known to thermalise to an acceleration-dependent temperature, known as the Unruh temperature. However, the same system in a superposition of spatially translated trajectories that share the same proper acceleration fails to thermalise. Here, we provide an explanation of these results using the framework of quantum field theory in relativistic noninertial reference frames. We show how a probe that accelerates in a superposition of spatial translations interacts with incommensurate sets of field modes. In special cases where the modes are orthogonal (for example, when the Rindler wedges are translated in a direction orthogonal to the plane of motion), thermalisation does indeed result, corroborating the here provided explanation. We then discuss how this description relates to an information-theoretic approach aimed at studying quantum aspects of temperature through quantum-controlled thermalisations. The present work draws a connection between research in quantum information, relativistic physics, and quantum thermodynamics, in particular showing that relativistic quantum effects can provide a natural realisation of quantum thermodynamical scenarios.', 'categories': ['quant-ph', 'gr-qc'], 'abs_url': 'https://arxiv.org/abs/2307.02593v2', 'pdf_url': 'https://arxiv.org/pdf/2307.02593v2'}, {'arxiv_id': '2003.11810', 'title': 'Searching for Coherent States: From Origins to Quantum Gravity', 'authors': ['Pierre Martin-Dussaud'], 'published': '2020-03-26T09:30:00Z', 'updated': '2021-01-25T15:09:47Z', 'summary': 'We discuss the notion of coherent states from three different perspectives: the seminal approach of Schroedinger, the experimental take of quantum optics, and the theoretical developments in quantum gravity. This comparative study tries to emphasise the connections between the approaches, and to offer a coherent short story of the field, so to speak. It may be useful for pedagogical purposes, as well as for specialists of quantum optics and quantum gravity willing to embed their perspective within a wider landscape.', 'categories': ['quant-ph', 'gr-qc', 'math-ph', 'physics.hist-ph'], 'abs_url': 'https://arxiv.org/abs/2003.11810v4', 'pdf_url': 'https://arxiv.org/pdf/2003.11810v4'}, {'arxiv_id': '2207.10592', 'title': 'Quantum States of Fields for Quantum Split Sources', 'authors': ['Lin-Qing Chen', 'Flaminia Giacomini', 'Carlo Rovelli'], 'published': '2022-07-21T16:33:11Z', 'updated': '2023-03-16T17:36:55Z', 'summary': 'Field mediated entanglement experiments probe the quantum superposition of macroscopically distinct field configurations. We show that this phenomenon can be described by using a transparent quantum field theoretical formulation of electromagnetism and gravity in the field basis. The strength of such a description is that it explicitly displays the superposition of macroscopically distinct states of the field. In the case of (linearised) quantum general relativity, this formulation exhibits the quantum superposition of geometries giving rise to the effect.', 'categories': ['gr-qc', 'quant-ph'], 'abs_url': 'https://arxiv.org/abs/2207.10592v2', 'pdf_url': 'https://arxiv.org/pdf/2207.10592v2'}, {'arxiv_id': '2110.10587', 'title': 'Quantum networks theory', 'authors': ['Pablo Arrighi', 'Am\u00e9lia Durbec', 'Matt Wilson'], 'published': '2021-10-20T14:29:47Z', 'updated': '2024-10-12T04:03:29Z', 'summary': 'The formalism of quantum theory over discrete systems is extended in two significant ways. First, quantum evolutions are generalized to act over entire network configurations, so that nodes may find themselves in a quantum superposition of being connected or not, and be allowed to merge, split and reconnect coherently in a superposition. Second, tensors and traceouts are generalized, so that systems can be partitioned according to almost arbitrary logical predicates in a robust manner. The hereby presented mathematical framework is anchored on solid grounds through numerous lemmas. Indeed, one might have feared that the familiar interrelations between the notions of unitarity, complete positivity, trace-preservation, non-signalling causality, locality and localizability that are standard in quantum theory be jeopardized as the neighbourhood and partitioning between systems become both quantum, dynamical, and logical. Such interrelations in fact carry through, albeit two new notions become instrumental: consistency and comprehension.', 'categories': ['quant-ph', 'cs.ET', 'gr-qc', 'math-ph', 'math.DS'], 'abs_url': 'https://arxiv.org/abs/2110.10587v3', 'pdf_url': 'https://arxiv.org/pdf/2110.10587v3'}], 'summaries': ['- 2512.10504 | Tianyan: Cloud services with quantum advantage | Tianyan Quantum Group | 2025 | categories: quant-ph', '- 2307.02593 | Superpositions of thermalisations in relativistic quantum field theory | Joshua Foo, Magdalena Zych | 2023 | categories: quant-ph, gr-qc', '- 2003.11810 | Searching for Coherent States: From Origins to Quantum Gravity | Pierre Martin-Dussaud | 2020 | categories: quant-ph, gr-qc, math-ph, physics.hist-ph', '- 2207.10592 | Quantum States of Fields for Quantum Split Sources | Lin-Qing Chen, Flaminia Giacomini, Carlo Rovelli | 2022 | categories: gr-qc, quant-ph', '- 2110.10587 | Quantum networks theory | Pablo Arrighi, Am\u00e9lia Durbec, Matt Wilson | 2021 | categories: quant-ph, cs.ET, gr-qc, math-ph, math.DS']}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8ec38a9230361dcd\", \"output\": \"{'count': 5, 'papers': [{'arxiv_id': '2512.10504', 'title': 'Tianyan: Cloud services with quantum advantage', 'authors': ['Tianyan Quantum Group'], 'published': '2025-12-11T10:23:39Z', 'updated': '2025-12-16T01:28:55Z', 'summary': 'Tianyan Quantum Cloud Platform offers cloud services demonstrating quantum advantage capabilities with a Zuchongzhi 3.0-like superconducting quantum processor. This cloud-accessible superconducting quantum prototype, named Tianyan-287, features 105 qubits and achieves high operational fidelities, with single-qubit gates, two-qubit gates, and readout fidelity at 99.90%, 99.56%, 98.7%, respectively. For a specific benchmark task involving random circuit sampling on a 74-qubit system over 24 cycles, the platform completes one million samples in just 18.4 minutes. In contrast, state-of-the-art classical supercomputers would require approximately 16,000 years to complete the equivalent calculation. To facilitate this, the platform provides access via Cqlib, an open-source SDK designed for working with quantum systems at the level of extended quantum circuits, operators, and primitives. The cloud service aims to democratize access to high-performance quantum hardware, enabling the community to validate and explore practical quantum advantages.', 'categories': ['quant-ph'], 'abs_url': 'https://arxiv.org/abs/2512.10504v2', 'pdf_url': 'https://arxiv.org/pdf/2512.10504v2'}, {'arxiv_id': '2307.02593', 'title': 'Superpositions of thermalisations in relativistic quantum field theory', 'authors': ['Joshua Foo', 'Magdalena Zych'], 'published': '2023-07-05T18:42:17Z', 'updated': '2025-02-04T23:33:19Z', 'summary': 'Recent results in relativistic quantum information and quantum thermodynamics have independently shown that in the quantum regime, a system may fail to thermalise when subject to quantum-controlled application of the same, single thermalisation channel. For example, an accelerating system with fixed proper acceleration is known to thermalise to an acceleration-dependent temperature, known as the Unruh temperature. However, the same system in a superposition of spatially translated trajectories that share the same proper acceleration fails to thermalise. Here, we provide an explanation of these results using the framework of quantum field theory in relativistic noninertial reference frames. We show how a probe that accelerates in a superposition of spatial translations interacts with incommensurate sets of field modes. In special cases where the modes are orthogonal (for example, when the Rindler wedges are translated in a direction orthogonal to the plane of motion), thermalisation does indeed result, corroborating the here provided explanation. We then discuss how this description relates to an information-theoretic approach aimed at studying quantum aspects of temperature through quantum-controlled thermalisations. The present work draws a connection between research in quantum information, relativistic physics, and quantum thermodynamics, in particular showing that relativistic quantum effects can provide a natural realisation of quantum thermodynamical scenarios.', 'categories': ['quant-ph', 'gr-qc'], 'abs_url': 'https://arxiv.org/abs/2307.02593v2', 'pdf_url': 'https://arxiv.org/pdf/2307.02593v2'}, {'arxiv_id': '2003.11810', 'title': 'Searching for Coherent States: From Origins to Quantum Gravity', 'authors': ['Pierre Martin-Dussaud'], 'published': '2020-03-26T09:30:00Z', 'updated': '2021-01-25T15:09:47Z', 'summary': 'We discuss the notion of coherent states from three different perspectives: the seminal approach of Schroedinger, the experimental take of quantum optics, and the theoretical developments in quantum gravity. This comparative study tries to emphasise the connections between the approaches, and to offer a coherent short story of the field, so to speak. It may be useful for pedagogical purposes, as well as for specialists of quantum optics and quantum gravity willing to embed their perspective within a wider landscape.', 'categories': ['quant-ph', 'gr-qc', 'math-ph', 'physics.hist-ph'], 'abs_url': 'https://arxiv.org/abs/2003.11810v4', 'pdf_url': 'https://arxiv.org/pdf/2003.11810v4'}, {'arxiv_id': '2207.10592', 'title': 'Quantum States of Fields for Quantum Split Sources', 'authors': ['Lin-Qing Chen', 'Flaminia Giacomini', 'Carlo Rovelli'], 'published': '2022-07-21T16:33:11Z', 'updated': '2023-03-16T17:36:55Z', 'summary': 'Field mediated entanglement experiments probe the quantum superposition of macroscopically distinct field configurations. We show that this phenomenon can be described by using a transparent quantum field theoretical formulation of electromagnetism and gravity in the field basis. The strength of such a description is that it explicitly displays the superposition of macroscopically distinct states of the field. In the case of (linearised) quantum general relativity, this formulation exhibits the quantum superposition of geometries giving rise to the effect.', 'categories': ['gr-qc', 'quant-ph'], 'abs_url': 'https://arxiv.org/abs/2207.10592v2', 'pdf_url': 'https://arxiv.org/pdf/2207.10592v2'}, {'arxiv_id': '2110.10587', 'title': 'Quantum networks theory', 'authors': ['Pablo Arrighi', 'Am\\u00e9lia Durbec', 'Matt Wilson'], 'published': '2021-10-20T14:29:47Z', 'updated': '2024-10-12T04:03:29Z', 'summary': 'The formalism of quantum theory over discrete systems is extended in two significant ways. First, quantum evolutions are generalized to act over entire network configurations, so that nodes may find themselves in a quantum superposition of being connected or not, and be allowed to merge, split and reconnect coherently in a superposition. Second, tensors and traceouts are generalized, so that systems can be partitioned according to almost arbitrary logical predicates in a robust manner. The hereby presented mathematical framework is anchored on solid grounds through numerous lemmas. Indeed, one might have feared that the familiar interrelations between the notions of unitarity, complete positivity, trace-preservation, non-signalling causality, locality and localizability that are standard in quantum theory be jeopardized as the neighbourhood and partitioning between systems become both quantum, dynamical, and logical. Such interrelations in fact carry through, albeit two new notions become instrumental: consistency and comprehension.', 'categories': ['quant-ph', 'cs.ET', 'gr-qc', 'math-ph', 'math.DS'], 'abs_url': 'https://arxiv.org/abs/2110.10587v3', 'pdf_url': 'https://arxiv.org/pdf/2110.10587v3'}], 'summaries': ['- 2512.10504 | Tianyan: Cloud services with quantum advantage | Tianyan Quantum Group | 2025 | categories: quant-ph', '- 2307.02593 | Superpositions of thermalisations in relativistic quantum field theory | Joshua Foo, Magdalena Zych | 2023 | categories: quant-ph, gr-qc', '- 2003.11810 | Searching for Coherent States: From Origins to Quantum Gravity | Pierre Martin-Dussaud | 2020 | categories: quant-ph, gr-qc, math-ph, physics.hist-ph', '- 2207.10592 | Quantum States of Fields for Quantum Split Sources | Lin-Qing Chen, Flaminia Giacomini, Carlo Rovelli | 2022 | categories: gr-qc, quant-ph', '- 2110.10587 | Quantum networks theory | Pablo Arrighi, Am\\u00e9lia Durbec, Matt Wilson | 2021 | categories: quant-ph, cs.ET, gr-qc, math-ph, math.DS']}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:01",
+      "id": 38,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bb1aa1b8ea2299c7"
+        },
+        "summary": [
+          {
+            "text": "The search returned unrelated random papers because my query wasn't correct.. The tool seems to have a problem with certain queries. However it succeeded with generic 'quantum' query. Perhaps the issue is that \"AI agents\" may not be indexed? Could be that the tool expects query terms as separate words but not with spaces? The earlier attempts gave 400 errors. Possibly the API expects '+' for spaces? However search tool likely constructs query as all:... with spaces replaced by '+AND+? It used \"all:AI+AND+all:agents\". That leads to error. Perhaps need to set keywords instead of query. The tool signature includes fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. The 'keywords' expects a list. So we should use keywords list [\"AI\", \"agents\"] and maybe not put query. Also set year_min=2024. Let's try that.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search returned unrelated random papers because my query wasn't correct.. The tool seems to have a problem with certain queries. However it succeeded with generic 'quantum' query. Perhaps the issue is that \\\"AI agents\\\" may not be indexed? Could be that the tool expects query terms as separate words but not with spaces? The earlier attempts gave 400 errors. Possibly the API expects '+' for spaces? However search tool likely constructs query as all:... with spaces replaced by '+AND+? It used \\\"all:AI+AND+all:agents\\\". That leads to error. Perhaps need to set keywords instead of query. The tool signature includes fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. The 'keywords' expects a list. So we should use keywords list [\\\"AI\\\", \\\"agents\\\"] and maybe not put query. Also set year_min=2024. Let's try that.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bb1aa1b8ea2299c7\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:01",
+      "id": 39,
+      "message": {
+        "arguments": "{\"query\": \"\", \"keywords\": [\"AI\", \"agents\"], \"year_min\": 2024, \"max_results\": 20, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-a5d0ee8d28fdb4e3",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bb1aa1b8ea2299c7"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\", \\\"keywords\\\": [\\\"AI\\\", \\\"agents\\\"], \\\"year_min\\\": 2024, \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-a5d0ee8d28fdb4e3\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bb1aa1b8ea2299c7\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:01",
+      "id": 40,
+      "message": {
+        "call_id": "chatcmpl-tool-a5d0ee8d28fdb4e3",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3A%2A&start=0&max_results=60&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a5d0ee8d28fdb4e3\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3A%2A&start=0&max_results=60&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:03",
+      "id": 41,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a2fe68924b46b2ef"
+        },
+        "summary": [
+          {
+            "text": "The tool seems to be failing with many queries. Perhaps the API requires proper formatting: need to include categories or use specific fields? The tool expects fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. If we provide query empty, it fails. Need to give a non-empty query string; query is the raw query. Likely we should include the phrase \"AI agents\" with quotes maybe? The earlier attempts had query \"AI agents\", causing errors due to spaces maybe needing '+'? However internal tool might encode. Still failing.\n\nMaybe need to include domain like \"all:\". The tool likely constructs search_query=all:{query}. When query contains spaces, they need to be URL encoded. That should be fine. But error persists: 400 Bad Request. Perhaps the API requires max_results <= 2000 and start? Not.\n\nMaybe the issue is that we need to include year_min and year_max as integers not dates? Provided as int like 2024.\n\nLet's try a simpler query: \"artificial intelligence\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool seems to be failing with many queries. Perhaps the API requires proper formatting: need to include categories or use specific fields? The tool expects fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. If we provide query empty, it fails. Need to give a non-empty query string; query is the raw query. Likely we should include the phrase \\\"AI agents\\\" with quotes maybe? The earlier attempts had query \\\"AI agents\\\", causing errors due to spaces maybe needing '+'? However internal tool might encode. Still failing.\\n\\nMaybe need to include domain like \\\"all:\\\". The tool likely constructs search_query=all:{query}. When query contains spaces, they need to be URL encoded. That should be fine. But error persists: 400 Bad Request. Perhaps the API requires max_results <= 2000 and start? Not.\\n\\nMaybe the issue is that we need to include year_min and year_max as integers not dates? Provided as int like 2024.\\n\\nLet's try a simpler query: \\\"artificial intelligence\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a2fe68924b46b2ef\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:03",
+      "id": 42,
+      "message": {
+        "arguments": "{\"query\": \"artificial intelligence\", \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-88aa80ea1d04ae88",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a2fe68924b46b2ef"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"artificial intelligence\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-88aa80ea1d04ae88\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a2fe68924b46b2ef\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:03",
+      "id": 43,
+      "message": {
+        "call_id": "chatcmpl-tool-88aa80ea1d04ae88",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aartificial%2BAND%2Ball%3Aintelligence&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-88aa80ea1d04ae88\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aartificial%2BAND%2Ball%3Aintelligence&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:04",
+      "id": 44,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b6d7dcebc28f0f7f"
+        },
+        "summary": [
+          {
+            "text": "We are having consistent errors with search_arxiv tool. Possibly the tool expects fields differently. Let's check the schema: In description: search_arxiv takes fields: query (string), max_results (number), keywords (any), categories (any), year_min (any), year_max (any), recent_years (any), sort_by (string). Perhaps \"year_min\" expects an integer year, not a string. We passed 2024. That's okay. The error seems to be due to query building splitting on spaces and AND maybe causing error. Maybe need to encode query differently: Use query parameter for full search string without logical operators. Could try just query: \"AI agents 2024\". Let's try minimal query without year filter, and after get results we filter manually by year. Use query: \"AI agents\". Provide max_results 20.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We are having consistent errors with search_arxiv tool. Possibly the tool expects fields differently. Let's check the schema: In description: search_arxiv takes fields: query (string), max_results (number), keywords (any), categories (any), year_min (any), year_max (any), recent_years (any), sort_by (string). Perhaps \\\"year_min\\\" expects an integer year, not a string. We passed 2024. That's okay. The error seems to be due to query building splitting on spaces and AND maybe causing error. Maybe need to encode query differently: Use query parameter for full search string without logical operators. Could try just query: \\\"AI agents 2024\\\". Let's try minimal query without year filter, and after get results we filter manually by year. Use query: \\\"AI agents\\\". Provide max_results 20.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b6d7dcebc28f0f7f\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:04",
+      "id": 45,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 20, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-a08eb11d3d14cb9f",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b6d7dcebc28f0f7f"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-a08eb11d3d14cb9f\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b6d7dcebc28f0f7f\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:04",
+      "id": 46,
+      "message": {
+        "call_id": "chatcmpl-tool-a08eb11d3d14cb9f",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=60&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a08eb11d3d14cb9f\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3AAI%2BAND%2Ball%3Aagents&start=0&max_results=60&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:05",
+      "id": 47,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a06b0daf08efd0ab"
+        },
+        "summary": [
+          {
+            "text": "The tool keeps failing for queries with spaces. The API expects URL encoded but they use + AND + for multiple terms. Possibly need to use quotes? The tool expects query string without spaces? Past attempts gave 400 error for \"AI agents\". Could try use query just \"agents\" and then filter later but need AI agents. Another approach: use \"agents\" and maybe categories cs.AI? Could add categories param. The tool signature includes categories filter. Let's try with categories \"cs.AI\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool keeps failing for queries with spaces. The API expects URL encoded but they use + AND + for multiple terms. Possibly need to use quotes? The tool expects query string without spaces? Past attempts gave 400 error for \\\"AI agents\\\". Could try use query just \\\"agents\\\" and then filter later but need AI agents. Another approach: use \\\"agents\\\" and maybe categories cs.AI? Could add categories param. The tool signature includes categories filter. Let's try with categories \\\"cs.AI\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a06b0daf08efd0ab\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:05",
+      "id": 48,
+      "message": {
+        "arguments": "{\"query\": \"agents\", \"categories\": [\"cs.AI\"], \"year_min\": 2024, \"max_results\": 20, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-87f708e5b2078b61",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a06b0daf08efd0ab"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"agents\\\", \\\"categories\\\": [\\\"cs.AI\\\"], \\\"year_min\\\": 2024, \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-87f708e5b2078b61\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a06b0daf08efd0ab\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:05",
+      "id": 49,
+      "message": {
+        "call_id": "chatcmpl-tool-87f708e5b2078b61",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aagents&start=0&max_results=60&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-87f708e5b2078b61\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aagents&start=0&max_results=60&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:07",
+      "id": 50,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b30558667d8c175a"
+        },
+        "summary": [
+          {
+            "text": "The search_arxiv tool is failing for many queries. Possibly the tool expects certain parameter names: query is required, but the format is \"search_query\" where the tool builds its own query string: it likely expects plain query without \"AND\". But our queries causing errors. The error 400 suggests the constructed URL includes \"and+all:\". Maybe we need to encode spaces differently? The tool likely expects the query string format as typical arXiv API: e.g., \"cat:cs.AI AND (title:agent OR abstract:agent)\"? But tool automatically adds \"all:\". Actually tool builds query as \"all:\" + query. When we pass \"AI agents\", the URL becomes \"all:AI+AND+all:agents\". That's fine typically. But maybe the API disallows spaces without quotes? Not sure.\n\nCould be that the tool requires query without spaces? Try quoting: \"\\\"AI agents\\\"\". Let's try.\n\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search_arxiv tool is failing for many queries. Possibly the tool expects certain parameter names: query is required, but the format is \\\"search_query\\\" where the tool builds its own query string: it likely expects plain query without \\\"AND\\\". But our queries causing errors. The error 400 suggests the constructed URL includes \\\"and+all:\\\". Maybe we need to encode spaces differently? The tool likely expects the query string format as typical arXiv API: e.g., \\\"cat:cs.AI AND (title:agent OR abstract:agent)\\\"? But tool automatically adds \\\"all:\\\". Actually tool builds query as \\\"all:\\\" + query. When we pass \\\"AI agents\\\", the URL becomes \\\"all:AI+AND+all:agents\\\". That's fine typically. But maybe the API disallows spaces without quotes? Not sure.\\n\\nCould be that the tool requires query without spaces? Try quoting: \\\"\\\\\\\"AI agents\\\\\\\"\\\". Let's try.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b30558667d8c175a\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:07",
+      "id": 51,
+      "message": {
+        "arguments": "{\"query\": \"\\\"AI agents\\\"\", \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-b96b6f5fea638dda",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b30558667d8c175a"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"AI agents\\\\\\\"\\\", \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-b96b6f5fea638dda\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b30558667d8c175a\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:07",
+      "id": 52,
+      "message": {
+        "call_id": "chatcmpl-tool-b96b6f5fea638dda",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22AI+agents%22&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b96b6f5fea638dda\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22AI+agents%22&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:08",
+      "id": 53,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8739d59367177892"
+        },
+        "summary": [
+          {
+            "text": "We have persistent errors with search_arxiv. Possibly need to follow correct parameter usage: query string cannot have spaces? Should URL encode with +. But tool expects query term format? In earlier examples, they've used query: \"deep learning\". But errors keep occurring. Maybe the API limits? Could be missing \"max_results\" causing too many? But we set.\n\nMaybe the tool requires not include year_min? Yet they used in examples? Could be that year_min must be numeric integer not string. We passed int. Still error.\n\nMaybe the tool expects categories as string not list. Could cause error.\n\nLet's try simple query \"reinforcement learning\" without year constraint.\n\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We have persistent errors with search_arxiv. Possibly need to follow correct parameter usage: query string cannot have spaces? Should URL encode with +. But tool expects query term format? In earlier examples, they've used query: \\\"deep learning\\\". But errors keep occurring. Maybe the API limits? Could be missing \\\"max_results\\\" causing too many? But we set.\\n\\nMaybe the tool requires not include year_min? Yet they used in examples? Could be that year_min must be numeric integer not string. We passed int. Still error.\\n\\nMaybe the tool expects categories as string not list. Could cause error.\\n\\nLet's try simple query \\\"reinforcement learning\\\" without year constraint.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8739d59367177892\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:08",
+      "id": 54,
+      "message": {
+        "arguments": "{\"query\": \"reinforcement learning\", \"max_results\": 5, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-8ba88f4fd38fdc1c",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8739d59367177892"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"reinforcement learning\\\", \\\"max_results\\\": 5, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-8ba88f4fd38fdc1c\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8739d59367177892\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:08",
+      "id": 55,
+      "message": {
+        "call_id": "chatcmpl-tool-8ba88f4fd38fdc1c",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Areinforcement%2BAND%2Ball%3Alearning&start=0&max_results=15&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8ba88f4fd38fdc1c\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Areinforcement%2BAND%2Ball%3Alearning&start=0&max_results=15&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:11",
+      "id": 56,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a6c56dcfe8b8f30f"
+        },
+        "summary": [
+          {
+            "text": "The tool repeatedly fails. Perhaps the API expects different parameters. Maybe we need to avoid using AND, etc. The spec says query is string, keywords is any list optional. The search syntax seems to be simple query string. Using \"AI agents\" fails due to spaces? We need to URL encode. The tool handles that. But errors persist: 400 likely due to unsupported query syntax. Maybe need to use quotes? Already tried. Could be that the tool requires specifying 'categories' and not mixing query. Let's try a simple query \"agents\", but that still fails. The underlying issue perhaps the tool's API expects parameters like 'year_min' to be int. We passed integer okay. The error persists with 400 or 429.\n\nMaybe the tool has limits; try a very simple query like \"quantum\" succeeded. So AI agents maybe not found? But we got error, not just empty. The API may reject because of uppercase letters? \"ai agents\" worked? Not. The error 400 maybe because the query string contains characters that cause bad request: plus signs? The tool builds search_query=all%3Aai%2BAND%2Ball%3Aagents. It uses '+' for space and AND. Might be problematic. The earlier quantum query used \"quantum\". So maybe we need to use a single term like \"agent\". That also gave 400 but \"agent\" also gave 400. But \"quantum\" succeeded. So maybe the categories need to be specified? Hmm.\n\nLet's try category cs.AI alone and no query.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool repeatedly fails. Perhaps the API expects different parameters. Maybe we need to avoid using AND, etc. The spec says query is string, keywords is any list optional. The search syntax seems to be simple query string. Using \\\"AI agents\\\" fails due to spaces? We need to URL encode. The tool handles that. But errors persist: 400 likely due to unsupported query syntax. Maybe need to use quotes? Already tried. Could be that the tool requires specifying 'categories' and not mixing query. Let's try a simple query \\\"agents\\\", but that still fails. The underlying issue perhaps the tool's API expects parameters like 'year_min' to be int. We passed integer okay. The error persists with 400 or 429.\\n\\nMaybe the tool has limits; try a very simple query like \\\"quantum\\\" succeeded. So AI agents maybe not found? But we got error, not just empty. The API may reject because of uppercase letters? \\\"ai agents\\\" worked? Not. The error 400 maybe because the query string contains characters that cause bad request: plus signs? The tool builds search_query=all%3Aai%2BAND%2Ball%3Aagents. It uses '+' for space and AND. Might be problematic. The earlier quantum query used \\\"quantum\\\". So maybe we need to use a single term like \\\"agent\\\". That also gave 400 but \\\"agent\\\" also gave 400. But \\\"quantum\\\" succeeded. So maybe the categories need to be specified? Hmm.\\n\\nLet's try category cs.AI alone and no query.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a6c56dcfe8b8f30f\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:11",
+      "id": 57,
+      "message": {
+        "arguments": "{\"query\": \"\", \"categories\": [\"cs.AI\"], \"year_min\": 2024, \"max_results\": 10, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-be28773a2775b2fe",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a6c56dcfe8b8f30f"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\", \\\"categories\\\": [\\\"cs.AI\\\"], \\\"year_min\\\": 2024, \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-be28773a2775b2fe\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a6c56dcfe8b8f30f\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:11",
+      "id": 58,
+      "message": {
+        "call_id": "chatcmpl-tool-be28773a2775b2fe",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%2A&start=0&max_results=30&sortBy=date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-be28773a2775b2fe\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%2A&start=0&max_results=30&sortBy=date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:13",
+      "id": 59,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8a916050d0128575"
+        },
+        "summary": [
+          {
+            "text": "The tool repeatedly fails, likely due to misuse - the API expects query without spaces? Actually the format \"all:term\" with spaces replaced by + and AND etc. The earlier attempts gave 400. Might be our query string incorrectly encoded? The tool expects parameters: query, max_results, etc. Probably query is a full raw query string for arXiv API? I think query should be something like \"AI agents\". The errors show 400 for that. Maybe need to use \"ti:\" for title? Or combine separate parameters?\n\nThe tool spec: search_arxiv takes fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. Likely they construct a query using these fields. Perhaps we should set keywords param correctly as list, not a string. The earlier validation error indicated keywords should be list. Let's try using keywords list.\n\nWe want AI agents recent 2024+. Use keywords [\"AI\", \"agents\"], year_min 2024.\n\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool repeatedly fails, likely due to misuse - the API expects query without spaces? Actually the format \\\"all:term\\\" with spaces replaced by + and AND etc. The earlier attempts gave 400. Might be our query string incorrectly encoded? The tool expects parameters: query, max_results, etc. Probably query is a full raw query string for arXiv API? I think query should be something like \\\"AI agents\\\". The errors show 400 for that. Maybe need to use \\\"ti:\\\" for title? Or combine separate parameters?\\n\\nThe tool spec: search_arxiv takes fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. Likely they construct a query using these fields. Perhaps we should set keywords param correctly as list, not a string. The earlier validation error indicated keywords should be list. Let's try using keywords list.\\n\\nWe want AI agents recent 2024+. Use keywords [\\\"AI\\\", \\\"agents\\\"], year_min 2024.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8a916050d0128575\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:13",
+      "id": 60,
+      "message": {
+        "arguments": "{\"keywords\": [\"AI\", \"agents\"], \"year_min\": 2024, \"max_results\": 20, \"sort_by\": \"date\"}",
+        "call_id": "chatcmpl-tool-91db3367feb886fa",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8a916050d0128575"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"keywords\\\": [\\\"AI\\\", \\\"agents\\\"], \\\"year_min\\\": 2024, \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"date\\\"}\", \"call_id\": \"chatcmpl-tool-91db3367feb886fa\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8a916050d0128575\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:39:13",
+      "id": 61,
+      "message": {
+        "call_id": "chatcmpl-tool-91db3367feb886fa",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nquery\n  Field required [type=missing, input_value={'keywords': ['AI', 'agen...: 20, 'sort_by': 'date'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-91db3367feb886fa\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\\nquery\\n  Field required [type=missing, input_value={'keywords': ['AI', 'agen...: 20, 'sort_by': 'date'}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    }
+  ],
+  "session_count": 1,
+  "sessions": [
+    {
+      "created_at": "2026-05-09 06:38:39",
+      "session_id": "baseline-ai_agents_grounding-attempt-1",
+      "updated_at": "2026-05-09 06:39:13"
+    }
+  ],
+  "sqlite_path": "evaluation/artifacts/api-gpt-oss-120b/ai_agents_grounding/trial-05/history.sqlite"
+}

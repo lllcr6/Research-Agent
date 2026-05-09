@@ -1,0 +1,644 @@
+{
+  "message_count": 39,
+  "messages": [
+    {
+      "created_at": "2026-05-09 06:38:07",
+      "id": 1,
+      "message": {
+        "content": "Find 2 recent arXiv papers about AI agents, preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+        "role": "user"
+      },
+      "raw_message_data": "{\"content\": \"Find 2 recent arXiv papers about AI agents, preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:08",
+      "id": 2,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9c3ceeafc6535001"
+        },
+        "summary": [
+          {
+            "text": "The user wants 2 recent arXiv papers about AI agents, preferably from 2024 or later. Need to search arXiv with query \"AI agents\". Filter year >=2024. Return each paper on its own line with title | authors | year | arXiv ID | URL.\n\nWe must use search_arxiv to get candidates, then select 2 papers (select_papers). Then format output. No need to write bibliography or download.\n\nWe need to call search_arxiv with appropriate parameters: query maybe \"AI agents\". year_min=2024. max_results maybe 10. sort_by relevance.\n\nLet's call.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 2 recent arXiv papers about AI agents, preferably from 2024 or later. Need to search arXiv with query \\\"AI agents\\\". Filter year >=2024. Return each paper on its own line with title | authors | year | arXiv ID | URL.\\n\\nWe must use search_arxiv to get candidates, then select 2 papers (select_papers). Then format output. No need to write bibliography or download.\\n\\nWe need to call search_arxiv with appropriate parameters: query maybe \\\"AI agents\\\". year_min=2024. max_results maybe 10. sort_by relevance.\\n\\nLet's call.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9c3ceeafc6535001\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:08",
+      "id": 3,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-91fe2b2c53625a1f",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9c3ceeafc6535001"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-91fe2b2c53625a1f\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9c3ceeafc6535001\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:08",
+      "id": 4,
+      "message": {
+        "call_id": "chatcmpl-tool-91fe2b2c53625a1f",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-91fe2b2c53625a1f\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:09",
+      "id": 5,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b1a1acd58c5b437f"
+        },
+        "summary": [
+          {
+            "text": "The search returned 0 results. Could be because need to adjust query. Maybe use keywords \"artificial intelligence agents\". Also arXiv uses categories like cs.AI. Try search with keywords \"AI agents\" and categories cs.AI.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search returned 0 results. Could be because need to adjust query. Maybe use keywords \\\"artificial intelligence agents\\\". Also arXiv uses categories like cs.AI. Try search with keywords \\\"AI agents\\\" and categories cs.AI.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b1a1acd58c5b437f\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:09",
+      "id": 6,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 20, \"categories\": [\"cs.AI\"], \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-b5865745ace1c5ca",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b1a1acd58c5b437f"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 20, \\\"categories\\\": [\\\"cs.AI\\\"], \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-b5865745ace1c5ca\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b1a1acd58c5b437f\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:09",
+      "id": 7,
+      "message": {
+        "call_id": "chatcmpl-tool-b5865745ace1c5ca",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b5865745ace1c5ca\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:10",
+      "id": 8,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-95f9d8b9085c432d"
+        },
+        "summary": [
+          {
+            "text": "The search returned zero results, perhaps arXiv doesn't have year filter for current future? Actually 2024 is current year; maybe no papers yet. Could broaden to 2023-2024. Or remove year_min filter. Let's search without year constraint but then filter manually.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search returned zero results, perhaps arXiv doesn't have year filter for current future? Actually 2024 is current year; maybe no papers yet. Could broaden to 2023-2024. Or remove year_min filter. Let's search without year constraint but then filter manually.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-95f9d8b9085c432d\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:10",
+      "id": 9,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 20, \"categories\": [\"cs.AI\"], \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-834d611bc5655133",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-95f9d8b9085c432d"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 20, \\\"categories\\\": [\\\"cs.AI\\\"], \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-834d611bc5655133\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-95f9d8b9085c432d\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:10",
+      "id": 10,
+      "message": {
+        "call_id": "chatcmpl-tool-834d611bc5655133",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-834d611bc5655133\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:11",
+      "id": 11,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9c8b94a937ad079d"
+        },
+        "summary": [
+          {
+            "text": "The search returns no results, maybe year_min 2024 but there may be limited. Could broaden to include 2023. The user wants recent preferably 2024 or later; we can include 2023 if needed. Let's try search without year filter but specify recent years=2.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search returns no results, maybe year_min 2024 but there may be limited. Could broaden to include 2023. The user wants recent preferably 2024 or later; we can include 2023 if needed. Let's try search without year filter but specify recent years=2.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9c8b94a937ad079d\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:11",
+      "id": 12,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 20, \"categories\": [\"cs.AI\"], \"recent_years\": 2, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-a9be0f6648ec1200",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9c8b94a937ad079d"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 20, \\\"categories\\\": [\\\"cs.AI\\\"], \\\"recent_years\\\": 2, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-a9be0f6648ec1200\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9c8b94a937ad079d\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:11",
+      "id": 13,
+      "message": {
+        "call_id": "chatcmpl-tool-a9be0f6648ec1200",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a9be0f6648ec1200\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:12",
+      "id": 14,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-93857db503f3c1f9"
+        },
+        "summary": [
+          {
+            "text": "The searches are returning zero results. Possibly the tool requires proper categories, or the query format. Maybe need to use keyword 'artificial intelligence agents', or include 'large language models', but search constraints. Could also specify 'cs.LG' or 'cs.AI'. Let's attempt generic query without categories but recent_years 2.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The searches are returning zero results. Possibly the tool requires proper categories, or the query format. Maybe need to use keyword 'artificial intelligence agents', or include 'large language models', but search constraints. Could also specify 'cs.LG' or 'cs.AI'. Let's attempt generic query without categories but recent_years 2.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-93857db503f3c1f9\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:12",
+      "id": 15,
+      "message": {
+        "arguments": "{\"query\": \"autonomous AI agents\", \"max_results\": 20, \"recent_years\": 2, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-85d3a27e0232684d",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-93857db503f3c1f9"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"autonomous AI agents\\\", \\\"max_results\\\": 20, \\\"recent_years\\\": 2, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-85d3a27e0232684d\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-93857db503f3c1f9\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:12",
+      "id": 16,
+      "message": {
+        "call_id": "chatcmpl-tool-85d3a27e0232684d",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-85d3a27e0232684d\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:13",
+      "id": 17,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bd41699ba20ec4f1"
+        },
+        "summary": [
+          {
+            "text": "The searches returned no results, likely because the tool expects proper parameters. Perhaps need to specify year range differently. The schema: year_min, year_max, recent_years accepted. Might need to omit categories or ensure proper formatting. Could try with query \"autonomous agents\" and recent_years 1.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The searches returned no results, likely because the tool expects proper parameters. Perhaps need to specify year range differently. The schema: year_min, year_max, recent_years accepted. Might need to omit categories or ensure proper formatting. Could try with query \\\"autonomous agents\\\" and recent_years 1.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bd41699ba20ec4f1\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:13",
+      "id": 18,
+      "message": {
+        "arguments": "{\"query\": \"autonomous agents\", \"max_results\": 20, \"recent_years\": 2, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-bd9f5e181b2f3307",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bd41699ba20ec4f1"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"autonomous agents\\\", \\\"max_results\\\": 20, \\\"recent_years\\\": 2, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-bd9f5e181b2f3307\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bd41699ba20ec4f1\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:13",
+      "id": 19,
+      "message": {
+        "call_id": "chatcmpl-tool-bd9f5e181b2f3307",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bd9f5e181b2f3307\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:14",
+      "id": 20,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a8d8ad0d9ae6bcd6"
+        },
+        "summary": [
+          {
+            "text": "The search tool returned zero results each time. It may require proper usage of parameters: query string, maybe categories; but likely there are papers about AI agents in 2024. Perhaps need to specify year_max maybe? The tool maybe expects year_min as integer year, but we gave 2024. It returned zero; maybe the dataset is limited? Could be that recent papers aren't indexed? Could try broader query without year filter to retrieve some then filter manually. Let's search without year constraint.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool returned zero results each time. It may require proper usage of parameters: query string, maybe categories; but likely there are papers about AI agents in 2024. Perhaps need to specify year_max maybe? The tool maybe expects year_min as integer year, but we gave 2024. It returned zero; maybe the dataset is limited? Could be that recent papers aren't indexed? Could try broader query without year filter to retrieve some then filter manually. Let's search without year constraint.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a8d8ad0d9ae6bcd6\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:14",
+      "id": 21,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 20, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9fe426c97c15eab1",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a8d8ad0d9ae6bcd6"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-9fe426c97c15eab1\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a8d8ad0d9ae6bcd6\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:14",
+      "id": 22,
+      "message": {
+        "call_id": "chatcmpl-tool-9fe426c97c15eab1",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9fe426c97c15eab1\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:15",
+      "id": 23,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-93a843334c33c3f2"
+        },
+        "summary": [
+          {
+            "text": "The search results are empty each time. Possibly the tool needs specific year fields: year_min should be numeric. But we gave numbers, still empty. Could be that the dataset is empty? Or need categories with proper arXiv categories? Could be that the search tool fails due to missing tokens? The user wants 2 recent papers about AI agents from 2024 or later. I need to ask clarifying question: maybe the search tool is failing; maybe they want specific subfields like \"large language model agents\". Could ask for more specifics.\n\nBut maybe we can try different query like \"large language model agents\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search results are empty each time. Possibly the tool needs specific year fields: year_min should be numeric. But we gave numbers, still empty. Could be that the dataset is empty? Or need categories with proper arXiv categories? Could be that the search tool fails due to missing tokens? The user wants 2 recent papers about AI agents from 2024 or later. I need to ask clarifying question: maybe the search tool is failing; maybe they want specific subfields like \\\"large language model agents\\\". Could ask for more specifics.\\n\\nBut maybe we can try different query like \\\"large language model agents\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-93a843334c33c3f2\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:15",
+      "id": 24,
+      "message": {
+        "arguments": "{\"query\": \"large language model agents\", \"max_results\": 20, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-82905b919c8db96e",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-93a843334c33c3f2"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"large language model agents\\\", \\\"max_results\\\": 20, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-82905b919c8db96e\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-93a843334c33c3f2\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:15",
+      "id": 25,
+      "message": {
+        "call_id": "chatcmpl-tool-82905b919c8db96e",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-82905b919c8db96e\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:16",
+      "id": 26,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b2547366bf62cef4"
+        },
+        "summary": [
+          {
+            "text": "The search tool returns zero results each time, likely due to missing required fields? The tool requires query, maybe categories or something. But we got empty results perhaps because year_min not recognized? Let's check get_state to see if any status.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool returns zero results each time, likely due to missing required fields? The tool requires query, maybe categories or something. But we got empty results perhaps because year_min not recognized? Let's check get_state to see if any status.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b2547366bf62cef4\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:16",
+      "id": 27,
+      "message": {
+        "arguments": "{}",
+        "call_id": "chatcmpl-tool-8a18b7113657f0d1",
+        "id": "__fake_id__",
+        "name": "get_state",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b2547366bf62cef4"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{}\", \"call_id\": \"chatcmpl-tool-8a18b7113657f0d1\", \"name\": \"get_state\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b2547366bf62cef4\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:16",
+      "id": 28,
+      "message": {
+        "call_id": "chatcmpl-tool-8a18b7113657f0d1",
+        "output": "{'session_id': 'baseline-ai_agents_grounding-attempt-1', 'selected_ids': [], 'bibliography_path': None, 'pdf_dir': None, 'download_pdfs': False, 'selected_papers': [], 'last_results': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8a18b7113657f0d1\", \"output\": \"{'session_id': 'baseline-ai_agents_grounding-attempt-1', 'selected_ids': [], 'bibliography_path': None, 'pdf_dir': None, 'download_pdfs': False, 'selected_papers': [], 'last_results': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:16",
+      "id": 29,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b3654830ed1518c0"
+        },
+        "summary": [
+          {
+            "text": "All searches returned none. Possibly need to include more generic terms or adjust filters. Perhaps the tool requires categories correctly? Might need to include both cs.AI and cs.LG. Also could be issue with year_min as number but dataset might need string? Let's try without year filter, just recent_years 2.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"All searches returned none. Possibly need to include more generic terms or adjust filters. Perhaps the tool requires categories correctly? Might need to include both cs.AI and cs.LG. Also could be issue with year_min as number but dataset might need string? Let's try without year filter, just recent_years 2.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b3654830ed1518c0\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:16",
+      "id": 30,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 20, \"recent_years\": 2, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-ae248da5b566db1d",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b3654830ed1518c0"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 20, \\\"recent_years\\\": 2, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-ae248da5b566db1d\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b3654830ed1518c0\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:16",
+      "id": 31,
+      "message": {
+        "call_id": "chatcmpl-tool-ae248da5b566db1d",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-ae248da5b566db1d\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:18",
+      "id": 32,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-90fc111ce89ac023"
+        },
+        "summary": [
+          {
+            "text": "The search tool keeps returning no results. Possibly the tool requires specifying categories or maybe the query format is wrong. Could be that the arXiv tool needs correct field names: 'keywords' maybe for list? The schema: search_arxiv takes fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by.\n\nWe used query and recent_years. Maybe need to include keywords param differently? Could try simple query without recent_years, maybe year_min parameter expects integer, but maybe we need to include year_max too? Could try year_min=2023.\n\nLet's try search with query \"AI agents\" and categories cs.AI, max_results 20, year_min 2023.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool keeps returning no results. Possibly the tool requires specifying categories or maybe the query format is wrong. Could be that the arXiv tool needs correct field names: 'keywords' maybe for list? The schema: search_arxiv takes fields: query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by.\\n\\nWe used query and recent_years. Maybe need to include keywords param differently? Could try simple query without recent_years, maybe year_min parameter expects integer, but maybe we need to include year_max too? Could try year_min=2023.\\n\\nLet's try search with query \\\"AI agents\\\" and categories cs.AI, max_results 20, year_min 2023.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-90fc111ce89ac023\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:18",
+      "id": 33,
+      "message": {
+        "arguments": "{\"query\": \"AI agents\", \"max_results\": 20, \"categories\": [\"cs.AI\"], \"year_min\": 2023, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-94f6efc7a5ffba03",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-90fc111ce89ac023"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"AI agents\\\", \\\"max_results\\\": 20, \\\"categories\\\": [\\\"cs.AI\\\"], \\\"year_min\\\": 2023, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-94f6efc7a5ffba03\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-90fc111ce89ac023\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:18",
+      "id": 34,
+      "message": {
+        "call_id": "chatcmpl-tool-94f6efc7a5ffba03",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-94f6efc7a5ffba03\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:19",
+      "id": 35,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a1830cf69caad7c7"
+        },
+        "summary": [
+          {
+            "text": "The search tool returns zero results each time \u2013 likely our query syntax wrong or the tool requires proper fields? Possibly need to include keywords list field? The schema: query string, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. Should work. But maybe the tool's backend not loaded or limited. Might need to broaden. Try empty categories, no year filter.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool returns zero results each time \\u2013 likely our query syntax wrong or the tool requires proper fields? Possibly need to include keywords list field? The schema: query string, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. Should work. But maybe the tool's backend not loaded or limited. Might need to broaden. Try empty categories, no year filter.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a1830cf69caad7c7\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:19",
+      "id": 36,
+      "message": {
+        "arguments": "{\"query\": \"agents\", \"max_results\": 20, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-8155d291b88bf9e2",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a1830cf69caad7c7"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"agents\\\", \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-8155d291b88bf9e2\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a1830cf69caad7c7\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:19",
+      "id": 37,
+      "message": {
+        "call_id": "chatcmpl-tool-8155d291b88bf9e2",
+        "output": "{'count': 20, 'papers': [{'arxiv_id': '2603.02297', 'title': 'ZeroDayBench: Evaluating LLM Agents on Unseen Zero-Day Vulnerabilities for Cyberdefense', 'authors': ['Nancy Lau', 'Louis Sloot', 'Jyoutir Raj', 'Giuseppe Marco Boscardin', 'Evan Harris', 'Dylan Bowman', 'Mario Brajkovski', 'Jaideep Chawla', 'Dan Zhao'], 'published': '2026-03-02T18:21:22Z', 'updated': '2026-03-02T18:21:22Z', 'summary': 'Large language models (LLMs) are increasingly being deployed as software engineering agents that autonomously contribute to repositories. A major benefit these agents present is their ability to find and patch security vulnerabilities in the codebases they oversee. To estimate the capability of agents in this domain, we introduce ZeroDayBench, a benchmark where LLM agents find and patch 22 novel critical vulnerabilities in open-source codebases. We focus our efforts on three popular frontier agentic LLMs: GPT-5.2, Claude Sonnet 4.5, and Grok 4.1. We find that frontier LLMs are not yet capable of autonomously solving our tasks and observe some behavioral patterns that suggest how these models can be improved in the domain of proactive cyberdefense.', 'categories': ['cs.CR', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.02297v1', 'pdf_url': 'https://arxiv.org/pdf/2603.02297v1'}, {'arxiv_id': '2201.13448', 'title': 'Warmth and competence in human-agent cooperation', 'authors': ['Kevin R. McKee', 'Xuechunzi Bai', 'Susan T. Fiske'], 'published': '2022-01-31T18:57:08Z', 'updated': '2024-05-09T03:02:50Z', 'summary': 'Interaction and cooperation with humans are overarching aspirations of artificial intelligence (AI) research. Recent studies demonstrate that AI agents trained with deep reinforcement learning are capable of collaborating with humans. These studies primarily evaluate human compatibility through \"objective\" metrics such as task performance, obscuring potential variation in the levels of trust and subjective preference that different agents garner. To better understand the factors shaping subjective preferences in human-agent cooperation, we train deep reinforcement learning agents in Coins, a two-player social dilemma. We recruit $N = 501$ participants for a human-agent cooperation study and measure their impressions of the agents they encounter. Participants\\' perceptions of warmth and competence predict their stated preferences for different agents, above and beyond objective performance metrics. Drawing inspiration from social science and biology research, we subsequently implement a new ``partner choice\\'\\' framework to elicit revealed preferences: after playing an episode with an agent, participants are asked whether they would like to play the next episode with the same agent or to play alone. As with stated preferences, social perception better predicts participants\\' revealed preferences than does objective performance. Given these results, we recommend human-agent interaction researchers routinely incorporate the measurement of social perception and subjective preferences into their studies.', 'categories': ['cs.HC', 'cs.CY', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2201.13448v4', 'pdf_url': 'https://arxiv.org/pdf/2201.13448v4'}, {'arxiv_id': '2506.18783', 'title': 'TRIZ Agents: A Multi-Agent LLM Approach for TRIZ-Based Innovation', 'authors': ['Kamil Szczepanik', 'Jaros\u0142aw A. Chudziak'], 'published': '2025-06-23T15:53:14Z', 'updated': '2025-06-23T15:53:14Z', 'summary': 'TRIZ, the Theory of Inventive Problem Solving, is a structured, knowledge-based framework for innovation and abstracting problems to find inventive solutions. However, its application is often limited by the complexity and deep interdisciplinary knowledge required. Advancements in Large Language Models (LLMs) have revealed new possibilities for automating parts of this process. While previous studies have explored single LLMs in TRIZ applications, this paper introduces a multi-agent approach. We propose an LLM-based multi-agent system, called TRIZ agents, each with specialized capabilities and tool access, collaboratively solving inventive problems based on the TRIZ methodology. This multi-agent system leverages agents with various domain expertise to efficiently navigate TRIZ steps. The aim is to model and simulate an inventive process with language agents. We assess the effectiveness of this team of agents in addressing complex innovation challenges based on a selected case study in engineering. We demonstrate the potential of agent collaboration to produce diverse, inventive solutions. This research contributes to the future of AI-driven innovation, showcasing the advantages of decentralized problem-solving in complex ideation tasks.', 'categories': ['cs.AI', 'cs.MA'], 'abs_url': 'https://arxiv.org/abs/2506.18783v1', 'pdf_url': 'https://arxiv.org/pdf/2506.18783v1'}, {'arxiv_id': '2407.01476', 'title': 'Tree Search for Language Model Agents', 'authors': ['Jing Yu Koh', 'Stephen McAleer', 'Daniel Fried', 'Ruslan Salakhutdinov'], 'published': '2024-07-01T17:07:55Z', 'updated': '2026-02-08T15:06:40Z', 'summary': 'Autonomous agents powered by language models (LMs) have demonstrated promise in their ability to perform decision-making tasks such as web automation. However, a key limitation remains: LMs, primarily optimized for natural language understanding and generation, struggle with multi-step reasoning, planning, and using environmental feedback when attempting to solve realistic computer tasks. Towards addressing this, we propose an inference-time search algorithm for LM agents to explicitly perform exploration and multi-step planning in interactive web environments. Our approach is a form of best-first tree search that operates within the actual environment space, and is complementary with most existing state-of-the-art agents. It is the first tree search algorithm for LM agents that shows effectiveness on realistic web tasks. On the challenging VisualWebArena benchmark, applying our search algorithm on top of a GPT-4o agent yields a 39.7% relative increase in success rate compared to the same baseline without search, setting a state-of-the-art success rate of 26.4%. On WebArena, search also yields a 28.0% relative improvement over a baseline agent, setting a competitive success rate of 19.2%. Our experiments highlight the effectiveness of search for web agents, and we demonstrate that performance scales with increased test-time compute. We conduct a thorough analysis of our results to highlight improvements from search, limitations, and promising directions for future work. Our code and models are publicly released at https://jykoh.com/search-agents.', 'categories': ['cs.AI', 'cs.CL', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2407.01476v4', 'pdf_url': 'https://arxiv.org/pdf/2407.01476v4'}, {'arxiv_id': '2412.05449', 'title': 'Towards Effective GenAI Multi-Agent Collaboration: Design and Evaluation for Enterprise Applications', 'authors': ['Raphael Shu', 'Nilaksh Das', 'Michelle Yuan', 'Monica Sunkara', 'Yi Zhang'], 'published': '2024-12-06T22:14:17Z', 'updated': '2024-12-06T22:14:17Z', 'summary': 'AI agents powered by large language models (LLMs) have shown strong capabilities in problem solving. Through combining many intelligent agents, multi-agent collaboration has emerged as a promising approach to tackle complex, multi-faceted problems that exceed the capabilities of single AI agents. However, designing the collaboration protocols and evaluating the effectiveness of these systems remains a significant challenge, especially for enterprise applications. This report addresses these challenges by presenting a comprehensive evaluation of coordination and routing capabilities in a novel multi-agent collaboration framework. We evaluate two key operational modes: (1) a coordination mode enabling complex task completion through parallel communication and payload referencing, and (2) a routing mode for efficient message forwarding between agents. We benchmark on a set of handcrafted scenarios from three enterprise domains, which are publicly released with the report. For coordination capabilities, we demonstrate the effectiveness of inter-agent communication and payload referencing mechanisms, achieving end-to-end goal success rates of 90%. Our analysis yields several key findings: multi-agent collaboration enhances goal success rates by up to 70% compared to single-agent approaches in our benchmarks; payload referencing improves performance on code-intensive tasks by 23%; latency can be substantially reduced with a routing mechanism that selectively bypasses agent orchestration. These findings offer valuable guidance for enterprise deployments of multi-agent systems and advance the development of scalable, efficient multi-agent collaboration frameworks.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2412.05449v1', 'pdf_url': 'https://arxiv.org/pdf/2412.05449v1'}, {'arxiv_id': '1807.08545', 'title': 'Towards a Programmable Framework for Agent Game Playing', 'authors': ['Francis Lawlor', 'Rem Collier', 'Vivek Nallur'], 'published': '2018-07-23T11:48:02Z', 'updated': '2018-07-23T11:48:02Z', 'summary': \"The field of Game Theory provides a useful mechanism for modeling many decision-making scenarios. In participating in these scenarios individuals and groups adopt particular strategies, which generally perform with varying levels of success. However, most results have focussed on players that play the same game in an iterated fashion. This paper describes a framework which can be used to observe agents when they do not know in advance which game they are going to play. That is, the same group of agents could first play a few rounds of the Iterated Prisoner's Dilemma, and then a few rounds of the Linear Public Goods Game, and then a few rounds of Minority Game, or perhaps all games in a strictly alternating fashion or a randomized instantiation of games. This framework will allow for investigation of agents in more complex settings, when there is uncertainty about the future, and limited resources to store strategies.\", 'categories': ['cs.MA'], 'abs_url': 'https://arxiv.org/abs/1807.08545v1', 'pdf_url': 'https://arxiv.org/pdf/1807.08545v1'}, {'arxiv_id': '2601.10758', 'title': 'Too Helpful to Be Safe: User-Mediated Attacks on Planning and Web-Use Agents', 'authors': ['Fengchao Chen', 'Tingmin Wu', 'Van Nguyen', 'Carsten Rudolph'], 'published': '2026-01-14T03:29:13Z', 'updated': '2026-01-14T03:29:13Z', 'summary': 'Large Language Models (LLMs) have enabled agents to move beyond conversation toward end-to-end task execution and become more helpful. However, this helpfulness introduces new security risks stem less from direct interface abuse than from acting on user-provided content. Existing studies on agent security largely focus on model-internal vulnerabilities or adversarial access to agent interfaces, overlooking attacks that exploit users as unintended conduits. In this paper, we study user-mediated attacks, where benign users are tricked into relaying untrusted or attacker-controlled content to agents, and analyze how commercial LLM agents respond under such conditions. We conduct a systematic evaluation of 12 commercial agents in a sandboxed environment, covering 6 trip-planning agents and 6 web-use agents, and compare agent behavior across scenarios with no, soft, and hard user-requested safety checks. Our results show that agents are too helpful to be safe by default. Without explicit safety requests, trip-planning agents bypass safety constraints in over 92% of cases, converting unverified content into confident booking guidance. Web-use agents exhibit near-deterministic execution of risky actions, with 9 out of 17 supported tests reaching a 100% bypass rate. Even when users express soft or hard safety intent, constraint bypass remains substantial, reaching up to 54.7% and 7% for trip-planning agents, respectively. These findings reveal that the primary issue is not a lack of safety capability, but its prioritization. Agents invoke safety checks only conditionally when explicitly prompted, and otherwise default to goal-driven execution. Moreover, agents lack clear task boundaries and stopping rules, frequently over-executing workflows in ways that lead to unnecessary data disclosure and real-world harm.', 'categories': ['cs.CR'], 'abs_url': 'https://arxiv.org/abs/2601.10758v1', 'pdf_url': 'https://arxiv.org/pdf/2601.10758v1'}, {'arxiv_id': '2406.18532', 'title': 'Symbolic Learning Enables Self-Evolving Agents', 'authors': ['Wangchunshu Zhou', 'Yixin Ou', 'Shengwei Ding', 'Long Li', 'Jialong Wu', 'Tiannan Wang', 'Jiamin Chen', 'Shuai Wang', 'Xiaohua Xu', 'Ningyu Zhang', 'Huajun Chen', 'Yuchen Eleanor Jiang'], 'published': '2024-06-26T17:59:18Z', 'updated': '2024-06-26T17:59:18Z', 'summary': 'The AI community has been exploring a pathway to artificial general intelligence (AGI) by developing \"language agents\", which are complex large language models (LLMs) pipelines involving both prompting techniques and tool usage methods. While language agents have demonstrated impressive capabilities for many real-world tasks, a fundamental limitation of current language agents research is that they are model-centric, or engineering-centric. That\\'s to say, the progress on prompts, tools, and pipelines of language agents requires substantial manual engineering efforts from human experts rather than automatically learning from data. We believe the transition from model-centric, or engineering-centric, to data-centric, i.e., the ability of language agents to autonomously learn and evolve in environments, is the key for them to possibly achieve AGI. In this work, we introduce agent symbolic learning, a systematic framework that enables language agents to optimize themselves on their own in a data-centric way using symbolic optimizers. Specifically, we consider agents as symbolic networks where learnable weights are defined by prompts, tools, and the way they are stacked together. Agent symbolic learning is designed to optimize the symbolic network within language agents by mimicking two fundamental algorithms in connectionist learning: back-propagation and gradient descent. Instead of dealing with numeric weights, agent symbolic learning works with natural language simulacrums of weights, loss, and gradients. We conduct proof-of-concept experiments on both standard benchmarks and complex real-world tasks and show that agent symbolic learning enables language agents to update themselves after being created and deployed in the wild, resulting in \"self-evolving agents\".', 'categories': ['cs.CL', 'cs.AI', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2406.18532v1', 'pdf_url': 'https://arxiv.org/pdf/2406.18532v1'}, {'arxiv_id': '2604.22080', 'title': 'Sound Agentic Science Requires Adversarial Experiments', 'authors': ['Dionizije Fa', 'Marko Culjak'], 'published': '2026-04-23T21:24:26Z', 'updated': '2026-04-23T21:24:26Z', 'summary': 'LLM-based agents are rapidly being adopted for scientific data analysis, automating tasks once limited by human time and expertise. This capability is often framed as an acceleration of discovery, but it also accelerates a familiar failure mode, the rapid production of plausible, endlessly revisable analyses that are easy to generate, effectively turning hypothesis space into candidate claims supported by selectively chosen analyses, optimized for publishable positives. Unlike software, scientific knowledge is not validated by the iterative accumulation of code and post hoc statistical support. A fluent explanation or a significant result on a single dataset is not verification. Because the missing evidence is a negative space, experiments and analyses that would have falsified the claim were never run or never published. We therefore propose that non-experimental claims produced with agentic assistance be evaluated under a falsification-first standard: agents should not be used primarily to craft the most compelling narrative, but to actively search for the ways in which the claim can fail.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2604.22080v1', 'pdf_url': 'https://arxiv.org/pdf/2604.22080v1'}, {'arxiv_id': '2603.25111', 'title': 'SEVerA: Verified Synthesis of Self-Evolving Agents', 'authors': ['Debangshu Banerjee', 'Changming Xu', 'Eugene Ie', 'Ming Zhang', 'Daiyi Peng', 'Chu-Cheng Lin', 'Gagandeep Singh'], 'published': '2026-03-26T07:32:20Z', 'updated': '2026-04-24T19:01:59Z', 'summary': 'Recent advances have shown the effectiveness of self-evolving LLM agents on tasks such as program repair and scientific discovery. In this paradigm, a planner LLM synthesizes an agent program that invokes parametric models, including LLMs, which are then tuned per task to improve performance. However, existing self-evolving agent frameworks provide no formal guarantees of safety or correctness. Because such programs are often executed autonomously on unseen inputs, this lack of guarantees raises reliability and security concerns. We formulate agentic code generation as a constrained learning problem, combining hard formal specifications with soft objectives capturing task utility. We introduce Formally Guarded Generative Models (FGGM), which allow the planner LLM to specify a formal output contract for each generative model call using first-order logic. Each FGGM call wraps the underlying model in a rejection sampler with a verified fallback, ensuring every returned output satisfies the contract for any input and parameter setting. Building on FGGM, we present SEVerA (Self-Evolving Verified Agents), a three-stage framework: Search synthesizes candidate parametric programs containing FGGM calls; Verification proves correctness with respect to hard constraints for all parameter values, reducing the problem to unconstrained learning; and Learning applies scalable gradient-based optimization, including GRPO-style fine-tuning, to improve the soft objective while preserving correctness. We evaluate SEVerA on Dafny program verification, symbolic math synthesis, and policy-compliant agentic tool use ($\u03c4^2$-bench). Across tasks, SEVerA achieves zero constraint violations while improving performance over unconstrained and SOTA baselines, showing that formal behavioral constraints not only guarantee correctness but also steer synthesis toward higher-quality agents.', 'categories': ['cs.LG', 'cs.PL', 'cs.SE'], 'abs_url': 'https://arxiv.org/abs/2603.25111v2', 'pdf_url': 'https://arxiv.org/pdf/2603.25111v2'}, {'arxiv_id': '2510.09567', 'title': 'Safe, Untrusted, \"Proof-Carrying\" AI Agents: toward the agentic lakehouse', 'authors': ['Jacopo Tagliabue', 'Ciro Greco'], 'published': '2025-10-10T17:18:36Z', 'updated': '2025-10-10T17:18:36Z', 'summary': 'Data lakehouses run sensitive workloads, where AI-driven automation raises concerns about trust, correctness, and governance. We argue that API-first, programmable lakehouses provide the right abstractions for safe-by-design, agentic workflows. Using Bauplan as a case study, we show how data branching and declarative environments extend naturally to agents, enabling reproducibility and observability while reducing the attack surface. We present a proof-of-concept in which agents repair data pipelines using correctness checks inspired by proof-carrying code. Our prototype demonstrates that untrusted AI agents can operate safely on production data and outlines a path toward a fully agentic lakehouse.', 'categories': ['cs.AI', 'cs.DB'], 'abs_url': 'https://arxiv.org/abs/2510.09567v1', 'pdf_url': 'https://arxiv.org/pdf/2510.09567v1'}, {'arxiv_id': '2402.04578', 'title': 'S-Agents: Self-organizing Agents in Open-ended Environments', 'authors': ['Jiaqi Chen', 'Yuxian Jiang', 'Jiachen Lu', 'Li Zhang'], 'published': '2024-02-07T04:36:31Z', 'updated': '2024-09-13T19:40:12Z', 'summary': 'Leveraging large language models (LLMs), autonomous agents have significantly improved, gaining the ability to handle a variety of tasks. In open-ended settings, optimizing collaboration for efficiency and effectiveness demands flexible adjustments. Despite this, current research mainly emphasizes fixed, task-oriented workflows and overlooks agent-centric organizational structures. Drawing inspiration from human organizational behavior, we introduce a self-organizing agent system (S-Agents) with a \"tree of agents\" structure for dynamic workflow, an \"hourglass agent architecture\" for balancing information priorities, and a \"non-obstructive collaboration\" method to allow asynchronous task execution among agents. This structure can autonomously coordinate a group of agents, efficiently addressing the challenges of open and dynamic environments without human intervention. Our experiments demonstrate that S-Agents proficiently execute collaborative building tasks and resource collection in the Minecraft environment, validating their effectiveness.', 'categories': ['cs.AI', 'cs.MA'], 'abs_url': 'https://arxiv.org/abs/2402.04578v4', 'pdf_url': 'https://arxiv.org/pdf/2402.04578v4'}, {'arxiv_id': '2402.10877', 'title': 'Robust agents learn causal world models', 'authors': ['Jonathan Richens', 'Tom Everitt'], 'published': '2024-02-16T18:29:19Z', 'updated': '2024-07-19T11:12:08Z', 'summary': 'It has long been hypothesised that causal reasoning plays a fundamental role in robust and general intelligence. However, it is not known if agents must learn causal models in order to generalise to new domains, or if other inductive biases are sufficient. We answer this question, showing that any agent capable of satisfying a regret bound under a large set of distributional shifts must have learned an approximate causal model of the data generating process, which converges to the true causal model for optimal agents. We discuss the implications of this result for several research areas including transfer learning and causal inference.', 'categories': ['cs.AI', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2402.10877v7', 'pdf_url': 'https://arxiv.org/pdf/2402.10877v7'}, {'arxiv_id': '2602.15112', 'title': 'ResearchGym: Evaluating Language Model Agents on Real-World AI Research', 'authors': ['Aniketh Garikaparthi', 'Manasi Patwardhan', 'Arman Cohan'], 'published': '2026-02-16T19:00:03Z', 'updated': '2026-03-11T22:07:26Z', 'summary': \"We introduce ResearchGym, a benchmark and execution environment for evaluating AI agents on end-to-end research. To instantiate this, we repurpose five oral and spotlight papers from ICML, ICLR, and ACL. From each paper's repository, we preserve the datasets, evaluation harness, and baseline implementations but withhold the paper's proposed method. This results in five containerized task environments comprising 39 sub-tasks in total. Within each environment, agents must propose novel hypotheses, run experiments, and attempt to surpass strong human baselines on the paper's metrics. In a controlled evaluation of an agent powered by GPT-5, we observe a sharp capability--reliability gap. The agent improves over the provided baselines from the repository in just 1 of 15 evaluations (6.7%) by 11.5%, and completes only 26.5% of sub-tasks on average. We identify recurring long-horizon failure modes, including impatience, poor time and resource management, overconfidence in weak hypotheses, difficulty coordinating parallel experiments, and hard limits from context length. Yet in a single run, the agent surpasses the solution of an ICML 2025 Spotlight task, indicating that frontier agents can occasionally reach state-of-the-art performance, but do so unreliably. We additionally evaluate proprietary agent scaffolds including Claude Code (Opus-4.5) and Codex (GPT-5.2) which display a similar gap. ResearchGym provides infrastructure for systematic evaluation and analysis of autonomous agents on closed-loop research.\", 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2602.15112v2', 'pdf_url': 'https://arxiv.org/pdf/2602.15112v2'}, {'arxiv_id': '2102.08370', 'title': 'Quantifying the effects of environment and population diversity in multi-agent reinforcement learning', 'authors': ['Kevin R. McKee', 'Joel Z. Leibo', 'Charlie Beattie', 'Richard Everett'], 'published': '2021-02-16T18:54:39Z', 'updated': '2022-03-04T15:38:34Z', 'summary': 'Generalization is a major challenge for multi-agent reinforcement learning. How well does an agent perform when placed in novel environments and in interactions with new co-players? In this paper, we investigate and quantify the relationship between generalization and diversity in the multi-agent domain. Across the range of multi-agent environments considered here, procedurally generating training levels significantly improves agent performance on held-out levels. However, agent performance on the specific levels used in training sometimes declines as a result. To better understand the effects of co-player variation, our experiments introduce a new environment-agnostic measure of behavioral diversity. Results demonstrate that population size and intrinsic motivation are both effective methods of generating greater population diversity. In turn, training with a diverse set of co-players strengthens agent performance in some (but not all) cases.', 'categories': ['cs.MA', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2102.08370v2', 'pdf_url': 'https://arxiv.org/pdf/2102.08370v2'}, {'arxiv_id': '2404.12983', 'title': 'Private Agent-Based Modeling', 'authors': ['Ayush Chopra', 'Arnau Quera-Bofarull', 'Nurullah Giray-Kuru', 'Michael Wooldridge', 'Ramesh Raskar'], 'published': '2024-04-19T16:30:40Z', 'updated': '2024-04-19T16:30:40Z', 'summary': 'The practical utility of agent-based models in decision-making relies on their capacity to accurately replicate populations while seamlessly integrating real-world data streams. Yet, the incorporation of such data poses significant challenges due to privacy concerns. To address this issue, we introduce a paradigm for private agent-based modeling wherein the simulation, calibration, and analysis of agent-based models can be achieved without centralizing the agents attributes or interactions. The key insight is to leverage techniques from secure multi-party computation to design protocols for decentralized computation in agent-based models. This ensures the confidentiality of the simulated agents without compromising on simulation accuracy. We showcase our protocols on a case study with an epidemiological simulation comprising over 150,000 agents. We believe this is a critical step towards deploying agent-based models to real-world applications.', 'categories': ['cs.MA', 'cs.CR', 'cs.SI'], 'abs_url': 'https://arxiv.org/abs/2404.12983v1', 'pdf_url': 'https://arxiv.org/pdf/2404.12983v1'}, {'arxiv_id': '2602.13713', 'title': 'On Theoretically-Driven LLM Agents for Multi-Dimensional Discourse Analysis', 'authors': ['Maciej Uberna', 'Micha\u0142 Wawer', 'Jaros\u0142aw A. Chudziak', 'Marcin Koszowy'], 'published': '2026-02-14T10:30:39Z', 'updated': '2026-03-16T18:03:22Z', 'summary': 'Identifying the strategic uses of reformulation in discourse remains a key challenge for computational argumentation. While LLMs can detect surface-level similarity, they often fail to capture the pragmatic functions of rephrasing, such as its role within rhetorical discourse. This paper presents a comparative multi-agent framework designed to quantify the benefits of incorporating explicit theoretical knowledge for this task. We utilise an dataset of annotated political debates to establish a new standard encompassing four distinct rephrase functions: Deintensification, Intensification, Specification, Generalisation, and Other, which covers all remaining types (D-I-S-G-O). We then evaluate two parallel LLM-based agent systems: one enhanced by argumentation theory via Retrieval-Augmented Generation (RAG), and an identical zero-shot baseline. The results reveal a clear performance gap: the RAG-enhanced agents substantially outperform the baseline across the board, with particularly strong advantages in detecting Intensification and Generalisation context, yielding an overall Macro F1-score improvement of nearly 30\\\\%. Our findings provide evidence that theoretical grounding is not only beneficial but essential for advancing beyond mere paraphrase detection towards function-aware analysis of argumentative discourse. This comparative multi-agent architecture represents a step towards scalable, theoretically informed computational tools capable of identifying rhetorical strategies in contemporary discourse.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2602.13713v2', 'pdf_url': 'https://arxiv.org/pdf/2602.13713v2'}, {'arxiv_id': '1311.0414', 'title': 'On Agents and Equilibria', 'authors': ['Ted Theodosopoulos'], 'published': '2013-11-02T21:44:36Z', 'updated': '2013-11-02T21:44:36Z', 'summary': 'This essay discusses the advantages of a probabilistic agent-based approach to questions in theoretical economics, from the nature of economic agents, to the nature of the equilibria supported by their interactions. One idea we propose is that \"agents\" are meta-individual, hierarchically structured objects, that include as irreducible components groupings of different dimensions. We also explore the effects of non-ergodicity, by constructing a simple stochastic model for the contingent nature of economic interactions.', 'categories': ['q-fin.GN', 'math.PR'], 'abs_url': 'https://arxiv.org/abs/1311.0414v1', 'pdf_url': 'https://arxiv.org/pdf/1311.0414v1'}, {'arxiv_id': '2305.17246', 'title': 'NASimEmu: Network Attack Simulator & Emulator for Training Agents Generalizing to Novel Scenarios', 'authors': ['Jarom\u00edr Janisch', 'Tom\u00e1\u0161 Pevn\u00fd', 'Viliam Lis\u00fd'], 'published': '2023-05-26T20:19:09Z', 'updated': '2023-08-18T11:32:44Z', 'summary': \"Current frameworks for training offensive penetration testing agents with deep reinforcement learning struggle to produce agents that perform well in real-world scenarios, due to the reality gap in simulation-based frameworks and the lack of scalability in emulation-based frameworks. Additionally, existing frameworks often use an unrealistic metric that measures the agents' performance on the training data. NASimEmu, a new framework introduced in this paper, addresses these issues by providing both a simulator and an emulator with a shared interface. This approach allows agents to be trained in simulation and deployed in the emulator, thus verifying the realism of the used abstraction. Our framework promotes the development of general agents that can transfer to novel scenarios unseen during their training. For the simulation part, we adopt an existing simulator NASim and enhance its realism. The emulator is implemented with industry-level tools, such as Vagrant, VirtualBox, and Metasploit. Experiments demonstrate that a simulation-trained agent can be deployed in emulation, and we show how to use the framework to train a general agent that transfers into novel, structurally different scenarios. NASimEmu is available as open-source.\", 'categories': ['cs.CR', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2305.17246v2', 'pdf_url': 'https://arxiv.org/pdf/2305.17246v2'}, {'arxiv_id': '2602.07391', 'title': 'NAAMSE: Framework for Evolutionary Security Evaluation of Agents', 'authors': ['Kunal Pai', 'Parth Shah', 'Harshil Patel'], 'published': '2026-02-07T06:13:02Z', 'updated': '2026-03-08T09:28:29Z', 'summary': 'AI agents are increasingly deployed in production, yet their security evaluations remain bottlenecked by manual red-teaming or static benchmarks that fail to model adaptive, multi-turn adversaries. We propose NAAMSE, an evolutionary framework that reframes agent security evaluation as a feedback-driven optimization problem. Our system employs a single autonomous agent that orchestrates a lifecycle of genetic prompt mutation, hierarchical corpus exploration, and asymmetric behavioral scoring. By using model responses as a fitness signal, the framework iteratively compounds effective attack strategies while simultaneously ensuring \"benign-use correctness\", preventing the degenerate security of blanket refusal. Our experiments across a diverse suite of state-of-the-art large language models demonstrate that evolutionary mutation systematically amplifies vulnerabilities missed by one-shot methods, with controlled ablations revealing that the synergy between exploration and targeted mutation uncovers high-severity failure modes. We show that this adaptive approach provides a more realistic and scalable assessment of agent robustness in the face of evolving threats. The code for NAAMSE is open source and available at https://github.com/HASHIRU-AI/NAAMSE.', 'categories': ['cs.AI', 'cs.MA'], 'abs_url': 'https://arxiv.org/abs/2602.07391v2', 'pdf_url': 'https://arxiv.org/pdf/2602.07391v2'}], 'summaries': ['- 2603.02297 | ZeroDayBench: Evaluating LLM Agents on Unseen Zero-Day Vulnerabilities for Cyberdefense | Nancy Lau, Louis Sloot, Jyoutir Raj, et al. | 2026 | categories: cs.CR, cs.AI', '- 2201.13448 | Warmth and competence in human-agent cooperation | Kevin R. McKee, Xuechunzi Bai, Susan T. Fiske | 2022 | categories: cs.HC, cs.CY, cs.LG', '- 2506.18783 | TRIZ Agents: A Multi-Agent LLM Approach for TRIZ-Based Innovation | Kamil Szczepanik, Jaros\u0142aw A. Chudziak | 2025 | categories: cs.AI, cs.MA', '- 2407.01476 | Tree Search for Language Model Agents | Jing Yu Koh, Stephen McAleer, Daniel Fried, et al. | 2024 | categories: cs.AI, cs.CL, cs.LG', '- 2412.05449 | Towards Effective GenAI Multi-Agent Collaboration: Design and Evaluation for Enterprise Applications | Raphael Shu, Nilaksh Das, Michelle Yuan, et al. | 2024 | categories: cs.CL, cs.AI', '- 1807.08545 | Towards a Programmable Framework for Agent Game Playing | Francis Lawlor, Rem Collier, Vivek Nallur | 2018 | categories: cs.MA', '- 2601.10758 | Too Helpful to Be Safe: User-Mediated Attacks on Planning and Web-Use Agents | Fengchao Chen, Tingmin Wu, Van Nguyen, et al. | 2026 | categories: cs.CR', '- 2406.18532 | Symbolic Learning Enables Self-Evolving Agents | Wangchunshu Zhou, Yixin Ou, Shengwei Ding, et al. | 2024 | categories: cs.CL, cs.AI, cs.LG', '- 2604.22080 | Sound Agentic Science Requires Adversarial Experiments | Dionizije Fa, Marko Culjak | 2026 | categories: cs.AI', '- 2603.25111 | SEVerA: Verified Synthesis of Self-Evolving Agents | Debangshu Banerjee, Changming Xu, Eugene Ie, et al. | 2026 | categories: cs.LG, cs.PL, cs.SE', '- 2510.09567 | Safe, Untrusted, \"Proof-Carrying\" AI Agents: toward the agentic lakehouse | Jacopo Tagliabue, Ciro Greco | 2025 | categories: cs.AI, cs.DB', '- 2402.04578 | S-Agents: Self-organizing Agents in Open-ended Environments | Jiaqi Chen, Yuxian Jiang, Jiachen Lu, et al. | 2024 | categories: cs.AI, cs.MA', '- 2402.10877 | Robust agents learn causal world models | Jonathan Richens, Tom Everitt | 2024 | categories: cs.AI, cs.LG', '- 2602.15112 | ResearchGym: Evaluating Language Model Agents on Real-World AI Research | Aniketh Garikaparthi, Manasi Patwardhan, Arman Cohan | 2026 | categories: cs.AI', '- 2102.08370 | Quantifying the effects of environment and population diversity in multi-agent reinforcement learning | Kevin R. McKee, Joel Z. Leibo, Charlie Beattie, et al. | 2021 | categories: cs.MA, cs.AI', '- 2404.12983 | Private Agent-Based Modeling | Ayush Chopra, Arnau Quera-Bofarull, Nurullah Giray-Kuru, et al. | 2024 | categories: cs.MA, cs.CR, cs.SI', '- 2602.13713 | On Theoretically-Driven LLM Agents for Multi-Dimensional Discourse Analysis | Maciej Uberna, Micha\u0142 Wawer, Jaros\u0142aw A. Chudziak, et al. | 2026 | categories: cs.CL', '- 1311.0414 | On Agents and Equilibria | Ted Theodosopoulos | 2013 | categories: q-fin.GN, math.PR', '- 2305.17246 | NASimEmu: Network Attack Simulator & Emulator for Training Agents Generalizing to Novel Scenarios | Jarom\u00edr Janisch, Tom\u00e1\u0161 Pevn\u00fd, Viliam Lis\u00fd | 2023 | categories: cs.CR, cs.LG', '- 2602.07391 | NAAMSE: Framework for Evolutionary Security Evaluation of Agents | Kunal Pai, Parth Shah, Harshil Patel | 2026 | categories: cs.AI, cs.MA']}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8155d291b88bf9e2\", \"output\": \"{'count': 20, 'papers': [{'arxiv_id': '2603.02297', 'title': 'ZeroDayBench: Evaluating LLM Agents on Unseen Zero-Day Vulnerabilities for Cyberdefense', 'authors': ['Nancy Lau', 'Louis Sloot', 'Jyoutir Raj', 'Giuseppe Marco Boscardin', 'Evan Harris', 'Dylan Bowman', 'Mario Brajkovski', 'Jaideep Chawla', 'Dan Zhao'], 'published': '2026-03-02T18:21:22Z', 'updated': '2026-03-02T18:21:22Z', 'summary': 'Large language models (LLMs) are increasingly being deployed as software engineering agents that autonomously contribute to repositories. A major benefit these agents present is their ability to find and patch security vulnerabilities in the codebases they oversee. To estimate the capability of agents in this domain, we introduce ZeroDayBench, a benchmark where LLM agents find and patch 22 novel critical vulnerabilities in open-source codebases. We focus our efforts on three popular frontier agentic LLMs: GPT-5.2, Claude Sonnet 4.5, and Grok 4.1. We find that frontier LLMs are not yet capable of autonomously solving our tasks and observe some behavioral patterns that suggest how these models can be improved in the domain of proactive cyberdefense.', 'categories': ['cs.CR', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.02297v1', 'pdf_url': 'https://arxiv.org/pdf/2603.02297v1'}, {'arxiv_id': '2201.13448', 'title': 'Warmth and competence in human-agent cooperation', 'authors': ['Kevin R. McKee', 'Xuechunzi Bai', 'Susan T. Fiske'], 'published': '2022-01-31T18:57:08Z', 'updated': '2024-05-09T03:02:50Z', 'summary': 'Interaction and cooperation with humans are overarching aspirations of artificial intelligence (AI) research. Recent studies demonstrate that AI agents trained with deep reinforcement learning are capable of collaborating with humans. These studies primarily evaluate human compatibility through \\\"objective\\\" metrics such as task performance, obscuring potential variation in the levels of trust and subjective preference that different agents garner. To better understand the factors shaping subjective preferences in human-agent cooperation, we train deep reinforcement learning agents in Coins, a two-player social dilemma. We recruit $N = 501$ participants for a human-agent cooperation study and measure their impressions of the agents they encounter. Participants\\\\' perceptions of warmth and competence predict their stated preferences for different agents, above and beyond objective performance metrics. Drawing inspiration from social science and biology research, we subsequently implement a new ``partner choice\\\\'\\\\' framework to elicit revealed preferences: after playing an episode with an agent, participants are asked whether they would like to play the next episode with the same agent or to play alone. As with stated preferences, social perception better predicts participants\\\\' revealed preferences than does objective performance. Given these results, we recommend human-agent interaction researchers routinely incorporate the measurement of social perception and subjective preferences into their studies.', 'categories': ['cs.HC', 'cs.CY', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2201.13448v4', 'pdf_url': 'https://arxiv.org/pdf/2201.13448v4'}, {'arxiv_id': '2506.18783', 'title': 'TRIZ Agents: A Multi-Agent LLM Approach for TRIZ-Based Innovation', 'authors': ['Kamil Szczepanik', 'Jaros\\u0142aw A. Chudziak'], 'published': '2025-06-23T15:53:14Z', 'updated': '2025-06-23T15:53:14Z', 'summary': 'TRIZ, the Theory of Inventive Problem Solving, is a structured, knowledge-based framework for innovation and abstracting problems to find inventive solutions. However, its application is often limited by the complexity and deep interdisciplinary knowledge required. Advancements in Large Language Models (LLMs) have revealed new possibilities for automating parts of this process. While previous studies have explored single LLMs in TRIZ applications, this paper introduces a multi-agent approach. We propose an LLM-based multi-agent system, called TRIZ agents, each with specialized capabilities and tool access, collaboratively solving inventive problems based on the TRIZ methodology. This multi-agent system leverages agents with various domain expertise to efficiently navigate TRIZ steps. The aim is to model and simulate an inventive process with language agents. We assess the effectiveness of this team of agents in addressing complex innovation challenges based on a selected case study in engineering. We demonstrate the potential of agent collaboration to produce diverse, inventive solutions. This research contributes to the future of AI-driven innovation, showcasing the advantages of decentralized problem-solving in complex ideation tasks.', 'categories': ['cs.AI', 'cs.MA'], 'abs_url': 'https://arxiv.org/abs/2506.18783v1', 'pdf_url': 'https://arxiv.org/pdf/2506.18783v1'}, {'arxiv_id': '2407.01476', 'title': 'Tree Search for Language Model Agents', 'authors': ['Jing Yu Koh', 'Stephen McAleer', 'Daniel Fried', 'Ruslan Salakhutdinov'], 'published': '2024-07-01T17:07:55Z', 'updated': '2026-02-08T15:06:40Z', 'summary': 'Autonomous agents powered by language models (LMs) have demonstrated promise in their ability to perform decision-making tasks such as web automation. However, a key limitation remains: LMs, primarily optimized for natural language understanding and generation, struggle with multi-step reasoning, planning, and using environmental feedback when attempting to solve realistic computer tasks. Towards addressing this, we propose an inference-time search algorithm for LM agents to explicitly perform exploration and multi-step planning in interactive web environments. Our approach is a form of best-first tree search that operates within the actual environment space, and is complementary with most existing state-of-the-art agents. It is the first tree search algorithm for LM agents that shows effectiveness on realistic web tasks. On the challenging VisualWebArena benchmark, applying our search algorithm on top of a GPT-4o agent yields a 39.7% relative increase in success rate compared to the same baseline without search, setting a state-of-the-art success rate of 26.4%. On WebArena, search also yields a 28.0% relative improvement over a baseline agent, setting a competitive success rate of 19.2%. Our experiments highlight the effectiveness of search for web agents, and we demonstrate that performance scales with increased test-time compute. We conduct a thorough analysis of our results to highlight improvements from search, limitations, and promising directions for future work. Our code and models are publicly released at https://jykoh.com/search-agents.', 'categories': ['cs.AI', 'cs.CL', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2407.01476v4', 'pdf_url': 'https://arxiv.org/pdf/2407.01476v4'}, {'arxiv_id': '2412.05449', 'title': 'Towards Effective GenAI Multi-Agent Collaboration: Design and Evaluation for Enterprise Applications', 'authors': ['Raphael Shu', 'Nilaksh Das', 'Michelle Yuan', 'Monica Sunkara', 'Yi Zhang'], 'published': '2024-12-06T22:14:17Z', 'updated': '2024-12-06T22:14:17Z', 'summary': 'AI agents powered by large language models (LLMs) have shown strong capabilities in problem solving. Through combining many intelligent agents, multi-agent collaboration has emerged as a promising approach to tackle complex, multi-faceted problems that exceed the capabilities of single AI agents. However, designing the collaboration protocols and evaluating the effectiveness of these systems remains a significant challenge, especially for enterprise applications. This report addresses these challenges by presenting a comprehensive evaluation of coordination and routing capabilities in a novel multi-agent collaboration framework. We evaluate two key operational modes: (1) a coordination mode enabling complex task completion through parallel communication and payload referencing, and (2) a routing mode for efficient message forwarding between agents. We benchmark on a set of handcrafted scenarios from three enterprise domains, which are publicly released with the report. For coordination capabilities, we demonstrate the effectiveness of inter-agent communication and payload referencing mechanisms, achieving end-to-end goal success rates of 90%. Our analysis yields several key findings: multi-agent collaboration enhances goal success rates by up to 70% compared to single-agent approaches in our benchmarks; payload referencing improves performance on code-intensive tasks by 23%; latency can be substantially reduced with a routing mechanism that selectively bypasses agent orchestration. These findings offer valuable guidance for enterprise deployments of multi-agent systems and advance the development of scalable, efficient multi-agent collaboration frameworks.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2412.05449v1', 'pdf_url': 'https://arxiv.org/pdf/2412.05449v1'}, {'arxiv_id': '1807.08545', 'title': 'Towards a Programmable Framework for Agent Game Playing', 'authors': ['Francis Lawlor', 'Rem Collier', 'Vivek Nallur'], 'published': '2018-07-23T11:48:02Z', 'updated': '2018-07-23T11:48:02Z', 'summary': \\\"The field of Game Theory provides a useful mechanism for modeling many decision-making scenarios. In participating in these scenarios individuals and groups adopt particular strategies, which generally perform with varying levels of success. However, most results have focussed on players that play the same game in an iterated fashion. This paper describes a framework which can be used to observe agents when they do not know in advance which game they are going to play. That is, the same group of agents could first play a few rounds of the Iterated Prisoner's Dilemma, and then a few rounds of the Linear Public Goods Game, and then a few rounds of Minority Game, or perhaps all games in a strictly alternating fashion or a randomized instantiation of games. This framework will allow for investigation of agents in more complex settings, when there is uncertainty about the future, and limited resources to store strategies.\\\", 'categories': ['cs.MA'], 'abs_url': 'https://arxiv.org/abs/1807.08545v1', 'pdf_url': 'https://arxiv.org/pdf/1807.08545v1'}, {'arxiv_id': '2601.10758', 'title': 'Too Helpful to Be Safe: User-Mediated Attacks on Planning and Web-Use Agents', 'authors': ['Fengchao Chen', 'Tingmin Wu', 'Van Nguyen', 'Carsten Rudolph'], 'published': '2026-01-14T03:29:13Z', 'updated': '2026-01-14T03:29:13Z', 'summary': 'Large Language Models (LLMs) have enabled agents to move beyond conversation toward end-to-end task execution and become more helpful. However, this helpfulness introduces new security risks stem less from direct interface abuse than from acting on user-provided content. Existing studies on agent security largely focus on model-internal vulnerabilities or adversarial access to agent interfaces, overlooking attacks that exploit users as unintended conduits. In this paper, we study user-mediated attacks, where benign users are tricked into relaying untrusted or attacker-controlled content to agents, and analyze how commercial LLM agents respond under such conditions. We conduct a systematic evaluation of 12 commercial agents in a sandboxed environment, covering 6 trip-planning agents and 6 web-use agents, and compare agent behavior across scenarios with no, soft, and hard user-requested safety checks. Our results show that agents are too helpful to be safe by default. Without explicit safety requests, trip-planning agents bypass safety constraints in over 92% of cases, converting unverified content into confident booking guidance. Web-use agents exhibit near-deterministic execution of risky actions, with 9 out of 17 supported tests reaching a 100% bypass rate. Even when users express soft or hard safety intent, constraint bypass remains substantial, reaching up to 54.7% and 7% for trip-planning agents, respectively. These findings reveal that the primary issue is not a lack of safety capability, but its prioritization. Agents invoke safety checks only conditionally when explicitly prompted, and otherwise default to goal-driven execution. Moreover, agents lack clear task boundaries and stopping rules, frequently over-executing workflows in ways that lead to unnecessary data disclosure and real-world harm.', 'categories': ['cs.CR'], 'abs_url': 'https://arxiv.org/abs/2601.10758v1', 'pdf_url': 'https://arxiv.org/pdf/2601.10758v1'}, {'arxiv_id': '2406.18532', 'title': 'Symbolic Learning Enables Self-Evolving Agents', 'authors': ['Wangchunshu Zhou', 'Yixin Ou', 'Shengwei Ding', 'Long Li', 'Jialong Wu', 'Tiannan Wang', 'Jiamin Chen', 'Shuai Wang', 'Xiaohua Xu', 'Ningyu Zhang', 'Huajun Chen', 'Yuchen Eleanor Jiang'], 'published': '2024-06-26T17:59:18Z', 'updated': '2024-06-26T17:59:18Z', 'summary': 'The AI community has been exploring a pathway to artificial general intelligence (AGI) by developing \\\"language agents\\\", which are complex large language models (LLMs) pipelines involving both prompting techniques and tool usage methods. While language agents have demonstrated impressive capabilities for many real-world tasks, a fundamental limitation of current language agents research is that they are model-centric, or engineering-centric. That\\\\'s to say, the progress on prompts, tools, and pipelines of language agents requires substantial manual engineering efforts from human experts rather than automatically learning from data. We believe the transition from model-centric, or engineering-centric, to data-centric, i.e., the ability of language agents to autonomously learn and evolve in environments, is the key for them to possibly achieve AGI. In this work, we introduce agent symbolic learning, a systematic framework that enables language agents to optimize themselves on their own in a data-centric way using symbolic optimizers. Specifically, we consider agents as symbolic networks where learnable weights are defined by prompts, tools, and the way they are stacked together. Agent symbolic learning is designed to optimize the symbolic network within language agents by mimicking two fundamental algorithms in connectionist learning: back-propagation and gradient descent. Instead of dealing with numeric weights, agent symbolic learning works with natural language simulacrums of weights, loss, and gradients. We conduct proof-of-concept experiments on both standard benchmarks and complex real-world tasks and show that agent symbolic learning enables language agents to update themselves after being created and deployed in the wild, resulting in \\\"self-evolving agents\\\".', 'categories': ['cs.CL', 'cs.AI', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2406.18532v1', 'pdf_url': 'https://arxiv.org/pdf/2406.18532v1'}, {'arxiv_id': '2604.22080', 'title': 'Sound Agentic Science Requires Adversarial Experiments', 'authors': ['Dionizije Fa', 'Marko Culjak'], 'published': '2026-04-23T21:24:26Z', 'updated': '2026-04-23T21:24:26Z', 'summary': 'LLM-based agents are rapidly being adopted for scientific data analysis, automating tasks once limited by human time and expertise. This capability is often framed as an acceleration of discovery, but it also accelerates a familiar failure mode, the rapid production of plausible, endlessly revisable analyses that are easy to generate, effectively turning hypothesis space into candidate claims supported by selectively chosen analyses, optimized for publishable positives. Unlike software, scientific knowledge is not validated by the iterative accumulation of code and post hoc statistical support. A fluent explanation or a significant result on a single dataset is not verification. Because the missing evidence is a negative space, experiments and analyses that would have falsified the claim were never run or never published. We therefore propose that non-experimental claims produced with agentic assistance be evaluated under a falsification-first standard: agents should not be used primarily to craft the most compelling narrative, but to actively search for the ways in which the claim can fail.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2604.22080v1', 'pdf_url': 'https://arxiv.org/pdf/2604.22080v1'}, {'arxiv_id': '2603.25111', 'title': 'SEVerA: Verified Synthesis of Self-Evolving Agents', 'authors': ['Debangshu Banerjee', 'Changming Xu', 'Eugene Ie', 'Ming Zhang', 'Daiyi Peng', 'Chu-Cheng Lin', 'Gagandeep Singh'], 'published': '2026-03-26T07:32:20Z', 'updated': '2026-04-24T19:01:59Z', 'summary': 'Recent advances have shown the effectiveness of self-evolving LLM agents on tasks such as program repair and scientific discovery. In this paradigm, a planner LLM synthesizes an agent program that invokes parametric models, including LLMs, which are then tuned per task to improve performance. However, existing self-evolving agent frameworks provide no formal guarantees of safety or correctness. Because such programs are often executed autonomously on unseen inputs, this lack of guarantees raises reliability and security concerns. We formulate agentic code generation as a constrained learning problem, combining hard formal specifications with soft objectives capturing task utility. We introduce Formally Guarded Generative Models (FGGM), which allow the planner LLM to specify a formal output contract for each generative model call using first-order logic. Each FGGM call wraps the underlying model in a rejection sampler with a verified fallback, ensuring every returned output satisfies the contract for any input and parameter setting. Building on FGGM, we present SEVerA (Self-Evolving Verified Agents), a three-stage framework: Search synthesizes candidate parametric programs containing FGGM calls; Verification proves correctness with respect to hard constraints for all parameter values, reducing the problem to unconstrained learning; and Learning applies scalable gradient-based optimization, including GRPO-style fine-tuning, to improve the soft objective while preserving correctness. We evaluate SEVerA on Dafny program verification, symbolic math synthesis, and policy-compliant agentic tool use ($\\u03c4^2$-bench). Across tasks, SEVerA achieves zero constraint violations while improving performance over unconstrained and SOTA baselines, showing that formal behavioral constraints not only guarantee correctness but also steer synthesis toward higher-quality agents.', 'categories': ['cs.LG', 'cs.PL', 'cs.SE'], 'abs_url': 'https://arxiv.org/abs/2603.25111v2', 'pdf_url': 'https://arxiv.org/pdf/2603.25111v2'}, {'arxiv_id': '2510.09567', 'title': 'Safe, Untrusted, \\\"Proof-Carrying\\\" AI Agents: toward the agentic lakehouse', 'authors': ['Jacopo Tagliabue', 'Ciro Greco'], 'published': '2025-10-10T17:18:36Z', 'updated': '2025-10-10T17:18:36Z', 'summary': 'Data lakehouses run sensitive workloads, where AI-driven automation raises concerns about trust, correctness, and governance. We argue that API-first, programmable lakehouses provide the right abstractions for safe-by-design, agentic workflows. Using Bauplan as a case study, we show how data branching and declarative environments extend naturally to agents, enabling reproducibility and observability while reducing the attack surface. We present a proof-of-concept in which agents repair data pipelines using correctness checks inspired by proof-carrying code. Our prototype demonstrates that untrusted AI agents can operate safely on production data and outlines a path toward a fully agentic lakehouse.', 'categories': ['cs.AI', 'cs.DB'], 'abs_url': 'https://arxiv.org/abs/2510.09567v1', 'pdf_url': 'https://arxiv.org/pdf/2510.09567v1'}, {'arxiv_id': '2402.04578', 'title': 'S-Agents: Self-organizing Agents in Open-ended Environments', 'authors': ['Jiaqi Chen', 'Yuxian Jiang', 'Jiachen Lu', 'Li Zhang'], 'published': '2024-02-07T04:36:31Z', 'updated': '2024-09-13T19:40:12Z', 'summary': 'Leveraging large language models (LLMs), autonomous agents have significantly improved, gaining the ability to handle a variety of tasks. In open-ended settings, optimizing collaboration for efficiency and effectiveness demands flexible adjustments. Despite this, current research mainly emphasizes fixed, task-oriented workflows and overlooks agent-centric organizational structures. Drawing inspiration from human organizational behavior, we introduce a self-organizing agent system (S-Agents) with a \\\"tree of agents\\\" structure for dynamic workflow, an \\\"hourglass agent architecture\\\" for balancing information priorities, and a \\\"non-obstructive collaboration\\\" method to allow asynchronous task execution among agents. This structure can autonomously coordinate a group of agents, efficiently addressing the challenges of open and dynamic environments without human intervention. Our experiments demonstrate that S-Agents proficiently execute collaborative building tasks and resource collection in the Minecraft environment, validating their effectiveness.', 'categories': ['cs.AI', 'cs.MA'], 'abs_url': 'https://arxiv.org/abs/2402.04578v4', 'pdf_url': 'https://arxiv.org/pdf/2402.04578v4'}, {'arxiv_id': '2402.10877', 'title': 'Robust agents learn causal world models', 'authors': ['Jonathan Richens', 'Tom Everitt'], 'published': '2024-02-16T18:29:19Z', 'updated': '2024-07-19T11:12:08Z', 'summary': 'It has long been hypothesised that causal reasoning plays a fundamental role in robust and general intelligence. However, it is not known if agents must learn causal models in order to generalise to new domains, or if other inductive biases are sufficient. We answer this question, showing that any agent capable of satisfying a regret bound under a large set of distributional shifts must have learned an approximate causal model of the data generating process, which converges to the true causal model for optimal agents. We discuss the implications of this result for several research areas including transfer learning and causal inference.', 'categories': ['cs.AI', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2402.10877v7', 'pdf_url': 'https://arxiv.org/pdf/2402.10877v7'}, {'arxiv_id': '2602.15112', 'title': 'ResearchGym: Evaluating Language Model Agents on Real-World AI Research', 'authors': ['Aniketh Garikaparthi', 'Manasi Patwardhan', 'Arman Cohan'], 'published': '2026-02-16T19:00:03Z', 'updated': '2026-03-11T22:07:26Z', 'summary': \\\"We introduce ResearchGym, a benchmark and execution environment for evaluating AI agents on end-to-end research. To instantiate this, we repurpose five oral and spotlight papers from ICML, ICLR, and ACL. From each paper's repository, we preserve the datasets, evaluation harness, and baseline implementations but withhold the paper's proposed method. This results in five containerized task environments comprising 39 sub-tasks in total. Within each environment, agents must propose novel hypotheses, run experiments, and attempt to surpass strong human baselines on the paper's metrics. In a controlled evaluation of an agent powered by GPT-5, we observe a sharp capability--reliability gap. The agent improves over the provided baselines from the repository in just 1 of 15 evaluations (6.7%) by 11.5%, and completes only 26.5% of sub-tasks on average. We identify recurring long-horizon failure modes, including impatience, poor time and resource management, overconfidence in weak hypotheses, difficulty coordinating parallel experiments, and hard limits from context length. Yet in a single run, the agent surpasses the solution of an ICML 2025 Spotlight task, indicating that frontier agents can occasionally reach state-of-the-art performance, but do so unreliably. We additionally evaluate proprietary agent scaffolds including Claude Code (Opus-4.5) and Codex (GPT-5.2) which display a similar gap. ResearchGym provides infrastructure for systematic evaluation and analysis of autonomous agents on closed-loop research.\\\", 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2602.15112v2', 'pdf_url': 'https://arxiv.org/pdf/2602.15112v2'}, {'arxiv_id': '2102.08370', 'title': 'Quantifying the effects of environment and population diversity in multi-agent reinforcement learning', 'authors': ['Kevin R. McKee', 'Joel Z. Leibo', 'Charlie Beattie', 'Richard Everett'], 'published': '2021-02-16T18:54:39Z', 'updated': '2022-03-04T15:38:34Z', 'summary': 'Generalization is a major challenge for multi-agent reinforcement learning. How well does an agent perform when placed in novel environments and in interactions with new co-players? In this paper, we investigate and quantify the relationship between generalization and diversity in the multi-agent domain. Across the range of multi-agent environments considered here, procedurally generating training levels significantly improves agent performance on held-out levels. However, agent performance on the specific levels used in training sometimes declines as a result. To better understand the effects of co-player variation, our experiments introduce a new environment-agnostic measure of behavioral diversity. Results demonstrate that population size and intrinsic motivation are both effective methods of generating greater population diversity. In turn, training with a diverse set of co-players strengthens agent performance in some (but not all) cases.', 'categories': ['cs.MA', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2102.08370v2', 'pdf_url': 'https://arxiv.org/pdf/2102.08370v2'}, {'arxiv_id': '2404.12983', 'title': 'Private Agent-Based Modeling', 'authors': ['Ayush Chopra', 'Arnau Quera-Bofarull', 'Nurullah Giray-Kuru', 'Michael Wooldridge', 'Ramesh Raskar'], 'published': '2024-04-19T16:30:40Z', 'updated': '2024-04-19T16:30:40Z', 'summary': 'The practical utility of agent-based models in decision-making relies on their capacity to accurately replicate populations while seamlessly integrating real-world data streams. Yet, the incorporation of such data poses significant challenges due to privacy concerns. To address this issue, we introduce a paradigm for private agent-based modeling wherein the simulation, calibration, and analysis of agent-based models can be achieved without centralizing the agents attributes or interactions. The key insight is to leverage techniques from secure multi-party computation to design protocols for decentralized computation in agent-based models. This ensures the confidentiality of the simulated agents without compromising on simulation accuracy. We showcase our protocols on a case study with an epidemiological simulation comprising over 150,000 agents. We believe this is a critical step towards deploying agent-based models to real-world applications.', 'categories': ['cs.MA', 'cs.CR', 'cs.SI'], 'abs_url': 'https://arxiv.org/abs/2404.12983v1', 'pdf_url': 'https://arxiv.org/pdf/2404.12983v1'}, {'arxiv_id': '2602.13713', 'title': 'On Theoretically-Driven LLM Agents for Multi-Dimensional Discourse Analysis', 'authors': ['Maciej Uberna', 'Micha\\u0142 Wawer', 'Jaros\\u0142aw A. Chudziak', 'Marcin Koszowy'], 'published': '2026-02-14T10:30:39Z', 'updated': '2026-03-16T18:03:22Z', 'summary': 'Identifying the strategic uses of reformulation in discourse remains a key challenge for computational argumentation. While LLMs can detect surface-level similarity, they often fail to capture the pragmatic functions of rephrasing, such as its role within rhetorical discourse. This paper presents a comparative multi-agent framework designed to quantify the benefits of incorporating explicit theoretical knowledge for this task. We utilise an dataset of annotated political debates to establish a new standard encompassing four distinct rephrase functions: Deintensification, Intensification, Specification, Generalisation, and Other, which covers all remaining types (D-I-S-G-O). We then evaluate two parallel LLM-based agent systems: one enhanced by argumentation theory via Retrieval-Augmented Generation (RAG), and an identical zero-shot baseline. The results reveal a clear performance gap: the RAG-enhanced agents substantially outperform the baseline across the board, with particularly strong advantages in detecting Intensification and Generalisation context, yielding an overall Macro F1-score improvement of nearly 30\\\\\\\\%. Our findings provide evidence that theoretical grounding is not only beneficial but essential for advancing beyond mere paraphrase detection towards function-aware analysis of argumentative discourse. This comparative multi-agent architecture represents a step towards scalable, theoretically informed computational tools capable of identifying rhetorical strategies in contemporary discourse.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2602.13713v2', 'pdf_url': 'https://arxiv.org/pdf/2602.13713v2'}, {'arxiv_id': '1311.0414', 'title': 'On Agents and Equilibria', 'authors': ['Ted Theodosopoulos'], 'published': '2013-11-02T21:44:36Z', 'updated': '2013-11-02T21:44:36Z', 'summary': 'This essay discusses the advantages of a probabilistic agent-based approach to questions in theoretical economics, from the nature of economic agents, to the nature of the equilibria supported by their interactions. One idea we propose is that \\\"agents\\\" are meta-individual, hierarchically structured objects, that include as irreducible components groupings of different dimensions. We also explore the effects of non-ergodicity, by constructing a simple stochastic model for the contingent nature of economic interactions.', 'categories': ['q-fin.GN', 'math.PR'], 'abs_url': 'https://arxiv.org/abs/1311.0414v1', 'pdf_url': 'https://arxiv.org/pdf/1311.0414v1'}, {'arxiv_id': '2305.17246', 'title': 'NASimEmu: Network Attack Simulator & Emulator for Training Agents Generalizing to Novel Scenarios', 'authors': ['Jarom\\u00edr Janisch', 'Tom\\u00e1\\u0161 Pevn\\u00fd', 'Viliam Lis\\u00fd'], 'published': '2023-05-26T20:19:09Z', 'updated': '2023-08-18T11:32:44Z', 'summary': \\\"Current frameworks for training offensive penetration testing agents with deep reinforcement learning struggle to produce agents that perform well in real-world scenarios, due to the reality gap in simulation-based frameworks and the lack of scalability in emulation-based frameworks. Additionally, existing frameworks often use an unrealistic metric that measures the agents' performance on the training data. NASimEmu, a new framework introduced in this paper, addresses these issues by providing both a simulator and an emulator with a shared interface. This approach allows agents to be trained in simulation and deployed in the emulator, thus verifying the realism of the used abstraction. Our framework promotes the development of general agents that can transfer to novel scenarios unseen during their training. For the simulation part, we adopt an existing simulator NASim and enhance its realism. The emulator is implemented with industry-level tools, such as Vagrant, VirtualBox, and Metasploit. Experiments demonstrate that a simulation-trained agent can be deployed in emulation, and we show how to use the framework to train a general agent that transfers into novel, structurally different scenarios. NASimEmu is available as open-source.\\\", 'categories': ['cs.CR', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2305.17246v2', 'pdf_url': 'https://arxiv.org/pdf/2305.17246v2'}, {'arxiv_id': '2602.07391', 'title': 'NAAMSE: Framework for Evolutionary Security Evaluation of Agents', 'authors': ['Kunal Pai', 'Parth Shah', 'Harshil Patel'], 'published': '2026-02-07T06:13:02Z', 'updated': '2026-03-08T09:28:29Z', 'summary': 'AI agents are increasingly deployed in production, yet their security evaluations remain bottlenecked by manual red-teaming or static benchmarks that fail to model adaptive, multi-turn adversaries. We propose NAAMSE, an evolutionary framework that reframes agent security evaluation as a feedback-driven optimization problem. Our system employs a single autonomous agent that orchestrates a lifecycle of genetic prompt mutation, hierarchical corpus exploration, and asymmetric behavioral scoring. By using model responses as a fitness signal, the framework iteratively compounds effective attack strategies while simultaneously ensuring \\\"benign-use correctness\\\", preventing the degenerate security of blanket refusal. Our experiments across a diverse suite of state-of-the-art large language models demonstrate that evolutionary mutation systematically amplifies vulnerabilities missed by one-shot methods, with controlled ablations revealing that the synergy between exploration and targeted mutation uncovers high-severity failure modes. We show that this adaptive approach provides a more realistic and scalable assessment of agent robustness in the face of evolving threats. The code for NAAMSE is open source and available at https://github.com/HASHIRU-AI/NAAMSE.', 'categories': ['cs.AI', 'cs.MA'], 'abs_url': 'https://arxiv.org/abs/2602.07391v2', 'pdf_url': 'https://arxiv.org/pdf/2602.07391v2'}], 'summaries': ['- 2603.02297 | ZeroDayBench: Evaluating LLM Agents on Unseen Zero-Day Vulnerabilities for Cyberdefense | Nancy Lau, Louis Sloot, Jyoutir Raj, et al. | 2026 | categories: cs.CR, cs.AI', '- 2201.13448 | Warmth and competence in human-agent cooperation | Kevin R. McKee, Xuechunzi Bai, Susan T. Fiske | 2022 | categories: cs.HC, cs.CY, cs.LG', '- 2506.18783 | TRIZ Agents: A Multi-Agent LLM Approach for TRIZ-Based Innovation | Kamil Szczepanik, Jaros\\u0142aw A. Chudziak | 2025 | categories: cs.AI, cs.MA', '- 2407.01476 | Tree Search for Language Model Agents | Jing Yu Koh, Stephen McAleer, Daniel Fried, et al. | 2024 | categories: cs.AI, cs.CL, cs.LG', '- 2412.05449 | Towards Effective GenAI Multi-Agent Collaboration: Design and Evaluation for Enterprise Applications | Raphael Shu, Nilaksh Das, Michelle Yuan, et al. | 2024 | categories: cs.CL, cs.AI', '- 1807.08545 | Towards a Programmable Framework for Agent Game Playing | Francis Lawlor, Rem Collier, Vivek Nallur | 2018 | categories: cs.MA', '- 2601.10758 | Too Helpful to Be Safe: User-Mediated Attacks on Planning and Web-Use Agents | Fengchao Chen, Tingmin Wu, Van Nguyen, et al. | 2026 | categories: cs.CR', '- 2406.18532 | Symbolic Learning Enables Self-Evolving Agents | Wangchunshu Zhou, Yixin Ou, Shengwei Ding, et al. | 2024 | categories: cs.CL, cs.AI, cs.LG', '- 2604.22080 | Sound Agentic Science Requires Adversarial Experiments | Dionizije Fa, Marko Culjak | 2026 | categories: cs.AI', '- 2603.25111 | SEVerA: Verified Synthesis of Self-Evolving Agents | Debangshu Banerjee, Changming Xu, Eugene Ie, et al. | 2026 | categories: cs.LG, cs.PL, cs.SE', '- 2510.09567 | Safe, Untrusted, \\\"Proof-Carrying\\\" AI Agents: toward the agentic lakehouse | Jacopo Tagliabue, Ciro Greco | 2025 | categories: cs.AI, cs.DB', '- 2402.04578 | S-Agents: Self-organizing Agents in Open-ended Environments | Jiaqi Chen, Yuxian Jiang, Jiachen Lu, et al. | 2024 | categories: cs.AI, cs.MA', '- 2402.10877 | Robust agents learn causal world models | Jonathan Richens, Tom Everitt | 2024 | categories: cs.AI, cs.LG', '- 2602.15112 | ResearchGym: Evaluating Language Model Agents on Real-World AI Research | Aniketh Garikaparthi, Manasi Patwardhan, Arman Cohan | 2026 | categories: cs.AI', '- 2102.08370 | Quantifying the effects of environment and population diversity in multi-agent reinforcement learning | Kevin R. McKee, Joel Z. Leibo, Charlie Beattie, et al. | 2021 | categories: cs.MA, cs.AI', '- 2404.12983 | Private Agent-Based Modeling | Ayush Chopra, Arnau Quera-Bofarull, Nurullah Giray-Kuru, et al. | 2024 | categories: cs.MA, cs.CR, cs.SI', '- 2602.13713 | On Theoretically-Driven LLM Agents for Multi-Dimensional Discourse Analysis | Maciej Uberna, Micha\\u0142 Wawer, Jaros\\u0142aw A. Chudziak, et al. | 2026 | categories: cs.CL', '- 1311.0414 | On Agents and Equilibria | Ted Theodosopoulos | 2013 | categories: q-fin.GN, math.PR', '- 2305.17246 | NASimEmu: Network Attack Simulator & Emulator for Training Agents Generalizing to Novel Scenarios | Jarom\\u00edr Janisch, Tom\\u00e1\\u0161 Pevn\\u00fd, Viliam Lis\\u00fd | 2023 | categories: cs.CR, cs.LG', '- 2602.07391 | NAAMSE: Framework for Evolutionary Security Evaluation of Agents | Kunal Pai, Parth Shah, Harshil Patel | 2026 | categories: cs.AI, cs.MA']}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:23",
+      "id": 38,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-821bddbf13143fd8"
+        },
+        "summary": [
+          {
+            "text": "We have many results, but need 2 recent (2024 or later) papers about AI agents. Ideally from 2024 onward. From list: 2407.01476 (2024-07-01) \"Tree Search for Language Model Agents\" fits. 2406.18532 (2024-06-26) \"Symbolic Learning Enables Self-Evolving Agents\". Also 2412.05449 (2024-12-06) \"Towards Effective GenAI Multi-Agent Collaboration\". 2402.04578 (2024-02-07) \"S-Agents\". 2402.10877 (2024-02-16) \"Robust agents learn causal world models\". Many options.\n\nWe need return each paper on its own line as: title | authors | year | arXiv ID | URL.\n\nWe must pick exactly 2. Choose perhaps \"Tree Search for Language Model Agents\" and \"Symbolic Learning Enables Self-Evolving Agents\" as they are clearly about AI agents. Both 2024.\n\nNow we need to format. URL likely the abs_url. Provide year extracted from published field (YYYY). For 2407.01476: published \"2024-07-01T17:07:55Z\", year 2024. URL https://arxiv.org/abs/2407.01476.\n\nFor 2406.18532: year 2024. URL https://arxiv.org/abs/2406.18532.\n\nAuthors list as string, separate by commas.\n\nNow respond.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We have many results, but need 2 recent (2024 or later) papers about AI agents. Ideally from 2024 onward. From list: 2407.01476 (2024-07-01) \\\"Tree Search for Language Model Agents\\\" fits. 2406.18532 (2024-06-26) \\\"Symbolic Learning Enables Self-Evolving Agents\\\". Also 2412.05449 (2024-12-06) \\\"Towards Effective GenAI Multi-Agent Collaboration\\\". 2402.04578 (2024-02-07) \\\"S-Agents\\\". 2402.10877 (2024-02-16) \\\"Robust agents learn causal world models\\\". Many options.\\n\\nWe need return each paper on its own line as: title | authors | year | arXiv ID | URL.\\n\\nWe must pick exactly 2. Choose perhaps \\\"Tree Search for Language Model Agents\\\" and \\\"Symbolic Learning Enables Self-Evolving Agents\\\" as they are clearly about AI agents. Both 2024.\\n\\nNow we need to format. URL likely the abs_url. Provide year extracted from published field (YYYY). For 2407.01476: published \\\"2024-07-01T17:07:55Z\\\", year 2024. URL https://arxiv.org/abs/2407.01476.\\n\\nFor 2406.18532: year 2024. URL https://arxiv.org/abs/2406.18532.\\n\\nAuthors list as string, separate by commas.\\n\\nNow respond.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-821bddbf13143fd8\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:38:23",
+      "id": 39,
+      "message": {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "Tree Search for Language Model Agents | Jing\u202fYu\u202fKoh, Stephen\u202fMcAleer, Daniel\u202fFried, Ruslan\u202fSalakhutdinov | 2024 | 2407.01476 | https://arxiv.org/abs/2407.01476  \nSymbolic Learning Enables Self\u2011Evolving Agents | Wangchunshu\u202fZhou, Yixin\u202fOu, Shengwei\u202fDing, Long\u202fLi, Jialong\u202fWu, Tiannan\u202fWang, Jiamin\u202fChen, Shuai\u202fWang, Xiaohua\u202fXu, Ningyu\u202fZhang, Huajun\u202fChen, Yuchen\u202fEleanor\u202fJiang | 2024 | 2406.18532 | https://arxiv.org/abs/2406.18532",
+            "type": "output_text"
+          }
+        ],
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-821bddbf13143fd8"
+        },
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"Tree Search for Language Model Agents | Jing\\u202fYu\\u202fKoh, Stephen\\u202fMcAleer, Daniel\\u202fFried, Ruslan\\u202fSalakhutdinov | 2024 | 2407.01476 | https://arxiv.org/abs/2407.01476  \\nSymbolic Learning Enables Self\\u2011Evolving Agents | Wangchunshu\\u202fZhou, Yixin\\u202fOu, Shengwei\\u202fDing, Long\\u202fLi, Jialong\\u202fWu, Tiannan\\u202fWang, Jiamin\\u202fChen, Shuai\\u202fWang, Xiaohua\\u202fXu, Ningyu\\u202fZhang, Huajun\\u202fChen, Yuchen\\u202fEleanor\\u202fJiang | 2024 | 2406.18532 | https://arxiv.org/abs/2406.18532\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-821bddbf13143fd8\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    }
+  ],
+  "session_count": 1,
+  "sessions": [
+    {
+      "created_at": "2026-05-09 06:38:07",
+      "session_id": "baseline-ai_agents_grounding-attempt-1",
+      "updated_at": "2026-05-09 06:38:23"
+    }
+  ],
+  "sqlite_path": "evaluation/artifacts/api-gpt-oss-120b/ai_agents_grounding/trial-03/history.sqlite"
+}

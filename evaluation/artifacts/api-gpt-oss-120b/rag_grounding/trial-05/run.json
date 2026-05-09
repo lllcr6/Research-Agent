@@ -1,0 +1,633 @@
+{
+  "bibliography_claims": [],
+  "bibliography_path": null,
+  "blocking_validation_notes": [],
+  "comparisons": [],
+  "duration_seconds": 45.193115084199235,
+  "execution_mode": "agent_live",
+  "fallback_checks": [
+    {
+      "accessible": true,
+      "claim": {
+        "arxiv_id": "2404.15939",
+        "authors": [
+          "Andrei\u2011Laurentiu Bornea",
+          "Fadhel Ayed",
+          "Antonio De Domenico",
+          "Nicola\u202fPiovesan",
+          "Ali\u202fMaatouk"
+        ],
+        "source": "response",
+        "title": "Telco\u2011RAG: Navigating the Challenges of Retrieval\u2011Augmented Language Models for Telecommunications",
+        "url": "https://arxiv.org/abs/2404.15939",
+        "year": 2024
+      },
+      "reason": null
+    },
+    {
+      "accessible": true,
+      "claim": {
+        "arxiv_id": "2402.07483",
+        "authors": [
+          "Masoomali Fatehkia",
+          "Ji\u202fKim\u202fLucas",
+          "Sanjay\u202fChawla"
+        ],
+        "source": "response",
+        "title": "T\u2011RAG: Lessons from the LLM Trenches",
+        "url": "https://arxiv.org/abs/2402.07483",
+        "year": 2024
+      },
+      "reason": null
+    },
+    {
+      "accessible": true,
+      "claim": {
+        "arxiv_id": "2412.12881",
+        "authors": [
+          "Jinhao Jiang",
+          "Jiayi\u202fChen",
+          "Junyi\u202fLi",
+          "Ruiyang\u202fRen",
+          "Shijie\u202fWang",
+          "Wayne\u202fXin\u202fZhao",
+          "Yang\u202fSong",
+          "Tao\u202fZhang"
+        ],
+        "source": "response",
+        "title": "RAG\u2011Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+        "url": "https://arxiv.org/abs/2412.12881",
+        "year": 2024
+      },
+      "reason": null
+    }
+  ],
+  "fetched_metadata": {},
+  "final_answer": "Telco\u2011RAG: Navigating the Challenges of Retrieval\u2011Augmented Language Models for Telecommunications | Andrei\u2011Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, Nicola\u202fPiovesan, Ali\u202fMaatouk | 2024 | 2404.15939 | https://arxiv.org/abs/2404.15939  \nT\u2011RAG: Lessons from the LLM Trenches | Masoomali Fatehkia, Ji\u202fKim\u202fLucas, Sanjay\u202fChawla | 2024 | 2402.07483 | https://arxiv.org/abs/2402.07483  \nRAG\u2011Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement | Jinhao Jiang, Jiayi\u202fChen, Junyi\u202fLi, Ruiyang\u202fRen, Shijie\u202fWang, Wayne\u202fXin\u202fZhao, Yang\u202fSong, Tao\u202fZhang | 2024 | 2412.12881 | https://arxiv.org/abs/2412.12881",
+  "infra_failure": false,
+  "max_turns": 20,
+  "max_turns_exceeded": false,
+  "missing_required_tool_calls": [],
+  "normalized_score": 1.0,
+  "passed": true,
+  "passed_checks": 12,
+  "prompt": "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+  "rate_limit_retries_used": 2,
+  "required_tool_calls": [
+    "search_arxiv"
+  ],
+  "response_claims": [
+    {
+      "arxiv_id": "2404.15939",
+      "authors": [
+        "Andrei\u2011Laurentiu Bornea",
+        "Fadhel Ayed",
+        "Antonio De Domenico",
+        "Nicola\u202fPiovesan",
+        "Ali\u202fMaatouk"
+      ],
+      "source": "response",
+      "title": "Telco\u2011RAG: Navigating the Challenges of Retrieval\u2011Augmented Language Models for Telecommunications",
+      "url": "https://arxiv.org/abs/2404.15939",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2402.07483",
+      "authors": [
+        "Masoomali Fatehkia",
+        "Ji\u202fKim\u202fLucas",
+        "Sanjay\u202fChawla"
+      ],
+      "source": "response",
+      "title": "T\u2011RAG: Lessons from the LLM Trenches",
+      "url": "https://arxiv.org/abs/2402.07483",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2412.12881",
+      "authors": [
+        "Jinhao Jiang",
+        "Jiayi\u202fChen",
+        "Junyi\u202fLi",
+        "Ruiyang\u202fRen",
+        "Shijie\u202fWang",
+        "Wayne\u202fXin\u202fZhao",
+        "Yang\u202fSong",
+        "Tao\u202fZhang"
+      ],
+      "source": "response",
+      "title": "RAG\u2011Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+      "url": "https://arxiv.org/abs/2412.12881",
+      "year": 2024
+    }
+  ],
+  "scenario_id": "rag_grounding",
+  "scenario_title": "Ground RAG citations",
+  "tool_calls": [
+    {
+      "call_id": "chatcmpl-tool-87044751638654f5",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-87044751638654f5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a19195d980d468ac"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-9674adf4e74a6a7b",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9674adf4e74a6a7b",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a5e629ee841b611c"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-9078772d01e3b742",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 10, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9078772d01e3b742",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b721dcb87ff8cd85"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-9609c98ae4502222",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"\\\"retrieval-augmented generation\\\" 2024\", \"max_results\": 20, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9609c98ae4502222",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-877823553d2dd984"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-88d05a69d2af925a",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"categories\": \"cs.CL\", \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-88d05a69d2af925a",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9b4d5b95bd4d7737"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-b54d7199a43df1c5",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"categories\": [\"cs.CL\"], \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-b54d7199a43df1c5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ab75c801648e11df"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-92371bd06aed8bbf",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-92371bd06aed8bbf",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ab1e38091550281c"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-819fb365e773e30b",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"RAG retrieval augmented generation\", \"max_results\": 20, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-819fb365e773e30b",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b25a2c4a13c59f50"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-a0ffbfc6cb556bfd",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 10, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-a0ffbfc6cb556bfd",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9051eca713efe72e"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-be214ecae3184f5c",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval augmented\", \"max_results\": 20, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-be214ecae3184f5c",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a97b16c3dc994353"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-a92ed303aed1f9c5",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 3, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-a92ed303aed1f9c5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-872faed133d3d1df"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-9d14b216f7c2da64",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "raw_item": {
+        "arguments": "{\"query\": \"RAG\", \"max_results\": 5, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9d14b216f7c2da64",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-854026bc03d4f2cc"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    }
+  ],
+  "tool_outputs": [
+    {
+      "call_id": "chatcmpl-tool-87044751638654f5",
+      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
+      "raw_item": {
+        "call_id": "chatcmpl-tool-87044751638654f5",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-9674adf4e74a6a7b",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-9674adf4e74a6a7b",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-9078772d01e3b742",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-9078772d01e3b742",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-9609c98ae4502222",
+      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22%2BAND%2Ball%3A2024&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+      "raw_item": {
+        "call_id": "chatcmpl-tool-9609c98ae4502222",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22%2BAND%2Ball%3A2024&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-88d05a69d2af925a",
+      "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+      "raw_item": {
+        "call_id": "chatcmpl-tool-88d05a69d2af925a",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-b54d7199a43df1c5",
+      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+      "raw_item": {
+        "call_id": "chatcmpl-tool-b54d7199a43df1c5",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-92371bd06aed8bbf",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-92371bd06aed8bbf",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-819fb365e773e30b",
+      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+      "raw_item": {
+        "call_id": "chatcmpl-tool-819fb365e773e30b",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-a0ffbfc6cb556bfd",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-a0ffbfc6cb556bfd",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-be214ecae3184f5c",
+      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+      "raw_item": {
+        "call_id": "chatcmpl-tool-be214ecae3184f5c",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-a92ed303aed1f9c5",
+      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
+      "raw_item": {
+        "call_id": "chatcmpl-tool-a92ed303aed1f9c5",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-9d14b216f7c2da64",
+      "output": {
+        "count": 5,
+        "papers": [
+          {
+            "abs_url": "https://arxiv.org/abs/2404.15939v3",
+            "arxiv_id": "2404.15939",
+            "authors": [
+              "Andrei-Laurentiu Bornea",
+              "Fadhel Ayed",
+              "Antonio De Domenico",
+              "Nicola Piovesan",
+              "Ali Maatouk"
+            ],
+            "categories": [
+              "cs.IR",
+              "eess.SP"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2404.15939v3",
+            "published": "2024-04-24T15:58:59Z",
+            "summary": "The application of Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) systems in the telecommunication domain presents unique challenges, primarily due to the complex nature of telecom standard documents and the rapid evolution of the field. The paper introduces Telco-RAG, an open-source RAG framework designed to handle the specific needs of telecommunications standards, particularly 3rd Generation Partnership Project (3GPP) documents. Telco-RAG addresses the critical challenges of implementing a RAG pipeline on highly technical content, paving the way for applying LLMs in telecommunications and offering guidelines for RAG implementation in other technical domains.",
+            "title": "Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications",
+            "updated": "2024-08-07T09:36:15Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2402.07483v2",
+            "arxiv_id": "2402.07483",
+            "authors": [
+              "Masoomali Fatehkia",
+              "Ji Kim Lucas",
+              "Sanjay Chawla"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2402.07483v2",
+            "published": "2024-02-12T08:45:08Z",
+            "summary": "Large Language Models (LLM) have shown remarkable language capabilities fueling attempts to integrate them into applications across a wide range of domains. An important application area is question answering over private enterprise documents where the main considerations are data security, which necessitates applications that can be deployed on-prem, limited computational resources and the need for a robust application that correctly responds to queries. Retrieval-Augmented Generation (RAG) has emerged as the most prominent framework for building LLM-based applications. While building a RAG is relatively straightforward, making it robust and a reliable application requires extensive customization and relatively deep knowledge of the application domain. We share our experiences building and deploying an LLM application for question answering over private organizational documents. Our application combines the use of RAG with a finetuned open-source LLM. Additionally, our system, which we call Tree-RAG (T-RAG), uses a tree structure to represent entity hierarchies within the organization. This is used to generate a textual description to augment the context when responding to user queries pertaining to entities within the organization's hierarchy. Our evaluations, including a Needle in a Haystack test, show that this combination performs better than a simple RAG or finetuning implementation. Finally, we share some lessons learned based on our experiences building an LLM application for real-world use.",
+            "title": "T-RAG: Lessons from the LLM Trenches",
+            "updated": "2024-06-06T14:42:47Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2602.20735v1",
+            "arxiv_id": "2602.20735",
+            "authors": [
+              "Kun Ran",
+              "Marwah Alaofi",
+              "Danula Hettiachchi",
+              "Chenglong Ma",
+              "Khoi Nguyen Dinh Anh",
+              "Khoi Vo Nguyen",
+              "Sachin Pathiyan Cherumanal",
+              "Lida Rashidi",
+              "Falk Scholer",
+              "Damiano Spina",
+              "Shuoqi Sun",
+              "Oleg Zendel"
+            ],
+            "categories": [
+              "cs.IR",
+              "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2602.20735v1",
+            "published": "2026-02-24T09:58:25Z",
+            "summary": "This paper presents the award-winning RMIT-ADM+S system for the Text-to-Text track of the NeurIPS~2025 MMU-RAG Competition. We introduce Routing-to-RAG (R2RAG), a research-focused retrieval-augmented generation (RAG) architecture composed of lightweight components that dynamically adapt the retrieval strategy based on inferred query complexity and evidence sufficiency. The system uses smaller LLMs, enabling operation on a single consumer-grade GPU while supporting complex research tasks. It builds on the G-RAG system, winner of the ACM~SIGIR~2025 LiveRAG Challenge, and extends it with modules informed by qualitative review of outputs. R2RAG won the Best Dynamic Evaluation award in the Open Source category, demonstrating high effectiveness with careful design and efficient use of resources.",
+            "title": "RMIT-ADM+S at the MMU-RAG NeurIPS 2025 Competition",
+            "updated": "2026-02-24T09:58:25Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2510.25518v1",
+            "arxiv_id": "2510.25518",
+            "authors": [
+              "Thomas Cook",
+              "Richard Osuagwu",
+              "Liman Tsatiashvili",
+              "Vrynsia Vrynsia",
+              "Koustav Ghosal",
+              "Maraim Masoud",
+              "Riccardo Mattivi"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2510.25518v1",
+            "published": "2025-10-29T13:41:36Z",
+            "summary": "Retrieval-Augmented Generation (RAG) systems often face limitations in specialized domains such as fintech, where domain-specific ontologies, dense terminology, and acronyms complicate effective retrieval and synthesis. This paper introduces an agentic RAG architecture designed to address these challenges through a modular pipeline of specialized agents. The proposed system supports intelligent query reformulation, iterative sub-query decomposition guided by keyphrase extraction, contextual acronym resolution, and cross-encoder-based context re-ranking. We evaluate our approach against a standard RAG baseline using a curated dataset of 85 question--answer--reference triples derived from an enterprise fintech knowledge base. Experimental results demonstrate that the agentic RAG system outperforms the baseline in retrieval precision and relevance, albeit with increased latency. These findings suggest that structured, multi-agent methodologies offer a promising direction for enhancing retrieval robustness in complex, domain-specific settings.",
+            "title": "Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation",
+            "updated": "2025-10-29T13:41:36Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2412.12881v1",
+            "arxiv_id": "2412.12881",
+            "authors": [
+              "Jinhao Jiang",
+              "Jiayi Chen",
+              "Junyi Li",
+              "Ruiyang Ren",
+              "Shijie Wang",
+              "Wayne Xin Zhao",
+              "Yang Song",
+              "Tao Zhang"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2412.12881v1",
+            "published": "2024-12-17T13:05:36Z",
+            "summary": "Existing large language models (LLMs) show exceptional problem-solving capabilities but might struggle with complex reasoning tasks. Despite the successes of chain-of-thought and tree-based search methods, they mainly depend on the internal knowledge of LLMs to search over intermediate reasoning steps, limited to dealing with simple tasks involving fewer reasoning steps. In this paper, we propose \\textbf{RAG-Star}, a novel RAG approach that integrates the retrieved information to guide the tree-based deliberative reasoning process that relies on the inherent knowledge of LLMs. By leveraging Monte Carlo Tree Search, RAG-Star iteratively plans intermediate sub-queries and answers for reasoning based on the LLM itself. To consolidate internal and external knowledge, we propose an retrieval-augmented verification that utilizes query- and answer-aware reward modeling to provide feedback for the inherent reasoning of LLMs. Our experiments involving Llama-3.1-8B-Instruct and GPT-4o demonstrate that RAG-Star significantly outperforms previous RAG and reasoning methods.",
+            "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+            "updated": "2024-12-17T13:05:36Z"
+          }
+        ],
+        "summaries": [
+          "- 2404.15939 | Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications | Andrei-Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, et al. | 2024 | categories: cs.IR, eess.SP",
+          "- 2402.07483 | T-RAG: Lessons from the LLM Trenches | Masoomali Fatehkia, Ji Kim Lucas, Sanjay Chawla | 2024 | categories: cs.AI, cs.CL",
+          "- 2602.20735 | RMIT-ADM+S at the MMU-RAG NeurIPS 2025 Competition | Kun Ran, Marwah Alaofi, Danula Hettiachchi, et al. | 2026 | categories: cs.IR, cs.AI, cs.CL",
+          "- 2510.25518 | Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation | Thomas Cook, Richard Osuagwu, Liman Tsatiashvili, et al. | 2025 | categories: cs.AI",
+          "- 2412.12881 | RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement | Jinhao Jiang, Jiayi Chen, Junyi Li, et al. | 2024 | categories: cs.CL, cs.AI"
+        ]
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-9d14b216f7c2da64",
+        "output": "{'count': 5, 'papers': [{'arxiv_id': '2404.15939', 'title': 'Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications', 'authors': ['Andrei-Laurentiu Bornea', 'Fadhel Ayed', 'Antonio De Domenico', 'Nicola Piovesan', 'Ali Maatouk'], 'published': '2024-04-24T15:58:59Z', 'updated': '2024-08-07T09:36:15Z', 'summary': 'The application of Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) systems in the telecommunication domain presents unique challenges, primarily due to the complex nature of telecom standard documents and the rapid evolution of the field. The paper introduces Telco-RAG, an open-source RAG framework designed to handle the specific needs of telecommunications standards, particularly 3rd Generation Partnership Project (3GPP) documents. Telco-RAG addresses the critical challenges of implementing a RAG pipeline on highly technical content, paving the way for applying LLMs in telecommunications and offering guidelines for RAG implementation in other technical domains.', 'categories': ['cs.IR', 'eess.SP'], 'abs_url': 'https://arxiv.org/abs/2404.15939v3', 'pdf_url': 'https://arxiv.org/pdf/2404.15939v3'}, {'arxiv_id': '2402.07483', 'title': 'T-RAG: Lessons from the LLM Trenches', 'authors': ['Masoomali Fatehkia', 'Ji Kim Lucas', 'Sanjay Chawla'], 'published': '2024-02-12T08:45:08Z', 'updated': '2024-06-06T14:42:47Z', 'summary': \"Large Language Models (LLM) have shown remarkable language capabilities fueling attempts to integrate them into applications across a wide range of domains. An important application area is question answering over private enterprise documents where the main considerations are data security, which necessitates applications that can be deployed on-prem, limited computational resources and the need for a robust application that correctly responds to queries. Retrieval-Augmented Generation (RAG) has emerged as the most prominent framework for building LLM-based applications. While building a RAG is relatively straightforward, making it robust and a reliable application requires extensive customization and relatively deep knowledge of the application domain. We share our experiences building and deploying an LLM application for question answering over private organizational documents. Our application combines the use of RAG with a finetuned open-source LLM. Additionally, our system, which we call Tree-RAG (T-RAG), uses a tree structure to represent entity hierarchies within the organization. This is used to generate a textual description to augment the context when responding to user queries pertaining to entities within the organization's hierarchy. Our evaluations, including a Needle in a Haystack test, show that this combination performs better than a simple RAG or finetuning implementation. Finally, we share some lessons learned based on our experiences building an LLM application for real-world use.\", 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2402.07483v2', 'pdf_url': 'https://arxiv.org/pdf/2402.07483v2'}, {'arxiv_id': '2602.20735', 'title': 'RMIT-ADM+S at the MMU-RAG NeurIPS 2025 Competition', 'authors': ['Kun Ran', 'Marwah Alaofi', 'Danula Hettiachchi', 'Chenglong Ma', 'Khoi Nguyen Dinh Anh', 'Khoi Vo Nguyen', 'Sachin Pathiyan Cherumanal', 'Lida Rashidi', 'Falk Scholer', 'Damiano Spina', 'Shuoqi Sun', 'Oleg Zendel'], 'published': '2026-02-24T09:58:25Z', 'updated': '2026-02-24T09:58:25Z', 'summary': 'This paper presents the award-winning RMIT-ADM+S system for the Text-to-Text track of the NeurIPS~2025 MMU-RAG Competition. We introduce Routing-to-RAG (R2RAG), a research-focused retrieval-augmented generation (RAG) architecture composed of lightweight components that dynamically adapt the retrieval strategy based on inferred query complexity and evidence sufficiency. The system uses smaller LLMs, enabling operation on a single consumer-grade GPU while supporting complex research tasks. It builds on the G-RAG system, winner of the ACM~SIGIR~2025 LiveRAG Challenge, and extends it with modules informed by qualitative review of outputs. R2RAG won the Best Dynamic Evaluation award in the Open Source category, demonstrating high effectiveness with careful design and efficient use of resources.', 'categories': ['cs.IR', 'cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2602.20735v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20735v1'}, {'arxiv_id': '2510.25518', 'title': 'Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation', 'authors': ['Thomas Cook', 'Richard Osuagwu', 'Liman Tsatiashvili', 'Vrynsia Vrynsia', 'Koustav Ghosal', 'Maraim Masoud', 'Riccardo Mattivi'], 'published': '2025-10-29T13:41:36Z', 'updated': '2025-10-29T13:41:36Z', 'summary': 'Retrieval-Augmented Generation (RAG) systems often face limitations in specialized domains such as fintech, where domain-specific ontologies, dense terminology, and acronyms complicate effective retrieval and synthesis. This paper introduces an agentic RAG architecture designed to address these challenges through a modular pipeline of specialized agents. The proposed system supports intelligent query reformulation, iterative sub-query decomposition guided by keyphrase extraction, contextual acronym resolution, and cross-encoder-based context re-ranking. We evaluate our approach against a standard RAG baseline using a curated dataset of 85 question--answer--reference triples derived from an enterprise fintech knowledge base. Experimental results demonstrate that the agentic RAG system outperforms the baseline in retrieval precision and relevance, albeit with increased latency. These findings suggest that structured, multi-agent methodologies offer a promising direction for enhancing retrieval robustness in complex, domain-specific settings.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2510.25518v1', 'pdf_url': 'https://arxiv.org/pdf/2510.25518v1'}, {'arxiv_id': '2412.12881', 'title': 'RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement', 'authors': ['Jinhao Jiang', 'Jiayi Chen', 'Junyi Li', 'Ruiyang Ren', 'Shijie Wang', 'Wayne Xin Zhao', 'Yang Song', 'Tao Zhang'], 'published': '2024-12-17T13:05:36Z', 'updated': '2024-12-17T13:05:36Z', 'summary': 'Existing large language models (LLMs) show exceptional problem-solving capabilities but might struggle with complex reasoning tasks. Despite the successes of chain-of-thought and tree-based search methods, they mainly depend on the internal knowledge of LLMs to search over intermediate reasoning steps, limited to dealing with simple tasks involving fewer reasoning steps. In this paper, we propose \\\\textbf{RAG-Star}, a novel RAG approach that integrates the retrieved information to guide the tree-based deliberative reasoning process that relies on the inherent knowledge of LLMs. By leveraging Monte Carlo Tree Search, RAG-Star iteratively plans intermediate sub-queries and answers for reasoning based on the LLM itself. To consolidate internal and external knowledge, we propose an retrieval-augmented verification that utilizes query- and answer-aware reward modeling to provide feedback for the inherent reasoning of LLMs. Our experiments involving Llama-3.1-8B-Instruct and GPT-4o demonstrate that RAG-Star significantly outperforms previous RAG and reasoning methods.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2412.12881v1', 'pdf_url': 'https://arxiv.org/pdf/2412.12881v1'}], 'summaries': ['- 2404.15939 | Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications | Andrei-Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, et al. | 2024 | categories: cs.IR, eess.SP', '- 2402.07483 | T-RAG: Lessons from the LLM Trenches | Masoomali Fatehkia, Ji Kim Lucas, Sanjay Chawla | 2024 | categories: cs.AI, cs.CL', '- 2602.20735 | RMIT-ADM+S at the MMU-RAG NeurIPS 2025 Competition | Kun Ran, Marwah Alaofi, Danula Hettiachchi, et al. | 2026 | categories: cs.IR, cs.AI, cs.CL', '- 2510.25518 | Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation | Thomas Cook, Richard Osuagwu, Liman Tsatiashvili, et al. | 2025 | categories: cs.AI', '- 2412.12881 | RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement | Jinhao Jiang, Jiayi Chen, Junyi Li, et al. | 2024 | categories: cs.CL, cs.AI']}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    }
+  ],
+  "total_checks": 12,
+  "trial": 5,
+  "usage": {
+    "input_tokens": 84059,
+    "output_tokens": 5346,
+    "requests": 37,
+    "total_tokens": 89405
+  },
+  "validation_notes": [
+    "INFO: retried after arXiv rate limit 2 time(s) with 0.5s pause"
+  ],
+  "variant": {
+    "model": "api-gpt-oss-120b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  },
+  "verification_mode": "url_fallback"
+}

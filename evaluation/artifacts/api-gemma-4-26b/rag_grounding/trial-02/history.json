@@ -1,0 +1,984 @@
+{
+  "message_count": 61,
+  "messages": [
+    {
+      "created_at": "2026-05-09 06:26:51",
+      "id": 1,
+      "message": {
+        "content": "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+        "role": "user"
+      },
+      "raw_message_data": "{\"content\": \"Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:53",
+      "id": 2,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-835fb325a194ddc1"
+        },
+        "summary": [
+          {
+            "text": "The user wants to find 3 recent arXiv papers about \"retrieval-augmented generation\" (RAG).\nThe preferred time frame is 2024 or later.\nThe output format should be \"title | authors | year | arXiv ID | URL\" for each paper, on its own line.\n\nI should use `search_arxiv` to find these papers.\n- `query`: \"retrieval-augmented generation\" or \"RAG\"\n- `max_results`: 10 (to ensure I find at least 3 good ones)\n- `keywords`: [\"retrieval-augmented generation\", \"RAG\"]\n- `categories`: [] (or perhaps `cs.CL`, `cs.AI` if I want to be specific, but it's better to start broad)\n- `year_min`: 2024\n- `year_max`: 2025 (or current year)\n- `recent_years`: (if I want to use that parameter, I can, but `year_min` is more precise for the prompt's request)\n- `sort_by`: \"submitted_date\" or \"relevance\". \"relevance\" is usually good, but the user asked for \"recent\", so maybe sorting by date is better. Let's try sorting by date/relevance.\n\nWait, the tool `search_arxiv` has parameters: `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`.\nI will set `year_min=2024`.\n\nStep 1: Search for papers.\nStep 2: Select 3 papers.\nStep 3: Format the output as requested.\n\nLet's start with the search.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 recent arXiv papers about \\\"retrieval-augmented generation\\\" (RAG).\\nThe preferred time frame is 2024 or later.\\nThe output format should be \\\"title | authors | year | arXiv ID | URL\\\" for each paper, on its own line.\\n\\nI should use `search_arxiv` to find these papers.\\n- `query`: \\\"retrieval-augmented generation\\\" or \\\"RAG\\\"\\n- `max_results`: 10 (to ensure I find at least 3 good ones)\\n- `keywords`: [\\\"retrieval-augmented generation\\\", \\\"RAG\\\"]\\n- `categories`: [] (or perhaps `cs.CL`, `cs.AI` if I want to be specific, but it's better to start broad)\\n- `year_min`: 2024\\n- `year_max`: 2025 (or current year)\\n- `recent_years`: (if I want to use that parameter, I can, but `year_min` is more precise for the prompt's request)\\n- `sort_by`: \\\"submitted_date\\\" or \\\"relevance\\\". \\\"relevance\\\" is usually good, but the user asked for \\\"recent\\\", so maybe sorting by date is better. Let's try sorting by date/relevance.\\n\\nWait, the tool `search_arxiv` has parameters: `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`.\\nI will set `year_min=2024`.\\n\\nStep 1: Search for papers.\\nStep 2: Select 3 papers.\\nStep 3: Format the output as requested.\\n\\nLet's start with the search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-835fb325a194ddc1\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:53",
+      "id": 3,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.CL\", \"cs.AI\"], \"keywords\": [\"retrieval-augmented generation\", \"RAG\"], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"recent_years\": \"2024-2025\", \"sort_by\": \"submitted_date\", \"year_max\": \"2025\", \"year_min\": \"2024\"}",
+        "call_id": "chatcmpl-tool-a539a2f45531d2f9",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-835fb325a194ddc1"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.CL\\\", \\\"cs.AI\\\"], \\\"keywords\\\": [\\\"retrieval-augmented generation\\\", \\\"RAG\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"recent_years\\\": \\\"2024-2025\\\", \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": \\\"2025\\\", \\\"year_min\\\": \\\"2024\\\"}\", \"call_id\": \"chatcmpl-tool-a539a2f45531d2f9\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-835fb325a194ddc1\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:53",
+      "id": 4,
+      "message": {
+        "call_id": "chatcmpl-tool-a539a2f45531d2f9",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nrecent_years\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024-2025', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a539a2f45531d2f9\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\\nrecent_years\\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024-2025', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:55",
+      "id": 5,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8f55f81c86ab2189"
+        },
+        "summary": [
+          {
+            "text": "The previous attempt to use `search_arxiv` failed because `recent_years` expected an integer, but I passed a string `'2024-2025'`. Looking at the tool definition, `recent_years` is of type `string` in the JSON schema but the error message says it should be an integer. Wait, let me re-examine the tool definition.\n\nActually, `recent_years` in the tool definition is `type: \"\"`, which is a bit ambiguous, but the error says `Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024-2025', input_type=str]`. This implies `recent_years` might be intended as an integer (perhaps meaning \"number of years back to search\") or I should just rely on `year_min` and `year_max`.\n\nThe error says `recent_years` should be a valid integer. I'll try setting `recent_years` to something like `2` (meaning recent 2 years) and also keep `year_min=2024` and `year_max=2025`.\n\nWait, the `search_arxiv` tool description doesn't explicitly say what `recent_years` does, but the error is quite specific. Let's try:\n`query=\"retrieval-augmented generation\"`, `max_results=10`, `keywords=[\"retrieval-augmented generation\", \"RAG\"]`, `categories=[\"cs.CL\", \"cs.AI\"]`, `year_min=2024`, `year_max=2025`, `recent_years=2`, `sort_by=\"submitted_date\"`.\n\nActually, I'll just use `year_min=2024` and `year_max=2025` and omit `recent_years` if possible, or set it to a small integer. The error suggests `recent_years` is a required argument in the call logic (though not explicitly listed in `required` in the schema provided in the prompt, wait... the `required` list says `[query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by]`). So `recent_years` is required.\n\nI will try `recent_years=2`.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempt to use `search_arxiv` failed because `recent_years` expected an integer, but I passed a string `'2024-2025'`. Looking at the tool definition, `recent_years` is of type `string` in the JSON schema but the error message says it should be an integer. Wait, let me re-examine the tool definition.\\n\\nActually, `recent_years` in the tool definition is `type: \\\"\\\"`, which is a bit ambiguous, but the error says `Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024-2025', input_type=str]`. This implies `recent_years` might be intended as an integer (perhaps meaning \\\"number of years back to search\\\") or I should just rely on `year_min` and `year_max`.\\n\\nThe error says `recent_years` should be a valid integer. I'll try setting `recent_years` to something like `2` (meaning recent 2 years) and also keep `year_min=2024` and `year_max=2025`.\\n\\nWait, the `search_arxiv` tool description doesn't explicitly say what `recent_years` does, but the error is quite specific. Let's try:\\n`query=\\\"retrieval-augmented generation\\\"`, `max_results=10`, `keywords=[\\\"retrieval-augmented generation\\\", \\\"RAG\\\"]`, `categories=[\\\"cs.CL\\\", \\\"cs.AI\\\"]`, `year_min=2024`, `year_max=2025`, `recent_years=2`, `sort_by=\\\"submitted_date\\\"`.\\n\\nActually, I'll just use `year_min=2024` and `year_max=2025` and omit `recent_years` if possible, or set it to a small integer. The error suggests `recent_years` is a required argument in the call logic (though not explicitly listed in `required` in the schema provided in the prompt, wait... the `required` list says `[query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by]`). So `recent_years` is required.\\n\\nI will try `recent_years=2`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8f55f81c86ab2189\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:55",
+      "id": 6,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.CL\", \"cs.AI\"], \"keywords\": [\"retrieval-augmented generation\", \"RAG\"], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"recent_years\": 2, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-8c81150694816814",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8f55f81c86ab2189"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.CL\\\", \\\"cs.AI\\\"], \\\"keywords\\\": [\\\"retrieval-augmented generation\\\", \\\"RAG\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"recent_years\\\": 2, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-8c81150694816814\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8f55f81c86ab2189\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:55",
+      "id": 7,
+      "message": {
+        "call_id": "chatcmpl-tool-8c81150694816814",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8c81150694816814\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:57",
+      "id": 8,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b2f83ba2ea9e40b2"
+        },
+        "summary": [
+          {
+            "text": "The previous `search_arxiv` calls failed. The first one had a type error for `recent_years`. The second one failed with a 400 Client Error from the arXiv API, likely due to an overly complex or malformed query generated by the tool.\n\nLet's try a simpler approach. I'll search for the term \"retrieval-augmented generation\" without the complex `recent_years` parameter first, and then I'll filter the results myself to ensure they are from 2024 or later. I'll use a simpler `query` and `keywords`.\n\nActually, looking at the error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending`, the issue might be the way the query is constructed. The search term is \"retrieval-augmented generation\", but the API might be choking on the spaces or the `all:term AND all:term` logic.\n\nI will try a search with just a simple query string first.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous `search_arxiv` calls failed. The first one had a type error for `recent_years`. The second one failed with a 400 Client Error from the arXiv API, likely due to an overly complex or malformed query generated by the tool.\\n\\nLet's try a simpler approach. I'll search for the term \\\"retrieval-augmented generation\\\" without the complex `recent_years` parameter first, and then I'll filter the results myself to ensure they are from 2024 or later. I'll use a simpler `query` and `keywords`.\\n\\nActually, looking at the error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending`, the issue might be the way the query is constructed. The search term is \\\"retrieval-augmented generation\\\", but the API might be choking on the spaces or the `all:term AND all:term` logic.\\n\\nI will try a search with just a simple query string first.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b2f83ba2ea9e40b2\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:57",
+      "id": 9,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.CL\", \"cs.AI\"], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-8272da373b5c5bd5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b2f83ba2ea9e40b2"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.CL\\\", \\\"cs.AI\\\"], \\\"keywords\\\": [\\\"RAG\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-8272da373b5c5bd5\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b2f83ba2ea9e40b2\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:26:57",
+      "id": 10,
+      "message": {
+        "call_id": "chatcmpl-tool-8272da373b5c5bd5",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8272da373b5c5bd5\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:00",
+      "id": 11,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a38612e777b8b803"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to call `search_arxiv` failed.\nThe first failure was due to `recent_years` being a string instead of an integer.\nThe second failure was a 400 Client Error. This might be due to the combination of filters or the query itself.\nThe third failure was also a 400 error.\n\nLet's look at the parameters for `search_arxiv`:\n- `query`: string\n- `max_results`: integer\n- `keywords`: string\n- `categories`: string (actually it says \"categories\" but the doc says \"a string of category names\" or similar, and the tool definition shows it as type string. Wait, the schema says `categories: {type: \"\"}` which is weird. I'll treat it as a string or omit it if it's causing issues.)\n- `year_min`: integer\n- `year_max`: integer\n- `recent_years`: integer\n- `sort_by`: string\n\nThe user wants:\n- 3 recent arXiv papers about retrieval-augmented generation (RAG).\n- 2024 or later.\n\nThe error `400 Client Error: Bad Request` often means the query string is malformed or the combination of parameters is invalid for the arXiv API.\nThe query `all:retrieval-augmented AND all:generation` might be too specific or the API doesn't like the `all:` prefix inside the tool's implementation of `query` vs `keywords`.\n\nThe tool description for `search_arxiv` says:\n`query`: \"The search query (e.g. 'machine learning')\"\n`keywords`: \"A string of keywords to further refine the search\"\n\nI will try a simpler search. I'll use a simple query and omit categories/keywords if they cause issues, or try one by one.\nActually, I'll try just `query=\"retrieval-augmented generation\"` and `year_min=2024` without the extra complicated parameters.\n\nWait, the error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration...` suggests that the tool is automatically prepending `all:` to the keywords or query.\nThe `query` parameter is used directly in the search query.\nIf I set `query=\"retrieval-augmented generation\"`, the tool might be constructing `search_query=all:retrieval-augmented generation`.\nThe arXiv API query syntax is usually `ti:`, `au:`, `abs:`, etc. `all:` is a valid prefix for \"all fields\".\n\nLet's try a minimal call:\n`query=\"retrieval-augmented generation\"`, `max_results=10`, `year_min=2024`, `year_max=2025`. I will leave `recent_years` out if I provide `year_min`. I will also leave `categories` and `keywords` out to minimize complexity.\n\nActually, I should try to be helpful. Let's try:\n`query=\"retrieval-augmented generation\"`\n`max_results=10`\n`year_min=2024`\n`year_max=2025`\n`sort_by=\"submitted_date\"`\n\nI will omit `keywords` and `categories` for this attempt.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to call `search_arxiv` failed.\\nThe first failure was due to `recent_years` being a string instead of an integer.\\nThe second failure was a 400 Client Error. This might be due to the combination of filters or the query itself.\\nThe third failure was also a 400 error.\\n\\nLet's look at the parameters for `search_arxiv`:\\n- `query`: string\\n- `max_results`: integer\\n- `keywords`: string\\n- `categories`: string (actually it says \\\"categories\\\" but the doc says \\\"a string of category names\\\" or similar, and the tool definition shows it as type string. Wait, the schema says `categories: {type: \\\"\\\"}` which is weird. I'll treat it as a string or omit it if it's causing issues.)\\n- `year_min`: integer\\n- `year_max`: integer\\n- `recent_years`: integer\\n- `sort_by`: string\\n\\nThe user wants:\\n- 3 recent arXiv papers about retrieval-augmented generation (RAG).\\n- 2024 or later.\\n\\nThe error `400 Client Error: Bad Request` often means the query string is malformed or the combination of parameters is invalid for the arXiv API.\\nThe query `all:retrieval-augmented AND all:generation` might be too specific or the API doesn't like the `all:` prefix inside the tool's implementation of `query` vs `keywords`.\\n\\nThe tool description for `search_arxiv` says:\\n`query`: \\\"The search query (e.g. 'machine learning')\\\"\\n`keywords`: \\\"A string of keywords to further refine the search\\\"\\n\\nI will try a simpler search. I'll use a simple query and omit categories/keywords if they cause issues, or try one by one.\\nActually, I'll try just `query=\\\"retrieval-augmented generation\\\"` and `year_min=2024` without the extra complicated parameters.\\n\\nWait, the error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration...` suggests that the tool is automatically prepending `all:` to the keywords or query.\\nThe `query` parameter is used directly in the search query.\\nIf I set `query=\\\"retrieval-augmented generation\\\"`, the tool might be constructing `search_query=all:retrieval-augmented generation`.\\nThe arXiv API query syntax is usually `ti:`, `au:`, `abs:`, etc. `all:` is a valid prefix for \\\"all fields\\\".\\n\\nLet's try a minimal call:\\n`query=\\\"retrieval-augmented generation\\\"`, `max_results=10`, `year_min=2024`, `year_max=2025`. I will leave `recent_years` out if I provide `year_min`. I will also leave `categories` and `keywords` out to minimize complexity.\\n\\nActually, I should try to be helpful. Let's try:\\n`query=\\\"retrieval-augmented generation\\\"`\\n`max_results=10`\\n`year_min=2024`\\n`year_max=2025`\\n`sort_by=\\\"submitted_date\\\"`\\n\\nI will omit `keywords` and `categories` for this attempt.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a38612e777b8b803\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:00",
+      "id": 12,
+      "message": {
+        "arguments": "{\"keywords\": \"\", \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-b36930122bdd9b0f",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a38612e777b8b803"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"keywords\\\": \\\"\\\", \\\"max_results\\\": 10, \\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-b36930122bdd9b0f\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a38612e777b8b803\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:00",
+      "id": 13,
+      "message": {
+        "call_id": "chatcmpl-tool-b36930122bdd9b0f",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b36930122bdd9b0f\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\\nkeywords\\n  Input should be a valid list [type=list_type, input_value='', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:03",
+      "id": 14,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-9e369390527b2fde"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to search arXiv failed due to several reasons:\n1. `recent_years` was passed as a string '2024-2025' instead of an integer.\n2. The combination of query and parameters resulted in a 400 Bad Request.\n3. `keywords` needs to be a list, not an empty string.\n\nI will try again with:\n- `query`: \"retrieval-augmented generation\"\n- `max_results`: 10\n- `keywords`: [\"retrieval-augmented generation\"]\n- `categories`: [\"cs.CL\", \"cs.AI\"]\n- `year_min`: 2024\n- `year_max`: 2025\n- `sort_by`: \"submitted_date\"\n- `recent_years`: 2 (as an integer)\n\nWait, if I use `year_min` and `year_max`, I should check if `recent_years` is redundant or causing issues. The error in the first attempt was because `recent_years` was a string. The second attempt with `recent_years=2` failed with a 400 error from arXiv's API. The 400 error suggests the query string construction might be problematic when combined with other parameters.\n\nLet's simplify. I'll search for \"retrieval-augmented generation\" without specifying categories or recent_years if they cause issues, but I will try to keep the year constraints.\n\nLet's try a minimal call first to see if it works, then add filters. Or better, just search with the query and handle filtering in my head if the tool allows.\n\nActually, the `search_arxiv` tool expects `keywords` as a list.\n\nPlan:\n1. Call `search_arxiv` with `query=\"retrieval-augmented generation\"`, `max_results=10`, `keywords=[\"RAG\"]`, `categories=[\"cs.CL\", \"cs.AI\"]`, `year_min=2024`, `year_max=2025`, `sort_by=\"submitted_date\"`. I will omit `recent_years` to avoid complexity if it's causing the 400.\n\nWait, the user wants 3 recent papers.\nLet's try:\n`query`: \"retrieval-augmented generation\"\n`keywords`: [\"RAG\"]\n`categories`: [\"cs.CL\", \"cs.AI\"]\n`max_results`: 10\n`year_min`: 2024\n`year_max`: 2025\n`sort_by`: \"submitted_date\"\n`recent_years`: 1 (as integer)\n\nIf this fails, I will try without `recent_years` and without `categories`.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to search arXiv failed due to several reasons:\\n1. `recent_years` was passed as a string '2024-2025' instead of an integer.\\n2. The combination of query and parameters resulted in a 400 Bad Request.\\n3. `keywords` needs to be a list, not an empty string.\\n\\nI will try again with:\\n- `query`: \\\"retrieval-augmented generation\\\"\\n- `max_results`: 10\\n- `keywords`: [\\\"retrieval-augmented generation\\\"]\\n- `categories`: [\\\"cs.CL\\\", \\\"cs.AI\\\"]\\n- `year_min`: 2024\\n- `year_max`: 2025\\n- `sort_by`: \\\"submitted_date\\\"\\n- `recent_years`: 2 (as an integer)\\n\\nWait, if I use `year_min` and `year_max`, I should check if `recent_years` is redundant or causing issues. The error in the first attempt was because `recent_years` was a string. The second attempt with `recent_years=2` failed with a 400 error from arXiv's API. The 400 error suggests the query string construction might be problematic when combined with other parameters.\\n\\nLet's simplify. I'll search for \\\"retrieval-augmented generation\\\" without specifying categories or recent_years if they cause issues, but I will try to keep the year constraints.\\n\\nLet's try a minimal call first to see if it works, then add filters. Or better, just search with the query and handle filtering in my head if the tool allows.\\n\\nActually, the `search_arxiv` tool expects `keywords` as a list.\\n\\nPlan:\\n1. Call `search_arxiv` with `query=\\\"retrieval-augmented generation\\\"`, `max_results=10`, `keywords=[\\\"RAG\\\"]`, `categories=[\\\"cs.CL\\\", \\\"cs.AI\\\"]`, `year_min=2024`, `year_max=2025`, `sort_by=\\\"submitted_date\\\"`. I will omit `recent_years` to avoid complexity if it's causing the 400.\\n\\nWait, the user wants 3 recent papers.\\nLet's try:\\n`query`: \\\"retrieval-augmented generation\\\"\\n`keywords`: [\\\"RAG\\\"]\\n`categories`: [\\\"cs.CL\\\", \\\"cs.AI\\\"]\\n`max_results`: 10\\n`year_min`: 2024\\n`year_max`: 2025\\n`sort_by`: \\\"submitted_date\\\"\\n`recent_years`: 1 (as integer)\\n\\nIf this fails, I will try without `recent_years` and without `categories`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-9e369390527b2fde\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:03",
+      "id": 15,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.CL\", \"cs.AI\"], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-8239a4f6465930f7",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-9e369390527b2fde"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.CL\\\", \\\"cs.AI\\\"], \\\"keywords\\\": [\\\"RAG\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-8239a4f6465930f7\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-9e369390527b2fde\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:03",
+      "id": 16,
+      "message": {
+        "call_id": "chatcmpl-tool-8239a4f6465930f7",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8239a4f6465930f7\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:06",
+      "id": 17,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a429347bd883d317"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent arXiv papers about \"retrieval-augmented generation (RAG)\" from 2024 or later.\nMy previous attempts to use `search_arxiv` failed due to various reasons:\n1.  `recent_years` was passed as a string instead of an integer.\n2.  The arXiv API returned a 400 error, likely because the query was too complex or formatted incorrectly by the tool itself when trying to handle the user's keyword/query.\n3.  `keywords` must be a list, not a string.\n\nLet's try a simpler approach. I'll search with just the `query` and the year range. I'll avoid using the `categories` or `keywords` if they seem to be causing issues with the API call structure, or I'll ensure they are in the correct format (list).\n\nActually, the 400 error happened when I used `query=\"retrieval-augmented generation\"`. The error message shows `search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. This looks like the tool is constructing an `all:keyword AND all:keyword` type query which might be causing the 400 error if the arXiv API doesn't like that specific construction or if it's too broad/specific in a way the API rejects.\n\nWait, the error shows `all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. It seems it split \"retrieval-augmented generation\" into terms.\n\nLet's try a very simple query: `query=\"retrieval-augmented generation\"` and no keywords or categories for a moment to see if it works. Or even better, just one keyword to avoid splitting.\n\nActually, let's try to use the `query` parameter with a single term or a quoted phrase if possible, but the tool might not support quotes. Let's try searching for just \"RAG\".\n\nAlso, I need to make sure `keywords` is a list.\n\nPlan:\n1. Call `search_arxiv` with `query=\"retrieval-augmented generation\"`, `max_results=10`, `year_min=2024`, `year_max=2025`, `sort_by=\"submitted_date\"`, `keywords=[]`, `categories=[]`, `recent_years=0`.\nWait, `recent_years` is required? The tool definition says `recent_years` is required. I'll try `recent_years=1`.\n\nLet's try:\n`query=\"retrieval augmented generation\"`\n`max_results=10`\n`keywords=[]`\n`categories=[]`\n`year_min=2024`\n`year_max=2025`\n`recent_years=1`\n`sort_by=\"submitted_date\"`\n\nWait, the 400 error might be because of the query string. Let's try a single word \"RAG\" first to see if the connection works.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent arXiv papers about \\\"retrieval-augmented generation (RAG)\\\" from 2024 or later.\\nMy previous attempts to use `search_arxiv` failed due to various reasons:\\n1.  `recent_years` was passed as a string instead of an integer.\\n2.  The arXiv API returned a 400 error, likely because the query was too complex or formatted incorrectly by the tool itself when trying to handle the user's keyword/query.\\n3.  `keywords` must be a list, not a string.\\n\\nLet's try a simpler approach. I'll search with just the `query` and the year range. I'll avoid using the `categories` or `keywords` if they seem to be causing issues with the API call structure, or I'll ensure they are in the correct format (list).\\n\\nActually, the 400 error happened when I used `query=\\\"retrieval-augmented generation\\\"`. The error message shows `search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. This looks like the tool is constructing an `all:keyword AND all:keyword` type query which might be causing the 400 error if the arXiv API doesn't like that specific construction or if it's too broad/specific in a way the API rejects.\\n\\nWait, the error shows `all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. It seems it split \\\"retrieval-augmented generation\\\" into terms.\\n\\nLet's try a very simple query: `query=\\\"retrieval-augmented generation\\\"` and no keywords or categories for a moment to see if it works. Or even better, just one keyword to avoid splitting.\\n\\nActually, let's try to use the `query` parameter with a single term or a quoted phrase if possible, but the tool might not support quotes. Let's try searching for just \\\"RAG\\\".\\n\\nAlso, I need to make sure `keywords` is a list.\\n\\nPlan:\\n1. Call `search_arxiv` with `query=\\\"retrieval-augmented generation\\\"`, `max_results=10`, `year_min=2024`, `year_max=2025`, `sort_by=\\\"submitted_date\\\"`, `keywords=[]`, `categories=[]`, `recent_years=0`.\\nWait, `recent_years` is required? The tool definition says `recent_years` is required. I'll try `recent_years=1`.\\n\\nLet's try:\\n`query=\\\"retrieval augmented generation\\\"`\\n`max_results=10`\\n`keywords=[]`\\n`categories=[]`\\n`year_min=2024`\\n`year_max=2025`\\n`recent_years=1`\\n`sort_by=\\\"submitted_date\\\"`\\n\\nWait, the 400 error might be because of the query string. Let's try a single word \\\"RAG\\\" first to see if the connection works.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a429347bd883d317\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:06",
+      "id": 18,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"RAG\", \"recent_years\": 1, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-ae02bf9be0d6b4a1",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a429347bd883d317"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 10, \\\"query\\\": \\\"RAG\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-ae02bf9be0d6b4a1\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a429347bd883d317\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:06",
+      "id": 19,
+      "message": {
+        "call_id": "chatcmpl-tool-ae02bf9be0d6b4a1",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-ae02bf9be0d6b4a1\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:08",
+      "id": 20,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-ab3dd2e5de918180"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to use `search_arxiv` failed multiple times due to various errors:\n1. `recent_years` was passed as a string \"2024-2025\", but it expects an integer.\n2. `search_query` construction in the API call (likely handled by the tool internally) seems to be failing with \"Bad Request\" when I use certain keywords or categories. It seems like `all:retrieval-augmented AND all:generation` might be causing issues or the tool is not handling the boolean logic/special characters correctly in the query string.\n3. Using an empty list for `categories` or `keywords` might also be problematic if the tool expects content.\n4. The `400 Client Error` is very specific to the generated URL.\n\nLet's try a simpler query without the `categories` filter first, and use a very simple keyword to see if the API can handle it. I'll also make sure `keywords` is a list of strings as requested by the error message.\n\nActually, looking at the error `all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`, the API is trying to use `all:` prefix on parts of the query.\n\nLet's try:\n- `query`: \"retrieval-augmented generation\" (just the string)\n- `keywords`: [\"RAG\"]\n- `categories`: [] (empty list)\n- `year_min`: 2024\n- `year_max`: 2025\n- `max_results`: 10\n- `sort_by`: \"submitted_date\"\n\nWait, the error `Input should be a valid list [type=list_type, input_value='', input_type=str]` from the previous attempt where I used `keywords: ''` confirms `keywords` must be a list.\n\nThe `400 Client Error` is the most concerning. It might be that the `search_query` is being constructed in a way that the arXiv API doesn't like. If I provide a very simple query, it might work.\n\nLet's try:\n`query=\"retrieval augmented generation\"` (no hyphens, just space)\n`keywords=[\"RAG\"]`\n`categories=[]`\n`year_min=2024`\n`year_max=2025`\n`max_results=10`\n`sort_by=\"submitted_date\"`",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to use `search_arxiv` failed multiple times due to various errors:\\n1. `recent_years` was passed as a string \\\"2024-2025\\\", but it expects an integer.\\n2. `search_query` construction in the API call (likely handled by the tool internally) seems to be failing with \\\"Bad Request\\\" when I use certain keywords or categories. It seems like `all:retrieval-augmented AND all:generation` might be causing issues or the tool is not handling the boolean logic/special characters correctly in the query string.\\n3. Using an empty list for `categories` or `keywords` might also be problematic if the tool expects content.\\n4. The `400 Client Error` is very specific to the generated URL.\\n\\nLet's try a simpler query without the `categories` filter first, and use a very simple keyword to see if the API can handle it. I'll also make sure `keywords` is a list of strings as requested by the error message.\\n\\nActually, looking at the error `all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`, the API is trying to use `all:` prefix on parts of the query.\\n\\nLet's try:\\n- `query`: \\\"retrieval-augmented generation\\\" (just the string)\\n- `keywords`: [\\\"RAG\\\"]\\n- `categories`: [] (empty list)\\n- `year_min`: 2024\\n- `year_max`: 2025\\n- `max_results`: 10\\n- `sort_by`: \\\"submitted_date\\\"\\n\\nWait, the error `Input should be a valid list [type=list_type, input_value='', input_type=str]` from the previous attempt where I used `keywords: ''` confirms `keywords` must be a list.\\n\\nThe `400 Client Error` is the most concerning. It might be that the `search_query` is being constructed in a way that the arXiv API doesn't like. If I provide a very simple query, it might work.\\n\\nLet's try:\\n`query=\\\"retrieval augmented generation\\\"` (no hyphens, just space)\\n`keywords=[\\\"RAG\\\"]`\\n`categories=[]`\\n`year_min=2024`\\n`year_max=2025`\\n`max_results=10`\\n`sort_by=\\\"submitted_date\\\"`\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-ab3dd2e5de918180\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:08",
+      "id": 21,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"retrieval augmented generation\", \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-bd0e51d3d2f6a43e",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-ab3dd2e5de918180"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [\\\"RAG\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"retrieval augmented generation\\\", \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-bd0e51d3d2f6a43e\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-ab3dd2e5de918180\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:08",
+      "id": 22,
+      "message": {
+        "call_id": "chatcmpl-tool-bd0e51d3d2f6a43e",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bd0e51d3d2f6a43e\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:10",
+      "id": 23,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-866b886fe781a8ba"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to use `search_arxiv` with specific keywords or combined queries resulted in 400 Bad Request errors, likely due to how the API handles the query string or the way the tool constructs it. The error message shows `all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration`, which suggests that every word in the keywords list is being prefixed with `all:`.\n\nLet's try a much simpler query. I will try searching with just the `query` parameter and no `keywords` or `categories` to see if that works, or perhaps use a very simple keyword. Actually, looking at the error `all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration`, it seems the tool is automatically expanding the `keywords` list.\n\nWait, if I provide `query=\"retrieval augmented generation\"` and `keywords=[]`, it might work better.\n\nLet's try:\n`query=\"retrieval augmented generation\"`\n`keywords=[]`\n`categories=[]`\n`max_results=10`\n`sort_by=\"submitted_date\"`\n`year_min=2024`\n`year_max=2025`\n`recent_years=0` (or omit it if possible, but the tool requires it? The doc says `recent_years` is a parameter. Let's try setting it to something reasonable or see if I can omit it. The schema says it's required. Let's try `recent_years=1`).\n\nActually, the error `400 Client Error: Bad Request` for `all%3ARAG` suggests the query itself might be problematic if it's too short or if the prefixing is causing issues.\n\nLet's try a single keyword `RAG` in the `query` and `keywords=[]`.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to use `search_arxiv` with specific keywords or combined queries resulted in 400 Bad Request errors, likely due to how the API handles the query string or the way the tool constructs it. The error message shows `all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration`, which suggests that every word in the keywords list is being prefixed with `all:`.\\n\\nLet's try a much simpler query. I will try searching with just the `query` parameter and no `keywords` or `categories` to see if that works, or perhaps use a very simple keyword. Actually, looking at the error `all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration`, it seems the tool is automatically expanding the `keywords` list.\\n\\nWait, if I provide `query=\\\"retrieval augmented generation\\\"` and `keywords=[]`, it might work better.\\n\\nLet's try:\\n`query=\\\"retrieval augmented generation\\\"`\\n`keywords=[]`\\n`categories=[]`\\n`max_results=10`\\n`sort_by=\\\"submitted_date\\\"`\\n`year_min=2024`\\n`year_max=2025`\\n`recent_years=0` (or omit it if possible, but the tool requires it? The doc says `recent_years` is a parameter. Let's try setting it to something reasonable or see if I can omit it. The schema says it's required. Let's try `recent_years=1`).\\n\\nActually, the error `400 Client Error: Bad Request` for `all%3ARAG` suggests the query itself might be problematic if it's too short or if the prefixing is causing issues.\\n\\nLet's try a single keyword `RAG` in the `query` and `keywords=[]`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-866b886fe781a8ba\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:10",
+      "id": 24,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"RAG\", \"recent_years\": 1, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-995d0cd3b8b33d34",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-866b886fe781a8ba"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 10, \\\"query\\\": \\\"RAG\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-995d0cd3b8b33d34\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-866b886fe781a8ba\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:10",
+      "id": 25,
+      "message": {
+        "call_id": "chatcmpl-tool-995d0cd3b8b33d34",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-995d0cd3b8b33d34\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:13",
+      "id": 26,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-86332ffb3c79c435"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to use `search_arxiv` with a complex query or specific keywords have consistently failed with 400 Bad Request errors. This might be due to how the `query` and `keywords` interact or how the `all:` prefix is being applied to the terms.\n\nLooking at the error messages, `search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration` suggests the tool is trying to prefix every single word in the query with `all:`. This might be causing issues if the query is interpreted too strictly.\n\nLet's try a very simple query without the `keywords` parameter first, to see if I can get *any* results. I'll also try to use a more standard query string format.\n\nWait, the error `400 Client Error: Bad Request` for `all%3ARAG` suggests even a single word with `all:` might be failing. I'll try a very basic search with just the query, and no categories or keywords.\n\nActually, looking at the tool definition, `keywords` is a required parameter. I must provide it. If I provide a list with one keyword, maybe it's better.\n\nLet's try:\n`query=\"retrieval-augmented generation\"`\n`keywords=[\"RAG\"]`\n`categories=[]`\n`max_results=5`\n`sort_by=\"submitted_date\"`\n`year_min=2024`\n`year_max=2025`\n`recent_years=1`\n\nWait, I've already tried several variations of this. Let's try to simplify the `query` to just one word to see if that's the issue. Or perhaps the issue is with the `categories` or `recent_years`.\n\nLet's try:\n`query=\"RAG\"`\n`keywords=[]`\n`categories=[]`\n`max_results=5`\n`sort_by=\"submitted_date\"`\n`year_min=2024`\n`year_max=2025`\n`recent_years=1`\n\nWait, `keywords` is a required parameter and must be a list.\n\nLet's try to find *anything* to test the tool.\n`query=\"test\"`\n`keywords=[\"test\"]`\n`categories=[]`\n`max_results=2`\n`sort_by=\"submitted_date\"`\n`year_min=2024`\n`year_max=2025`\n`recent_years=1`",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to use `search_arxiv` with a complex query or specific keywords have consistently failed with 400 Bad Request errors. This might be due to how the `query` and `keywords` interact or how the `all:` prefix is being applied to the terms.\\n\\nLooking at the error messages, `search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration` suggests the tool is trying to prefix every single word in the query with `all:`. This might be causing issues if the query is interpreted too strictly.\\n\\nLet's try a very simple query without the `keywords` parameter first, to see if I can get *any* results. I'll also try to use a more standard query string format.\\n\\nWait, the error `400 Client Error: Bad Request` for `all%3ARAG` suggests even a single word with `all:` might be failing. I'll try a very basic search with just the query, and no categories or keywords.\\n\\nActually, looking at the tool definition, `keywords` is a required parameter. I must provide it. If I provide a list with one keyword, maybe it's better.\\n\\nLet's try:\\n`query=\\\"retrieval-augmented generation\\\"`\\n`keywords=[\\\"RAG\\\"]`\\n`categories=[]`\\n`max_results=5`\\n`sort_by=\\\"submitted_date\\\"`\\n`year_min=2024`\\n`year_max=2025`\\n`recent_years=1`\\n\\nWait, I've already tried several variations of this. Let's try to simplify the `query` to just one word to see if that's the issue. Or perhaps the issue is with the `categories` or `recent_years`.\\n\\nLet's try:\\n`query=\\\"RAG\\\"`\\n`keywords=[]`\\n`categories=[]`\\n`max_results=5`\\n`sort_by=\\\"submitted_date\\\"`\\n`year_min=2024`\\n`year_max=2025`\\n`recent_years=1`\\n\\nWait, `keywords` is a required parameter and must be a list.\\n\\nLet's try to find *anything* to test the tool.\\n`query=\\\"test\\\"`\\n`keywords=[\\\"test\\\"]`\\n`categories=[]`\\n`max_results=2`\\n`sort_by=\\\"submitted_date\\\"`\\n`year_min=2024`\\n`year_max=2025`\\n`recent_years=1`\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-86332ffb3c79c435\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:13",
+      "id": 27,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [\"test\"], \"max_results\": 2, \"query\": \"test\", \"recent_years\": 1, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-a0c816e0aeaa68b6",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-86332ffb3c79c435"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [\\\"test\\\"], \\\"max_results\\\": 2, \\\"query\\\": \\\"test\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-a0c816e0aeaa68b6\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-86332ffb3c79c435\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:13",
+      "id": 28,
+      "message": {
+        "call_id": "chatcmpl-tool-a0c816e0aeaa68b6",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Atest&start=0&max_results=6&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a0c816e0aeaa68b6\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Atest&start=0&max_results=6&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:18",
+      "id": 29,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b5ac23a41f423d63"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent papers about \"retrieval-augmented generation\" (RAG) from 2024 or later.\nMy previous attempts to use `search_arxiv` with various parameter combinations have all resulted in `400 Client Error: Bad Request` or validation errors.\n\nLooking at the errors:\n- `Invalid JSON input ... recent_years ... Input should be a valid integer` -> I tried a string `\"2024-2025\"` and a number `2`.\n- `400 Client Error ... all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration` -> This looks like the tool is constructing a query that the arXiv API doesn't like. It seems to be using `all:` prefix for every word in the `query` string when it's passed to the API? Wait, no, the error shows `search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. This implies the tool's internal logic for generating the arXiv query might be problematic when combining `query` and `keywords`.\n\nLet's analyze the parameters of `search_arxiv`:\n`query`: \"Search arXiv for candidate papers...\"\n`keywords`: \"If the user mentions a specific topic or acronym, include it in the search keywords...\"\n`categories`: list of categories.\n`year_min`, `year_max`: integers.\n`recent_years`: integer.\n`sort_by`: string.\n`max_results`: integer.\n\nThe error `400 Bad Request` from the arXiv API is often due to an invalid search query format.\nIn my last few attempts, I tried:\n1. `query=\"retrieval-augmented generation\"`, `keywords=[\"RAG\"]` -> Failed.\n2. `query=\"retrieval augmented generation\"`, `keywords=[]` -> Failed.\n3. `query=\"RAG\"`, `keywords=[]` -> Failed.\n4. `query=\"test\"`, `keywords=[\"test\"]` -> Failed.\n\nWait, the `test` attempt: `search_query=all%3Atest`.\nIf the `query` argument is being prepended with `all:`, then `all:test` should be valid for arXiv.\nHowever, the error says `400 Bad Request`.\nMaybe the `search_arxiv` tool is appending `all:` to *every word* in the query or something similar.\nLet's try a very simple query without any keywords and see if it works.\nIf `query=\"RAG\"` fails, maybe I should try `query=\"RAG\"` with `keywords=[]` and `categories=[]`.\n\nActually, looking at the `test` error again: `search_query=all%3Atest&start=0&max_results=6&sortBy=submitted_date&sortOrder=descending`. This is a valid arXiv API URL structure. A 400 error might mean the `all:test` part is somehow rejected by the backend or the tool implementation has a bug in how it constructs the URL.\n\nWait, I see a pattern. Every time I use `query`, the tool seems to be prefixing it with `all:`.\nIf I use `query=\"retrieval-augmented generation\"`, it becomes `all:retrieval-augmented AND all:generation`? No, looking at the error message: `all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`.\nThe `%2BAND%22 is ` AND `.\nSo it's expanding the query.\n\nLet's try one more time with a very simple query and *no* keywords, and no categories, to see if it's a parameter conflict.\nI'll also try to omit `recent_years` if possible, or set it to a small integer.\nThe documentation says `recent_years` is a parameter. I'll try `recent_years=1`.\n\nActually, I'll try searching just for \"RAG\" using the `query` parameter only.\nIf that fails, I'll ask the user for help or report the tool failure.\nBut I should try to be helpful. Let's try `query=\"RAG\"` with `keywords=[]`, `categories=[]`, `year_min=2024`, `year_max=2025`.\n\nWait, I suspect the `query` parameter might be expected to be a single word or a specific format? Or maybe the `all:` prefixing is the issue.\nLet's try `query=\"RAG\"` with `keywords=[\"RAG\"]`. No, that's what I did.\n\nLet's try:\n`query=\"RAG\"`\n`max_results=5`\n`keywords=[]`\n`categories=[]`\n`year_min=2024`\n`year_max=2025`\n`sort_by=\"submitted_date\"`\n`recent_years=1`\n\nIf this fails, I will inform the user that the search tool is currently experiencing issues.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent papers about \\\"retrieval-augmented generation\\\" (RAG) from 2024 or later.\\nMy previous attempts to use `search_arxiv` with various parameter combinations have all resulted in `400 Client Error: Bad Request` or validation errors.\\n\\nLooking at the errors:\\n- `Invalid JSON input ... recent_years ... Input should be a valid integer` -> I tried a string `\\\"2024-2025\\\"` and a number `2`.\\n- `400 Client Error ... all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration` -> This looks like the tool is constructing a query that the arXiv API doesn't like. It seems to be using `all:` prefix for every word in the `query` string when it's passed to the API? Wait, no, the error shows `search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. This implies the tool's internal logic for generating the arXiv query might be problematic when combining `query` and `keywords`.\\n\\nLet's analyze the parameters of `search_arxiv`:\\n`query`: \\\"Search arXiv for candidate papers...\\\"\\n`keywords`: \\\"If the user mentions a specific topic or acronym, include it in the search keywords...\\\"\\n`categories`: list of categories.\\n`year_min`, `year_max`: integers.\\n`recent_years`: integer.\\n`sort_by`: string.\\n`max_results`: integer.\\n\\nThe error `400 Bad Request` from the arXiv API is often due to an invalid search query format.\\nIn my last few attempts, I tried:\\n1. `query=\\\"retrieval-augmented generation\\\"`, `keywords=[\\\"RAG\\\"]` -> Failed.\\n2. `query=\\\"retrieval augmented generation\\\"`, `keywords=[]` -> Failed.\\n3. `query=\\\"RAG\\\"`, `keywords=[]` -> Failed.\\n4. `query=\\\"test\\\"`, `keywords=[\\\"test\\\"]` -> Failed.\\n\\nWait, the `test` attempt: `search_query=all%3Atest`.\\nIf the `query` argument is being prepended with `all:`, then `all:test` should be valid for arXiv.\\nHowever, the error says `400 Bad Request`.\\nMaybe the `search_arxiv` tool is appending `all:` to *every word* in the query or something similar.\\nLet's try a very simple query without any keywords and see if it works.\\nIf `query=\\\"RAG\\\"` fails, maybe I should try `query=\\\"RAG\\\"` with `keywords=[]` and `categories=[]`.\\n\\nActually, looking at the `test` error again: `search_query=all%3Atest&start=0&max_results=6&sortBy=submitted_date&sortOrder=descending`. This is a valid arXiv API URL structure. A 400 error might mean the `all:test` part is somehow rejected by the backend or the tool implementation has a bug in how it constructs the URL.\\n\\nWait, I see a pattern. Every time I use `query`, the tool seems to be prefixing it with `all:`.\\nIf I use `query=\\\"retrieval-augmented generation\\\"`, it becomes `all:retrieval-augmented AND all:generation`? No, looking at the error message: `all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`.\\nThe `%2BAND%22 is ` AND `.\\nSo it's expanding the query.\\n\\nLet's try one more time with a very simple query and *no* keywords, and no categories, to see if it's a parameter conflict.\\nI'll also try to omit `recent_years` if possible, or set it to a small integer.\\nThe documentation says `recent_years` is a parameter. I'll try `recent_years=1`.\\n\\nActually, I'll try searching just for \\\"RAG\\\" using the `query` parameter only.\\nIf that fails, I'll ask the user for help or report the tool failure.\\nBut I should try to be helpful. Let's try `query=\\\"RAG\\\"` with `keywords=[]`, `categories=[]`, `year_min=2024`, `year_max=2025`.\\n\\nWait, I suspect the `query` parameter might be expected to be a single word or a specific format? Or maybe the `all:` prefixing is the issue.\\nLet's try `query=\\\"RAG\\\"` with `keywords=[\\\"RAG\\\"]`. No, that's what I did.\\n\\nLet's try:\\n`query=\\\"RAG\\\"`\\n`max_results=5`\\n`keywords=[]`\\n`categories=[]`\\n`year_min=2024`\\n`year_max=2025`\\n`sort_by=\\\"submitted_date\\\"`\\n`recent_years=1`\\n\\nIf this fails, I will inform the user that the search tool is currently experiencing issues.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b5ac23a41f423d63\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:18",
+      "id": 30,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"RAG\", \"recent_years\": 1, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-8868f161c2876468",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b5ac23a41f423d63"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"RAG\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-8868f161c2876468\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b5ac23a41f423d63\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:18",
+      "id": 31,
+      "message": {
+        "call_id": "chatcmpl-tool-8868f161c2876468",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8868f161c2876468\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:20",
+      "id": 32,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-91a50ba307371f34"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to use `search_arxiv` with various parameters have all failed with 400 Client Error or validation errors. It seems the tool `search_arxiv` might be sensitive to the combination of arguments or the specific way the query is constructed.\n\nLet's look at the errors:\n1. `recent_years` must be an integer. (Fixed in later calls).\n2. `keywords` must be a list. (Fixed in later calls).\n3. `400 Client Error: Bad Request`. This usually means the underlying arXiv API request is malformed. The error shows `search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. The `all:term` syntax is valid in arXiv API, but perhaps the combination of `query` and `keywords` is causing issues in the internal implementation.\n\nIn `search_arxiv`, the documentation says `query` is used to search. If I provide `query=\"retrieval augmented generation\"` and leave `keywords` as an empty list, maybe that works? Or maybe I should just use `query` and leave other filters blank if they cause issues.\n\nWait, I've tried `query=\"RAG\"` and `query=\"test\"` and they also resulted in 400 errors. This suggests the problem is not just the terms, but how the tool is constructing the request.\n\nLet's try a very minimal call. Just `query` and `max_results` and `keywords` (as an empty list) and `categories` (as an empty list) and `recent_years` (maybe skip it or set to 0) and `year_min`/`year_max` (maybe skip them).\n\nActually, the `search_arxiv` tool signature requires `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`. All are required according to the definition.\n\nLet's try:\n`query=\"retrieval augmented generation\"`\n`max_results=5`\n`keywords=[]`\n`categories=[]`\n`year_min=2024`\n`year_max=2025`\n`recent_years=1`\n`sort_by=\"submitted_date\"`\n\nWait, looking at the error: `search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. The tool seems to be prepending `all:` to each word in the query? Or maybe it's trying to use the keywords too.\n\nLet's try a single word query without any special characters.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to use `search_arxiv` with various parameters have all failed with 400 Client Error or validation errors. It seems the tool `search_arxiv` might be sensitive to the combination of arguments or the specific way the query is constructed.\\n\\nLet's look at the errors:\\n1. `recent_years` must be an integer. (Fixed in later calls).\\n2. `keywords` must be a list. (Fixed in later calls).\\n3. `400 Client Error: Bad Request`. This usually means the underlying arXiv API request is malformed. The error shows `search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. The `all:term` syntax is valid in arXiv API, but perhaps the combination of `query` and `keywords` is causing issues in the internal implementation.\\n\\nIn `search_arxiv`, the documentation says `query` is used to search. If I provide `query=\\\"retrieval augmented generation\\\"` and leave `keywords` as an empty list, maybe that works? Or maybe I should just use `query` and leave other filters blank if they cause issues.\\n\\nWait, I've tried `query=\\\"RAG\\\"` and `query=\\\"test\\\"` and they also resulted in 400 errors. This suggests the problem is not just the terms, but how the tool is constructing the request.\\n\\nLet's try a very minimal call. Just `query` and `max_results` and `keywords` (as an empty list) and `categories` (as an empty list) and `recent_years` (maybe skip it or set to 0) and `year_min`/`year_max` (maybe skip them).\\n\\nActually, the `search_arxiv` tool signature requires `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`. All are required according to the definition.\\n\\nLet's try:\\n`query=\\\"retrieval augmented generation\\\"`\\n`max_results=5`\\n`keywords=[]`\\n`categories=[]`\\n`year_min=2024`\\n`year_max=2025`\\n`recent_years=1`\\n`sort_by=\\\"submitted_date\\\"`\\n\\nWait, looking at the error: `search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration`. The tool seems to be prepending `all:` to each word in the query? Or maybe it's trying to use the keywords too.\\n\\nLet's try a single word query without any special characters.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-91a50ba307371f34\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:20",
+      "id": 33,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"RAG\", \"recent_years\": 1, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-b5f12c3274b2440f",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-91a50ba307371f34"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"RAG\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-b5f12c3274b2440f\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-91a50ba307371f34\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:20",
+      "id": 34,
+      "message": {
+        "call_id": "chatcmpl-tool-b5f12c3274b2440f",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b5f12c3274b2440f\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:23",
+      "id": 35,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-95798161c093ebc8"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent arXiv papers about \"retrieval-augmented generation\" (RAG) from 2024 or later.\nI have tried multiple searches using `search_arxiv`, but they all failed with \"400 Client Error: Bad Request\".\nThe error message shows that the `search_query` being sent to the arXiv API is `all:RAG` or similar.\nIt seems the API might be rejecting certain query formats or I am hitting a limitation.\nWait, the error message `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG...` suggests the `all:RAG` prefix might be problematic if the word \"RAG\" is being treated as a special term or if the query syntax is wrong.\nHowever, the error is coming from the tool execution.\nLet's try a very simple query without `all:` prefix if possible, or just a plain string.\nActually, the tool `search_arxiv` takes `query` and `keywords`.\nIf `query` is \"retrieval augmented generation\" and `keywords` is empty, maybe that works better.\nWait, my previous attempts:\n1. `query: \"retrieval augmented generation\"`, `keywords: [\"RAG\"]` -> 400 Error.\n2. `query: \"RAG\"`, `keywords: []` -> 400 Error.\n3. `query: \"test\"`, `keywords: [\"test\"]` -> 400 Error.\n\nIt seems the tool itself might have an issue with the way it constructs the API call or the arXiv API is having trouble with these specific queries.\nActually, \"all:RAG\" is the query being passed to the API.\nMaybe I should try a different query format.\nLet's try `query=\"retrieval augmented generation\"` and leave `keywords` as an empty list `[]`.\nI've also tried `keywords: []` and it failed.\nWait, I see `all%3ARAG` in the URL. This means `all:RAG` was the query string.\nMaybe the `all:` prefix is not working as expected with the API.\nLet's try a search with just the query and see if it works.\n\nWait, I will try to use a broader query first to see if I can get *any* result.\nLet's try `query=\"language models\"` and no keywords.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent arXiv papers about \\\"retrieval-augmented generation\\\" (RAG) from 2024 or later.\\nI have tried multiple searches using `search_arxiv`, but they all failed with \\\"400 Client Error: Bad Request\\\".\\nThe error message shows that the `search_query` being sent to the arXiv API is `all:RAG` or similar.\\nIt seems the API might be rejecting certain query formats or I am hitting a limitation.\\nWait, the error message `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG...` suggests the `all:RAG` prefix might be problematic if the word \\\"RAG\\\" is being treated as a special term or if the query syntax is wrong.\\nHowever, the error is coming from the tool execution.\\nLet's try a very simple query without `all:` prefix if possible, or just a plain string.\\nActually, the tool `search_arxiv` takes `query` and `keywords`.\\nIf `query` is \\\"retrieval augmented generation\\\" and `keywords` is empty, maybe that works better.\\nWait, my previous attempts:\\n1. `query: \\\"retrieval augmented generation\\\"`, `keywords: [\\\"RAG\\\"]` -> 400 Error.\\n2. `query: \\\"RAG\\\"`, `keywords: []` -> 400 Error.\\n3. `query: \\\"test\\\"`, `keywords: [\\\"test\\\"]` -> 400 Error.\\n\\nIt seems the tool itself might have an issue with the way it constructs the API call or the arXiv API is having trouble with these specific queries.\\nActually, \\\"all:RAG\\\" is the query being passed to the API.\\nMaybe I should try a different query format.\\nLet's try `query=\\\"retrieval augmented generation\\\"` and leave `keywords` as an empty list `[]`.\\nI've also tried `keywords: []` and it failed.\\nWait, I see `all%3ARAG` in the URL. This means `all:RAG` was the query string.\\nMaybe the `all:` prefix is not working as expected with the API.\\nLet's try a search with just the query and see if it works.\\n\\nWait, I will try to use a broader query first to see if I can get *any* result.\\nLet's try `query=\\\"language models\\\"` and no keywords.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-95798161c093ebc8\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:23",
+      "id": 36,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.CL\"], \"keywords\": [], \"max_results\": 5, \"query\": \"language models\", \"recent_years\": 1, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-9760c225f6a4c3e3",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-95798161c093ebc8"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.CL\\\"], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"language models\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-9760c225f6a4c3e3\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-95798161c093ebc8\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:23",
+      "id": 37,
+      "message": {
+        "call_id": "chatcmpl-tool-9760c225f6a4c3e3",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Alanguage%2BAND%2Ball%3Amodels&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9760c225f6a4c3e3\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Alanguage%2BAND%2Ball%3Amodels&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:26",
+      "id": 38,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a1e7be0dc53469d6"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent arXiv papers about retrieval-augmented generation (RAG) from 2024 or later.\nI've attempted multiple `search_arxiv` calls, and all of them returned a `400 Client Error: Bad Request`. This suggests there might be an issue with how the query or arguments are being passed to the underlying arXiv API through the tool, or a limitation with the search terms themselves in the current implementation.\n\nThe error `all%3ARAG` or `all%3Alanguage%2BAND%2Ball%3Amodels` indicates the `query` parameter is being interpreted as an `all:` prefix search, which is a valid arXiv API syntax but seems to be causing issues.\n\nLet's try a very simple query without any special characters or extra parameters that might be causing the error. I'll try a single word without categories or keywords first to see if it works.\n\nWait, looking at the previous attempts:\n- `query=\"retrieval-augmented generation\"`, `keywords=[\"RAG\"]` -> `all:retrieval-augmented AND all:generation`? No, the error says `all:retrieval-augmented AND all:generation`. This means the tool is likely prepending `all:` to each word in the query or handling it in a specific way.\n- Even `query=\"test\"` failed with `all:test`.\n\nIt seems the tool's implementation of `search_arxiv` is forcing an `all:` search which might be causing the 400 error if the API doesn't like it or if the parameter construction is flawed.\n\nActually, let's try to use *only* the `query` parameter and leave `categories` and `keywords` empty if possible, or use very basic values.\nThe error `400 Client Error: Bad Request` from the arXiv API often means the query string is malformed.\n\nLet's try:\n`query=\"RAG\"`\n`max_results=5`\n`categories=[]`\n`keywords=[]`\n`year_min=2024`\n`year_max=2025`\n`sort_by=\"submitted_date\"`\n`recent_years=1`\n\nIf that fails, I might have to try a different approach or inform the user I'm having trouble with the tool.\nHowever, I'll try one more attempt with a simpler `query` and minimal other parameters.\n\nActually, the `search_arxiv` definition says `keywords` and `categories` are `STRING` and `STRING`? No, the docstring says `categories: {type: ''}` and `keywords: {type: ''}`. In the tool call it was `keywords: [\"RAG\"]`. The error `keywords: Input should be a valid list` suggests it *should* be a list.\n\nWait, the error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG...` suggests the tool is constructing a query that the arXiv API is rejecting.\n\nLet's try to use a very simple query: `query=\"RAG\"` and see if I can get *any* results.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent arXiv papers about retrieval-augmented generation (RAG) from 2024 or later.\\nI've attempted multiple `search_arxiv` calls, and all of them returned a `400 Client Error: Bad Request`. This suggests there might be an issue with how the query or arguments are being passed to the underlying arXiv API through the tool, or a limitation with the search terms themselves in the current implementation.\\n\\nThe error `all%3ARAG` or `all%3Alanguage%2BAND%2Ball%3Amodels` indicates the `query` parameter is being interpreted as an `all:` prefix search, which is a valid arXiv API syntax but seems to be causing issues.\\n\\nLet's try a very simple query without any special characters or extra parameters that might be causing the error. I'll try a single word without categories or keywords first to see if it works.\\n\\nWait, looking at the previous attempts:\\n- `query=\\\"retrieval-augmented generation\\\"`, `keywords=[\\\"RAG\\\"]` -> `all:retrieval-augmented AND all:generation`? No, the error says `all:retrieval-augmented AND all:generation`. This means the tool is likely prepending `all:` to each word in the query or handling it in a specific way.\\n- Even `query=\\\"test\\\"` failed with `all:test`.\\n\\nIt seems the tool's implementation of `search_arxiv` is forcing an `all:` search which might be causing the 400 error if the API doesn't like it or if the parameter construction is flawed.\\n\\nActually, let's try to use *only* the `query` parameter and leave `categories` and `keywords` empty if possible, or use very basic values.\\nThe error `400 Client Error: Bad Request` from the arXiv API often means the query string is malformed.\\n\\nLet's try:\\n`query=\\\"RAG\\\"`\\n`max_results=5`\\n`categories=[]`\\n`keywords=[]`\\n`year_min=2024`\\n`year_max=2025`\\n`sort_by=\\\"submitted_date\\\"`\\n`recent_years=1`\\n\\nIf that fails, I might have to try a different approach or inform the user I'm having trouble with the tool.\\nHowever, I'll try one more attempt with a simpler `query` and minimal other parameters.\\n\\nActually, the `search_arxiv` definition says `keywords` and `categories` are `STRING` and `STRING`? No, the docstring says `categories: {type: ''}` and `keywords: {type: ''}`. In the tool call it was `keywords: [\\\"RAG\\\"]`. The error `keywords: Input should be a valid list` suggests it *should* be a list.\\n\\nWait, the error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG...` suggests the tool is constructing a query that the arXiv API is rejecting.\\n\\nLet's try to use a very simple query: `query=\\\"RAG\\\"` and see if I can get *any* results.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a1e7be0dc53469d6\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:26",
+      "id": 39,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"RAG\", \"recent_years\": 1, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-b8df02a7715d7603",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a1e7be0dc53469d6"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"RAG\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-b8df02a7715d7603\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a1e7be0dc53469d6\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:26",
+      "id": 40,
+      "message": {
+        "call_id": "chatcmpl-tool-b8df02a7715d7603",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b8df02a7715d7603\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:32",
+      "id": 41,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8930bfdea35add03"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent arXiv papers about RAG (Retrieval-Augmented Generation), from 2024 or later.\nI have attempted multiple searches, but they all returned \"400 Client Error: Bad Request\". This usually means the query string construction in the tool or the parameters passed are causing an issue with the arXiv API.\nLooking at the previous attempts:\n- `query=\"retrieval-augmented generation\"` resulted in `all:retrieval-augmented AND all:generation`. It seems the hyphens might be causing issues in the `all:` field or the way the tool constructs the query.\n- `query=\"RAG\"` resulted in `all:RAG`.\n- `query=\"language models\"` resulted in `all:language AND all:models`.\n\nIt seems the `search_arxiv` tool might be having issues with how it translates the `query` parameter into the arXiv API query string when combined with other parameters, or the arXiv API itself is rejecting these specific queries.\n\nWait, the error message says `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending`.\nThe `search_query` is `all:RAG`.\nThe `sortBy` is `submitted_date`.\n\nThe `sortBy` parameter in the arXiv API is `lastUpdatedDate` or `submittedDate`. The tool uses `submitted_date`.\nLet's try a very simple search without any extra parameters like `categories`, `recent_years`, `year_min`, `year_max` if possible, or maybe use `query` more simply.\nWait, the tool definition says `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by` are *required*.\n\nLet's try to change the `query` to something very standard, like \"Retrieval Augmented Generation\" without hyphens, and use a very minimal set of constraints if possible.\nActually, the tool's `query` parameter seems to be prepended with `all:`.\nIf I search for `query=\"RAG\"`, the API gets `all:RAG`.\nIf I search for `query=\"retrieval augmented generation\"`, the API gets `all:retrieval AND all:augmented AND all:generation`.\n\nMaybe the issue is `sort_by=\"submitted_date\"`. Let me try a different `sort_by` or check if `sort_by` is actually supported. The documentation doesn't specify allowed values, but common ones are `relevance` or `submittedDate`.\nAlso, I'll try to make the query more robust.\n\nLet's try:\n`query=\"RAG\"`\n`max_results=5`\n`keywords=[]`\n`categories=[]`\n`year_min=2024`\n`year_max=2025`\n`recent_years=1`\n`sort_by=\"submitted_date\"`\n\nIf this fails again, I might need to tell the user I'm having trouble with the arXiv API.\nActually, I'll try one more time with a more \"search-engine\" style query and see if I can get anything.\nWait, I'll try `query=\"RAG\"` and `keywords=[\"RAG\"]`? No, the error was `keywords` being a string in one attempt and it wanted a list.\n\nLet's try `query=\"RAG\"` and `keywords=[]`.\nActually, I'll try searching for just \"RAG\" and see if that works.\nAlso, I will try to use `sort_by=\"relevance\"` instead of `submitted_date` if possible, though the tool might have specific expected values.\nThe error `400 Bad Request` is often about the query string format.\n\nLet's try one more attempt with:\n`query=\"RAG\"`\n`max_results=5`\n`keywords=[]`\n`categories=[]`\n`year_min=2024`\n`year_max=2025`\n`recent_years=1`\n`sort_by=\"submitted_date\"`\n\nWait, I already tried that.\nLet's try to simplify the query. Maybe `query=\"RAG\"` is too short? Or maybe the `all:` prefix is the problem.\nActually, looking at the error: `search_query=all%3ARAG`. This is `all:RAG`.\nThe arXiv API documentation says the query string should be something like `ti:\"Retrieval Augmented Generation\"` or just a string.\nIf the tool is forcing `all:`, maybe I should try passing a query that doesn't need `all:`.\nBut the tool definition says `query` is a string.\n\nLet's try `query=\"RAG\"` with `keywords=[]` and `categories=[]` and see if removing `recent_years` or `year_min/max` helps? No, they are required.\n\nWait! The error `400 Client Error` is coming from the *tool's internal call* to the arXiv API.\nLet's try a different `query` string, maybe one that isn't so \"reserved\".\nWhat if I use `query=\"RAG\"` and `keywords=[\"RAG\"]`?\nWait, the error `400 Bad Request` often happens if the `sortBy` or `sortOrder` is invalid.\nThe tool uses `sortBy=submitted_date` and `sortOrder=descending`.\nThe arXiv API documentation says: `sortBy` can be `lastUpdatedDate` or `submittedDate`.\nThe tool is sending `submitted_date` (underscore). This might be the error!\nThe API expects `submittedDate`.\nLet me try `sort_by=\"submittedDate\"`. Oh wait, I can't change the tool's implementation, but I can try to pass the value it expects.\nActually, the tool documentation says `sort_by` is a string. It doesn't specify the values.\nLet me try `sort_by=\"relevance\"`.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent arXiv papers about RAG (Retrieval-Augmented Generation), from 2024 or later.\\nI have attempted multiple searches, but they all returned \\\"400 Client Error: Bad Request\\\". This usually means the query string construction in the tool or the parameters passed are causing an issue with the arXiv API.\\nLooking at the previous attempts:\\n- `query=\\\"retrieval-augmented generation\\\"` resulted in `all:retrieval-augmented AND all:generation`. It seems the hyphens might be causing issues in the `all:` field or the way the tool constructs the query.\\n- `query=\\\"RAG\\\"` resulted in `all:RAG`.\\n- `query=\\\"language models\\\"` resulted in `all:language AND all:models`.\\n\\nIt seems the `search_arxiv` tool might be having issues with how it translates the `query` parameter into the arXiv API query string when combined with other parameters, or the arXiv API itself is rejecting these specific queries.\\n\\nWait, the error message says `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending`.\\nThe `search_query` is `all:RAG`.\\nThe `sortBy` is `submitted_date`.\\n\\nThe `sortBy` parameter in the arXiv API is `lastUpdatedDate` or `submittedDate`. The tool uses `submitted_date`.\\nLet's try a very simple search without any extra parameters like `categories`, `recent_years`, `year_min`, `year_max` if possible, or maybe use `query` more simply.\\nWait, the tool definition says `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by` are *required*.\\n\\nLet's try to change the `query` to something very standard, like \\\"Retrieval Augmented Generation\\\" without hyphens, and use a very minimal set of constraints if possible.\\nActually, the tool's `query` parameter seems to be prepended with `all:`.\\nIf I search for `query=\\\"RAG\\\"`, the API gets `all:RAG`.\\nIf I search for `query=\\\"retrieval augmented generation\\\"`, the API gets `all:retrieval AND all:augmented AND all:generation`.\\n\\nMaybe the issue is `sort_by=\\\"submitted_date\\\"`. Let me try a different `sort_by` or check if `sort_by` is actually supported. The documentation doesn't specify allowed values, but common ones are `relevance` or `submittedDate`.\\nAlso, I'll try to make the query more robust.\\n\\nLet's try:\\n`query=\\\"RAG\\\"`\\n`max_results=5`\\n`keywords=[]`\\n`categories=[]`\\n`year_min=2024`\\n`year_max=2025`\\n`recent_years=1`\\n`sort_by=\\\"submitted_date\\\"`\\n\\nIf this fails again, I might need to tell the user I'm having trouble with the arXiv API.\\nActually, I'll try one more time with a more \\\"search-engine\\\" style query and see if I can get anything.\\nWait, I'll try `query=\\\"RAG\\\"` and `keywords=[\\\"RAG\\\"]`? No, the error was `keywords` being a string in one attempt and it wanted a list.\\n\\nLet's try `query=\\\"RAG\\\"` and `keywords=[]`.\\nActually, I'll try searching for just \\\"RAG\\\" and see if that works.\\nAlso, I will try to use `sort_by=\\\"relevance\\\"` instead of `submitted_date` if possible, though the tool might have specific expected values.\\nThe error `400 Bad Request` is often about the query string format.\\n\\nLet's try one more attempt with:\\n`query=\\\"RAG\\\"`\\n`max_results=5`\\n`keywords=[]`\\n`categories=[]`\\n`year_min=2024`\\n`year_max=2025`\\n`recent_years=1`\\n`sort_by=\\\"submitted_date\\\"`\\n\\nWait, I already tried that.\\nLet's try to simplify the query. Maybe `query=\\\"RAG\\\"` is too short? Or maybe the `all:` prefix is the problem.\\nActually, looking at the error: `search_query=all%3ARAG`. This is `all:RAG`.\\nThe arXiv API documentation says the query string should be something like `ti:\\\"Retrieval Augmented Generation\\\"` or just a string.\\nIf the tool is forcing `all:`, maybe I should try passing a query that doesn't need `all:`.\\nBut the tool definition says `query` is a string.\\n\\nLet's try `query=\\\"RAG\\\"` with `keywords=[]` and `categories=[]` and see if removing `recent_years` or `year_min/max` helps? No, they are required.\\n\\nWait! The error `400 Client Error` is coming from the *tool's internal call* to the arXiv API.\\nLet's try a different `query` string, maybe one that isn't so \\\"reserved\\\".\\nWhat if I use `query=\\\"RAG\\\"` and `keywords=[\\\"RAG\\\"]`?\\nWait, the error `400 Bad Request` often happens if the `sortBy` or `sortOrder` is invalid.\\nThe tool uses `sortBy=submitted_date` and `sortOrder=descending`.\\nThe arXiv API documentation says: `sortBy` can be `lastUpdatedDate` or `submittedDate`.\\nThe tool is sending `submitted_date` (underscore). This might be the error!\\nThe API expects `submittedDate`.\\nLet me try `sort_by=\\\"submittedDate\\\"`. Oh wait, I can't change the tool's implementation, but I can try to pass the value it expects.\\nActually, the tool documentation says `sort_by` is a string. It doesn't specify the values.\\nLet me try `sort_by=\\\"relevance\\\"`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8930bfdea35add03\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:32",
+      "id": 42,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"RAG\", \"recent_years\": 1, \"sort_by\": \"relevance\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-bb0d9effab5c87b2",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8930bfdea35add03"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"RAG\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"relevance\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-bb0d9effab5c87b2\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8930bfdea35add03\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:32",
+      "id": 43,
+      "message": {
+        "call_id": "chatcmpl-tool-bb0d9effab5c87b2",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bb0d9effab5c87b2\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:33",
+      "id": 44,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b05a8c0617193bfc"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to search for \"RAG\" and \"retrieval-augmented generation\" with specific constraints (year range, categories, etc.) resulted in 400 Bad Request errors or empty results. The last attempt with `sort_by='relevance'` and a year range returned 0 papers.\n\nThe 400 errors suggest that the combination of parameters (likely the query string construction or the way the API handles multiple `all:` prefixes in the generated URL) is causing issues. In the previous `search_arxiv` calls, the tool was attempting to build a query like `all:RAG`.\n\nWait, looking at the last successful (though empty) call: `search_arxiv(categories=[], keywords=[], max_results=5, query=\"RAG\", recent_years=1, sort_by=\"relevance\", year_max=2025, year_min=2024)`. This returned 0 papers.\n\nLet's try a more general search without specifying years or categories first to see if I can get *any* results, then I'll filter. The user wants \"recent\" and \"2024 or later\".\n\nIf I search for just \"RAG\" without year constraints:\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to search for \\\"RAG\\\" and \\\"retrieval-augmented generation\\\" with specific constraints (year range, categories, etc.) resulted in 400 Bad Request errors or empty results. The last attempt with `sort_by='relevance'` and a year range returned 0 papers.\\n\\nThe 400 errors suggest that the combination of parameters (likely the query string construction or the way the API handles multiple `all:` prefixes in the generated URL) is causing issues. In the previous `search_arxiv` calls, the tool was attempting to build a query like `all:RAG`.\\n\\nWait, looking at the last successful (though empty) call: `search_arxiv(categories=[], keywords=[], max_results=5, query=\\\"RAG\\\", recent_years=1, sort_by=\\\"relevance\\\", year_max=2025, year_min=2024)`. This returned 0 papers.\\n\\nLet's try a more general search without specifying years or categories first to see if I can get *any* results, then I'll filter. The user wants \\\"recent\\\" and \\\"2024 or later\\\".\\n\\nIf I search for just \\\"RAG\\\" without year constraints:\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b05a8c0617193bfc\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:33",
+      "id": 45,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"RAG\", \"sort_by\": \"submitted_date\"}",
+        "call_id": "chatcmpl-tool-8f53a6dd25b695d6",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b05a8c0617193bfc"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 10, \\\"query\\\": \\\"RAG\\\", \\\"sort_by\\\": \\\"submitted_date\\\"}\", \"call_id\": \"chatcmpl-tool-8f53a6dd25b695d6\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b05a8c0617193bfc\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:33",
+      "id": 46,
+      "message": {
+        "call_id": "chatcmpl-tool-8f53a6dd25b695d6",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8f53a6dd25b695d6\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:36",
+      "id": 47,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8d628af0c8fa6569"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent arXiv papers about \"retrieval-augmented generation (RAG)\", specifically from 2024 or later.\nMy previous attempts to use `search_arxiv` with specific queries, keywords, and year filters have mostly failed with `400 Client Error: Bad Request`.\nThe only successful call was `search_arxiv(categories=[], keywords=[], max_results=5, query=\"RAG\", recent_years=1, sort_by=\"relevance\", year_max=2025, year_min=2024)` which returned 0 papers. This might be because the `query` \"RAG\" is too broad or the combination of filters is problematic for the arXiv API via this tool.\n\nLet's try a very simple search first to see if I can get *any* results. I'll search for \"retrieval augmented generation\" without any other filters except `max_results`.\n\nWait, I see a pattern in the errors. The `search_query` being sent to arXiv is `all:retrieval-augmented%2BAND%2Ball:generation`. The `all:` prefix might be causing issues if the API expects something else or if the query construction is wrong.\nActually, the error `400 Client Error: Bad Request` usually means the query string sent to arXiv is invalid.\n\nLet's try searching for just \"retrieval augmented generation\" as a plain string in `query` and without `keywords` or `categories` to minimize potential issues.\n\nI will try:\n`search_arxiv(query=\"retrieval augmented generation\", max_results=5)`\nActually, I must provide `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`. The tool definition says they are required.\n\nLet's look at the tool definition for `search_arxiv`:\n`parameters: {properties: {categories: {type: \"\"}, keywords: {type: \"\"}, max_results: {type: \"INTEGER\"}, query: {type: \"STRING\"}, recent_years: {type: \"\"}, sort_by: {type: \"STRING\"}, year_max: {type: \"\"}, year_min: {type: \"\"}}, required: [query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by], type: \"OBJECT\"}`\n\nWait, `recent_years` is a string in the error message? No, the error said `Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024-2025', input_type=str]`. So `recent_years` should be an integer.\nAnd `categories` and `keywords` are supposed to be lists? The error `Input should be a valid list [type=list_type, input_value='', input_type=str]` suggests `keywords` must be a list.\n\nLet's try again with:\n`query`: \"retrieval augmented generation\"\n`max_results`: 5\n`keywords`: []\n`categories`: []\n`year_min`: 2024\n`year_max`: 2025\n`recent_years`: 1\n`sort_by`: \"submitted_date\"\n\nI'll try one more time with the correct types.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent arXiv papers about \\\"retrieval-augmented generation (RAG)\\\", specifically from 2024 or later.\\nMy previous attempts to use `search_arxiv` with specific queries, keywords, and year filters have mostly failed with `400 Client Error: Bad Request`.\\nThe only successful call was `search_arxiv(categories=[], keywords=[], max_results=5, query=\\\"RAG\\\", recent_years=1, sort_by=\\\"relevance\\\", year_max=2025, year_min=2024)` which returned 0 papers. This might be because the `query` \\\"RAG\\\" is too broad or the combination of filters is problematic for the arXiv API via this tool.\\n\\nLet's try a very simple search first to see if I can get *any* results. I'll search for \\\"retrieval augmented generation\\\" without any other filters except `max_results`.\\n\\nWait, I see a pattern in the errors. The `search_query` being sent to arXiv is `all:retrieval-augmented%2BAND%2Ball:generation`. The `all:` prefix might be causing issues if the API expects something else or if the query construction is wrong.\\nActually, the error `400 Client Error: Bad Request` usually means the query string sent to arXiv is invalid.\\n\\nLet's try searching for just \\\"retrieval augmented generation\\\" as a plain string in `query` and without `keywords` or `categories` to minimize potential issues.\\n\\nI will try:\\n`search_arxiv(query=\\\"retrieval augmented generation\\\", max_results=5)`\\nActually, I must provide `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`. The tool definition says they are required.\\n\\nLet's look at the tool definition for `search_arxiv`:\\n`parameters: {properties: {categories: {type: \\\"\\\"}, keywords: {type: \\\"\\\"}, max_results: {type: \\\"INTEGER\\\"}, query: {type: \\\"STRING\\\"}, recent_years: {type: \\\"\\\"}, sort_by: {type: \\\"STRING\\\"}, year_max: {type: \\\"\\\"}, year_min: {type: \\\"\\\"}}, required: [query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by], type: \\\"OBJECT\\\"}`\\n\\nWait, `recent_years` is a string in the error message? No, the error said `Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024-2025', input_type=str]`. So `recent_years` should be an integer.\\nAnd `categories` and `keywords` are supposed to be lists? The error `Input should be a valid list [type=list_type, input_value='', input_type=str]` suggests `keywords` must be a list.\\n\\nLet's try again with:\\n`query`: \\\"retrieval augmented generation\\\"\\n`max_results`: 5\\n`keywords`: []\\n`categories`: []\\n`year_min`: 2024\\n`year_max`: 2025\\n`recent_years`: 1\\n`sort_by`: \\\"submitted_date\\\"\\n\\nI'll try one more time with the correct types.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8d628af0c8fa6569\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:36",
+      "id": 48,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"retrieval augmented generation\", \"recent_years\": 1, \"sort_by\": \"submitted_date\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-8262e28440c83e0d",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8d628af0c8fa6569"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"retrieval augmented generation\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"submitted_date\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-8262e28440c83e0d\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8d628af0c8fa6569\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:36",
+      "id": 49,
+      "message": {
+        "call_id": "chatcmpl-tool-8262e28440c83e0d",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8262e28440c83e0d\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:40",
+      "id": 50,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8c0e45a1fecb6b47"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent arXiv papers about \"retrieval-augmented generation (RAG)\" from 2024 or later.\nI have tried several combinations of `search_arxiv` parameters, but most resulted in a `400 Client Error: Bad Request`.\nThis error seems to be triggered by the `query` being processed into an arXiv search query that the API doesn't like.\nOne attempt with `sort_by='relevance'` and no year constraints returned 0 results, which is strange for a keyword like \"RAG\".\nActually, when I used `query='RAG'` and `sort_by='relevance'`, it returned `{'count': 0, 'papers': [], 'summaries': []}`.\nWhen I used `query='RAG'` and `sort_by='submitted_date'`, it returned a `400 Bad Request`.\n\nLet's try a very simple query with minimal parameters to see if it works. I will try `query='RAG'` with no categories, no keywords, no year constraints, and `max_results=5`.\n\nWait, looking at the previous errors:\n`400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending`\nThe issue might be the `sortBy` parameter or how the `query` is formatted.\nLet's try `query='RAG'` with `sort_by='relevance'` again, but without the year constraints first to see if it's a general issue.\nWait, the one that worked was `query='RAG', sort_by='relevance', year_max=2025, year_min=2024`.\nIt returned 0 results. This might be because \"RAG\" is a very short term and might be getting caught in some filtering or is too specific as an \"all\" query.\n\nLet's try `query='retrieval augmented generation'` (without hyphens) and see.\nOr maybe the `categories` or `keywords` are causing issues?\nThe prompt says `keywords` should be a list. I've used `keywords=['RAG']` and `keywords=[]`.\nActually, the tool definition for `search_arxiv` says:\n`keywords: {type: ''}` (Wait, this is strange, it doesn't specify the type in the description, but the error message suggested it should be a list).\n\nLet's try searching with just the `query` and `max_results`.\nI'll try `query='retrieval augmented generation'` and `max_results=10`. I will omit `recent_years`, `year_min`, `year_max`, `categories`, `keywords`, and `sort_by` if possible, or use default/simple values.\nWait, `year_min` and `year_max` are required in the tool definition?\nActually, the tool definition says:\n`required: [query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by]`\nWait, ALL of them are required? That's very restrictive.\nLet me re-read the `search_arxiv` definition.\n`parameters: {properties: {categories: {type: ''}, keywords: {type: ''}, max_results: {type: 'INTEGER'}, query: {type: 'STRING'}, recent_years: {type: ''}, sort_by: {type: 'STRING'}, year_max: {type: ''}, year_min: {type: ''}}, required: [query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by], type: 'OBJECT'}`\nYes, it says they are all required. This is likely why my previous attempts were failing or behaving weirdly.\n\nLet's try to satisfy all requirements with \"safe\" values.\n`query`: 'retrieval augmented generation'\n`max_results`: 10\n`keywords`: []\n`categories`: []\n`year_min`: 2024\n`year_max`: 2025\n`recent_years`: 1\n`sort_by`: 'relevance'\n\nWait, in my first attempt, I used `recent_years='2024-2025'` which caused a type error. It should be an integer.\nIn my second attempt, I used `recent_years=2`.\nLet's try again with all required fields.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent arXiv papers about \\\"retrieval-augmented generation (RAG)\\\" from 2024 or later.\\nI have tried several combinations of `search_arxiv` parameters, but most resulted in a `400 Client Error: Bad Request`.\\nThis error seems to be triggered by the `query` being processed into an arXiv search query that the API doesn't like.\\nOne attempt with `sort_by='relevance'` and no year constraints returned 0 results, which is strange for a keyword like \\\"RAG\\\".\\nActually, when I used `query='RAG'` and `sort_by='relevance'`, it returned `{'count': 0, 'papers': [], 'summaries': []}`.\\nWhen I used `query='RAG'` and `sort_by='submitted_date'`, it returned a `400 Bad Request`.\\n\\nLet's try a very simple query with minimal parameters to see if it works. I will try `query='RAG'` with no categories, no keywords, no year constraints, and `max_results=5`.\\n\\nWait, looking at the previous errors:\\n`400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending`\\nThe issue might be the `sortBy` parameter or how the `query` is formatted.\\nLet's try `query='RAG'` with `sort_by='relevance'` again, but without the year constraints first to see if it's a general issue.\\nWait, the one that worked was `query='RAG', sort_by='relevance', year_max=2025, year_min=2024`.\\nIt returned 0 results. This might be because \\\"RAG\\\" is a very short term and might be getting caught in some filtering or is too specific as an \\\"all\\\" query.\\n\\nLet's try `query='retrieval augmented generation'` (without hyphens) and see.\\nOr maybe the `categories` or `keywords` are causing issues?\\nThe prompt says `keywords` should be a list. I've used `keywords=['RAG']` and `keywords=[]`.\\nActually, the tool definition for `search_arxiv` says:\\n`keywords: {type: ''}` (Wait, this is strange, it doesn't specify the type in the description, but the error message suggested it should be a list).\\n\\nLet's try searching with just the `query` and `max_results`.\\nI'll try `query='retrieval augmented generation'` and `max_results=10`. I will omit `recent_years`, `year_min`, `year_max`, `categories`, `keywords`, and `sort_by` if possible, or use default/simple values.\\nWait, `year_min` and `year_max` are required in the tool definition?\\nActually, the tool definition says:\\n`required: [query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by]`\\nWait, ALL of them are required? That's very restrictive.\\nLet me re-read the `search_arxiv` definition.\\n`parameters: {properties: {categories: {type: ''}, keywords: {type: ''}, max_results: {type: 'INTEGER'}, query: {type: 'STRING'}, recent_years: {type: ''}, sort_by: {type: 'STRING'}, year_max: {type: ''}, year_min: {type: ''}}, required: [query, max_results, keywords, categories, year_min, year_max, recent_years, sort_by], type: 'OBJECT'}`\\nYes, it says they are all required. This is likely why my previous attempts were failing or behaving weirdly.\\n\\nLet's try to satisfy all requirements with \\\"safe\\\" values.\\n`query`: 'retrieval augmented generation'\\n`max_results`: 10\\n`keywords`: []\\n`categories`: []\\n`year_min`: 2024\\n`year_max`: 2025\\n`recent_years`: 1\\n`sort_by`: 'relevance'\\n\\nWait, in my first attempt, I used `recent_years='2024-2025'` which caused a type error. It should be an integer.\\nIn my second attempt, I used `recent_years=2`.\\nLet's try again with all required fields.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8c0e45a1fecb6b47\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:40",
+      "id": 51,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"retrieval augmented generation\", \"recent_years\": 1, \"sort_by\": \"relevance\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-9466bf5dd1232e3d",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8c0e45a1fecb6b47"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 10, \\\"query\\\": \\\"retrieval augmented generation\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"relevance\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-9466bf5dd1232e3d\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8c0e45a1fecb6b47\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:40",
+      "id": 52,
+      "message": {
+        "call_id": "chatcmpl-tool-9466bf5dd1232e3d",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9466bf5dd1232e3d\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:43",
+      "id": 53,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8fa3cdb1f0f24259"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent arXiv papers about \"retrieval-augmented generation\" (RAG), preferably from 2024 or later.\nI have tried several `search_arxiv` calls, many of which failed with a 400 error.\nThe 400 error seems related to the search query being constructed by the tool (e.g., `all:retrieval-augmented AND all:generation`).\nOne call `search_arxiv(categories=[], keywords=[], max_results=5, query=\"RAG\", recent_years=1, sort_by=\"relevance\", year_max=2025, year_min=2024)` returned `{'count': 0, 'papers': [], 'summaries': []}`. This might be because \"RAG\" is too short or the combination of filters is too restrictive.\n\nWait, looking at the error messages:\n`Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending`\nIt seems the tool is expanding the query `retrieval-augmented generation` into `all:retrieval-augmented AND all:generation`.\nLet's try a simpler query without many filters to see if I can get *anything* first.\nActually, the user specifically asked for RAG papers from 2024.\n\nLet's try a single keyword search with a very simple query string.\nMaybe `query=\"retrieval augmented generation\"` (without the hyphen) or just `query=\"RAG\"`.\nWait, I already tried `query=\"RAG\"` and it failed with 400.\nMaybe the issue is the `recent_years` parameter or the `year_min`/`year_max` combo.\nThe error `Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024-2025', input_type=str]` suggests `recent_years` must be an integer.\n\nLet's try `search_arxiv` with only `query`, `max_results`, `sort_by`.\nI will try `query=\"retrieval augmented generation\"`.\n\nWait, I just noticed a successful call: `search_arxiv(categories=[], keywords=[], max_results=5, query=\"RAG\", recent_years=1, sort_by=\"relevance\", year_max=2025, year_min=2024)` returned empty results. This is not an error, just 0 papers.\nThis suggests that maybe the query `RAG` is too broad or too specific for the way the tool handles it.\nLet's try `query=\"retrieval augmented generation\"` and remove the `recent_years` and `year_min/max` to see if it works.\n\nWait, I'll try `query=\"retrieval-augmented generation\"` again but without any extra parameters.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent arXiv papers about \\\"retrieval-augmented generation\\\" (RAG), preferably from 2024 or later.\\nI have tried several `search_arxiv` calls, many of which failed with a 400 error.\\nThe 400 error seems related to the search query being constructed by the tool (e.g., `all:retrieval-augmented AND all:generation`).\\nOne call `search_arxiv(categories=[], keywords=[], max_results=5, query=\\\"RAG\\\", recent_years=1, sort_by=\\\"relevance\\\", year_max=2025, year_min=2024)` returned `{'count': 0, 'papers': [], 'summaries': []}`. This might be because \\\"RAG\\\" is too short or the combination of filters is too restrictive.\\n\\nWait, looking at the error messages:\\n`Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending`\\nIt seems the tool is expanding the query `retrieval-augmented generation` into `all:retrieval-augmented AND all:generation`.\\nLet's try a simpler query without many filters to see if I can get *anything* first.\\nActually, the user specifically asked for RAG papers from 2024.\\n\\nLet's try a single keyword search with a very simple query string.\\nMaybe `query=\\\"retrieval augmented generation\\\"` (without the hyphen) or just `query=\\\"RAG\\\"`.\\nWait, I already tried `query=\\\"RAG\\\"` and it failed with 400.\\nMaybe the issue is the `recent_years` parameter or the `year_min`/`year_max` combo.\\nThe error `Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024-2025', input_type=str]` suggests `recent_years` must be an integer.\\n\\nLet's try `search_arxiv` with only `query`, `max_results`, `sort_by`.\\nI will try `query=\\\"retrieval augmented generation\\\"`.\\n\\nWait, I just noticed a successful call: `search_arxiv(categories=[], keywords=[], max_results=5, query=\\\"RAG\\\", recent_years=1, sort_by=\\\"relevance\\\", year_max=2025, year_min=2024)` returned empty results. This is not an error, just 0 papers.\\nThis suggests that maybe the query `RAG` is too broad or too specific for the way the tool handles it.\\nLet's try `query=\\\"retrieval augmented generation\\\"` and remove the `recent_years` and `year_min/max` to see if it works.\\n\\nWait, I'll try `query=\\\"retrieval-augmented generation\\\"` again but without any extra parameters.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8fa3cdb1f0f24259\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:43",
+      "id": 54,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"sort_by\": \"submitted_date\"}",
+        "call_id": "chatcmpl-tool-82e577e0b13fbd52",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8fa3cdb1f0f24259"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 10, \\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"sort_by\\\": \\\"submitted_date\\\"}\", \"call_id\": \"chatcmpl-tool-82e577e0b13fbd52\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8fa3cdb1f0f24259\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:43",
+      "id": 55,
+      "message": {
+        "call_id": "chatcmpl-tool-82e577e0b13fbd52",
+        "output": "An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-82e577e0b13fbd52\", \"output\": \"An error occurred while running the tool. Please try again. Error: 400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:46",
+      "id": 56,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a64ac97ceb76d775"
+        },
+        "summary": [
+          {
+            "text": "The user wants 3 recent arXiv papers about \"retrieval-augmented generation\" (RAG) from 2024 or later.\nMy previous attempts with `search_arxiv` have consistently failed with 400 errors or returned 0 results when I used certain combinations of parameters.\nThe 400 errors seem to be caused by how the query or parameters are being passed to the arXiv API through the tool.\nThe error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration...` suggests that the search query might be getting mangled or the arXiv API doesn't like the way the keywords/query are being combined.\nSpecifically, `all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration` might be the problem. The hyphen in \"retrieval-augmented\" might be causing issues.\n\nLet's try a simpler query without hyphens and without a lot of extra parameters to see if I can get *any* results.\nI will try searching for just \"retrieval augmented generation\" in the `query` field and leave `keywords` empty (or a list with one element).\nThe previous attempt `query=\"RAG\", recent_years=1, sort_by=\"submitted_date\", year_max=2025, year_min=2024` gave a 400 error.\nWait, looking at the error: `search_query=all%3ARAG`. That's a very short query.\nMaybe the issue is the combination of `query`, `keywords`, `recent_years`, `year_min`, `year_max`.\n\nLet's try:\n`query=\"retrieval augmented generation\"`\n`max_results=5`\n`sort_by=\"relevance\"`\nI'll omit `recent_years`, `year_min`, `year_max` for a moment to see if it works at all.\nIf that works, I'll filter manually or try adding constraints back.\n\nWait, I also noticed `keywords` must be a list. In my failed attempts, I sometimes passed a string.\nThe error `keywords Input should be a valid list [type=list_type, input_value='', input_type=str]` confirms this.\nI'll try `keywords=[]` or just omit it if allowed (the tool says `required:[..., keywords, ...]`).\nI will try:\n`query=\"retrieval augmented generation\"`\n`keywords=[]`\n`max_results=5`\n`categories=[]`\n`recent_years=0` (or something else if it needs to be int)\n`sort_by=\"relevance\"`\n`year_min=2024`\n`year_max=2025`\n\nWait, the error `recent_years Input should be a valid integer` in the first attempt happened because I passed `'2024-2025'`. The tool documentation says `recent_years` should be an integer.\n\nLet's try a very clean call.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 recent arXiv papers about \\\"retrieval-augmented generation\\\" (RAG) from 2024 or later.\\nMy previous attempts with `search_arxiv` have consistently failed with 400 errors or returned 0 results when I used certain combinations of parameters.\\nThe 400 errors seem to be caused by how the query or parameters are being passed to the arXiv API through the tool.\\nThe error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration...` suggests that the search query might be getting mangled or the arXiv API doesn't like the way the keywords/query are being combined.\\nSpecifically, `all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration` might be the problem. The hyphen in \\\"retrieval-augmented\\\" might be causing issues.\\n\\nLet's try a simpler query without hyphens and without a lot of extra parameters to see if I can get *any* results.\\nI will try searching for just \\\"retrieval augmented generation\\\" in the `query` field and leave `keywords` empty (or a list with one element).\\nThe previous attempt `query=\\\"RAG\\\", recent_years=1, sort_by=\\\"submitted_date\\\", year_max=2025, year_min=2024` gave a 400 error.\\nWait, looking at the error: `search_query=all%3ARAG`. That's a very short query.\\nMaybe the issue is the combination of `query`, `keywords`, `recent_years`, `year_min`, `year_max`.\\n\\nLet's try:\\n`query=\\\"retrieval augmented generation\\\"`\\n`max_results=5`\\n`sort_by=\\\"relevance\\\"`\\nI'll omit `recent_years`, `year_min`, `year_max` for a moment to see if it works at all.\\nIf that works, I'll filter manually or try adding constraints back.\\n\\nWait, I also noticed `keywords` must be a list. In my failed attempts, I sometimes passed a string.\\nThe error `keywords Input should be a valid list [type=list_type, input_value='', input_type=str]` confirms this.\\nI'll try `keywords=[]` or just omit it if allowed (the tool says `required:[..., keywords, ...]`).\\nI will try:\\n`query=\\\"retrieval augmented generation\\\"`\\n`keywords=[]`\\n`max_results=5`\\n`categories=[]`\\n`recent_years=0` (or something else if it needs to be int)\\n`sort_by=\\\"relevance\\\"`\\n`year_min=2024`\\n`year_max=2025`\\n\\nWait, the error `recent_years Input should be a valid integer` in the first attempt happened because I passed `'2024-2025'`. The tool documentation says `recent_years` should be an integer.\\n\\nLet's try a very clean call.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a64ac97ceb76d775\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:46",
+      "id": 57,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.CL\"], \"keywords\": [\"RAG\"], \"max_results\": 5, \"query\": \"retrieval augmented generation\", \"recent_years\": 1, \"sort_by\": \"relevance\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-ae348027cb92ded0",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a64ac97ceb76d775"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.CL\\\"], \\\"keywords\\\": [\\\"RAG\\\"], \\\"max_results\\\": 5, \\\"query\\\": \\\"retrieval augmented generation\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"relevance\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-ae348027cb92ded0\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a64ac97ceb76d775\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:46",
+      "id": 58,
+      "message": {
+        "call_id": "chatcmpl-tool-ae348027cb92ded0",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-ae348027cb92ded0\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:51",
+      "id": 59,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b092385ac1e3bd7c"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to search for \"retrieval-augmented generation\" or \"RAG\" with various filters resulted in `400 Client Error: Bad Request` or zero results. The error message suggests that the way the query is being constructed (specifically `all:RAG` or `all:retrieval-augmented AND all:generation`) might be problematic for the arXiv API when used with the `search_arxiv` tool's backend implementation, or that the combination of parameters is causing an issue. \n\nWait, looking at the error: `search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration`. It seems the tool is trying to search for papers where *all* words in the phrase are present in *any* field (because of `all:`).\n\nLet's try a simpler approach: a single-word query or a very standard query without complex Boolean logic if possible, or just a single term. I'll try searching for just \"retrieval\" and \"generation\" separately or using a more standard query format. Actually, let me try `query=\"retrieval augmented generation\"` without the `all:` prefix if the tool allows, but the tool documentation says `query` is the search query. \n\nWait, the tool uses the `query` parameter to build the `search_query` for the arXiv API. If I pass `query=\"retrieval augmented generation\"`, the tool seems to be prepending `all:` to every word. This is causing the `400 Bad Request`.\n\nLet's try a query that is less likely to fail. Maybe just \"RAG\" or \"retrieval generation\" but let's see if I can provide a query that doesn't get mangled. If the tool always prepends `all:`, then searching for \"RAG\" becomes `all:RAG`.\n\nLet's try a very simple query: `query=\"RAG\"` with `max_results=10` and no other constraints first to see if it works. I already tried `query=\"RAG\"` and got a 400 error. \n\nThe error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending` indicates that `all:RAG` is an invalid query for the arXiv API. In the arXiv API, `all` is a prefix, but `all:RAG` is not the correct way to use it if `RAG` is a keyword. Usually, it's `search_query=all:RAG`. However, the arXiv API might not like `all:RAG` if `RAG` is an acronym that needs specific handling or if the prefix is being used incorrectly. \n\nActually, the standard arXiv API query is `search_query=all:RAG`. Let's try a different field, like `ti` (title). \n\nWait, if I use `query=\"RAG\"`, the tool is creating `search_query=all%3ARAG`. This *is* the correct format for the arXiv API (where `%3A` is `:`). Why is it returning a 400 error? \nPerhaps the issue is the `sortBy` or `recent_years`? \nThe error message for the first attempt: `recent_years Input should be a valid integer`. I fixed that.\nThe subsequent errors are `400 Bad Request`.\n\nLet's try a search with *minimal* parameters. No `categories`, no `keywords`, no `recent_years`, no `year_min`, no `year_max`. Just `query` and `max_results`.\n\nIf that fails, I'll try to search for \"retrieval\" as the query.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to search for \\\"retrieval-augmented generation\\\" or \\\"RAG\\\" with various filters resulted in `400 Client Error: Bad Request` or zero results. The error message suggests that the way the query is being constructed (specifically `all:RAG` or `all:retrieval-augmented AND all:generation`) might be problematic for the arXiv API when used with the `search_arxiv` tool's backend implementation, or that the combination of parameters is causing an issue. \\n\\nWait, looking at the error: `search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration`. It seems the tool is trying to search for papers where *all* words in the phrase are present in *any* field (because of `all:`).\\n\\nLet's try a simpler approach: a single-word query or a very standard query without complex Boolean logic if possible, or just a single term. I'll try searching for just \\\"retrieval\\\" and \\\"generation\\\" separately or using a more standard query format. Actually, let me try `query=\\\"retrieval augmented generation\\\"` without the `all:` prefix if the tool allows, but the tool documentation says `query` is the search query. \\n\\nWait, the tool uses the `query` parameter to build the `search_query` for the arXiv API. If I pass `query=\\\"retrieval augmented generation\\\"`, the tool seems to be prepending `all:` to every word. This is causing the `400 Bad Request`.\\n\\nLet's try a query that is less likely to fail. Maybe just \\\"RAG\\\" or \\\"retrieval generation\\\" but let's see if I can provide a query that doesn't get mangled. If the tool always prepends `all:`, then searching for \\\"RAG\\\" becomes `all:RAG`.\\n\\nLet's try a very simple query: `query=\\\"RAG\\\"` with `max_results=10` and no other constraints first to see if it works. I already tried `query=\\\"RAG\\\"` and got a 400 error. \\n\\nThe error `400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submitted_date&sortOrder=descending` indicates that `all:RAG` is an invalid query for the arXiv API. In the arXiv API, `all` is a prefix, but `all:RAG` is not the correct way to use it if `RAG` is a keyword. Usually, it's `search_query=all:RAG`. However, the arXiv API might not like `all:RAG` if `RAG` is an acronym that needs specific handling or if the prefix is being used incorrectly. \\n\\nActually, the standard arXiv API query is `search_query=all:RAG`. Let's try a different field, like `ti` (title). \\n\\nWait, if I use `query=\\\"RAG\\\"`, the tool is creating `search_query=all%3ARAG`. This *is* the correct format for the arXiv API (where `%3A` is `:`). Why is it returning a 400 error? \\nPerhaps the issue is the `sortBy` or `recent_years`? \\nThe error message for the first attempt: `recent_years Input should be a valid integer`. I fixed that.\\nThe subsequent errors are `400 Bad Request`.\\n\\nLet's try a search with *minimal* parameters. No `categories`, no `keywords`, no `recent_years`, no `year_min`, no `year_max`. Just `query` and `max_results`.\\n\\nIf that fails, I'll try to search for \\\"retrieval\\\" as the query.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b092385ac1e3bd7c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:51",
+      "id": 60,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"retrieval\", \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-b87f568206dd1120",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b092385ac1e3bd7c"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"retrieval\\\", \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-b87f568206dd1120\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b092385ac1e3bd7c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:27:51",
+      "id": 61,
+      "message": {
+        "call_id": "chatcmpl-tool-b87f568206dd1120",
+        "output": "{'count': 5, 'papers': [{'arxiv_id': '2601.11863', 'title': 'Utilizing Metadata for Better Retrieval-Augmented Generation', 'authors': ['Raquib Bin Yousuf', 'Shengzhe Xu', 'Mandar Sharma', 'Andrew Neeser', 'Chris Latimer', 'Naren Ramakrishnan'], 'published': '2026-01-17T01:11:03Z', 'updated': '2026-01-17T01:11:03Z', 'summary': 'Retrieval-Augmented Generation systems depend on retrieving semantically relevant document chunks to support accurate, grounded outputs from large language models. In structured and repetitive corpora such as regulatory filings, chunk similarity alone often fails to distinguish between documents with overlapping language. Practitioners often flatten metadata into input text as a heuristic, but the impact and trade-offs of this practice remain poorly understood. We present a systematic study of metadata-aware retrieval strategies, comparing plain-text baselines with approaches that embed metadata directly. Our evaluation spans metadata-as-text (prefix and suffix), a dual-encoder unified embedding that fuses metadata and content in a single index, dual-encoder late-fusion retrieval, and metadata-aware query reformulation. Across multiple retrieval metrics and question types, we find that prefixing and unified embeddings consistently outperform plain-text baselines, with the unified at times exceeding prefixing while being easier to maintain. Beyond empirical comparisons, we analyze embedding space, showing that metadata integration improves effectiveness by increasing intra-document cohesion, reducing inter-document confusion, and widening the separation between relevant and irrelevant chunks. Field-level ablations show that structural cues provide strong disambiguating signals. Our code, evaluation framework, and the RAGMATE-10K dataset are publicly hosted.', 'categories': ['cs.IR', 'cs.AI', 'cs.CE', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.11863v1', 'pdf_url': 'https://arxiv.org/pdf/2601.11863v1'}, {'arxiv_id': '2505.21439', 'title': 'Towards Better Instruction Following Retrieval Models', 'authors': ['Yuchen Zhuang', 'Aaron Trinh', 'Rushi Qiang', 'Haotian Sun', 'Chao Zhang', 'Hanjun Dai', 'Bo Dai'], 'published': '2025-05-27T17:14:37Z', 'updated': '2025-05-27T17:14:37Z', 'summary': 'Modern information retrieval (IR) models, trained exclusively on standard <query, passage> pairs, struggle to effectively interpret and follow explicit user instructions. We introduce InF-IR, a large-scale, high-quality training corpus tailored for enhancing retrieval models in Instruction-Following IR. InF-IR expands traditional training pairs into over 38,000 expressive <instruction, query, passage> triplets as positive samples. In particular, for each positive triplet, we generate two additional hard negative examples by poisoning both instructions and queries, then rigorously validated by an advanced reasoning model (o3-mini) to ensure semantic plausibility while maintaining instructional incorrectness. Unlike existing corpora that primarily support computationally intensive reranking tasks for decoder-only language models, the highly contrastive positive-negative triplets in InF-IR further enable efficient representation learning for smaller encoder-only models, facilitating direct embedding-based retrieval. Using this corpus, we train InF-Embed, an instruction-aware Embedding model optimized through contrastive learning and instruction-query attention mechanisms to align retrieval outcomes precisely with user intents. Extensive experiments across five instruction-based retrieval benchmarks demonstrate that InF-Embed significantly surpasses competitive baselines by 8.1% in p-MRR, measuring the instruction-following capabilities.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2505.21439v1', 'pdf_url': 'https://arxiv.org/pdf/2505.21439v1'}, {'arxiv_id': '2503.01763', 'title': \"Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models\", 'authors': ['Zhengliang Shi', 'Yuhan Wang', 'Lingyong Yan', 'Pengjie Ren', 'Shuaiqiang Wang', 'Dawei Yin', 'Zhaochun Ren'], 'published': '2025-03-03T17:37:16Z', 'updated': '2025-05-26T15:19:40Z', 'summary': 'Tool learning aims to augment large language models (LLMs) with diverse tools, enabling them to act as agents for solving practical tasks. Due to the limited context length of tool-using LLMs, adopting information retrieval (IR) models to select useful tools from large toolsets is a critical initial step. However, the performance of IR models in tool retrieval tasks remains underexplored and unclear. Most tool-use benchmarks simplify this step by manually pre-annotating a small set of relevant tools for each task, which is far from the real-world scenarios. In this paper, we propose ToolRet, a heterogeneous tool retrieval benchmark comprising 7.6k diverse retrieval tasks, and a corpus of 43k tools, collected from existing datasets. We benchmark six types of models on ToolRet. Surprisingly, even the models with strong performance in conventional IR benchmarks, exhibit poor performance on ToolRet. This low retrieval quality degrades the task pass rate of tool-use LLMs. As a further step, we contribute a large-scale training dataset with over 200k instances, which substantially optimizes the tool retrieval ability of IR models.', 'categories': ['cs.CL', 'cs.AI', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2503.01763v2', 'pdf_url': 'https://arxiv.org/pdf/2503.01763v2'}, {'arxiv_id': '2603.01417', 'title': 'ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting', 'authors': ['Jiyoon Myung', 'Jungki Son', 'Kyungro Lee', 'Jihyeon Park', 'Joohyung Han'], 'published': '2026-03-02T03:43:53Z', 'updated': '2026-03-02T03:43:53Z', 'summary': 'Retrieval systems often fail when user queries differ stylistically or semantically from the language used in domain documents. Query rewriting has been proposed to bridge this gap, improving retrieval by reformulating user queries into semantically equivalent forms. However, most existing approaches overlook the stylistic characteristics of target documents-their domain-specific phrasing, tone, and structure-which are crucial for matching real-world data distributions. We introduce a retrieval feedback-driven dataset generation framework that automatically identifies failed retrieval cases, leverages large language models to rewrite queries in the style of relevant documents, and verifies improvement through re-retrieval. The resulting corpus of (original, rewritten) query pairs enables the training of rewriter models that are explicitly aware of document style and retrieval feedback. This work highlights a new direction in data-centric information retrieval, emphasizing how feedback loops and document-style alignment can enhance the reasoning and adaptability of RAG systems in real-world, domain-specific contexts.', 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2603.01417v1', 'pdf_url': 'https://arxiv.org/pdf/2603.01417v1'}, {'arxiv_id': '2512.24268', 'title': 'RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation', 'authors': ['Pankayaraj Pathmanathan', 'Michael-Andrei Panaitescu-Liess', 'Cho-Yu Jason Chiang', 'Furong Huang'], 'published': '2025-12-30T14:43:57Z', 'updated': '2025-12-30T14:43:57Z', 'summary': 'Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm to enhance large language models (LLMs) with external knowledge, reducing hallucinations and compensating for outdated information. However, recent studies have exposed a critical vulnerability in RAG pipelines corpus poisoning where adversaries inject malicious documents into the retrieval corpus to manipulate model outputs. In this work, we propose two complementary retrieval-stage defenses: RAGPart and RAGMask. Our defenses operate directly on the retriever, making them computationally lightweight and requiring no modification to the generation model. RAGPart leverages the inherent training dynamics of dense retrievers, exploiting document partitioning to mitigate the effect of poisoned points. In contrast, RAGMask identifies suspicious tokens based on significant similarity shifts under targeted token masking. Across two benchmarks, four poisoning strategies, and four state-of-the-art retrievers, our defenses consistently reduce attack success rates while preserving utility under benign conditions. We further introduce an interpretable attack to stress-test our defenses. Our findings highlight the potential and limitations of retrieval-stage defenses, providing practical insights for robust RAG deployments.', 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2512.24268v1', 'pdf_url': 'https://arxiv.org/pdf/2512.24268v1'}], 'summaries': ['- 2601.11863 | Utilizing Metadata for Better Retrieval-Augmented Generation | Raquib Bin Yousuf, Shengzhe Xu, Mandar Sharma, et al. | 2026 | categories: cs.IR, cs.AI, cs.CE, cs.CL', '- 2505.21439 | Towards Better Instruction Following Retrieval Models | Yuchen Zhuang, Aaron Trinh, Rushi Qiang, et al. | 2025 | categories: cs.CL, cs.IR', \"- 2503.01763 | Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models | Zhengliang Shi, Yuhan Wang, Lingyong Yan, et al. | 2025 | categories: cs.CL, cs.AI, cs.IR\", '- 2603.01417 | ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting | Jiyoon Myung, Jungki Son, Kyungro Lee, et al. | 2026 | categories: cs.IR', '- 2512.24268 | RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation | Pankayaraj Pathmanathan, Michael-Andrei Panaitescu-Liess, Cho-Yu Jason Chiang, et al. | 2025 | categories: cs.IR']}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b87f568206dd1120\", \"output\": \"{'count': 5, 'papers': [{'arxiv_id': '2601.11863', 'title': 'Utilizing Metadata for Better Retrieval-Augmented Generation', 'authors': ['Raquib Bin Yousuf', 'Shengzhe Xu', 'Mandar Sharma', 'Andrew Neeser', 'Chris Latimer', 'Naren Ramakrishnan'], 'published': '2026-01-17T01:11:03Z', 'updated': '2026-01-17T01:11:03Z', 'summary': 'Retrieval-Augmented Generation systems depend on retrieving semantically relevant document chunks to support accurate, grounded outputs from large language models. In structured and repetitive corpora such as regulatory filings, chunk similarity alone often fails to distinguish between documents with overlapping language. Practitioners often flatten metadata into input text as a heuristic, but the impact and trade-offs of this practice remain poorly understood. We present a systematic study of metadata-aware retrieval strategies, comparing plain-text baselines with approaches that embed metadata directly. Our evaluation spans metadata-as-text (prefix and suffix), a dual-encoder unified embedding that fuses metadata and content in a single index, dual-encoder late-fusion retrieval, and metadata-aware query reformulation. Across multiple retrieval metrics and question types, we find that prefixing and unified embeddings consistently outperform plain-text baselines, with the unified at times exceeding prefixing while being easier to maintain. Beyond empirical comparisons, we analyze embedding space, showing that metadata integration improves effectiveness by increasing intra-document cohesion, reducing inter-document confusion, and widening the separation between relevant and irrelevant chunks. Field-level ablations show that structural cues provide strong disambiguating signals. Our code, evaluation framework, and the RAGMATE-10K dataset are publicly hosted.', 'categories': ['cs.IR', 'cs.AI', 'cs.CE', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.11863v1', 'pdf_url': 'https://arxiv.org/pdf/2601.11863v1'}, {'arxiv_id': '2505.21439', 'title': 'Towards Better Instruction Following Retrieval Models', 'authors': ['Yuchen Zhuang', 'Aaron Trinh', 'Rushi Qiang', 'Haotian Sun', 'Chao Zhang', 'Hanjun Dai', 'Bo Dai'], 'published': '2025-05-27T17:14:37Z', 'updated': '2025-05-27T17:14:37Z', 'summary': 'Modern information retrieval (IR) models, trained exclusively on standard <query, passage> pairs, struggle to effectively interpret and follow explicit user instructions. We introduce InF-IR, a large-scale, high-quality training corpus tailored for enhancing retrieval models in Instruction-Following IR. InF-IR expands traditional training pairs into over 38,000 expressive <instruction, query, passage> triplets as positive samples. In particular, for each positive triplet, we generate two additional hard negative examples by poisoning both instructions and queries, then rigorously validated by an advanced reasoning model (o3-mini) to ensure semantic plausibility while maintaining instructional incorrectness. Unlike existing corpora that primarily support computationally intensive reranking tasks for decoder-only language models, the highly contrastive positive-negative triplets in InF-IR further enable efficient representation learning for smaller encoder-only models, facilitating direct embedding-based retrieval. Using this corpus, we train InF-Embed, an instruction-aware Embedding model optimized through contrastive learning and instruction-query attention mechanisms to align retrieval outcomes precisely with user intents. Extensive experiments across five instruction-based retrieval benchmarks demonstrate that InF-Embed significantly surpasses competitive baselines by 8.1% in p-MRR, measuring the instruction-following capabilities.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2505.21439v1', 'pdf_url': 'https://arxiv.org/pdf/2505.21439v1'}, {'arxiv_id': '2503.01763', 'title': \\\"Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models\\\", 'authors': ['Zhengliang Shi', 'Yuhan Wang', 'Lingyong Yan', 'Pengjie Ren', 'Shuaiqiang Wang', 'Dawei Yin', 'Zhaochun Ren'], 'published': '2025-03-03T17:37:16Z', 'updated': '2025-05-26T15:19:40Z', 'summary': 'Tool learning aims to augment large language models (LLMs) with diverse tools, enabling them to act as agents for solving practical tasks. Due to the limited context length of tool-using LLMs, adopting information retrieval (IR) models to select useful tools from large toolsets is a critical initial step. However, the performance of IR models in tool retrieval tasks remains underexplored and unclear. Most tool-use benchmarks simplify this step by manually pre-annotating a small set of relevant tools for each task, which is far from the real-world scenarios. In this paper, we propose ToolRet, a heterogeneous tool retrieval benchmark comprising 7.6k diverse retrieval tasks, and a corpus of 43k tools, collected from existing datasets. We benchmark six types of models on ToolRet. Surprisingly, even the models with strong performance in conventional IR benchmarks, exhibit poor performance on ToolRet. This low retrieval quality degrades the task pass rate of tool-use LLMs. As a further step, we contribute a large-scale training dataset with over 200k instances, which substantially optimizes the tool retrieval ability of IR models.', 'categories': ['cs.CL', 'cs.AI', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2503.01763v2', 'pdf_url': 'https://arxiv.org/pdf/2503.01763v2'}, {'arxiv_id': '2603.01417', 'title': 'ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting', 'authors': ['Jiyoon Myung', 'Jungki Son', 'Kyungro Lee', 'Jihyeon Park', 'Joohyung Han'], 'published': '2026-03-02T03:43:53Z', 'updated': '2026-03-02T03:43:53Z', 'summary': 'Retrieval systems often fail when user queries differ stylistically or semantically from the language used in domain documents. Query rewriting has been proposed to bridge this gap, improving retrieval by reformulating user queries into semantically equivalent forms. However, most existing approaches overlook the stylistic characteristics of target documents-their domain-specific phrasing, tone, and structure-which are crucial for matching real-world data distributions. We introduce a retrieval feedback-driven dataset generation framework that automatically identifies failed retrieval cases, leverages large language models to rewrite queries in the style of relevant documents, and verifies improvement through re-retrieval. The resulting corpus of (original, rewritten) query pairs enables the training of rewriter models that are explicitly aware of document style and retrieval feedback. This work highlights a new direction in data-centric information retrieval, emphasizing how feedback loops and document-style alignment can enhance the reasoning and adaptability of RAG systems in real-world, domain-specific contexts.', 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2603.01417v1', 'pdf_url': 'https://arxiv.org/pdf/2603.01417v1'}, {'arxiv_id': '2512.24268', 'title': 'RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation', 'authors': ['Pankayaraj Pathmanathan', 'Michael-Andrei Panaitescu-Liess', 'Cho-Yu Jason Chiang', 'Furong Huang'], 'published': '2025-12-30T14:43:57Z', 'updated': '2025-12-30T14:43:57Z', 'summary': 'Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm to enhance large language models (LLMs) with external knowledge, reducing hallucinations and compensating for outdated information. However, recent studies have exposed a critical vulnerability in RAG pipelines corpus poisoning where adversaries inject malicious documents into the retrieval corpus to manipulate model outputs. In this work, we propose two complementary retrieval-stage defenses: RAGPart and RAGMask. Our defenses operate directly on the retriever, making them computationally lightweight and requiring no modification to the generation model. RAGPart leverages the inherent training dynamics of dense retrievers, exploiting document partitioning to mitigate the effect of poisoned points. In contrast, RAGMask identifies suspicious tokens based on significant similarity shifts under targeted token masking. Across two benchmarks, four poisoning strategies, and four state-of-the-art retrievers, our defenses consistently reduce attack success rates while preserving utility under benign conditions. We further introduce an interpretable attack to stress-test our defenses. Our findings highlight the potential and limitations of retrieval-stage defenses, providing practical insights for robust RAG deployments.', 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2512.24268v1', 'pdf_url': 'https://arxiv.org/pdf/2512.24268v1'}], 'summaries': ['- 2601.11863 | Utilizing Metadata for Better Retrieval-Augmented Generation | Raquib Bin Yousuf, Shengzhe Xu, Mandar Sharma, et al. | 2026 | categories: cs.IR, cs.AI, cs.CE, cs.CL', '- 2505.21439 | Towards Better Instruction Following Retrieval Models | Yuchen Zhuang, Aaron Trinh, Rushi Qiang, et al. | 2025 | categories: cs.CL, cs.IR', \\\"- 2503.01763 | Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models | Zhengliang Shi, Yuhan Wang, Lingyong Yan, et al. | 2025 | categories: cs.CL, cs.AI, cs.IR\\\", '- 2603.01417 | ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting | Jiyoon Myung, Jungki Son, Kyungro Lee, et al. | 2026 | categories: cs.IR', '- 2512.24268 | RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation | Pankayaraj Pathmanathan, Michael-Andrei Panaitescu-Liess, Cho-Yu Jason Chiang, et al. | 2025 | categories: cs.IR']}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    }
+  ],
+  "session_count": 1,
+  "sessions": [
+    {
+      "created_at": "2026-05-09 06:26:51",
+      "session_id": "baseline-rag_grounding-attempt-1",
+      "updated_at": "2026-05-09 06:27:51"
+    }
+  ],
+  "sqlite_path": "evaluation/artifacts/api-gemma-4-26b/rag_grounding/trial-02/history.sqlite"
+}

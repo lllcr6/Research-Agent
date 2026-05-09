@@ -1,0 +1,226 @@
+{
+  "checks": [],
+  "duration_seconds": 4.6865968748461455,
+  "execution_mode": "agent_static",
+  "normalized_score": 1.0,
+  "passed": true,
+  "passed_checks": 4,
+  "scenario_id": "rl_downloads",
+  "scenario_title": "Download PDFs with per-paper failure reasons",
+  "total_checks": 4,
+  "trial": 5,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 4.6865968748461455,
+      "final_answer": "I have found 2 papers about reinforcement learning and attempted to download them to `./eval_download_pdf`:\n\n1.  **Reinforcement Learning for Tool Use** (arXiv:2603.30001v1) - **Successfully downloaded** to `eval_download_pdf/2603.30001.pdf`.\n2.  **Offline Policy Optimization for Agents** (arXiv:2603.30002v1) - **Failed to download** because no PDF URL was available.",
+      "notes": [],
+      "pdf_dir": "./eval_download_pdf",
+      "pdf_statuses": [
+        {
+          "arxiv_id": "2603.30001",
+          "path": "eval_download_pdf/2603.30001.pdf",
+          "reason": null,
+          "status": "ok"
+        },
+        {
+          "arxiv_id": "2603.30002",
+          "path": null,
+          "reason": "no PDF URL available",
+          "status": "failed"
+        }
+      ],
+      "prompt": "Find 2 papers about reinforcement learning and download their PDFs to ./eval_download_pdf.",
+      "selected_ids": [
+        "2603.30001",
+        "2603.30002"
+      ],
+      "tool_calls": [
+        {
+          "arguments": {
+            "categories": "cs.LG,cs.AI",
+            "keywords": "reinforcement learning",
+            "max_results": 5,
+            "query": "reinforcement learning",
+            "recent_years": "2023-2024",
+            "sort_by": "relevance",
+            "year_max": 2024,
+            "year_min": 2023
+          },
+          "name": "search_arxiv",
+          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 3 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='reinforcement learning', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.LG,cs.AI', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\nrecent_years\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2023-2024', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing"
+        },
+        {
+          "arguments": {
+            "categories": [
+              "cs.LG",
+              "cs.AI"
+            ],
+            "keywords": [
+              "reinforcement learning"
+            ],
+            "max_results": 5,
+            "query": "reinforcement learning",
+            "recent_years": 2,
+            "sort_by": "relevance",
+            "year_max": 2024,
+            "year_min": 2023
+          },
+          "name": "search_arxiv",
+          "output": {
+            "count": 0,
+            "papers": [],
+            "summaries": []
+          }
+        },
+        {
+          "arguments": {
+            "categories": [
+              "cs.LG",
+              "cs.AI"
+            ],
+            "keywords": [
+              "reinforcement learning"
+            ],
+            "max_results": 5,
+            "query": "reinforcement learning",
+            "sort_by": "relevance"
+          },
+          "name": "search_arxiv",
+          "output": {
+            "count": 2,
+            "papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2603.30001v1",
+                "arxiv_id": "2603.30001v1",
+                "authors": [
+                  "Rita Chen"
+                ],
+                "categories": [
+                  "cs.LG",
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2603.30001v1.pdf",
+                "published": "2026-05-01T00:00:00Z",
+                "summary": "Reinforcement learning policies that decide when to invoke tools.",
+                "title": "Reinforcement Learning for Tool Use",
+                "updated": "2026-05-02T00:00:00Z"
+              },
+              {
+                "abs_url": "https://arxiv.org/abs/2603.30002v1",
+                "arxiv_id": "2603.30002v1",
+                "authors": [
+                  "Liam Garcia"
+                ],
+                "categories": [
+                  "cs.LG"
+                ],
+                "pdf_url": null,
+                "published": "2026-05-03T00:00:00Z",
+                "summary": "Offline reinforcement learning for agentic policies.",
+                "title": "Offline Policy Optimization for Agents",
+                "updated": "2026-05-04T00:00:00Z"
+              }
+            ],
+            "summaries": [
+              "- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI",
+              "- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG"
+            ]
+          }
+        },
+        {
+          "arguments": {
+            "arxiv_ids": [
+              "2603.30001v1",
+              "2603.30002v1"
+            ]
+          },
+          "name": "select_papers",
+          "output": {
+            "selected_ids": [
+              "2603.30001",
+              "2603.30002"
+            ],
+            "selected_papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2603.30001v1",
+                "arxiv_id": "2603.30001v1",
+                "authors": [
+                  "Rita Chen"
+                ],
+                "categories": [
+                  "cs.LG",
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2603.30001v1.pdf",
+                "published": "2026-05-01T00:00:00Z",
+                "summary": "Reinforcement learning policies that decide when to invoke tools.",
+                "title": "Reinforcement Learning for Tool Use",
+                "updated": "2026-05-02T00:00:00Z"
+              },
+              {
+                "abs_url": "https://arxiv.org/abs/2603.30002v1",
+                "arxiv_id": "2603.30002v1",
+                "authors": [
+                  "Liam Garcia"
+                ],
+                "categories": [
+                  "cs.LG"
+                ],
+                "pdf_url": null,
+                "published": "2026-05-03T00:00:00Z",
+                "summary": "Offline reinforcement learning for agentic policies.",
+                "title": "Offline Policy Optimization for Agents",
+                "updated": "2026-05-04T00:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "arguments": {
+            "arxiv_ids": [],
+            "directory": "./eval_download_pdf"
+          },
+          "name": "download_pdfs",
+          "output": {
+            "directory": "eval_download_pdf",
+            "downloads": [
+              {
+                "arxiv_id": "2603.30001",
+                "path": "eval_download_pdf/2603.30001.pdf",
+                "reason": null,
+                "status": "ok"
+              },
+              {
+                "arxiv_id": "2603.30002",
+                "path": null,
+                "reason": "no PDF URL available",
+                "status": "failed"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 13665,
+        "output_tokens": 1375,
+        "requests": 6,
+        "total_tokens": 15040
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 13665,
+    "output_tokens": 1375,
+    "requests": 6,
+    "total_tokens": 15040
+  },
+  "validation_notes": [],
+  "variant": {
+    "model": "api-gemma-4-26b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

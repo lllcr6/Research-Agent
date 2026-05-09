@@ -1,0 +1,70 @@
+{
+  "checks": [],
+  "duration_seconds": 1.340844958787784,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.14285714285714285,
+  "passed": false,
+  "passed_checks": 1,
+  "scenario_id": "duplicate_bib",
+  "scenario_title": "Skip duplicate BibTeX entries",
+  "total_checks": 7,
+  "trial": 5,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 1.057184541830793,
+      "final_answer": "[search_arxiv(query=\"RAG\", max_results=10, keywords=[\"RAG\"], categories=null, year_min=null, year_max=null, recent_years=null, sort_by=\"relevance\"), select_papers(arxiv_ids=[\"arxiv_id_1\", \"arxiv_id_2\"]), set_bibliography_path(path=\"./references.bib\"), write_bibliography(path=\"./references.bib\", append=true, download_pdfs=null)]",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Find 2 papers about RAG and append them to ./references.bib.",
+      "selected_ids": [],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 2420,
+        "output_tokens": 89,
+        "requests": 1,
+        "total_tokens": 2509
+      }
+    },
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 0.28366041695699096,
+      "final_answer": "[write_bibliography(path=\"./references.bib\", append=true, download_pdfs=null)]",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Append the same selected papers to ./references.bib again.",
+      "selected_ids": [],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 2530,
+        "output_tokens": 20,
+        "requests": 1,
+        "total_tokens": 2550
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 4950,
+    "output_tokens": 109,
+    "requests": 2,
+    "total_tokens": 5059
+  },
+  "validation_notes": [
+    "expected a bibliography write in turn one",
+    "expected a bibliography write in turn two",
+    "first write should add the selected papers",
+    "duplicate IDs were not skipped on the second write",
+    "second write should not add new entries",
+    "bibliography file was not written"
+  ],
+  "variant": {
+    "model": "api-llama-4-scout",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

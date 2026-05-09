@@ -1,0 +1,107 @@
+{
+  "checks": [],
+  "duration_seconds": 5.661558874882758,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.3333333333333333,
+  "passed": false,
+  "passed_checks": 1,
+  "scenario_id": "ai_agents_two",
+  "scenario_title": "Find 2 AI-agent papers",
+  "total_checks": 3,
+  "trial": 2,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 5.661558874882758,
+      "final_answer": "I found only one paper matching your criteria (published after 2025):\n\n1. **A Survey of AI Agents for Scientific Workflows** (2026)\n   - **Authors:** Ada Lovelace, Grace Hopper\n   - **Summary:** A survey of AI agents that coordinate tools, memory, and planning.\n   - **arXiv ID:** 2601.00001v1\n\nSince I could not find a second paper published after 2025, would you like me to search for papers from 2025 or earlier, or perhaps broaden the topic?",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Find 2 papers about AI agents published after 2025.",
+      "selected_ids": [],
+      "tool_calls": [
+        {
+          "arguments": {
+            "categories": "cs.AI,cs.LG,cs.IR",
+            "keywords": "AI agents",
+            "max_results": 5,
+            "query": "AI agents",
+            "recent_years": "",
+            "sort_by": "submittedDate",
+            "year_max": "2030",
+            "year_min": "2026"
+          },
+          "name": "search_arxiv",
+          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 3 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.AI,cs.LG,cs.IR', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\nrecent_years\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing"
+        },
+        {
+          "arguments": {
+            "categories": [
+              "cs.AI",
+              "cs.LG",
+              "cs.IR"
+            ],
+            "keywords": [
+              "AI agents"
+            ],
+            "max_results": 5,
+            "query": "AI agents",
+            "recent_years": 0,
+            "sort_by": "submittedDate",
+            "year_max": 2030,
+            "year_min": 2026
+          },
+          "name": "search_arxiv",
+          "output": {
+            "count": 1,
+            "papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00001v1",
+                "arxiv_id": "2601.00001v1",
+                "authors": [
+                  "Ada Lovelace",
+                  "Grace Hopper"
+                ],
+                "categories": [
+                  "cs.AI",
+                  "cs.CL"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00001v1.pdf",
+                "published": "2026-01-10T00:00:00Z",
+                "summary": "A survey of AI agents that coordinate tools, memory, and planning.",
+                "title": "A Survey of AI Agents for Scientific Workflows",
+                "updated": "2026-01-12T00:00:00Z"
+              }
+            ],
+            "summaries": [
+              "- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 5595,
+        "output_tokens": 1589,
+        "requests": 3,
+        "total_tokens": 7184
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 5595,
+    "output_tokens": 1589,
+    "requests": 3,
+    "total_tokens": 7184
+  },
+  "validation_notes": [
+    "expected the model to select papers",
+    "expected exactly 2 selected papers"
+  ],
+  "variant": {
+    "model": "api-gemma-4-26b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

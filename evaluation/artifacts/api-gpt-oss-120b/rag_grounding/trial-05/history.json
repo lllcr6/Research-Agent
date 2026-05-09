@@ -1,0 +1,1818 @@
+{
+  "message_count": 111,
+  "messages": [
+    {
+      "created_at": "2026-05-09 06:41:59",
+      "id": 1,
+      "message": {
+        "content": "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+        "role": "user"
+      },
+      "raw_message_data": "{\"content\": \"Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:00",
+      "id": 2,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ab82cf1642d525d8"
+        },
+        "summary": [
+          {
+            "text": "We need to find 3 recent arXiv papers about retrieval-augmented generation, from 2024 or later. Must return each paper on separate line with title | authors | year | arXiv ID | URL.\n\nWe need to use search_arxiv tool to retrieve candidates, then select 3. Then we have to output formatted lines. No need to write bibliography or download PDFs, unless user asks. So just search and output.\n\nWe need to set query: retrieval-augmented generation, year_min 2024 maybe.\n\nLet's call search_arxiv.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need to find 3 recent arXiv papers about retrieval-augmented generation, from 2024 or later. Must return each paper on separate line with title | authors | year | arXiv ID | URL.\\n\\nWe need to use search_arxiv tool to retrieve candidates, then select 3. Then we have to output formatted lines. No need to write bibliography or download PDFs, unless user asks. So just search and output.\\n\\nWe need to set query: retrieval-augmented generation, year_min 2024 maybe.\\n\\nLet's call search_arxiv.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab82cf1642d525d8\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:00",
+      "id": 3,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"year_min\": 2024, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-b2942332d7ea71af",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ab82cf1642d525d8"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 20, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-b2942332d7ea71af\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab82cf1642d525d8\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:00",
+      "id": 4,
+      "message": {
+        "call_id": "chatcmpl-tool-b2942332d7ea71af",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b2942332d7ea71af\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:01",
+      "id": 5,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-93d6c0750cde5734"
+        },
+        "summary": [
+          {
+            "text": "The search failed due to unknown error (maybe rate limit). Could retry with fewer max_results or adjust query. Let's try again with lower max_results, maybe 10.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search failed due to unknown error (maybe rate limit). Could retry with fewer max_results or adjust query. Let's try again with lower max_results, maybe 10.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-93d6c0750cde5734\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:01",
+      "id": 6,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-9efd92b8f64ba451",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-93d6c0750cde5734"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-9efd92b8f64ba451\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-93d6c0750cde5734\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:01",
+      "id": 7,
+      "message": {
+        "call_id": "chatcmpl-tool-9efd92b8f64ba451",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9efd92b8f64ba451\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:02",
+      "id": 8,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-95ea3657b801d7df"
+        },
+        "summary": [
+          {
+            "text": "The arXiv search tool is rate limited or failing. Could try to simplify query or reduce results. Use keywords param maybe separate. Possibly use categories? Let's try a broader search: query \"retrieval augmented generation\" without hyphen. Also reduce max_results.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The arXiv search tool is rate limited or failing. Could try to simplify query or reduce results. Use keywords param maybe separate. Possibly use categories? Let's try a broader search: query \\\"retrieval augmented generation\\\" without hyphen. Also reduce max_results.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-95ea3657b801d7df\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:02",
+      "id": 9,
+      "message": {
+        "arguments": "{\"query\": \"\\\"retrieval augmented generation\\\"\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-9bf5fdf1f7ddb3f6",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-95ea3657b801d7df"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval augmented generation\\\\\\\"\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-9bf5fdf1f7ddb3f6\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-95ea3657b801d7df\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:02",
+      "id": 10,
+      "message": {
+        "call_id": "chatcmpl-tool-9bf5fdf1f7ddb3f6",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=15&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9bf5fdf1f7ddb3f6\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=15&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:03",
+      "id": 11,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-86fb2184801ea25c"
+        },
+        "summary": [
+          {
+            "text": "The tool is failing with 429. Possibly need to wait or adjust query like use categories. We can try search with fewer results. Or specify different keywords: \"RAG\" retrieval. Let's try a broader query without year filter maybe reduce load.\n\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing with 429. Possibly need to wait or adjust query like use categories. We can try search with fewer results. Or specify different keywords: \\\"RAG\\\" retrieval. Let's try a broader query without year filter maybe reduce load.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-86fb2184801ea25c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:03",
+      "id": 12,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 10, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-83c06527cefc393a",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-86fb2184801ea25c"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-83c06527cefc393a\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-86fb2184801ea25c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:03",
+      "id": 13,
+      "message": {
+        "call_id": "chatcmpl-tool-83c06527cefc393a",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-83c06527cefc393a\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:04",
+      "id": 14,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-80c2e01e9cb44889"
+        },
+        "summary": [
+          {
+            "text": "We have repeated 429 errors. Possibly need to adjust query or limit? Maybe tool limit on number of calls? Try smaller max_results and more specific categories? Use category cs.CL (Computation and Language). Also maybe include year_max set to 2025? Let's try query \"RAG\" but that ambiguous.\n\nWe'll try search with keywords param maybe. Use query \"retrieval augmented generation\" but limit max_results 5.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We have repeated 429 errors. Possibly need to adjust query or limit? Maybe tool limit on number of calls? Try smaller max_results and more specific categories? Use category cs.CL (Computation and Language). Also maybe include year_max set to 2025? Let's try query \\\"RAG\\\" but that ambiguous.\\n\\nWe'll try search with keywords param maybe. Use query \\\"retrieval augmented generation\\\" but limit max_results 5.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-80c2e01e9cb44889\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:04",
+      "id": 15,
+      "message": {
+        "arguments": "{\"query\": \"\\\"retrieval augmented generation\\\"\", \"max_results\": 5, \"categories\": [\"cs.CL\"], \"year_min\": 2024, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-bd22245c6c44527d",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-80c2e01e9cb44889"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval augmented generation\\\\\\\"\\\", \\\"max_results\\\": 5, \\\"categories\\\": [\\\"cs.CL\\\"], \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-bd22245c6c44527d\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-80c2e01e9cb44889\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:04",
+      "id": 16,
+      "message": {
+        "call_id": "chatcmpl-tool-bd22245c6c44527d",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=15&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bd22245c6c44527d\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=15&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:04",
+      "id": 17,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-84a39e6a1ef22274"
+        },
+        "summary": [
+          {
+            "text": "The tool is failing with 429. Perhaps need to reduce timeframe or number of requests. Maybe include a more generic query. Could try search without year filter to get results, then filter manually. Let's try search for \"retrieval augmented generation\" no year filter, moderate max_results.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing with 429. Perhaps need to reduce timeframe or number of requests. Maybe include a more generic query. Could try search without year filter to get results, then filter manually. Let's try search for \\\"retrieval augmented generation\\\" no year filter, moderate max_results.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-84a39e6a1ef22274\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:04",
+      "id": 18,
+      "message": {
+        "arguments": "{\"query\": \"\\\"retrieval augmented generation\\\"\", \"max_results\": 20, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-82424a449817cd1a",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-84a39e6a1ef22274"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval augmented generation\\\\\\\"\\\", \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-82424a449817cd1a\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-84a39e6a1ef22274\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:04",
+      "id": 19,
+      "message": {
+        "call_id": "chatcmpl-tool-82424a449817cd1a",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-82424a449817cd1a\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=60&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:06",
+      "id": 20,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-91e4b82260f1bae0"
+        },
+        "summary": [
+          {
+            "text": "The search tool is failing with 429. Possibly need to reduce quick repeated calls. Maybe wait but we can't. Could try different query formatting maybe use arxiv categories like cs.AI. Also maybe the tool expects parameters: keywords separate? The spec: query: string, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. Could include keywords field instead of query string? The query likely used; but maybe too many attempts triggered rate limit. Try a more generic query with recent years filter.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool is failing with 429. Possibly need to reduce quick repeated calls. Maybe wait but we can't. Could try different query formatting maybe use arxiv categories like cs.AI. Also maybe the tool expects parameters: keywords separate? The spec: query: string, max_results, keywords, categories, year_min, year_max, recent_years, sort_by. Could include keywords field instead of query string? The query likely used; but maybe too many attempts triggered rate limit. Try a more generic query with recent years filter.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-91e4b82260f1bae0\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:06",
+      "id": 21,
+      "message": {
+        "arguments": "{\"query\": \"RAG\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-9c37170f0bab01b0",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-91e4b82260f1bae0"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"RAG\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-9c37170f0bab01b0\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-91e4b82260f1bae0\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:06",
+      "id": 22,
+      "message": {
+        "call_id": "chatcmpl-tool-9c37170f0bab01b0",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9c37170f0bab01b0\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:06",
+      "id": 23,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ac010a9b88bfa5fb"
+        },
+        "summary": [
+          {
+            "text": "All attempts to search arXiv are failing with 429. Possibly the tool is rate-limited. We can try to reduce max_results or modify query. Maybe search with smaller number or use different categories. Let's try minimal query with 3 results.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"All attempts to search arXiv are failing with 429. Possibly the tool is rate-limited. We can try to reduce max_results or modify query. Maybe search with smaller number or use different categories. Let's try minimal query with 3 results.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ac010a9b88bfa5fb\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:06",
+      "id": 24,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 3, \"year_min\": 2024, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-afbfde62a7914002",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ac010a9b88bfa5fb"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 3, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-afbfde62a7914002\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ac010a9b88bfa5fb\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:06",
+      "id": 25,
+      "message": {
+        "call_id": "chatcmpl-tool-afbfde62a7914002",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-afbfde62a7914002\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:08",
+      "id": 26,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b4005dc9443ad03a"
+        },
+        "summary": [
+          {
+            "text": "All attempts to query arXiv have hit 429 errors, maybe due to rate limiting. Could be we need to back off or try a different query pattern. Could also be the tool failing. Possibly we need to ask the user to specify a narrower query like \"RAG language model\". Or we can attempt again after a short wait. There's no wait ability but we can try again with different parameters like smaller max_results. Let's try minimal query \"retrieval-augmented generation\" without quotes and small max 5.\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"All attempts to query arXiv have hit 429 errors, maybe due to rate limiting. Could be we need to back off or try a different query pattern. Could also be the tool failing. Possibly we need to ask the user to specify a narrower query like \\\"RAG language model\\\". Or we can attempt again after a short wait. There's no wait ability but we can try again with different parameters like smaller max_results. Let's try minimal query \\\"retrieval-augmented generation\\\" without quotes and small max 5.\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b4005dc9443ad03a\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:08",
+      "id": 27,
+      "message": {
+        "arguments": "{\"query\": \"\\\"retrieval-augmented generation\\\"\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-813ffcb951db32ab",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b4005dc9443ad03a"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval-augmented generation\\\\\\\"\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-813ffcb951db32ab\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b4005dc9443ad03a\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:08",
+      "id": 28,
+      "message": {
+        "call_id": "chatcmpl-tool-813ffcb951db32ab",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22&start=0&max_results=15&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-813ffcb951db32ab\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22&start=0&max_results=15&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:08",
+      "id": 29,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bfd88638a298955f"
+        },
+        "summary": [
+          {
+            "text": "All attempts to search arXiv via tool are failing with 429 errors. Likely the tool has rate limits; we might need to wait or retry after a brief pause. But we can't delay; we can attempt a different query structure or smaller max_results. Maybe use categories to narrow.\n\nLet's try a simple query \"retrieval augmented generation\" with max_results 2, maybe lower.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"All attempts to search arXiv via tool are failing with 429 errors. Likely the tool has rate limits; we might need to wait or retry after a brief pause. But we can't delay; we can attempt a different query structure or smaller max_results. Maybe use categories to narrow.\\n\\nLet's try a simple query \\\"retrieval augmented generation\\\" with max_results 2, maybe lower.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bfd88638a298955f\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:08",
+      "id": 30,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 2, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-a4460bcb8cd56558",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bfd88638a298955f"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 2, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-a4460bcb8cd56558\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bfd88638a298955f\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:08",
+      "id": 31,
+      "message": {
+        "call_id": "chatcmpl-tool-a4460bcb8cd56558",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=6&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a4460bcb8cd56558\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=6&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:09",
+      "id": 32,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b3ca893ce4270595"
+        },
+        "summary": [
+          {
+            "text": "The tool is failing with 429 rate limit. Possibly need to wait a short period or modify query less heavy. Could also try different endpoint like adding categories. Let's try small max_results 1 and see.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing with 429 rate limit. Possibly need to wait a short period or modify query less heavy. Could also try different endpoint like adding categories. Let's try small max_results 1 and see.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b3ca893ce4270595\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:09",
+      "id": 33,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 1, \"year_min\": 2023, \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-828bf1b9792d9468",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b3ca893ce4270595"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 1, \\\"year_min\\\": 2023, \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-828bf1b9792d9468\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b3ca893ce4270595\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:09",
+      "id": 34,
+      "message": {
+        "call_id": "chatcmpl-tool-828bf1b9792d9468",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=3&sortBy=submittedDate&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-828bf1b9792d9468\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=3&sortBy=submittedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:12",
+      "id": 35,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bb9ba75fb58d5554"
+        },
+        "summary": [
+          {
+            "text": "The tool call returns error repeatedly (429). Could be rate-limiting. Perhaps we need to wait a bit? Possibly we need to request fewer results? Already tried small. Could be need to include categories parameter? Might still error.\n\nGiven repeated errors, maybe we need to ask user for clarification or proceed with known papers from knowledge? But rule: never fabricate metadata. Must provide accurate info. We could say we cannot fetch due to API limit and ask to try later or ask to provide alternative.\n\nBut maybe we can try different query \"RAG model\" \"retrieval augmented generation\" with hyphen? Already tried. Maybe we need to use \"retrieval-augmented generation\" without quotes? Already attempted.\n\nGiven persistent error, I should explain inability to fetch due to rate limit and ask user to try later or we can attempt a different method: use year_max? maybe search older? They want 2024 or later, but could broaden to include 2023 if needed.\n\nBut rule: ask clarifying question if request under-specified, not this. But we have tool failure. So we should inform user of difficulty and ask if they'd like to try a different approach (maybe fewer papers or different keywords). Or we could ask to wait and try again.\n\nLet's ask user: \"I'm hitting rate limits with arXiv API. Should I try again now or adjust query?\"",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool call returns error repeatedly (429). Could be rate-limiting. Perhaps we need to wait a bit? Possibly we need to request fewer results? Already tried small. Could be need to include categories parameter? Might still error.\\n\\nGiven repeated errors, maybe we need to ask user for clarification or proceed with known papers from knowledge? But rule: never fabricate metadata. Must provide accurate info. We could say we cannot fetch due to API limit and ask to try later or ask to provide alternative.\\n\\nBut maybe we can try different query \\\"RAG model\\\" \\\"retrieval augmented generation\\\" with hyphen? Already tried. Maybe we need to use \\\"retrieval-augmented generation\\\" without quotes? Already attempted.\\n\\nGiven persistent error, I should explain inability to fetch due to rate limit and ask user to try later or we can attempt a different method: use year_max? maybe search older? They want 2024 or later, but could broaden to include 2023 if needed.\\n\\nBut rule: ask clarifying question if request under-specified, not this. But we have tool failure. So we should inform user of difficulty and ask if they'd like to try a different approach (maybe fewer papers or different keywords). Or we could ask to wait and try again.\\n\\nLet's ask user: \\\"I'm hitting rate limits with arXiv API. Should I try again now or adjust query?\\\"\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bb9ba75fb58d5554\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:12",
+      "id": 36,
+      "message": {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "I\u2019m currently hitting a rate\u2011limit error with the arXiv search API, so I\u2019m unable to retrieve fresh results at the moment.  \n\nWould you like me to try the search again in a moment, or would you prefer to adjust the query (e.g., use a broader keyword, include an earlier year, or focus on a specific sub\u2011category) so I can find some recent papers for you?",
+            "type": "output_text"
+          }
+        ],
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bb9ba75fb58d5554"
+        },
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I\\u2019m currently hitting a rate\\u2011limit error with the arXiv search API, so I\\u2019m unable to retrieve fresh results at the moment.  \\n\\nWould you like me to try the search again in a moment, or would you prefer to adjust the query (e.g., use a broader keyword, include an earlier year, or focus on a specific sub\\u2011category) so I can find some recent papers for you?\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bb9ba75fb58d5554\"}}",
+      "session_id": "baseline-rag_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:42:13",
+      "id": 37,
+      "message": {
+        "content": "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+        "role": "user"
+      },
+      "raw_message_data": "{\"content\": \"Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:14",
+      "id": 38,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8602ea8446a6253c"
+        },
+        "summary": [
+          {
+            "text": "User wants 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Need to search arXiv. Use search_arxiv with keywords \"retrieval-augmented generation\" and year_min 2024. Max results maybe 10. Then select 3 papers. Then output each line format.\n\nWe need to first search.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"User wants 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Need to search arXiv. Use search_arxiv with keywords \\\"retrieval-augmented generation\\\" and year_min 2024. Max results maybe 10. Then select 3 papers. Then output each line format.\\n\\nWe need to first search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8602ea8446a6253c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:14",
+      "id": 39,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-a1c1085fb8179bea",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8602ea8446a6253c"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-a1c1085fb8179bea\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8602ea8446a6253c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:14",
+      "id": 40,
+      "message": {
+        "call_id": "chatcmpl-tool-a1c1085fb8179bea",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a1c1085fb8179bea\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:14",
+      "id": 41,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8f722d2283600ab7"
+        },
+        "summary": [
+          {
+            "text": "The tool failed due to rate limit. We can retry with maybe fewer results or adjust query. Let's try again with max_results 5.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool failed due to rate limit. We can retry with maybe fewer results or adjust query. Let's try again with max_results 5.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8f722d2283600ab7\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:14",
+      "id": 42,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-91d1cbb61373c860",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8f722d2283600ab7"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-91d1cbb61373c860\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8f722d2283600ab7\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:14",
+      "id": 43,
+      "message": {
+        "call_id": "chatcmpl-tool-91d1cbb61373c860",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-91d1cbb61373c860\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:15",
+      "id": 44,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8d415e569d9de065"
+        },
+        "summary": [
+          {
+            "text": "The search returned zero results perhaps due to the query. Need to adjust keywords. Maybe also try synonyms: \"retrieval augmented generation\", \"RAG\". Use categories cs.CL.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search returned zero results perhaps due to the query. Need to adjust keywords. Maybe also try synonyms: \\\"retrieval augmented generation\\\", \\\"RAG\\\". Use categories cs.CL.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8d415e569d9de065\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:15",
+      "id": 45,
+      "message": {
+        "arguments": "{\"query\": \"RAG\", \"max_results\": 15, \"year_min\": 2024, \"categories\": \"cs.CL\", \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-846a15479a3c72bf",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8d415e569d9de065"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"RAG\\\", \\\"max_results\\\": 15, \\\"year_min\\\": 2024, \\\"categories\\\": \\\"cs.CL\\\", \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-846a15479a3c72bf\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8d415e569d9de065\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:15",
+      "id": 46,
+      "message": {
+        "call_id": "chatcmpl-tool-846a15479a3c72bf",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-846a15479a3c72bf\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\\ncategories\\n  Input should be a valid list [type=list_type, input_value='cs.CL', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:16",
+      "id": 47,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-aa8d40869433338d"
+        },
+        "summary": [
+          {
+            "text": "Need to pass categories as list. Also need keyword maybe \"retrieval-augmented generation\". Could use both keywords. Let's try again.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"Need to pass categories as list. Also need keyword maybe \\\"retrieval-augmented generation\\\". Could use both keywords. Let's try again.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-aa8d40869433338d\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:16",
+      "id": 48,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 15, \"year_min\": 2024, \"categories\": [\"cs.CL\"], \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9676d6e95ba0894b",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-aa8d40869433338d"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 15, \\\"year_min\\\": 2024, \\\"categories\\\": [\\\"cs.CL\\\"], \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-9676d6e95ba0894b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-aa8d40869433338d\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:16",
+      "id": 49,
+      "message": {
+        "call_id": "chatcmpl-tool-9676d6e95ba0894b",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=45&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9676d6e95ba0894b\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=45&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:16",
+      "id": 50,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a5f07602122913cc"
+        },
+        "summary": [
+          {
+            "text": "We are hitting rate limits. Could try smaller max_results and maybe date filters. Also use different query formats. Possibly \"retrieval augmented generation\" with quotes? Let's try again with smaller max_results=5.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We are hitting rate limits. Could try smaller max_results and maybe date filters. Also use different query formats. Possibly \\\"retrieval augmented generation\\\" with quotes? Let's try again with smaller max_results=5.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a5f07602122913cc\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:16",
+      "id": 51,
+      "message": {
+        "arguments": "{\"query\": \"\\\"retrieval-augmented generation\\\"\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-880324b321c7cd41",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a5f07602122913cc"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval-augmented generation\\\\\\\"\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-880324b321c7cd41\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a5f07602122913cc\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:16",
+      "id": 52,
+      "message": {
+        "call_id": "chatcmpl-tool-880324b321c7cd41",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-880324b321c7cd41\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22&start=0&max_results=15&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:17",
+      "id": 53,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b7afa262188e6481"
+        },
+        "summary": [
+          {
+            "text": "We are hitting rate limits. Could try a more specific query with lower max_results. Also maybe add year_max? but within 2024 only. Possibly need to search with different terms: \"RAG\" \"retrieval augmented generation\". Use lower max_results=3.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We are hitting rate limits. Could try a more specific query with lower max_results. Also maybe add year_max? but within 2024 only. Possibly need to search with different terms: \\\"RAG\\\" \\\"retrieval augmented generation\\\". Use lower max_results=3.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b7afa262188e6481\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:17",
+      "id": 54,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 3, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-b5a3f47d19ac7d20",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b7afa262188e6481"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 3, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-b5a3f47d19ac7d20\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b7afa262188e6481\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:17",
+      "id": 55,
+      "message": {
+        "call_id": "chatcmpl-tool-b5a3f47d19ac7d20",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b5a3f47d19ac7d20\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:18",
+      "id": 56,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-80b67479f6a825fd"
+        },
+        "summary": [
+          {
+            "text": "We keep hitting 429 errors. Possibly need to reduce max_results. Try minimal.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We keep hitting 429 errors. Possibly need to reduce max_results. Try minimal.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-80b67479f6a825fd\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:18",
+      "id": 57,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 2, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-866be2a019fb65c7",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-80b67479f6a825fd"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 2, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-866be2a019fb65c7\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-80b67479f6a825fd\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:18",
+      "id": 58,
+      "message": {
+        "call_id": "chatcmpl-tool-866be2a019fb65c7",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=6&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-866be2a019fb65c7\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=6&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:19",
+      "id": 59,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b4cd651ad63de71c"
+        },
+        "summary": [
+          {
+            "text": "Search attempts hitting rate limit. Might need to reduce calls. Could also try a broader query with \"RAG\" plus \"generation\". Or maybe use different parameters like recent_years. Possibly the tool has rate limiting. Could try one more but with smaller max_results. Also maybe include year range. Let's try a simple query \"retrieval-augmented generation 2024\" but with max 5.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"Search attempts hitting rate limit. Might need to reduce calls. Could also try a broader query with \\\"RAG\\\" plus \\\"generation\\\". Or maybe use different parameters like recent_years. Possibly the tool has rate limiting. Could try one more but with smaller max_results. Also maybe include year range. Let's try a simple query \\\"retrieval-augmented generation 2024\\\" but with max 5.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b4cd651ad63de71c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:19",
+      "id": 60,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation 2024\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-a178679f55ddb86e",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b4cd651ad63de71c"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation 2024\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-a178679f55ddb86e\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b4cd651ad63de71c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:19",
+      "id": 61,
+      "message": {
+        "call_id": "chatcmpl-tool-a178679f55ddb86e",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration%2BAND%2Ball%3A2024&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a178679f55ddb86e\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration%2BAND%2Ball%3A2024&start=0&max_results=15&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:20",
+      "id": 62,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9730cb157543033b"
+        },
+        "summary": [
+          {
+            "text": "The tool is consistently failing with 429 errors. Possibly we need to throttle or adjust query parameters to be simpler. Maybe arxiv API is rate limited; we can try a very small max_results and a simpler query.\n\nTry query \"RAG\" with small max_results.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is consistently failing with 429 errors. Possibly we need to throttle or adjust query parameters to be simpler. Maybe arxiv API is rate limited; we can try a very small max_results and a simpler query.\\n\\nTry query \\\"RAG\\\" with small max_results.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9730cb157543033b\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:20",
+      "id": 63,
+      "message": {
+        "arguments": "{\"query\": \"RAG\", \"max_results\": 3, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-a4fb0a05f84848df",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9730cb157543033b"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"RAG\\\", \\\"max_results\\\": 3, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-a4fb0a05f84848df\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9730cb157543033b\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:20",
+      "id": 64,
+      "message": {
+        "call_id": "chatcmpl-tool-a4fb0a05f84848df",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a4fb0a05f84848df\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=9&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:20",
+      "id": 65,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b87fd8645fbcb5ea"
+        },
+        "summary": [
+          {
+            "text": "ArXiv API is failing with 429. Maybe need to throttle, or search with fewer results? Try a simple query with max_results 1.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"ArXiv API is failing with 429. Maybe need to throttle, or search with fewer results? Try a simple query with max_results 1.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b87fd8645fbcb5ea\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:20",
+      "id": 66,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 1, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-a3fd03acfbe1f362",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b87fd8645fbcb5ea"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 1, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-a3fd03acfbe1f362\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b87fd8645fbcb5ea\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:20",
+      "id": 67,
+      "message": {
+        "call_id": "chatcmpl-tool-a3fd03acfbe1f362",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=3&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a3fd03acfbe1f362\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=3&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:21",
+      "id": 68,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bbecd19eaceb3f23"
+        },
+        "summary": [
+          {
+            "text": "We keep hitting 429 errors. Possibly API throttling. Need to back off and try again with smaller request, maybe different parameters.\n\nWe could try using year_max perhaps? Also can try without year filter to get some results then filter ourselves.\n\nLet's try a generic search \"retrieval-augmented generation\" max_results 5 without year filter.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We keep hitting 429 errors. Possibly API throttling. Need to back off and try again with smaller request, maybe different parameters.\\n\\nWe could try using year_max perhaps? Also can try without year filter to get some results then filter ourselves.\\n\\nLet's try a generic search \\\"retrieval-augmented generation\\\" max_results 5 without year filter.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bbecd19eaceb3f23\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:21",
+      "id": 69,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 5, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-861608e198125894",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-bbecd19eaceb3f23"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 5, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-861608e198125894\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bbecd19eaceb3f23\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:21",
+      "id": 70,
+      "message": {
+        "call_id": "chatcmpl-tool-861608e198125894",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-861608e198125894\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:23",
+      "id": 71,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b8ecb8df9aced443"
+        },
+        "summary": [
+          {
+            "text": "The tool consistently failing with 429 errors. Might be rate limit. Could try smaller queries or include categories. Maybe we need to wait? Could use get_state to see last results? There's no selection yet.\n\nWe can try to search with fewer results; but earlier also got errors. Could be that the service is currently unavailable. In such case we need to inform user and maybe ask to try later. According to rules: explain failures clearly.\n\nThus answer: we attempted to search but tool fails, ask user if they'd like to try later or provide different constraints.\n\n",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool consistently failing with 429 errors. Might be rate limit. Could try smaller queries or include categories. Maybe we need to wait? Could use get_state to see last results? There's no selection yet.\\n\\nWe can try to search with fewer results; but earlier also got errors. Could be that the service is currently unavailable. In such case we need to inform user and maybe ask to try later. According to rules: explain failures clearly.\\n\\nThus answer: we attempted to search but tool fails, ask user if they'd like to try later or provide different constraints.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b8ecb8df9aced443\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:23",
+      "id": 72,
+      "message": {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "I\u2019m sorry\u2014I wasn\u2019t able to retrieve any results from the arXiv search service (the tool is currently returning errors). Because I can\u2019t fetch the latest papers right now, I can\u2019t provide the three recent RAG papers you asked for.\n\nWould you like to try again later, or would you prefer to narrow the search (e.g., a different keyword, a broader date range, or a specific arXiv category) so I can attempt another query? Let me know how you\u2019d like to proceed.",
+            "type": "output_text"
+          }
+        ],
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b8ecb8df9aced443"
+        },
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I\\u2019m sorry\\u2014I wasn\\u2019t able to retrieve any results from the arXiv search service (the tool is currently returning errors). Because I can\\u2019t fetch the latest papers right now, I can\\u2019t provide the three recent RAG papers you asked for.\\n\\nWould you like to try again later, or would you prefer to narrow the search (e.g., a different keyword, a broader date range, or a specific arXiv category) so I can attempt another query? Let me know how you\\u2019d like to proceed.\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b8ecb8df9aced443\"}}",
+      "session_id": "baseline-rag_grounding-attempt-2"
+    },
+    {
+      "created_at": "2026-05-09 06:42:23",
+      "id": 73,
+      "message": {
+        "content": "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+        "role": "user"
+      },
+      "raw_message_data": "{\"content\": \"Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:24",
+      "id": 74,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a19195d980d468ac"
+        },
+        "summary": [
+          {
+            "text": "We need to find 3 recent papers about retrieval-augmented generation, from 2024 or later. Must use search_arxiv tool. Then select exactly 3. Then format output. No need to write bibliography unless asked. So we perform search.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need to find 3 recent papers about retrieval-augmented generation, from 2024 or later. Must use search_arxiv tool. Then select exactly 3. Then format output. No need to write bibliography unless asked. So we perform search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a19195d980d468ac\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:24",
+      "id": 75,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-87044751638654f5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a19195d980d468ac"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-87044751638654f5\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a19195d980d468ac\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:24",
+      "id": 76,
+      "message": {
+        "call_id": "chatcmpl-tool-87044751638654f5",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-87044751638654f5\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:25",
+      "id": 77,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a5e629ee841b611c"
+        },
+        "summary": [
+          {
+            "text": "The search failed due to 429. Maybe need to reduce max_results or adjust query. Let's try with max_results 5, maybe less load.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search failed due to 429. Maybe need to reduce max_results or adjust query. Let's try with max_results 5, maybe less load.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a5e629ee841b611c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:25",
+      "id": 78,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9674adf4e74a6a7b",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a5e629ee841b611c"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-9674adf4e74a6a7b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a5e629ee841b611c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:25",
+      "id": 79,
+      "message": {
+        "call_id": "chatcmpl-tool-9674adf4e74a6a7b",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9674adf4e74a6a7b\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:25",
+      "id": 80,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b721dcb87ff8cd85"
+        },
+        "summary": [
+          {
+            "text": "The search returned zero results with those constraints. Possibly need to relax year_min, maybe include 2023. Or maybe \"retrieval augmented generation\" without hyphen. Could try broader search without year_min.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search returned zero results with those constraints. Possibly need to relax year_min, maybe include 2023. Or maybe \\\"retrieval augmented generation\\\" without hyphen. Could try broader search without year_min.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b721dcb87ff8cd85\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:25",
+      "id": 81,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 10, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9078772d01e3b742",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b721dcb87ff8cd85"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-9078772d01e3b742\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b721dcb87ff8cd85\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:25",
+      "id": 82,
+      "message": {
+        "call_id": "chatcmpl-tool-9078772d01e3b742",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9078772d01e3b742\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:26",
+      "id": 83,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-877823553d2dd984"
+        },
+        "summary": [
+          {
+            "text": "The search didn't return results possibly due to API limitation or query format. Might need to include categories? Or we could adjust query to \"RAG\" but that may be ambiguous. Could try \"retrieval augmented generation\" with hyphen or phrase search.\n\nAlso recall that the tool may require specifying categories? Not needed.\n\nLet's try again with query \"retrieval-augmented generation 2024\".",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search didn't return results possibly due to API limitation or query format. Might need to include categories? Or we could adjust query to \\\"RAG\\\" but that may be ambiguous. Could try \\\"retrieval augmented generation\\\" with hyphen or phrase search.\\n\\nAlso recall that the tool may require specifying categories? Not needed.\\n\\nLet's try again with query \\\"retrieval-augmented generation 2024\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-877823553d2dd984\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:26",
+      "id": 84,
+      "message": {
+        "arguments": "{\"query\": \"\\\"retrieval-augmented generation\\\" 2024\", \"max_results\": 20, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9609c98ae4502222",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-877823553d2dd984"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval-augmented generation\\\\\\\" 2024\\\", \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-9609c98ae4502222\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-877823553d2dd984\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:26",
+      "id": 85,
+      "message": {
+        "call_id": "chatcmpl-tool-9609c98ae4502222",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22%2BAND%2Ball%3A2024&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9609c98ae4502222\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22%2BAND%2Ball%3A2024&start=0&max_results=60&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:27",
+      "id": 86,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9b4d5b95bd4d7737"
+        },
+        "summary": [
+          {
+            "text": "The tool is failing due to rate limit or needing to adjust query. Perhaps need to limit max results lower? Already low. Could also include categories like cs.CL. Let's try narrower query with category.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing due to rate limit or needing to adjust query. Perhaps need to limit max results lower? Already low. Could also include categories like cs.CL. Let's try narrower query with category.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9b4d5b95bd4d7737\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:27",
+      "id": 87,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"categories\": \"cs.CL\", \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-88d05a69d2af925a",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9b4d5b95bd4d7737"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 20, \\\"categories\\\": \\\"cs.CL\\\", \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-88d05a69d2af925a\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9b4d5b95bd4d7737\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:27",
+      "id": 88,
+      "message": {
+        "call_id": "chatcmpl-tool-88d05a69d2af925a",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-88d05a69d2af925a\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\\ncategories\\n  Input should be a valid list [type=list_type, input_value='cs.CL', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:28",
+      "id": 89,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ab75c801648e11df"
+        },
+        "summary": [
+          {
+            "text": "We need to pass categories as list, maybe [\"cs.CL\"]. Also year_min as integer? It's any, but pass number. Let's try again with correct fields.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need to pass categories as list, maybe [\\\"cs.CL\\\"]. Also year_min as integer? It's any, but pass number. Let's try again with correct fields.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab75c801648e11df\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:28",
+      "id": 90,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"categories\": [\"cs.CL\"], \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-b54d7199a43df1c5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ab75c801648e11df"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 20, \\\"categories\\\": [\\\"cs.CL\\\"], \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-b54d7199a43df1c5\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab75c801648e11df\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:28",
+      "id": 91,
+      "message": {
+        "call_id": "chatcmpl-tool-b54d7199a43df1c5",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b54d7199a43df1c5\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:29",
+      "id": 92,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ab1e38091550281c"
+        },
+        "summary": [
+          {
+            "text": "The tool keeps failing due to 429 errors, maybe too many requests quickly. Possibly need to space out calls. Also might need to adjust query to avoid hitting rate limit. Could try smaller max_results, e.g., 5. Also maybe include \"retrieval augmented generation\" without hyphen.\n\nLet's try again with a simple query and max_results 5.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool keeps failing due to 429 errors, maybe too many requests quickly. Possibly need to space out calls. Also might need to adjust query to avoid hitting rate limit. Could try smaller max_results, e.g., 5. Also maybe include \\\"retrieval augmented generation\\\" without hyphen.\\n\\nLet's try again with a simple query and max_results 5.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab1e38091550281c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:29",
+      "id": 93,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-92371bd06aed8bbf",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-ab1e38091550281c"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-92371bd06aed8bbf\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab1e38091550281c\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:29",
+      "id": 94,
+      "message": {
+        "call_id": "chatcmpl-tool-92371bd06aed8bbf",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-92371bd06aed8bbf\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:30",
+      "id": 95,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b25a2c4a13c59f50"
+        },
+        "summary": [
+          {
+            "text": "The search attempts keep failing maybe due to rate limit or query specifics. Could try broader query \"retrieval augment generation\" or \"RAG\" synonyms. Let's try \"RAG\" but keep filters.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search attempts keep failing maybe due to rate limit or query specifics. Could try broader query \\\"retrieval augment generation\\\" or \\\"RAG\\\" synonyms. Let's try \\\"RAG\\\" but keep filters.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b25a2c4a13c59f50\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:30",
+      "id": 96,
+      "message": {
+        "arguments": "{\"query\": \"RAG retrieval augmented generation\", \"max_results\": 20, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-819fb365e773e30b",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-b25a2c4a13c59f50"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"RAG retrieval augmented generation\\\", \\\"max_results\\\": 20, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-819fb365e773e30b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b25a2c4a13c59f50\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:30",
+      "id": 97,
+      "message": {
+        "call_id": "chatcmpl-tool-819fb365e773e30b",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-819fb365e773e30b\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:31",
+      "id": 98,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9051eca713efe72e"
+        },
+        "summary": [
+          {
+            "text": "The search fails due to rate limiting. We can retry after a short pause? Maybe adjust to smaller max_results and fewer filters. Try simple query without year filter, then filter later.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search fails due to rate limiting. We can retry after a short pause? Maybe adjust to smaller max_results and fewer filters. Try simple query without year filter, then filter later.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9051eca713efe72e\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:31",
+      "id": 99,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 10, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-a0ffbfc6cb556bfd",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-9051eca713efe72e"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-a0ffbfc6cb556bfd\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9051eca713efe72e\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:31",
+      "id": 100,
+      "message": {
+        "call_id": "chatcmpl-tool-a0ffbfc6cb556bfd",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a0ffbfc6cb556bfd\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:32",
+      "id": 101,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a97b16c3dc994353"
+        },
+        "summary": [
+          {
+            "text": "We cannot get results due to errors or zero. Possibly arXiv search API may not return with those keywords recent. Might need broaden search: \"retrieval-augmented generation\" maybe not many arXiv entries, but there are many recent papers about \"retrieval-augmented generation\" in CS. Could search for \"retrieval augmented generation\" without year filter. Already got zero. Could be that arXiv API requires escaping hyphen, maybe \"retrieval-augmented+generation\" not working. Let's try just \"retrieval augmented\" and filter manually for RAG.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We cannot get results due to errors or zero. Possibly arXiv search API may not return with those keywords recent. Might need broaden search: \\\"retrieval-augmented generation\\\" maybe not many arXiv entries, but there are many recent papers about \\\"retrieval-augmented generation\\\" in CS. Could search for \\\"retrieval augmented generation\\\" without year filter. Already got zero. Could be that arXiv API requires escaping hyphen, maybe \\\"retrieval-augmented+generation\\\" not working. Let's try just \\\"retrieval augmented\\\" and filter manually for RAG.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a97b16c3dc994353\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:32",
+      "id": 102,
+      "message": {
+        "arguments": "{\"query\": \"retrieval augmented\", \"max_results\": 20, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-be214ecae3184f5c",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-a97b16c3dc994353"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented\\\", \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-be214ecae3184f5c\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a97b16c3dc994353\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:32",
+      "id": 103,
+      "message": {
+        "call_id": "chatcmpl-tool-be214ecae3184f5c",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-be214ecae3184f5c\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented&start=0&max_results=60&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:33",
+      "id": 104,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-872faed133d3d1df"
+        },
+        "summary": [
+          {
+            "text": "The tool repeatedly fails with 429 error. Perhaps need to limit the query, or use proper encoded query. Maybe arXiv API limits requests; we can try a different approach: search by category and recent year perhaps smaller max_results. Let's try just 3 results, no year filter.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool repeatedly fails with 429 error. Perhaps need to limit the query, or use proper encoded query. Maybe arXiv API limits requests; we can try a different approach: search by category and recent year perhaps smaller max_results. Let's try just 3 results, no year filter.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-872faed133d3d1df\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:33",
+      "id": 105,
+      "message": {
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 3, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-a92ed303aed1f9c5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-872faed133d3d1df"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 3, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-a92ed303aed1f9c5\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-872faed133d3d1df\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:33",
+      "id": 106,
+      "message": {
+        "call_id": "chatcmpl-tool-a92ed303aed1f9c5",
+        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a92ed303aed1f9c5\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=relevance&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:35",
+      "id": 107,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-854026bc03d4f2cc"
+        },
+        "summary": [
+          {
+            "text": "The tool keeps hitting 429 errors. Possibly need to limit max_results to smaller number, but we've tried 5, 10, 20. Still errors. Could be a rate limit. Perhaps we need to add a slight pause? Not possible. Alternatively try a different query style, maybe fewer terms. Let's try \"RAG\" alone? Might get many irrelevant. Try \"retrieval augmented generation RAG\" but maybe still.\n\nWe could try to work around by using a more specific year filter after search? But search tool fails with 429 for any query with \"retrieval\" maybe due to high volume? Could be a temporary issue. Could ask user to clarify or try again later? According to guidelines, if tool fails, we should explain failure and maybe ask user to try again later or provide alternative. However maybe we can attempt a different approach: use arXiv categories and keywords? The tool expects query string; perhaps need to encode spaces? Already done.\n\nPossibility: The system limits requests; maybe we can try to retrieve without year_min to reduce complexity. Already did, gave 0 count though. The errors are 429, maybe we need to back off and try again after some wait. We can try a minimal query: \"RAG\" maybe returns many, but could get relevant. Let's try \"RAG\" with max_results 5.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool keeps hitting 429 errors. Possibly need to limit max_results to smaller number, but we've tried 5, 10, 20. Still errors. Could be a rate limit. Perhaps we need to add a slight pause? Not possible. Alternatively try a different query style, maybe fewer terms. Let's try \\\"RAG\\\" alone? Might get many irrelevant. Try \\\"retrieval augmented generation RAG\\\" but maybe still.\\n\\nWe could try to work around by using a more specific year filter after search? But search tool fails with 429 for any query with \\\"retrieval\\\" maybe due to high volume? Could be a temporary issue. Could ask user to clarify or try again later? According to guidelines, if tool fails, we should explain failure and maybe ask user to try again later or provide alternative. However maybe we can attempt a different approach: use arXiv categories and keywords? The tool expects query string; perhaps need to encode spaces? Already done.\\n\\nPossibility: The system limits requests; maybe we can try to retrieve without year_min to reduce complexity. Already did, gave 0 count though. The errors are 429, maybe we need to back off and try again after some wait. We can try a minimal query: \\\"RAG\\\" maybe returns many, but could get relevant. Let's try \\\"RAG\\\" with max_results 5.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-854026bc03d4f2cc\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:35",
+      "id": 108,
+      "message": {
+        "arguments": "{\"query\": \"RAG\", \"max_results\": 5, \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-9d14b216f7c2da64",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-854026bc03d4f2cc"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"RAG\\\", \\\"max_results\\\": 5, \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-9d14b216f7c2da64\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-854026bc03d4f2cc\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:35",
+      "id": 109,
+      "message": {
+        "call_id": "chatcmpl-tool-9d14b216f7c2da64",
+        "output": "{'count': 5, 'papers': [{'arxiv_id': '2404.15939', 'title': 'Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications', 'authors': ['Andrei-Laurentiu Bornea', 'Fadhel Ayed', 'Antonio De Domenico', 'Nicola Piovesan', 'Ali Maatouk'], 'published': '2024-04-24T15:58:59Z', 'updated': '2024-08-07T09:36:15Z', 'summary': 'The application of Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) systems in the telecommunication domain presents unique challenges, primarily due to the complex nature of telecom standard documents and the rapid evolution of the field. The paper introduces Telco-RAG, an open-source RAG framework designed to handle the specific needs of telecommunications standards, particularly 3rd Generation Partnership Project (3GPP) documents. Telco-RAG addresses the critical challenges of implementing a RAG pipeline on highly technical content, paving the way for applying LLMs in telecommunications and offering guidelines for RAG implementation in other technical domains.', 'categories': ['cs.IR', 'eess.SP'], 'abs_url': 'https://arxiv.org/abs/2404.15939v3', 'pdf_url': 'https://arxiv.org/pdf/2404.15939v3'}, {'arxiv_id': '2402.07483', 'title': 'T-RAG: Lessons from the LLM Trenches', 'authors': ['Masoomali Fatehkia', 'Ji Kim Lucas', 'Sanjay Chawla'], 'published': '2024-02-12T08:45:08Z', 'updated': '2024-06-06T14:42:47Z', 'summary': \"Large Language Models (LLM) have shown remarkable language capabilities fueling attempts to integrate them into applications across a wide range of domains. An important application area is question answering over private enterprise documents where the main considerations are data security, which necessitates applications that can be deployed on-prem, limited computational resources and the need for a robust application that correctly responds to queries. Retrieval-Augmented Generation (RAG) has emerged as the most prominent framework for building LLM-based applications. While building a RAG is relatively straightforward, making it robust and a reliable application requires extensive customization and relatively deep knowledge of the application domain. We share our experiences building and deploying an LLM application for question answering over private organizational documents. Our application combines the use of RAG with a finetuned open-source LLM. Additionally, our system, which we call Tree-RAG (T-RAG), uses a tree structure to represent entity hierarchies within the organization. This is used to generate a textual description to augment the context when responding to user queries pertaining to entities within the organization's hierarchy. Our evaluations, including a Needle in a Haystack test, show that this combination performs better than a simple RAG or finetuning implementation. Finally, we share some lessons learned based on our experiences building an LLM application for real-world use.\", 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2402.07483v2', 'pdf_url': 'https://arxiv.org/pdf/2402.07483v2'}, {'arxiv_id': '2602.20735', 'title': 'RMIT-ADM+S at the MMU-RAG NeurIPS 2025 Competition', 'authors': ['Kun Ran', 'Marwah Alaofi', 'Danula Hettiachchi', 'Chenglong Ma', 'Khoi Nguyen Dinh Anh', 'Khoi Vo Nguyen', 'Sachin Pathiyan Cherumanal', 'Lida Rashidi', 'Falk Scholer', 'Damiano Spina', 'Shuoqi Sun', 'Oleg Zendel'], 'published': '2026-02-24T09:58:25Z', 'updated': '2026-02-24T09:58:25Z', 'summary': 'This paper presents the award-winning RMIT-ADM+S system for the Text-to-Text track of the NeurIPS~2025 MMU-RAG Competition. We introduce Routing-to-RAG (R2RAG), a research-focused retrieval-augmented generation (RAG) architecture composed of lightweight components that dynamically adapt the retrieval strategy based on inferred query complexity and evidence sufficiency. The system uses smaller LLMs, enabling operation on a single consumer-grade GPU while supporting complex research tasks. It builds on the G-RAG system, winner of the ACM~SIGIR~2025 LiveRAG Challenge, and extends it with modules informed by qualitative review of outputs. R2RAG won the Best Dynamic Evaluation award in the Open Source category, demonstrating high effectiveness with careful design and efficient use of resources.', 'categories': ['cs.IR', 'cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2602.20735v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20735v1'}, {'arxiv_id': '2510.25518', 'title': 'Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation', 'authors': ['Thomas Cook', 'Richard Osuagwu', 'Liman Tsatiashvili', 'Vrynsia Vrynsia', 'Koustav Ghosal', 'Maraim Masoud', 'Riccardo Mattivi'], 'published': '2025-10-29T13:41:36Z', 'updated': '2025-10-29T13:41:36Z', 'summary': 'Retrieval-Augmented Generation (RAG) systems often face limitations in specialized domains such as fintech, where domain-specific ontologies, dense terminology, and acronyms complicate effective retrieval and synthesis. This paper introduces an agentic RAG architecture designed to address these challenges through a modular pipeline of specialized agents. The proposed system supports intelligent query reformulation, iterative sub-query decomposition guided by keyphrase extraction, contextual acronym resolution, and cross-encoder-based context re-ranking. We evaluate our approach against a standard RAG baseline using a curated dataset of 85 question--answer--reference triples derived from an enterprise fintech knowledge base. Experimental results demonstrate that the agentic RAG system outperforms the baseline in retrieval precision and relevance, albeit with increased latency. These findings suggest that structured, multi-agent methodologies offer a promising direction for enhancing retrieval robustness in complex, domain-specific settings.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2510.25518v1', 'pdf_url': 'https://arxiv.org/pdf/2510.25518v1'}, {'arxiv_id': '2412.12881', 'title': 'RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement', 'authors': ['Jinhao Jiang', 'Jiayi Chen', 'Junyi Li', 'Ruiyang Ren', 'Shijie Wang', 'Wayne Xin Zhao', 'Yang Song', 'Tao Zhang'], 'published': '2024-12-17T13:05:36Z', 'updated': '2024-12-17T13:05:36Z', 'summary': 'Existing large language models (LLMs) show exceptional problem-solving capabilities but might struggle with complex reasoning tasks. Despite the successes of chain-of-thought and tree-based search methods, they mainly depend on the internal knowledge of LLMs to search over intermediate reasoning steps, limited to dealing with simple tasks involving fewer reasoning steps. In this paper, we propose \\\\textbf{RAG-Star}, a novel RAG approach that integrates the retrieved information to guide the tree-based deliberative reasoning process that relies on the inherent knowledge of LLMs. By leveraging Monte Carlo Tree Search, RAG-Star iteratively plans intermediate sub-queries and answers for reasoning based on the LLM itself. To consolidate internal and external knowledge, we propose an retrieval-augmented verification that utilizes query- and answer-aware reward modeling to provide feedback for the inherent reasoning of LLMs. Our experiments involving Llama-3.1-8B-Instruct and GPT-4o demonstrate that RAG-Star significantly outperforms previous RAG and reasoning methods.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2412.12881v1', 'pdf_url': 'https://arxiv.org/pdf/2412.12881v1'}], 'summaries': ['- 2404.15939 | Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications | Andrei-Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, et al. | 2024 | categories: cs.IR, eess.SP', '- 2402.07483 | T-RAG: Lessons from the LLM Trenches | Masoomali Fatehkia, Ji Kim Lucas, Sanjay Chawla | 2024 | categories: cs.AI, cs.CL', '- 2602.20735 | RMIT-ADM+S at the MMU-RAG NeurIPS 2025 Competition | Kun Ran, Marwah Alaofi, Danula Hettiachchi, et al. | 2026 | categories: cs.IR, cs.AI, cs.CL', '- 2510.25518 | Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation | Thomas Cook, Richard Osuagwu, Liman Tsatiashvili, et al. | 2025 | categories: cs.AI', '- 2412.12881 | RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement | Jinhao Jiang, Jiayi Chen, Junyi Li, et al. | 2024 | categories: cs.CL, cs.AI']}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9d14b216f7c2da64\", \"output\": \"{'count': 5, 'papers': [{'arxiv_id': '2404.15939', 'title': 'Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications', 'authors': ['Andrei-Laurentiu Bornea', 'Fadhel Ayed', 'Antonio De Domenico', 'Nicola Piovesan', 'Ali Maatouk'], 'published': '2024-04-24T15:58:59Z', 'updated': '2024-08-07T09:36:15Z', 'summary': 'The application of Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) systems in the telecommunication domain presents unique challenges, primarily due to the complex nature of telecom standard documents and the rapid evolution of the field. The paper introduces Telco-RAG, an open-source RAG framework designed to handle the specific needs of telecommunications standards, particularly 3rd Generation Partnership Project (3GPP) documents. Telco-RAG addresses the critical challenges of implementing a RAG pipeline on highly technical content, paving the way for applying LLMs in telecommunications and offering guidelines for RAG implementation in other technical domains.', 'categories': ['cs.IR', 'eess.SP'], 'abs_url': 'https://arxiv.org/abs/2404.15939v3', 'pdf_url': 'https://arxiv.org/pdf/2404.15939v3'}, {'arxiv_id': '2402.07483', 'title': 'T-RAG: Lessons from the LLM Trenches', 'authors': ['Masoomali Fatehkia', 'Ji Kim Lucas', 'Sanjay Chawla'], 'published': '2024-02-12T08:45:08Z', 'updated': '2024-06-06T14:42:47Z', 'summary': \\\"Large Language Models (LLM) have shown remarkable language capabilities fueling attempts to integrate them into applications across a wide range of domains. An important application area is question answering over private enterprise documents where the main considerations are data security, which necessitates applications that can be deployed on-prem, limited computational resources and the need for a robust application that correctly responds to queries. Retrieval-Augmented Generation (RAG) has emerged as the most prominent framework for building LLM-based applications. While building a RAG is relatively straightforward, making it robust and a reliable application requires extensive customization and relatively deep knowledge of the application domain. We share our experiences building and deploying an LLM application for question answering over private organizational documents. Our application combines the use of RAG with a finetuned open-source LLM. Additionally, our system, which we call Tree-RAG (T-RAG), uses a tree structure to represent entity hierarchies within the organization. This is used to generate a textual description to augment the context when responding to user queries pertaining to entities within the organization's hierarchy. Our evaluations, including a Needle in a Haystack test, show that this combination performs better than a simple RAG or finetuning implementation. Finally, we share some lessons learned based on our experiences building an LLM application for real-world use.\\\", 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2402.07483v2', 'pdf_url': 'https://arxiv.org/pdf/2402.07483v2'}, {'arxiv_id': '2602.20735', 'title': 'RMIT-ADM+S at the MMU-RAG NeurIPS 2025 Competition', 'authors': ['Kun Ran', 'Marwah Alaofi', 'Danula Hettiachchi', 'Chenglong Ma', 'Khoi Nguyen Dinh Anh', 'Khoi Vo Nguyen', 'Sachin Pathiyan Cherumanal', 'Lida Rashidi', 'Falk Scholer', 'Damiano Spina', 'Shuoqi Sun', 'Oleg Zendel'], 'published': '2026-02-24T09:58:25Z', 'updated': '2026-02-24T09:58:25Z', 'summary': 'This paper presents the award-winning RMIT-ADM+S system for the Text-to-Text track of the NeurIPS~2025 MMU-RAG Competition. We introduce Routing-to-RAG (R2RAG), a research-focused retrieval-augmented generation (RAG) architecture composed of lightweight components that dynamically adapt the retrieval strategy based on inferred query complexity and evidence sufficiency. The system uses smaller LLMs, enabling operation on a single consumer-grade GPU while supporting complex research tasks. It builds on the G-RAG system, winner of the ACM~SIGIR~2025 LiveRAG Challenge, and extends it with modules informed by qualitative review of outputs. R2RAG won the Best Dynamic Evaluation award in the Open Source category, demonstrating high effectiveness with careful design and efficient use of resources.', 'categories': ['cs.IR', 'cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2602.20735v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20735v1'}, {'arxiv_id': '2510.25518', 'title': 'Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation', 'authors': ['Thomas Cook', 'Richard Osuagwu', 'Liman Tsatiashvili', 'Vrynsia Vrynsia', 'Koustav Ghosal', 'Maraim Masoud', 'Riccardo Mattivi'], 'published': '2025-10-29T13:41:36Z', 'updated': '2025-10-29T13:41:36Z', 'summary': 'Retrieval-Augmented Generation (RAG) systems often face limitations in specialized domains such as fintech, where domain-specific ontologies, dense terminology, and acronyms complicate effective retrieval and synthesis. This paper introduces an agentic RAG architecture designed to address these challenges through a modular pipeline of specialized agents. The proposed system supports intelligent query reformulation, iterative sub-query decomposition guided by keyphrase extraction, contextual acronym resolution, and cross-encoder-based context re-ranking. We evaluate our approach against a standard RAG baseline using a curated dataset of 85 question--answer--reference triples derived from an enterprise fintech knowledge base. Experimental results demonstrate that the agentic RAG system outperforms the baseline in retrieval precision and relevance, albeit with increased latency. These findings suggest that structured, multi-agent methodologies offer a promising direction for enhancing retrieval robustness in complex, domain-specific settings.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2510.25518v1', 'pdf_url': 'https://arxiv.org/pdf/2510.25518v1'}, {'arxiv_id': '2412.12881', 'title': 'RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement', 'authors': ['Jinhao Jiang', 'Jiayi Chen', 'Junyi Li', 'Ruiyang Ren', 'Shijie Wang', 'Wayne Xin Zhao', 'Yang Song', 'Tao Zhang'], 'published': '2024-12-17T13:05:36Z', 'updated': '2024-12-17T13:05:36Z', 'summary': 'Existing large language models (LLMs) show exceptional problem-solving capabilities but might struggle with complex reasoning tasks. Despite the successes of chain-of-thought and tree-based search methods, they mainly depend on the internal knowledge of LLMs to search over intermediate reasoning steps, limited to dealing with simple tasks involving fewer reasoning steps. In this paper, we propose \\\\\\\\textbf{RAG-Star}, a novel RAG approach that integrates the retrieved information to guide the tree-based deliberative reasoning process that relies on the inherent knowledge of LLMs. By leveraging Monte Carlo Tree Search, RAG-Star iteratively plans intermediate sub-queries and answers for reasoning based on the LLM itself. To consolidate internal and external knowledge, we propose an retrieval-augmented verification that utilizes query- and answer-aware reward modeling to provide feedback for the inherent reasoning of LLMs. Our experiments involving Llama-3.1-8B-Instruct and GPT-4o demonstrate that RAG-Star significantly outperforms previous RAG and reasoning methods.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2412.12881v1', 'pdf_url': 'https://arxiv.org/pdf/2412.12881v1'}], 'summaries': ['- 2404.15939 | Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications | Andrei-Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, et al. | 2024 | categories: cs.IR, eess.SP', '- 2402.07483 | T-RAG: Lessons from the LLM Trenches | Masoomali Fatehkia, Ji Kim Lucas, Sanjay Chawla | 2024 | categories: cs.AI, cs.CL', '- 2602.20735 | RMIT-ADM+S at the MMU-RAG NeurIPS 2025 Competition | Kun Ran, Marwah Alaofi, Danula Hettiachchi, et al. | 2026 | categories: cs.IR, cs.AI, cs.CL', '- 2510.25518 | Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation | Thomas Cook, Richard Osuagwu, Liman Tsatiashvili, et al. | 2025 | categories: cs.AI', '- 2412.12881 | RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement | Jinhao Jiang, Jiayi Chen, Junyi Li, et al. | 2024 | categories: cs.CL, cs.AI']}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:40",
+      "id": 110,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-be83c50432d05053"
+        },
+        "summary": [
+          {
+            "text": "The search returned 5 papers, many are 2024, 2025, 2026. The user wants 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. So we need to pick 3 papers from 2024 or later. Likely pick the most relevant. The list includes:\n\n- 2404.15939 Telco-RAG (2024)\n- 2402.07483 T-RAG (2024)\n- 2412.12881 RAG-Star (2024)\nAlso 250... but 2025 and 2026 but maybe they are future years? Actually the current date is 2026-05-09, so 2025 is past, 2026 is present. But \"preferably from 2024 or later\" includes 2025/2026. Could choose any three. Let's pick the three 2024 ones.\n\nNow we need to format each paper on its own line as: title | authors | year | arXiv ID | URL.\n\nThe URL should be the abs_url maybe. Provide full URL. Let's extract needed info.\n\nFrom data:\n\nPaper1:\ntitle: Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications\nauthors: Andrei-Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, Nicola Piovesan, Ali Maatouk\nyear: 2024 (published '2024-04-24')\narXiv ID: 2404.15939\nURL: https://arxiv.org/abs/2404.15939\n\nPaper2:\ntitle: T-RAG: Lessons from the LLM Trenches\nauthors: Masoomali Fatehkia, Ji Kim Lucas, Sanjay Chawla\nyear: 2024 (published '2024-02-12')\narXiv ID: 2402.07483\nURL: https://arxiv.org/abs/2402.07483\n\nPaper3:\ntitle: RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement\nauthors: Jinhao Jiang, Jiayi Chen, Junyi Li, Ruiyang Ren, Shijie Wang, Wayne Xin Zhao, Yang Song, Tao Zhang\nyear: 2024 (published '2024-12-17')\narXiv ID: 2412.12881\nURL: https://arxiv.org/abs/2412.12881\n\nReturn each line.\n\nWe should also maybe ask if they want more details? But they just asked to return each paper on its own line.\n\nWe need to ensure not to fabricate metadata. Use given info.\n\nProceed.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search returned 5 papers, many are 2024, 2025, 2026. The user wants 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. So we need to pick 3 papers from 2024 or later. Likely pick the most relevant. The list includes:\\n\\n- 2404.15939 Telco-RAG (2024)\\n- 2402.07483 T-RAG (2024)\\n- 2412.12881 RAG-Star (2024)\\nAlso 250... but 2025 and 2026 but maybe they are future years? Actually the current date is 2026-05-09, so 2025 is past, 2026 is present. But \\\"preferably from 2024 or later\\\" includes 2025/2026. Could choose any three. Let's pick the three 2024 ones.\\n\\nNow we need to format each paper on its own line as: title | authors | year | arXiv ID | URL.\\n\\nThe URL should be the abs_url maybe. Provide full URL. Let's extract needed info.\\n\\nFrom data:\\n\\nPaper1:\\ntitle: Telco-RAG: Navigating the Challenges of Retrieval-Augmented Language Models for Telecommunications\\nauthors: Andrei-Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, Nicola Piovesan, Ali Maatouk\\nyear: 2024 (published '2024-04-24')\\narXiv ID: 2404.15939\\nURL: https://arxiv.org/abs/2404.15939\\n\\nPaper2:\\ntitle: T-RAG: Lessons from the LLM Trenches\\nauthors: Masoomali Fatehkia, Ji Kim Lucas, Sanjay Chawla\\nyear: 2024 (published '2024-02-12')\\narXiv ID: 2402.07483\\nURL: https://arxiv.org/abs/2402.07483\\n\\nPaper3:\\ntitle: RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement\\nauthors: Jinhao Jiang, Jiayi Chen, Junyi Li, Ruiyang Ren, Shijie Wang, Wayne Xin Zhao, Yang Song, Tao Zhang\\nyear: 2024 (published '2024-12-17')\\narXiv ID: 2412.12881\\nURL: https://arxiv.org/abs/2412.12881\\n\\nReturn each line.\\n\\nWe should also maybe ask if they want more details? But they just asked to return each paper on its own line.\\n\\nWe need to ensure not to fabricate metadata. Use given info.\\n\\nProceed.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-be83c50432d05053\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    },
+    {
+      "created_at": "2026-05-09 06:42:40",
+      "id": 111,
+      "message": {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "Telco\u2011RAG: Navigating the Challenges of Retrieval\u2011Augmented Language Models for Telecommunications | Andrei\u2011Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, Nicola\u202fPiovesan, Ali\u202fMaatouk | 2024 | 2404.15939 | https://arxiv.org/abs/2404.15939  \nT\u2011RAG: Lessons from the LLM Trenches | Masoomali Fatehkia, Ji\u202fKim\u202fLucas, Sanjay\u202fChawla | 2024 | 2402.07483 | https://arxiv.org/abs/2402.07483  \nRAG\u2011Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement | Jinhao Jiang, Jiayi\u202fChen, Junyi\u202fLi, Ruiyang\u202fRen, Shijie\u202fWang, Wayne\u202fXin\u202fZhao, Yang\u202fSong, Tao\u202fZhang | 2024 | 2412.12881 | https://arxiv.org/abs/2412.12881",
+            "type": "output_text"
+          }
+        ],
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-be83c50432d05053"
+        },
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"Telco\\u2011RAG: Navigating the Challenges of Retrieval\\u2011Augmented Language Models for Telecommunications | Andrei\\u2011Laurentiu Bornea, Fadhel Ayed, Antonio De Domenico, Nicola\\u202fPiovesan, Ali\\u202fMaatouk | 2024 | 2404.15939 | https://arxiv.org/abs/2404.15939  \\nT\\u2011RAG: Lessons from the LLM Trenches | Masoomali Fatehkia, Ji\\u202fKim\\u202fLucas, Sanjay\\u202fChawla | 2024 | 2402.07483 | https://arxiv.org/abs/2402.07483  \\nRAG\\u2011Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement | Jinhao Jiang, Jiayi\\u202fChen, Junyi\\u202fLi, Ruiyang\\u202fRen, Shijie\\u202fWang, Wayne\\u202fXin\\u202fZhao, Yang\\u202fSong, Tao\\u202fZhang | 2024 | 2412.12881 | https://arxiv.org/abs/2412.12881\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-be83c50432d05053\"}}",
+      "session_id": "baseline-rag_grounding-attempt-3"
+    }
+  ],
+  "session_count": 3,
+  "sessions": [
+    {
+      "created_at": "2026-05-09 06:41:59",
+      "session_id": "baseline-rag_grounding-attempt-1",
+      "updated_at": "2026-05-09 06:42:12"
+    },
+    {
+      "created_at": "2026-05-09 06:42:13",
+      "session_id": "baseline-rag_grounding-attempt-2",
+      "updated_at": "2026-05-09 06:42:23"
+    },
+    {
+      "created_at": "2026-05-09 06:42:23",
+      "session_id": "baseline-rag_grounding-attempt-3",
+      "updated_at": "2026-05-09 06:42:40"
+    }
+  ],
+  "sqlite_path": "evaluation/artifacts/api-gpt-oss-120b/rag_grounding/trial-05/history.sqlite"
+}

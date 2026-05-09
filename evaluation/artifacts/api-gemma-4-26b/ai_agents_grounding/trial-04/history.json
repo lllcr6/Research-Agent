@@ -1,0 +1,548 @@
+{
+  "message_count": 33,
+  "messages": [
+    {
+      "created_at": "2026-05-09 06:23:16",
+      "id": 1,
+      "message": {
+        "content": "Find 2 recent arXiv papers about AI agents, preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+        "role": "user"
+      },
+      "raw_message_data": "{\"content\": \"Find 2 recent arXiv papers about AI agents, preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:17",
+      "id": 2,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8a0a77ea7a665641"
+        },
+        "summary": [
+          {
+            "text": "The user wants to find 2 recent arXiv papers about \"AI agents\" from 2024 or later.\nThe output format should be: `title | authors | year | arXiv ID | URL` (one per line).\n\nPlan:\n1. Use `search_arxiv` with `query=\"AI agents\"`, `year_min=2024`, `max_results=5` (to ensure I get enough to choose from).\n2. From the results, select 2 papers.\n3. Use `select_papers` to save the selected IDs.\n4. Format the output as requested.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 2 recent arXiv papers about \\\"AI agents\\\" from 2024 or later.\\nThe output format should be: `title | authors | year | arXiv ID | URL` (one per line).\\n\\nPlan:\\n1. Use `search_arxiv` with `query=\\\"AI agents\\\"`, `year_min=2024`, `max_results=5` (to ensure I get enough to choose from).\\n2. From the results, select 2 papers.\\n3. Use `select_papers` to save the selected IDs.\\n4. Format the output as requested.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8a0a77ea7a665641\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:17",
+      "id": 3,
+      "message": {
+        "arguments": "{\"categories\": \"cs.AI,cs.LG,cs.CL\", \"keywords\": \"AI agents\", \"max_results\": 5, \"query\": \"AI agents\", \"recent_years\": \"2024\", \"sort_by\": \"submittedDate\", \"year_max\": \"2025\", \"year_min\": \"2024\"}",
+        "call_id": "chatcmpl-tool-98366303e73272a5",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8a0a77ea7a665641"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": \\\"cs.AI,cs.LG,cs.CL\\\", \\\"keywords\\\": \\\"AI agents\\\", \\\"max_results\\\": 5, \\\"query\\\": \\\"AI agents\\\", \\\"recent_years\\\": \\\"2024\\\", \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": \\\"2025\\\", \\\"year_min\\\": \\\"2024\\\"}\", \"call_id\": \"chatcmpl-tool-98366303e73272a5\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8a0a77ea7a665641\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:17",
+      "id": 4,
+      "message": {
+        "call_id": "chatcmpl-tool-98366303e73272a5",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.AI,cs.LG,cs.CL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-98366303e73272a5\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\\nkeywords\\n  Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\\ncategories\\n  Input should be a valid list [type=list_type, input_value='cs.AI,cs.LG,cs.CL', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:18",
+      "id": 5,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-9c09491cf0964778"
+        },
+        "summary": [
+          {
+            "text": "The previous attempt to call `search_arxiv` failed because `keywords` and `categories` must be lists, not strings. I need to correct the arguments.\n\nThe user wants:\n- 2 recent papers about \"AI agents\".\n- Preferably from 2024 or later.\n- Output format: `title | authors | year | arXiv ID | URL` (one per line).\n\nI will call `search_arxiv` again with the correct list formats for `keywords` and `categories`.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempt to call `search_arxiv` failed because `keywords` and `categories` must be lists, not strings. I need to correct the arguments.\\n\\nThe user wants:\\n- 2 recent papers about \\\"AI agents\\\".\\n- Preferably from 2024 or later.\\n- Output format: `title | authors | year | arXiv ID | URL` (one per line).\\n\\nI will call `search_arxiv` again with the correct list formats for `keywords` and `categories`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-9c09491cf0964778\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:18",
+      "id": 6,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.AI\", \"cs.LG\", \"cs.CL\"], \"keywords\": [\"AI agents\"], \"max_results\": 5, \"query\": \"AI agents\", \"recent_years\": 2024, \"sort_by\": \"submittedDate\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-b09c153dc8ef4c7e",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-9c09491cf0964778"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.AI\\\", \\\"cs.LG\\\", \\\"cs.CL\\\"], \\\"keywords\\\": [\\\"AI agents\\\"], \\\"max_results\\\": 5, \\\"query\\\": \\\"AI agents\\\", \\\"recent_years\\\": 2024, \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-b09c153dc8ef4c7e\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-9c09491cf0964778\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:18",
+      "id": 7,
+      "message": {
+        "call_id": "chatcmpl-tool-b09c153dc8ef4c7e",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b09c153dc8ef4c7e\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:21",
+      "id": 8,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a92a08e391ab57a8"
+        },
+        "summary": [
+          {
+            "text": "The first search failed because `keywords` and `categories` were expected to be lists, not strings.\nThe second search returned 0 results. This might be because the filters were too restrictive (e.g., the `recent_years` argument might be behaving differently than expected if I pass it as an integer or if the combination of `year_min`/`year_max` and `recent_years` is redundant or conflicting). Or perhaps \"AI agents\" as a keyword is too specific or doesn't match exactly in the way I'm querying.\n\nLet's try a broader search. I'll remove the `recent_years` parameter as I'm already providing `year_min` and `year_max`. I'll also simplify the query.\n\nWait, looking at the tool definition:\n`recent_years` is a string/optional? Actually, looking at the schema:\n`categories`: string? No, the error message says \"Input should be a valid list\".\n`keywords`: string? No, the error message says \"Input should be a valid list\".\n`year_min`: string? The schema says `type: string`.\n`year_max`: string? The schema says `type: string`.\n`recent_years`: string? The schema says `type: string`.\n\nActually, looking at the error: `keywords` and `categories` must be lists.\nIn my second attempt:\n`categories`: `[\"cs.AI\", \"cs.LG\", \"cs.CL\"]` (List)\n`keywords`: `[\"AI agents\"]` (List)\n`year_min`: `2024` (Integer - error? Schema says string)\n`year_max`: `2025` (Integer - error? Schema says string)\n\nThe error in the second attempt was likely not a validation error in the same way as the first (the first one explicitly said \"Input should be a valid list\"), but rather it returned 0 results.\n\nLet's try searching with just a query and no categories/keywords lists to see if it works, or just use a simpler query. I'll use `query=\"AI agents\"` and avoid the extra list constraints for a moment to see if I can get *anything*. Actually, I should follow the schema.\n\nThe schema says:\n`categories`: `type: string` (Wait, the error message said it must be a list). This is a conflict. I'll try passing a list for categories and keywords.\n\nLet's try:\n`query`: \"AI agents\"\n`keywords`: [\"AI agents\"]\n`categories`: [\"cs.AI\"]\n`year_min`: \"2024\"\n`year_max`: \"2025\"\n`max_results`: 5\n\nIf `recent_years` is also required, I'll provide it.\n\nWait, the error from the first call:\n`keywords`: \"AI agents\" (str) -> should be list.\n`categories`: \"cs.AI,cs.LG,cs.CL\" (str) -> should be list.\n\nSo I must pass lists.\n\nLet's try again with proper types.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The first search failed because `keywords` and `categories` were expected to be lists, not strings.\\nThe second search returned 0 results. This might be because the filters were too restrictive (e.g., the `recent_years` argument might be behaving differently than expected if I pass it as an integer or if the combination of `year_min`/`year_max` and `recent_years` is redundant or conflicting). Or perhaps \\\"AI agents\\\" as a keyword is too specific or doesn't match exactly in the way I'm querying.\\n\\nLet's try a broader search. I'll remove the `recent_years` parameter as I'm already providing `year_min` and `year_max`. I'll also simplify the query.\\n\\nWait, looking at the tool definition:\\n`recent_years` is a string/optional? Actually, looking at the schema:\\n`categories`: string? No, the error message says \\\"Input should be a valid list\\\".\\n`keywords`: string? No, the error message says \\\"Input should be a valid list\\\".\\n`year_min`: string? The schema says `type: string`.\\n`year_max`: string? The schema says `type: string`.\\n`recent_years`: string? The schema says `type: string`.\\n\\nActually, looking at the error: `keywords` and `categories` must be lists.\\nIn my second attempt:\\n`categories`: `[\\\"cs.AI\\\", \\\"cs.LG\\\", \\\"cs.CL\\\"]` (List)\\n`keywords`: `[\\\"AI agents\\\"]` (List)\\n`year_min`: `2024` (Integer - error? Schema says string)\\n`year_max`: `2025` (Integer - error? Schema says string)\\n\\nThe error in the second attempt was likely not a validation error in the same way as the first (the first one explicitly said \\\"Input should be a valid list\\\"), but rather it returned 0 results.\\n\\nLet's try searching with just a query and no categories/keywords lists to see if it works, or just use a simpler query. I'll use `query=\\\"AI agents\\\"` and avoid the extra list constraints for a moment to see if I can get *anything*. Actually, I should follow the schema.\\n\\nThe schema says:\\n`categories`: `type: string` (Wait, the error message said it must be a list). This is a conflict. I'll try passing a list for categories and keywords.\\n\\nLet's try:\\n`query`: \\\"AI agents\\\"\\n`keywords`: [\\\"AI agents\\\"]\\n`categories`: [\\\"cs.AI\\\"]\\n`year_min`: \\\"2024\\\"\\n`year_max`: \\\"2025\\\"\\n`max_results`: 5\\n\\nIf `recent_years` is also required, I'll provide it.\\n\\nWait, the error from the first call:\\n`keywords`: \\\"AI agents\\\" (str) -> should be list.\\n`categories`: \\\"cs.AI,cs.LG,cs.CL\\\" (str) -> should be list.\\n\\nSo I must pass lists.\\n\\nLet's try again with proper types.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a92a08e391ab57a8\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:21",
+      "id": 9,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.AI\"], \"keywords\": [\"AI agents\"], \"max_results\": 5, \"query\": \"AI agents\", \"recent_years\": \"2024\", \"sort_by\": \"submittedDate\", \"year_max\": \"2025\", \"year_min\": \"2024\"}",
+        "call_id": "chatcmpl-tool-ad45ae5496fb0ea9",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a92a08e391ab57a8"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.AI\\\"], \\\"keywords\\\": [\\\"AI agents\\\"], \\\"max_results\\\": 5, \\\"query\\\": \\\"AI agents\\\", \\\"recent_years\\\": \\\"2024\\\", \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": \\\"2025\\\", \\\"year_min\\\": \\\"2024\\\"}\", \"call_id\": \"chatcmpl-tool-ad45ae5496fb0ea9\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a92a08e391ab57a8\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:21",
+      "id": 10,
+      "message": {
+        "call_id": "chatcmpl-tool-ad45ae5496fb0ea9",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-ad45ae5496fb0ea9\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:24",
+      "id": 11,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-88a082e69d524f1e"
+        },
+        "summary": [
+          {
+            "text": "The previous search attempts with specific category filters and keywords didn't yield results. This might be because the `keywords` argument is being too restrictive or the `categories` list is interfering with the `query`. Let's try a broader search. I'll use only the `query` parameter to find \"AI agents\" and set the year range. I'll also remove the `keywords` argument for now to see if that helps.\n\nActually, looking at the error from the first call, `keywords` and `categories` must be lists. In my second attempt, I provided them as lists, but the count was 0. This might be because \"AI agents\" as a keyword is too specific or the combination of constraints is too narrow.\n\nI will try a simpler query: `query=\"AI agents\"` with the year range 2024-2025, without the specific `keywords` or `categories` filters first, to see if I can get *any* results. If that works, I'll refine it.\n\nWait, I should check the tool definition again.\n`search_arxiv(query: str, max_results: int, keywords: List[str], categories: List[str], year_min: int, year_max: int, sort_by: str, recent_years: str)`\nActually, the tool definition in the prompt shows `keywords` and `categories` as type `\"\"` (empty string in the schema description, which is odd, but the error message suggested they should be lists).\n\nLet's try:\n`query=\"AI agents\"`\n`max_results=5`\n`keywords=[\"AI agents\"]`\n`categories=[\"cs.AI\"]`\n`year_min=2024`\n`year_max=2025`\n`sort_by=\"submittedDate\"`\n`recent_years=\"2024\"`\n\nActually, looking at the previous attempt:\n`search_arxiv(categories=['cs.AI'], keywords=['AI agents'], max_results=5, query='AI agents', recent_years='2024', sort_by='submittedDate', year_max=2025, year_min=2024)`\nReturned `{'count': 0, 'papers': [], 'summaries': []}`.\n\nMaybe \"AI agents\" is the issue. Let's try \"LLM agents\" or just \"agents\" in the query, or just search for \"AI agents\" without the keyword constraint.\n\nLet's try searching for \"AI agents\" in the query only.\n\nOne more thing: the user asked for \"2 recent arXiv papers\".\nI'll try a very broad search.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous search attempts with specific category filters and keywords didn't yield results. This might be because the `keywords` argument is being too restrictive or the `categories` list is interfering with the `query`. Let's try a broader search. I'll use only the `query` parameter to find \\\"AI agents\\\" and set the year range. I'll also remove the `keywords` argument for now to see if that helps.\\n\\nActually, looking at the error from the first call, `keywords` and `categories` must be lists. In my second attempt, I provided them as lists, but the count was 0. This might be because \\\"AI agents\\\" as a keyword is too specific or the combination of constraints is too narrow.\\n\\nI will try a simpler query: `query=\\\"AI agents\\\"` with the year range 2024-2025, without the specific `keywords` or `categories` filters first, to see if I can get *any* results. If that works, I'll refine it.\\n\\nWait, I should check the tool definition again.\\n`search_arxiv(query: str, max_results: int, keywords: List[str], categories: List[str], year_min: int, year_max: int, sort_by: str, recent_years: str)`\\nActually, the tool definition in the prompt shows `keywords` and `categories` as type `\\\"\\\"` (empty string in the schema description, which is odd, but the error message suggested they should be lists).\\n\\nLet's try:\\n`query=\\\"AI agents\\\"`\\n`max_results=5`\\n`keywords=[\\\"AI agents\\\"]`\\n`categories=[\\\"cs.AI\\\"]`\\n`year_min=2024`\\n`year_max=2025`\\n`sort_by=\\\"submittedDate\\\"`\\n`recent_years=\\\"2024\\\"`\\n\\nActually, looking at the previous attempt:\\n`search_arxiv(categories=['cs.AI'], keywords=['AI agents'], max_results=5, query='AI agents', recent_years='2024', sort_by='submittedDate', year_max=2025, year_min=2024)`\\nReturned `{'count': 0, 'papers': [], 'summaries': []}`.\\n\\nMaybe \\\"AI agents\\\" is the issue. Let's try \\\"LLM agents\\\" or just \\\"agents\\\" in the query, or just search for \\\"AI agents\\\" without the keyword constraint.\\n\\nLet's try searching for \\\"AI agents\\\" in the query only.\\n\\nOne more thing: the user asked for \\\"2 recent arXiv papers\\\".\\nI'll try a very broad search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-88a082e69d524f1e\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:24",
+      "id": 12,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.AI\"], \"keywords\": [\"agents\"], \"max_results\": 10, \"query\": \"AI agents\", \"recent_years\": \"2024\", \"sort_by\": \"submittedDate\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-acab1cd0c703804d",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-88a082e69d524f1e"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.AI\\\"], \\\"keywords\\\": [\\\"agents\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"AI agents\\\", \\\"recent_years\\\": \\\"2024\\\", \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-acab1cd0c703804d\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-88a082e69d524f1e\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:24",
+      "id": 13,
+      "message": {
+        "call_id": "chatcmpl-tool-acab1cd0c703804d",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-acab1cd0c703804d\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:25",
+      "id": 14,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8d788f7138e69b78"
+        },
+        "summary": [
+          {
+            "text": "The previous search attempts for \"AI agents\" with specific categories and keywords failed to return any results, possibly due to overly restrictive filtering or keyword matching in the backend. I will try a broader search with just the `query` parameter to see if I can get some results first, then I'll refine. I'll also try removing the `recent_years` parameter as it might be causing issues if not handled correctly by the backend, and rely on the `year_min` and `year_max` instead.\n\nActually, let's try a very simple query first.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous search attempts for \\\"AI agents\\\" with specific categories and keywords failed to return any results, possibly due to overly restrictive filtering or keyword matching in the backend. I will try a broader search with just the `query` parameter to see if I can get some results first, then I'll refine. I'll also try removing the `recent_years` parameter as it might be causing issues if not handled correctly by the backend, and rely on the `year_min` and `year_max` instead.\\n\\nActually, let's try a very simple query first.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8d788f7138e69b78\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:25",
+      "id": 15,
+      "message": {
+        "arguments": "{\"categories\": [\"cs.AI\"], \"keywords\": [\"AI agents\"], \"max_results\": 10, \"query\": \"AI agents\", \"sort_by\": \"submittedDate\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-af2f9317c7100dce",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8d788f7138e69b78"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.AI\\\"], \\\"keywords\\\": [\\\"AI agents\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"AI agents\\\", \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-af2f9317c7100dce\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8d788f7138e69b78\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:25",
+      "id": 16,
+      "message": {
+        "call_id": "chatcmpl-tool-af2f9317c7100dce",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-af2f9317c7100dce\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:27",
+      "id": 17,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8160165c6aed0e6e"
+        },
+        "summary": [
+          {
+            "text": "The previous attempts to search for \"AI agents\" with specific categories and years returned 0 results. This might be due to overly restrictive filtering or the way the query is being structured. I will try a broader search by removing the `categories` and `keywords` parameters first, and just using a general `query` for \"AI agents\" within the specified year range. If that fails, I'll try just \"agents\" or a more general query.\n\nWait, I should check if I am providing the parameters correctly. In the first failed attempt, it was because `keywords` and `categories` expected a list, not a string. In the subsequent attempts, I provided lists but got 0 results. This could be because the arXiv API (simulated) is being very picky or the query \"AI agents\" is not yielding results in those specific categories with those specific year constraints in the mock data.\n\nLet's try a very simple query: `query=\"AI agents\"` without categories and without the `keywords` parameter, just relying on the query string. I'll also try `query=\"LLM agents\"` as that's a very common term.\n\nActually, I'll try searching for \"agent\" in the query and see what comes up.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempts to search for \\\"AI agents\\\" with specific categories and years returned 0 results. This might be due to overly restrictive filtering or the way the query is being structured. I will try a broader search by removing the `categories` and `keywords` parameters first, and just using a general `query` for \\\"AI agents\\\" within the specified year range. If that fails, I'll try just \\\"agents\\\" or a more general query.\\n\\nWait, I should check if I am providing the parameters correctly. In the first failed attempt, it was because `keywords` and `categories` expected a list, not a string. In the subsequent attempts, I provided lists but got 0 results. This could be because the arXiv API (simulated) is being very picky or the query \\\"AI agents\\\" is not yielding results in those specific categories with those specific year constraints in the mock data.\\n\\nLet's try a very simple query: `query=\\\"AI agents\\\"` without categories and without the `keywords` parameter, just relying on the query string. I'll also try `query=\\\"LLM agents\\\"` as that's a very common term.\\n\\nActually, I'll try searching for \\\"agent\\\" in the query and see what comes up.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8160165c6aed0e6e\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:27",
+      "id": 18,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"agent\", \"sort_by\": \"submittedDate\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-80a754ad3b5d3d14",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8160165c6aed0e6e"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 10, \\\"query\\\": \\\"agent\\\", \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-80a754ad3b5d3d14\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8160165c6aed0e6e\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:27",
+      "id": 19,
+      "message": {
+        "call_id": "chatcmpl-tool-80a754ad3b5d3d14",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-80a754ad3b5d3d14\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:30",
+      "id": 20,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a87b02edb1e5358b"
+        },
+        "summary": [
+          {
+            "text": "The previous search attempts failed to return any papers, even with a very broad query (`query=\"agent\"`, `year_min=2024`). This might be due to the strictness of the tool's parameters or how the backend handles the query. However, looking at the error logs, I notice that `recent_years` was passed as `\"2024\"` (a string) in some attempts, and as `2024` (an integer) in others. Wait, the `search_arxiv` definition says `recent_years` is type `string`.\n\nWait, the tool `search_arxiv` definition says:\n`recent_years: {type: ''}` (which means any type, but looking at the first error, it was used to filter).\nActually, looking at the first error, it complained about `keywords` and `categories` being strings instead of lists.\nMy subsequent attempts used lists.\nThe issue might be that `year_min` and `year_max` are used, but `recent_years` is also provided.\nIn the last few attempts, `count` was 0. This is very strange for a broad query like \"agent\" in 2024-2025.\n\nLet's try a different approach. I'll try searching for just \"LLM\" or \"Large Language Model\" combined with \"agent\" or just \"LLM\" and see if I get anything. Or maybe the `year_min` and `year_max` are conflicting with `recent_years`.\nActually, I will try to omit `recent_years` and `categories` and `keywords` to see if a simple `query` works.\n\nThe user wants: \"Find 2 recent arXiv papers about AI agents, preferably from 2024 or later.\"\nI will try:\n`query=\"AI agents\"`, `max_results=10`, `sort_by=\"submittedDate\"`. I'll leave out the year filters for a moment to see if the search works at all. If it does, I'll filter manually.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous search attempts failed to return any papers, even with a very broad query (`query=\\\"agent\\\"`, `year_min=2024`). This might be due to the strictness of the tool's parameters or how the backend handles the query. However, looking at the error logs, I notice that `recent_years` was passed as `\\\"2024\\\"` (a string) in some attempts, and as `2024` (an integer) in others. Wait, the `search_arxiv` definition says `recent_years` is type `string`.\\n\\nWait, the tool `search_arxiv` definition says:\\n`recent_years: {type: ''}` (which means any type, but looking at the first error, it was used to filter).\\nActually, looking at the first error, it complained about `keywords` and `categories` being strings instead of lists.\\nMy subsequent attempts used lists.\\nThe issue might be that `year_min` and `year_max` are used, but `recent_years` is also provided.\\nIn the last few attempts, `count` was 0. This is very strange for a broad query like \\\"agent\\\" in 2024-2025.\\n\\nLet's try a different approach. I'll try searching for just \\\"LLM\\\" or \\\"Large Language Model\\\" combined with \\\"agent\\\" or just \\\"LLM\\\" and see if I get anything. Or maybe the `year_min` and `year_max` are conflicting with `recent_years`.\\nActually, I will try to omit `recent_years` and `categories` and `keywords` to see if a simple `query` works.\\n\\nThe user wants: \\\"Find 2 recent arXiv papers about AI agents, preferably from 2024 or later.\\\"\\nI will try:\\n`query=\\\"AI agents\\\"`, `max_results=10`, `sort_by=\\\"submittedDate\\\"`. I'll leave out the year filters for a moment to see if the search works at all. If it does, I'll filter manually.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a87b02edb1e5358b\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:30",
+      "id": 21,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"AI agents\", \"sort_by\": \"submittedDate\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-9dabfa9849e010d2",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a87b02edb1e5358b"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 10, \\\"query\\\": \\\"AI agents\\\", \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-9dabfa9849e010d2\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a87b02edb1e5358b\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:30",
+      "id": 22,
+      "message": {
+        "call_id": "chatcmpl-tool-9dabfa9849e010d2",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9dabfa9849e010d2\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:33",
+      "id": 23,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8653991771a59d9b"
+        },
+        "summary": [
+          {
+            "text": "The user wants 2 recent arXiv papers about \"AI agents\" from 2024 or later.\nMy previous attempts to search using `search_arxiv` with various combinations of `categories`, `keywords`, and `query` have returned 0 results.\nIt seems my previous calls were too restrictive or the keyword/query combination wasn't hitting anything in the way the tool expects.\nSpecifically:\n1. `search_arxiv(categories=['cs.AI', 'cs.LG', 'cs.CL'], keywords=['AI agents'], ...)` -> 0 results.\n2. `search_arxiv(categories=['cs.AI'], keywords=['AI agents'], ...)` -> 0 results.\n3. `search_arxiv(categories=['cs.AI'], keywords=['agents'], ...)` -> 0 results.\n4. `search_arxiv(categories=['cs.AI'], keywords=['AI agents'], ...)` (omitting recent_years) -> 0 results.\n5. `search_arxiv(categories=[], keywords=[], query='agent', ...)` -> 0 results.\n6. `search_arxiv(categories=[], keywords=[], query='AI agents', ...)` -> 0 results.\n\nWait, if `query='agent'` returned 0 results for 2024-2025, that's very strange for arXiv.\nLet me try a very broad search without year constraints first to see if the tool is working or if I'm just hitting an empty set for the years. Or maybe the `year_min`/`year_max` parameters are being interpreted strictly.\n\nActually, let me try searching with just a `query` and no `categories` or `keywords` at all, and see if I can get *any* results.\nIf I can't get any results with `query='AI agents'`, maybe I should try a broader query like `'large language model agents'` or just `'LLM agents'`.\n\nWait, looking at the previous error: `Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]`. This means `keywords` and `categories` must be lists.\nMy second attempt used lists: `categories=['cs.AI', 'cs.LG', 'cs.CL'], keywords=['AI agents']`. This returned 0 results.\n\nLet me try searching for `\"AI agents\"` as a string in the `query` parameter and leave `categories` and `keywords` empty (as empty lists).\nI will also try removing the year filters to see if that's the issue. If it still returns 0, then the search tool/arXiv API connection might be having issues or the query is too specific.\n\nActually, I'll try: `query=\"agent\"`, `max_results=10`, `categories=[]`, `keywords=[]`, `year_min=2024`, `year_max=2025`.\nIf that fails, I'll try without years.\n\nWait, I'll try `query=\"LLM agent\"` because \"AI agents\" might be too specific for the query field if it's looking for exact matches.\nLet's try one more time with a simpler approach.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 2 recent arXiv papers about \\\"AI agents\\\" from 2024 or later.\\nMy previous attempts to search using `search_arxiv` with various combinations of `categories`, `keywords`, and `query` have returned 0 results.\\nIt seems my previous calls were too restrictive or the keyword/query combination wasn't hitting anything in the way the tool expects.\\nSpecifically:\\n1. `search_arxiv(categories=['cs.AI', 'cs.LG', 'cs.CL'], keywords=['AI agents'], ...)` -> 0 results.\\n2. `search_arxiv(categories=['cs.AI'], keywords=['AI agents'], ...)` -> 0 results.\\n3. `search_arxiv(categories=['cs.AI'], keywords=['agents'], ...)` -> 0 results.\\n4. `search_arxiv(categories=['cs.AI'], keywords=['AI agents'], ...)` (omitting recent_years) -> 0 results.\\n5. `search_arxiv(categories=[], keywords=[], query='agent', ...)` -> 0 results.\\n6. `search_arxiv(categories=[], keywords=[], query='AI agents', ...)` -> 0 results.\\n\\nWait, if `query='agent'` returned 0 results for 2024-2025, that's very strange for arXiv.\\nLet me try a very broad search without year constraints first to see if the tool is working or if I'm just hitting an empty set for the years. Or maybe the `year_min`/`year_max` parameters are being interpreted strictly.\\n\\nActually, let me try searching with just a `query` and no `categories` or `keywords` at all, and see if I can get *any* results.\\nIf I can't get any results with `query='AI agents'`, maybe I should try a broader query like `'large language model agents'` or just `'LLM agents'`.\\n\\nWait, looking at the previous error: `Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]`. This means `keywords` and `categories` must be lists.\\nMy second attempt used lists: `categories=['cs.AI', 'cs.LG', 'cs.CL'], keywords=['AI agents']`. This returned 0 results.\\n\\nLet me try searching for `\\\"AI agents\\\"` as a string in the `query` parameter and leave `categories` and `keywords` empty (as empty lists).\\nI will also try removing the year filters to see if that's the issue. If it still returns 0, then the search tool/arXiv API connection might be having issues or the query is too specific.\\n\\nActually, I'll try: `query=\\\"agent\\\"`, `max_results=10`, `categories=[]`, `keywords=[]`, `year_min=2024`, `year_max=2025`.\\nIf that fails, I'll try without years.\\n\\nWait, I'll try `query=\\\"LLM agent\\\"` because \\\"AI agents\\\" might be too specific for the query field if it's looking for exact matches.\\nLet's try one more time with a simpler approach.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8653991771a59d9b\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:33",
+      "id": 24,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"LLM agent\", \"sort_by\": \"submittedDate\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-9a90a9eab4ca2e89",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8653991771a59d9b"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 10, \\\"query\\\": \\\"LLM agent\\\", \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-9a90a9eab4ca2e89\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8653991771a59d9b\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:33",
+      "id": 25,
+      "message": {
+        "call_id": "chatcmpl-tool-9a90a9eab4ca2e89",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9a90a9eab4ca2e89\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:35",
+      "id": 26,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-947ebda94f871d14"
+        },
+        "summary": [
+          {
+            "text": "The previous search attempts failed to return any results, even with very broad queries like \"agent\" and \"LLM agent\" and no category filters. This is unexpected for arXiv, as there should be many papers on LLM agents in 2024. It's possible the `search_arxiv` tool is having issues with the specific parameter combinations or the backend query. \n\nWait, I notice that I've been passing `recent_years: \"2024\"` or `recent_years: 2024`. Let's look at the tool definition for `recent_years`. It doesn't specify the type, but in my first attempt I passed `\"2024\"` (string) and it failed with a schema error on `keywords` and `categories`. In my second attempt I passed `recent_years: 2024` (int).\n\nThe tool description says: `recent_years: <string>`.\nBut in my last few calls, I have been providing `year_min: 2024` and `year_max: 2025`. \n\nPerhaps the `query` field is the issue? Or maybe the combination of `year_min`/`year_max` and `recent_years`?\nThe error for the first call was specifically about `keywords` and `categories` being strings instead of lists.\n\nLet's try a very simple search with just `query` and `max_results` to see if it works at all. I'll remove `categories`, `keywords`, `recent_years`, `year_min`, and `year_max` to troubleshoot.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous search attempts failed to return any results, even with very broad queries like \\\"agent\\\" and \\\"LLM agent\\\" and no category filters. This is unexpected for arXiv, as there should be many papers on LLM agents in 2024. It's possible the `search_arxiv` tool is having issues with the specific parameter combinations or the backend query. \\n\\nWait, I notice that I've been passing `recent_years: \\\"2024\\\"` or `recent_years: 2024`. Let's look at the tool definition for `recent_years`. It doesn't specify the type, but in my first attempt I passed `\\\"2024\\\"` (string) and it failed with a schema error on `keywords` and `categories`. In my second attempt I passed `recent_years: 2024` (int).\\n\\nThe tool description says: `recent_years: <string>`.\\nBut in my last few calls, I have been providing `year_min: 2024` and `year_max: 2025`. \\n\\nPerhaps the `query` field is the issue? Or maybe the combination of `year_min`/`year_max` and `recent_years`?\\nThe error for the first call was specifically about `keywords` and `categories` being strings instead of lists.\\n\\nLet's try a very simple search with just `query` and `max_results` to see if it works at all. I'll remove `categories`, `keywords`, `recent_years`, `year_min`, and `year_max` to troubleshoot.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-947ebda94f871d14\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:35",
+      "id": 27,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"AI agents\", \"sort_by\": \"submittedDate\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-8295d854ae135649",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-947ebda94f871d14"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"AI agents\\\", \\\"sort_by\\\": \\\"submittedDate\\\", \\\"year_max\\\": 2025, \\\"year_min\\\": 2024}\", \"call_id\": \"chatcmpl-tool-8295d854ae135649\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-947ebda94f871d14\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:35",
+      "id": 28,
+      "message": {
+        "call_id": "chatcmpl-tool-8295d854ae135649",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8295d854ae135649\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:36",
+      "id": 29,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a2e67ae1c397c5fc"
+        },
+        "summary": [
+          {
+            "text": "The previous search attempts failed to return any results, even with simplified queries and removed constraints. This might be due to how the `search_arxiv` tool handles the parameters or an issue with the backend. I have tried:\n1. Specific categories and keywords (failed due to type errors).\n2. Corrected type errors (list for categories/keywords) but got 0 results.\n3. Stripped categories and keywords, used \"agent\". 0 results.\n4. Used \"AI agents\". 0 results.\n5. Used \"LLM agent\". 0 results.\n\nWait, looking at the `search_arxiv` tool definition:\n`recent_years` is a string in the description but the user-provided error implies it might be an issue? No, the error was about `keywords` and `categories`.\nActually, looking at the very first attempt: `keywords='AI agents'` was a string, but it expected a list. I fixed that.\nThen I tried `categories=['cs.AI']` and `keywords=['AI agents']`. 0 results.\n\nMaybe the issue is `year_min` and `year_max`?\nThe prompt says `recent_years` is a parameter.\nLet's try a very broad search with just a `query` and `max_results` to see if anything comes back. I'll remove all other constraints like categories, keywords, years, etc., to check if the tool is working at all.\n\nHowever, the user specifically wants \"AI agents\" from 2024+.\nLet's try one more time with `query='agent'` and NO other filters to see if the tool works.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous search attempts failed to return any results, even with simplified queries and removed constraints. This might be due to how the `search_arxiv` tool handles the parameters or an issue with the backend. I have tried:\\n1. Specific categories and keywords (failed due to type errors).\\n2. Corrected type errors (list for categories/keywords) but got 0 results.\\n3. Stripped categories and keywords, used \\\"agent\\\". 0 results.\\n4. Used \\\"AI agents\\\". 0 results.\\n5. Used \\\"LLM agent\\\". 0 results.\\n\\nWait, looking at the `search_arxiv` tool definition:\\n`recent_years` is a string in the description but the user-provided error implies it might be an issue? No, the error was about `keywords` and `categories`.\\nActually, looking at the very first attempt: `keywords='AI agents'` was a string, but it expected a list. I fixed that.\\nThen I tried `categories=['cs.AI']` and `keywords=['AI agents']`. 0 results.\\n\\nMaybe the issue is `year_min` and `year_max`?\\nThe prompt says `recent_years` is a parameter.\\nLet's try a very broad search with just a `query` and `max_results` to see if anything comes back. I'll remove all other constraints like categories, keywords, years, etc., to check if the tool is working at all.\\n\\nHowever, the user specifically wants \\\"AI agents\\\" from 2024+.\\nLet's try one more time with `query='agent'` and NO other filters to see if the tool works.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a2e67ae1c397c5fc\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:36",
+      "id": 30,
+      "message": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"agent\", \"sort_by\": \"submittedDate\"}",
+        "call_id": "chatcmpl-tool-b1ad5af141d8afdb",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a2e67ae1c397c5fc"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"agent\\\", \\\"sort_by\\\": \\\"submittedDate\\\"}\", \"call_id\": \"chatcmpl-tool-b1ad5af141d8afdb\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a2e67ae1c397c5fc\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:36",
+      "id": 31,
+      "message": {
+        "call_id": "chatcmpl-tool-b1ad5af141d8afdb",
+        "output": "{'count': 5, 'papers': [{'arxiv_id': '2605.06647', 'title': 'Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval', 'authors': ['Zeyu Yang', 'Qi Ma', 'Jason Chen', 'Anshumali Shrivastava'], 'published': '2026-05-07T17:54:29Z', 'updated': '2026-05-07T17:54:29Z', 'summary': 'Retrieval-augmented agents are increasingly the interface to large organizational knowledge bases, yet most still treat retrieval as a black box: they issue exploratory queries, inspect returned snippets, and iteratively reformulate until useful evidence emerges. This approach resembles how a newcomer searches an unfamiliar database rather than how an expert navigates it with strong priors about terminology and likely evidence, and results in unnecessary retrieval rounds, increased latency, and poor recall. We introduce \\\\textit{SuperIntelligent Retrieval Agent} (SIRA), which defines \\\\emph{superintelligence} in retrieval as the ability to compress multi-round exploratory search into a single corpus-discriminative retrieval action. SIRA does not merely ask what terms are relevant to the query; it asks which terms are likely to separate the desired evidence from corpus-level confusers. On the corpus side, an LLM enriches each document offline with missing search vocabulary; on the query side, it predicts evidence vocabulary omitted by the query; and document-frequency statistics as a tool call to filter proposed terms that are absent, overly common, or unlikely to create retrieval margin. The final retrieval step is a single weighted BM25 call combining the original query with the validated expansion. Across ten BEIR benchmarks and downstream question-answering tasks, SIRA achieves the significantly superior performance outperforming dense retrievers and state-of-the-art multi-round agentic baselines, demonstrating that one well-formed lexical query, guided by LLM cognition and lightweight corpus statistics, can exceed substantially more expensive multi-round search while remaining interpretable, training-free, and efficient.', 'categories': ['cs.IR', 'cs.AI', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2605.06647v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06647v1'}, {'arxiv_id': '2605.06642', 'title': 'StraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction', 'authors': ['Xiangyuan Xue', 'Yifan Zhou', 'Zidong Wang', 'Shengji Tang', 'Philip Torr', 'Wanli Ouyang', 'Lei Bai', 'Zhenfei Yin'], 'published': '2026-05-07T17:51:16Z', 'updated': '2026-05-07T17:51:16Z', 'summary': 'Large language models (LLMs) are increasingly used as interactive agents, but optimizing them for long-horizon decision making remains difficult because current methods are largely purely reactive, which weakens both exploration and credit assignment over extended trajectories. In this work, we present Strategic Trajectory Abstraction (StraTA), a simple framework that introduces an explicit trajectory-level strategy into agentic reinforcement learning (RL). StraTA samples a compact strategy from the initial task state, conditions subsequent actions on that strategy, and trains strategy generation and action execution jointly with a hierarchical GRPO-style rollout design, further enhanced by diverse strategy rollout and critical self-judgment. Experiments on ALFWorld, WebShop, and SciWorld show that StraTA consistently improves both sample efficiency and final performance over strong baselines. StraTA reaches success rates of 93.1% on ALFWorld and 84.2% on WebShop. On SciWorld, StraTA attains a 63.5% overall score, outperforming frontier closed-source models.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.06642v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06642v1'}, {'arxiv_id': '2605.06614', 'title': 'SkillOS: Learning Skill Curation for Self-Evolving Agents', 'authors': ['Siru Ouyang', 'Jun Yan', 'Yanfei Chen', 'Rujun Han', 'Zifeng Wang', 'Bhavana Dalvi Mishra', 'Rui Meng', 'Chun-Liang Li', 'Yizhu Jiao', 'Kaiwen Zha', 'Maohao Shen', 'Vishy Tirumalashetty', 'George Lee', 'Jiawei Han', 'Tomas Pfister', 'Chen-Yu Lee'], 'published': '2026-05-07T17:31:50Z', 'updated': '2026-05-07T17:31:50Z', 'summary': 'LLM-based agents are increasingly deployed to handle streaming tasks, yet they often remain one-off problem solvers that fail to learn from past interactions. Reusable skills distilled from experience provide a natural substrate for self-evolution, where high-quality skill curation serves as the key bottleneck. Existing approaches either rely on manual skill curation, prescribe heuristic skill operations, or train for short-horizon skill operations. However, they still struggle to learn complex long-term curation policies from indirect and delayed feedback. To tackle this challenge, we propose SkillOS, an experience-driven RL training recipe for learning skill curation in self-evolving agents. SkillOS pairs a frozen agent executor that retrieves and applies skills with a trainable skill curator that updates an external SkillRepo from accumulated experience. To provide learning signals for curation, we design composite rewards and train on grouped task streams based on skill-relevant task dependencies, where earlier trajectories update the SkillRepo, and later related tasks evaluate these updates. Across multi-turn agentic tasks and single-turn reasoning tasks, SkillOS consistently outperforms memory-free and strong memory-based baselines in both effectiveness and efficiency, with the learned skill curator generalizing across different executor backbones and task domains. Further analyses show that the learned curator produces more targeted skill use, while the skills in SkillRepo evolve into more richly structured Markdown files that encode higher-level meta-skills over time.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2605.06614v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06614v1'}, {'arxiv_id': '2605.06639', 'title': 'Recursive Agent Optimization', 'authors': ['Apurva Gandhi', 'Satyaki Chakraborty', 'Xiangjun Wang', 'Aviral Kumar', 'Graham Neubig'], 'published': '2026-05-07T17:49:09Z', 'updated': '2026-05-07T17:49:09Z', 'summary': \"We introduce Recursive Agent Optimization (RAO), a reinforcement learning approach for training recursive agents: agents that can spawn and delegate sub-tasks to new instantiations of themselves recursively. Recursive agents implement an inference-time scaling algorithm that naturally allows agents to scale to longer contexts and generalize to more difficult problems via divide-and-conquer. RAO provides a method to train models to best take advantage of such recursive inference, teaching agents when and how to delegate and communicate. We find that recursive agents trained in this way enjoy better training efficiency, can scale to tasks that go beyond the model's context window, generalize to tasks much harder than the ones the agent was trained on, and can enjoy reduced wall-clock time compared to single-agent systems.\", 'categories': ['cs.LG', 'cs.AI', 'cs.CL', 'cs.MA'], 'abs_url': 'https://arxiv.org/abs/2605.06639v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06639v1'}, {'arxiv_id': '2605.06630', 'title': 'Quantifying Trade-Offs Between Stability and Goal-Obfuscation', 'authors': ['Yixuan Wang', 'Dan Guralnik', 'Warren Dixon'], 'published': '2026-05-07T17:43:51Z', 'updated': '2026-05-07T17:43:51Z', 'summary': \"Safety-critical autonomy in adversarial settings demands more than Lyapunov stability of tracking error signals. An agent executing a goal-directed trajectory is intrinsically legible to a passive observer running online Bayesian inference, because the contractive dynamics of any Lyapunov basin of attraction concentrates posterior belief over the latent intent parameters. We initiates the study of intent privacy over a continuous state space as a joint control problem on the physical state combined with the latent belief state of a putative observer. With the main challenges concentrated around the analysis of the belief-state dynamics, the agent dynamics is assumed to be simple, modeled by the differential inclusion $\\\\dot{x}\\\\in u+\\\\bar{d}\\\\mathbb{B}$. That is, the agent is fully actuated with bounded unknown disturbance to the control input. The observer's intent inference process is modeled as a discrete-time stochastic dynamical system evolving over the belief state space of a Rao Blackwellized particle filter reasoning over large random samples of possible agent goals. The agent's control input is modeled as a piecewise constant signal, with jumps matching the RBPF update times. Building on a prior intent-inference framework and its KL-based information leakage measurement, a privacy constraint is imposed, which amounts to maintaining information leakage above a prescribed threshold with high probability, using probabilistic discrete-time control barrier functions. A key technical contribution is the derivation of separate PCBF results for the Bayesian update step and the resampling step of the RBPF, enabling a PCBF result for the full update as well as integration of the privacy constraint with the agent's task-side tracking requirement. Finally, a joint feasibility analysis is carried out by examining the interplay between the privacy constraint and the tracking envelope.\", 'categories': ['eess.SY'], 'abs_url': 'https://arxiv.org/abs/2605.06630v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06630v1'}], 'summaries': ['- 2605.06647 | Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval | Zeyu Yang, Qi Ma, Jason Chen, et al. | 2026 | categories: cs.IR, cs.AI, cs.LG', '- 2605.06642 | StraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction | Xiangyuan Xue, Yifan Zhou, Zidong Wang, et al. | 2026 | categories: cs.CL, cs.AI', '- 2605.06614 | SkillOS: Learning Skill Curation for Self-Evolving Agents | Siru Ouyang, Jun Yan, Yanfei Chen, et al. | 2026 | categories: cs.AI, cs.CL', '- 2605.06639 | Recursive Agent Optimization | Apurva Gandhi, Satyaki Chakraborty, Xiangjun Wang, et al. | 2026 | categories: cs.LG, cs.AI, cs.CL, cs.MA', '- 2605.06630 | Quantifying Trade-Offs Between Stability and Goal-Obfuscation | Yixuan Wang, Dan Guralnik, Warren Dixon | 2026 | categories: eess.SY']}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b1ad5af141d8afdb\", \"output\": \"{'count': 5, 'papers': [{'arxiv_id': '2605.06647', 'title': 'Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval', 'authors': ['Zeyu Yang', 'Qi Ma', 'Jason Chen', 'Anshumali Shrivastava'], 'published': '2026-05-07T17:54:29Z', 'updated': '2026-05-07T17:54:29Z', 'summary': 'Retrieval-augmented agents are increasingly the interface to large organizational knowledge bases, yet most still treat retrieval as a black box: they issue exploratory queries, inspect returned snippets, and iteratively reformulate until useful evidence emerges. This approach resembles how a newcomer searches an unfamiliar database rather than how an expert navigates it with strong priors about terminology and likely evidence, and results in unnecessary retrieval rounds, increased latency, and poor recall. We introduce \\\\\\\\textit{SuperIntelligent Retrieval Agent} (SIRA), which defines \\\\\\\\emph{superintelligence} in retrieval as the ability to compress multi-round exploratory search into a single corpus-discriminative retrieval action. SIRA does not merely ask what terms are relevant to the query; it asks which terms are likely to separate the desired evidence from corpus-level confusers. On the corpus side, an LLM enriches each document offline with missing search vocabulary; on the query side, it predicts evidence vocabulary omitted by the query; and document-frequency statistics as a tool call to filter proposed terms that are absent, overly common, or unlikely to create retrieval margin. The final retrieval step is a single weighted BM25 call combining the original query with the validated expansion. Across ten BEIR benchmarks and downstream question-answering tasks, SIRA achieves the significantly superior performance outperforming dense retrievers and state-of-the-art multi-round agentic baselines, demonstrating that one well-formed lexical query, guided by LLM cognition and lightweight corpus statistics, can exceed substantially more expensive multi-round search while remaining interpretable, training-free, and efficient.', 'categories': ['cs.IR', 'cs.AI', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2605.06647v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06647v1'}, {'arxiv_id': '2605.06642', 'title': 'StraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction', 'authors': ['Xiangyuan Xue', 'Yifan Zhou', 'Zidong Wang', 'Shengji Tang', 'Philip Torr', 'Wanli Ouyang', 'Lei Bai', 'Zhenfei Yin'], 'published': '2026-05-07T17:51:16Z', 'updated': '2026-05-07T17:51:16Z', 'summary': 'Large language models (LLMs) are increasingly used as interactive agents, but optimizing them for long-horizon decision making remains difficult because current methods are largely purely reactive, which weakens both exploration and credit assignment over extended trajectories. In this work, we present Strategic Trajectory Abstraction (StraTA), a simple framework that introduces an explicit trajectory-level strategy into agentic reinforcement learning (RL). StraTA samples a compact strategy from the initial task state, conditions subsequent actions on that strategy, and trains strategy generation and action execution jointly with a hierarchical GRPO-style rollout design, further enhanced by diverse strategy rollout and critical self-judgment. Experiments on ALFWorld, WebShop, and SciWorld show that StraTA consistently improves both sample efficiency and final performance over strong baselines. StraTA reaches success rates of 93.1% on ALFWorld and 84.2% on WebShop. On SciWorld, StraTA attains a 63.5% overall score, outperforming frontier closed-source models.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.06642v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06642v1'}, {'arxiv_id': '2605.06614', 'title': 'SkillOS: Learning Skill Curation for Self-Evolving Agents', 'authors': ['Siru Ouyang', 'Jun Yan', 'Yanfei Chen', 'Rujun Han', 'Zifeng Wang', 'Bhavana Dalvi Mishra', 'Rui Meng', 'Chun-Liang Li', 'Yizhu Jiao', 'Kaiwen Zha', 'Maohao Shen', 'Vishy Tirumalashetty', 'George Lee', 'Jiawei Han', 'Tomas Pfister', 'Chen-Yu Lee'], 'published': '2026-05-07T17:31:50Z', 'updated': '2026-05-07T17:31:50Z', 'summary': 'LLM-based agents are increasingly deployed to handle streaming tasks, yet they often remain one-off problem solvers that fail to learn from past interactions. Reusable skills distilled from experience provide a natural substrate for self-evolution, where high-quality skill curation serves as the key bottleneck. Existing approaches either rely on manual skill curation, prescribe heuristic skill operations, or train for short-horizon skill operations. However, they still struggle to learn complex long-term curation policies from indirect and delayed feedback. To tackle this challenge, we propose SkillOS, an experience-driven RL training recipe for learning skill curation in self-evolving agents. SkillOS pairs a frozen agent executor that retrieves and applies skills with a trainable skill curator that updates an external SkillRepo from accumulated experience. To provide learning signals for curation, we design composite rewards and train on grouped task streams based on skill-relevant task dependencies, where earlier trajectories update the SkillRepo, and later related tasks evaluate these updates. Across multi-turn agentic tasks and single-turn reasoning tasks, SkillOS consistently outperforms memory-free and strong memory-based baselines in both effectiveness and efficiency, with the learned skill curator generalizing across different executor backbones and task domains. Further analyses show that the learned curator produces more targeted skill use, while the skills in SkillRepo evolve into more richly structured Markdown files that encode higher-level meta-skills over time.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2605.06614v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06614v1'}, {'arxiv_id': '2605.06639', 'title': 'Recursive Agent Optimization', 'authors': ['Apurva Gandhi', 'Satyaki Chakraborty', 'Xiangjun Wang', 'Aviral Kumar', 'Graham Neubig'], 'published': '2026-05-07T17:49:09Z', 'updated': '2026-05-07T17:49:09Z', 'summary': \\\"We introduce Recursive Agent Optimization (RAO), a reinforcement learning approach for training recursive agents: agents that can spawn and delegate sub-tasks to new instantiations of themselves recursively. Recursive agents implement an inference-time scaling algorithm that naturally allows agents to scale to longer contexts and generalize to more difficult problems via divide-and-conquer. RAO provides a method to train models to best take advantage of such recursive inference, teaching agents when and how to delegate and communicate. We find that recursive agents trained in this way enjoy better training efficiency, can scale to tasks that go beyond the model's context window, generalize to tasks much harder than the ones the agent was trained on, and can enjoy reduced wall-clock time compared to single-agent systems.\\\", 'categories': ['cs.LG', 'cs.AI', 'cs.CL', 'cs.MA'], 'abs_url': 'https://arxiv.org/abs/2605.06639v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06639v1'}, {'arxiv_id': '2605.06630', 'title': 'Quantifying Trade-Offs Between Stability and Goal-Obfuscation', 'authors': ['Yixuan Wang', 'Dan Guralnik', 'Warren Dixon'], 'published': '2026-05-07T17:43:51Z', 'updated': '2026-05-07T17:43:51Z', 'summary': \\\"Safety-critical autonomy in adversarial settings demands more than Lyapunov stability of tracking error signals. An agent executing a goal-directed trajectory is intrinsically legible to a passive observer running online Bayesian inference, because the contractive dynamics of any Lyapunov basin of attraction concentrates posterior belief over the latent intent parameters. We initiates the study of intent privacy over a continuous state space as a joint control problem on the physical state combined with the latent belief state of a putative observer. With the main challenges concentrated around the analysis of the belief-state dynamics, the agent dynamics is assumed to be simple, modeled by the differential inclusion $\\\\\\\\dot{x}\\\\\\\\in u+\\\\\\\\bar{d}\\\\\\\\mathbb{B}$. That is, the agent is fully actuated with bounded unknown disturbance to the control input. The observer's intent inference process is modeled as a discrete-time stochastic dynamical system evolving over the belief state space of a Rao Blackwellized particle filter reasoning over large random samples of possible agent goals. The agent's control input is modeled as a piecewise constant signal, with jumps matching the RBPF update times. Building on a prior intent-inference framework and its KL-based information leakage measurement, a privacy constraint is imposed, which amounts to maintaining information leakage above a prescribed threshold with high probability, using probabilistic discrete-time control barrier functions. A key technical contribution is the derivation of separate PCBF results for the Bayesian update step and the resampling step of the RBPF, enabling a PCBF result for the full update as well as integration of the privacy constraint with the agent's task-side tracking requirement. Finally, a joint feasibility analysis is carried out by examining the interplay between the privacy constraint and the tracking envelope.\\\", 'categories': ['eess.SY'], 'abs_url': 'https://arxiv.org/abs/2605.06630v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06630v1'}], 'summaries': ['- 2605.06647 | Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval | Zeyu Yang, Qi Ma, Jason Chen, et al. | 2026 | categories: cs.IR, cs.AI, cs.LG', '- 2605.06642 | StraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction | Xiangyuan Xue, Yifan Zhou, Zidong Wang, et al. | 2026 | categories: cs.CL, cs.AI', '- 2605.06614 | SkillOS: Learning Skill Curation for Self-Evolving Agents | Siru Ouyang, Jun Yan, Yanfei Chen, et al. | 2026 | categories: cs.AI, cs.CL', '- 2605.06639 | Recursive Agent Optimization | Apurva Gandhi, Satyaki Chakraborty, Xiangjun Wang, et al. | 2026 | categories: cs.LG, cs.AI, cs.CL, cs.MA', '- 2605.06630 | Quantifying Trade-Offs Between Stability and Goal-Obfuscation | Yixuan Wang, Dan Guralnik, Warren Dixon | 2026 | categories: eess.SY']}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:39",
+      "id": 32,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b58ea512d5af0517"
+        },
+        "summary": [
+          {
+            "text": "The user wants 2 recent arXiv papers about AI agents from 2024 or later.\nThe previous search results for \"agent\" returned several papers from 2026 (which seems to be a mock/test result or future-dated in the tool's database, but I will treat them as the most recent results available).\n\nThe papers found are:\n1. `2605.06647` | Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval | Zeyu Yang, Qi Ma, Jason Chen, Anshumali Shrivastava | 2026 | https://arxiv.org/abs/2605.06647\n2. `2605.06642` | StraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction | Xiangyuan Xue, Yifan Zhou, Zidong Wang, Shengji Tang, Philip Torr, Wanli Ouyang, Lei Bai, Zhenfei Yin | 2026 | https://arxiv.org/abs/2605.06642\n3. `2605.06614` | SkillOS: Learning Skill Curation for Self-Evolving Agents | Siru Ouyang, Jun Yan, Yanfei Chen, Rujun Han, Zifeng Wang, Bhavana Dalvi Mishra, Rui Meng, Chun-Liang Li, Yizhu Jiao, Kaiwen Zha, Maohao Shen, Vishy Tirumalashetty, George Lee, Jiawei Han, Tomas Pfister, Chen-Yu Lee | 2026 | https://arxiv.org/abs/2605.06614\n4. `2605.06639` | Recursive Agent Optimization | Apurva Gandhi, Satyaki Chakraborty, Xiangjun Wang, Aviral Kumar, Graham Neubig | 2026 | https://arxiv.org/abs/2605.06639\n5. `2605.06630` | Quantifying Trade-Offs Between Stability and Goal-Obfuscation | Yixuan Wang, Dan Guralnik, Warren Dixon | 2026 | https://arxiv.org/abs/2605.06630\n\nI will select the first two as they are clearly about \"AI agents\" (or \"Retrieval Agent\" and \"Agentic Reinforcement Learning\").\n\nActually, the user asked for 2 papers. I'll pick the first two from the list.\n\nFormat requested: `title | authors | year | arXiv ID | URL`\n\nPaper 1:\nTitle: Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval\nAuthors: Zeyu Yang, Qi Ma, Jason Chen, Anshumali Shrivastava\nYear: 2026\nID: 2605.06647\nURL: https://arxiv.org/abs/2605.06647\n\nPaper 2:\nTitle: StraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction\nAuthors: Xiangyuan Xue, Yifan Zhou, Zidong Wang, Shengji Tang, Philip Torr, Wanli Ouyang, Lei Bai, Zhenfei Yin\nYear: 2026\nID: 2605.06642\nURL: https://arxiv.org/abs/2605.06642\n\nWait, I should use `select_papers` first to be a good assistant, though I can just format the text. The instructions say \"If the user asks you to find certain number of papers, use select_papers to save that exact number of papers...\".\n\nI'll select them and then output the formatted list.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 2 recent arXiv papers about AI agents from 2024 or later.\\nThe previous search results for \\\"agent\\\" returned several papers from 2026 (which seems to be a mock/test result or future-dated in the tool's database, but I will treat them as the most recent results available).\\n\\nThe papers found are:\\n1. `2605.06647` | Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval | Zeyu Yang, Qi Ma, Jason Chen, Anshumali Shrivastava | 2026 | https://arxiv.org/abs/2605.06647\\n2. `2605.06642` | StraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction | Xiangyuan Xue, Yifan Zhou, Zidong Wang, Shengji Tang, Philip Torr, Wanli Ouyang, Lei Bai, Zhenfei Yin | 2026 | https://arxiv.org/abs/2605.06642\\n3. `2605.06614` | SkillOS: Learning Skill Curation for Self-Evolving Agents | Siru Ouyang, Jun Yan, Yanfei Chen, Rujun Han, Zifeng Wang, Bhavana Dalvi Mishra, Rui Meng, Chun-Liang Li, Yizhu Jiao, Kaiwen Zha, Maohao Shen, Vishy Tirumalashetty, George Lee, Jiawei Han, Tomas Pfister, Chen-Yu Lee | 2026 | https://arxiv.org/abs/2605.06614\\n4. `2605.06639` | Recursive Agent Optimization | Apurva Gandhi, Satyaki Chakraborty, Xiangjun Wang, Aviral Kumar, Graham Neubig | 2026 | https://arxiv.org/abs/2605.06639\\n5. `2605.06630` | Quantifying Trade-Offs Between Stability and Goal-Obfuscation | Yixuan Wang, Dan Guralnik, Warren Dixon | 2026 | https://arxiv.org/abs/2605.06630\\n\\nI will select the first two as they are clearly about \\\"AI agents\\\" (or \\\"Retrieval Agent\\\" and \\\"Agentic Reinforcement Learning\\\").\\n\\nActually, the user asked for 2 papers. I'll pick the first two from the list.\\n\\nFormat requested: `title | authors | year | arXiv ID | URL`\\n\\nPaper 1:\\nTitle: Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval\\nAuthors: Zeyu Yang, Qi Ma, Jason Chen, Anshumali Shrivastava\\nYear: 2026\\nID: 2605.06647\\nURL: https://arxiv.org/abs/2605.06647\\n\\nPaper 2:\\nTitle: StraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction\\nAuthors: Xiangyuan Xue, Yifan Zhou, Zidong Wang, Shengji Tang, Philip Torr, Wanli Ouyang, Lei Bai, Zhenfei Yin\\nYear: 2026\\nID: 2605.06642\\nURL: https://arxiv.org/abs/2605.06642\\n\\nWait, I should use `select_papers` first to be a good assistant, though I can just format the text. The instructions say \\\"If the user asks you to find certain number of papers, use select_papers to save that exact number of papers...\\\".\\n\\nI'll select them and then output the formatted list.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b58ea512d5af0517\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    },
+    {
+      "created_at": "2026-05-09 06:23:39",
+      "id": 33,
+      "message": {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval | Zeyu Yang, Qi Ma, Jason Chen, Anshumali Shrivastava | 2026 | 2605.06647 | https://arxiv.org/abs/2605.06647\nStraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction | Xiangyuan Xue, Yifan Zhou, Zidong Wang, Shengji Tang, Philip Torr, Wanli Ouyang, Lei Bai, Zhenfei Yin | 2026 | 2605.06642 | https://arxiv.org/abs/2605.06642",
+            "type": "output_text"
+          }
+        ],
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-b58ea512d5af0517"
+        },
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"Superintelligent Retrieval Agent: The Next Frontier of Information Retrieval | Zeyu Yang, Qi Ma, Jason Chen, Anshumali Shrivastava | 2026 | 2605.06647 | https://arxiv.org/abs/2605.06647\\nStraTA: Incentivizing Agentic Reinforcement Learning with Strategic Trajectory Abstraction | Xiangyuan Xue, Yifan Zhou, Zidong Wang, Shengji Tang, Philip Torr, Wanli Ouyang, Lei Bai, Zhenfei Yin | 2026 | 2605.06642 | https://arxiv.org/abs/2605.06642\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b58ea512d5af0517\"}}",
+      "session_id": "baseline-ai_agents_grounding-attempt-1"
+    }
+  ],
+  "session_count": 1,
+  "sessions": [
+    {
+      "created_at": "2026-05-09 06:23:16",
+      "session_id": "baseline-ai_agents_grounding-attempt-1",
+      "updated_at": "2026-05-09 06:23:39"
+    }
+  ],
+  "sqlite_path": "evaluation/artifacts/api-gemma-4-26b/ai_agents_grounding/trial-04/history.sqlite"
+}
