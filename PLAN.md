@@ -34,7 +34,7 @@ client. The code is split across the `paper_research/` package, with
 ### Still To Do
 
 - Scenario-based evaluation suite.
-- Pass@k or similar metrics for evaluation runs.
+- Pass@k for evaluation runs.
 - Run artifact capture for evaluation debugging.
 - Comparison harness across model, instruction, and tool variants.
 
@@ -122,29 +122,6 @@ client. The code is split across the `paper_research/` package, with
 - Treat session persistence as opt-in via an explicit session identifier rather
   than an implicit carry-over from previous interactive runs.
 
-## Evaluation Plan
-
-Evaluation is intentionally left for future work.
-
-### 1. Scenario-based test suite
-
-Create a deterministic scenario suite focused mainly on single-turn behavior.
-
-### 2. Metrics
-
-Report pass@k or a similar metric per scenario rather than one blended score.
-
-### 3. Logs and inspection
-
-Persist run artifacts so previous executions can be inspected later.
-
-### 4. Comparisons across versions
-
-Support running the same scenario set against different agent variants.
-
-### 5. Manual multi-turn check
-
-Add a small interactive or replayable harness for manual multi-turn evaluation.
 
 ## Implementation Phases
 

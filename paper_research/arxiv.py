@@ -3,7 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 import xml.etree.ElementTree as ET
-from typing import Iterable
+from typing import Iterable, Literal
 
 import requests
 
@@ -13,6 +13,13 @@ ARXIV_API_URL = "https://export.arxiv.org/api/query"
 ARXIV_ABS_URL = "https://arxiv.org/abs/{arxiv_id}"
 ARXIV_PDF_URL = "https://arxiv.org/pdf/{arxiv_id}.pdf"
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
+ArxivSortMode = Literal["relevance", "recent"]
+
+
+def map_sort_mode(sort_by: ArxivSortMode) -> str:
+    if sort_by == "recent":
+        return "lastUpdatedDate"
+    return "relevance"
 
 def collapse_whitespace(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
@@ -152,13 +159,13 @@ def arxiv_query(
     year_min: int | None = None,
     year_max: int | None = None,
     recent_years: int | None = None,
-    sort_by: str = "relevance",
+    sort_by: ArxivSortMode = "relevance",
 ) -> list[Paper]:
     params = {
         "search_query": build_arxiv_search_query(query),
         "start": 0,
         "max_results": max(1, min(max_results * 3, 100)),
-        "sortBy": sort_by,
+        "sortBy": map_sort_mode(sort_by),
         "sortOrder": "descending",
     }
     response = requests.get(

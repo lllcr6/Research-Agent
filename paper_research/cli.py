@@ -15,6 +15,8 @@ from .session import ResearchSession
 
 SESSION_STORAGE_DIR = Path("agent_sessions")
 SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
+SESSION_STATE_FILENAME = "state.json"
+SESSION_HISTORY_DB_FILENAME = "history.sqlite"
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
@@ -30,18 +32,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="SQLite database for SDK conversation history",
     )
     parser.add_argument(
-        "--bibliography",
-        help="Default BibTeX output path for write operations",
-    )
-    parser.add_argument(
         "--pdf-dir",
         help="Default directory for downloaded PDFs",
-    )
-    parser.add_argument(
-        "--download-pdfs",
-        action=argparse.BooleanOptionalAction,
-        default=False,
-        help="Download PDFs automatically when writing the bibliography",
     )
     parser.add_argument(
         "--interactive",
@@ -69,9 +61,16 @@ def _normalize_session_id(raw_session_id: str) -> str:
 
 
 def _session_paths(session_id: str) -> tuple[Path, Path]:
-    state_path = SESSION_STORAGE_DIR / f"{session_id}.json"
-    history_db_path = SESSION_STORAGE_DIR / f"{session_id}.sqlite"
+    session_dir = SESSION_STORAGE_DIR / session_id
+    state_path = session_dir / SESSION_STATE_FILENAME
+    history_db_path = session_dir / SESSION_HISTORY_DB_FILENAME
     return state_path, history_db_path
+
+
+def _ensure_parent_dir(path: Path | None) -> None:
+    if path is None:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
 
 
 def load_context(args: argparse.Namespace) -> ResearchContext:
@@ -79,23 +78,18 @@ def load_context(args: argparse.Namespace) -> ResearchContext:
     SESSION_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
     state_path, default_history_db_path = _session_paths(session_id)
     session = ResearchSession.load(state_path)
-    bibliography_path = Path(args.bibliography).expanduser() if args.bibliography else None
     pdf_dir = Path(args.pdf_dir).expanduser() if args.pdf_dir else None
     history_db_path = Path(args.history_db).expanduser() if args.history_db else default_history_db_path
+    _ensure_parent_dir(state_path)
+    _ensure_parent_dir(history_db_path)
     context = ResearchContext(
         session_id=session_id,
         session=session,
         state_path=state_path,
         history_db_path=history_db_path,
         history_session_id=session_id,
-        default_bibliography_path=bibliography_path,
         default_pdf_dir=pdf_dir,
-        download_pdfs_default=args.download_pdfs,
     )
-    if context.default_bibliography_path is not None:
-        context.default_bibliography_path = context.normalize_bibliography_path(
-            context.default_bibliography_path
-        )
     return context
 
 
@@ -103,9 +97,7 @@ def format_session_state(context: ResearchContext) -> str:
     lines = [
         f"Session ID: {context.session_id}",
         f"Selected papers: {len(context.session.selected_ids)}",
-        f"Bibliography path: {context.session.bibliography_path or '(unset)'}",
         f"PDF directory: {context.session.pdf_dir or '(unset)'}",
-        f"Download PDFs by default: {context.session.download_pdfs}",
     ]
     if context.session.selected_ids:
         lines.append("Selected IDs:")

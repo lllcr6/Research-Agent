@@ -2,7 +2,7 @@
 
 ## Project description
 
-This project is a paper research agent built with the OpenAI Agents SDK and an OpenAI-compatible API backend. It searches arXiv, keeps conversational state across turns, lets users refine and curate a paper set, writes BibTeX entries, and can optionally download PDFs for the selected papers. The default configuration in this repo uses UCSD Triton because it was convenient for our course setup, but any compatible base URL and API key can be used.
+This project is a paper research agent built with the OpenAI Agents SDK and an OpenAI-compatible API backend. It searches arXiv, keeps conversational state across turns, lets users refine and curate a paper set, writes BibTeX entries, and can optionally download PDFs for the selected papers. 
 
 ## Repository structure
 
@@ -73,10 +73,8 @@ Pipeline CLI arguments:
 | `prompt` | Optional. Free-form user request. If omitted, the program enters interactive mode. Default: none. |
 | `--model` | Optional. Overrides the model name for this run. Default: uses `OPENAI_MODEL` from `.env`, otherwise `TRITON_MODEL`, then falls back to `api-llama-4-scout`. |
 | `--session-id` | Optional. Reuses an existing session or assigns a fixed ID to a new one. Default: starts a new session with an auto-generated session ID. |
-| `--history-db` | Optional. Custom SQLite path for SDK conversation history. Default: `agent_sessions/<session-id>.sqlite`. |
-| `--bibliography` | Optional. Default output path for BibTeX writes. Default: unset until provided by the user or tool flow. |
+| `--history-db` | Optional. Custom SQLite path for SDK conversation history. Default: `agent_sessions/<session-id>/history.sqlite`. |
 | `--pdf-dir` | Optional. Default directory for downloaded PDFs. Default: unset; the agent derives a directory when needed. |
-| `--download-pdfs` / `--no-download-pdfs` | Optional. Enables or disables automatic PDF download when writing the bibliography. Default: `False`. |
 | `--interactive` | Optional flag. Keeps the pipeline running for follow-up turns. Default: `False`, but interactive mode still starts automatically when no prompt is provided. |
 
 Interactive commands:

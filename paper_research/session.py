@@ -12,9 +12,7 @@ from .models import DownloadResult, Paper
 @dataclasses.dataclass
 class ResearchSession:
     selected_ids: list[str] = dataclasses.field(default_factory=list)
-    bibliography_path: str | None = None
     pdf_dir: str | None = None
-    download_pdfs: bool = False
     last_results: list[Paper] = dataclasses.field(default_factory=list)
     paper_index: dict[str, Paper] = dataclasses.field(default_factory=dict)
     download_log: list[DownloadResult] = dataclasses.field(default_factory=list)
@@ -22,9 +20,7 @@ class ResearchSession:
     def to_dict(self) -> dict[str, Any]:
         return {
             "selected_ids": self.selected_ids,
-            "bibliography_path": self.bibliography_path,
             "pdf_dir": self.pdf_dir,
-            "download_pdfs": self.download_pdfs,
             "last_results": [paper.to_dict() for paper in self.last_results],
             "paper_index": {key: value.to_dict() for key, value in self.paper_index.items()},
             "download_log": [item.to_dict() for item in self.download_log],
@@ -34,9 +30,7 @@ class ResearchSession:
     def from_dict(cls, data: dict[str, Any]) -> "ResearchSession":
         session = cls()
         session.selected_ids = list(data.get("selected_ids", []))
-        session.bibliography_path = data.get("bibliography_path")
         session.pdf_dir = data.get("pdf_dir")
-        session.download_pdfs = bool(data.get("download_pdfs", False))
         session.last_results = [
             Paper.from_dict(paper) for paper in data.get("last_results", [])
         ]
