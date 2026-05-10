@@ -23,6 +23,12 @@ class WriteBibliographyToolTests(unittest.TestCase):
         properties = select_papers.params_json_schema["properties"]
         self.assertNotIn("mode", properties)
 
+    def test_search_arxiv_schema_restricts_sort_by_values(self) -> None:
+        from paper_research.tools import search_arxiv
+
+        sort_by = search_arxiv.params_json_schema["properties"]["sort_by"]
+        self.assertEqual(sort_by["enum"], ["relevance", "recent"])
+
     def test_overwrite_replaces_existing_bibliography_contents(self) -> None:
         old_paper = _paper("2501.00001v1", "Old paper")
         new_paper = _paper("2501.00002v1", "New paper")

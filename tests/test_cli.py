@@ -1,5 +1,4 @@
 from __future__ import annotations
-
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,44 +9,31 @@ from paper_research.cli import _handle_interruptions, load_context, run_with_int
 
 
 class CliRegressionTests(unittest.TestCase):
-    def test_load_context_rejects_ambiguous_default_bibliography(self) -> None:
-        args = SimpleNamespace(
-            prompt=[],
-            model=None,
-            session_id="session-one",
-            history_db=None,
-            bibliography="./bibliography",
-            pdf_dir=None,
-            download_pdfs=False,
-            interactive=False,
-        )
-
-        with self.assertRaisesRegex(ValueError, "ambiguous|directory"):
-            load_context(args)
-
     def test_load_context_uses_session_directory_for_explicit_session_id(self) -> None:
         args = SimpleNamespace(
             prompt=[],
             model=None,
             session_id="session-one",
             history_db=None,
-            bibliography=None,
             pdf_dir=None,
-            download_pdfs=False,
             interactive=False,
         )
 
         with tempfile.TemporaryDirectory() as tmpdir:
             with patch("paper_research.cli.SESSION_STORAGE_DIR", Path(tmpdir) / "agent_sessions"):
                 context = load_context(args)
-
-        self.assertEqual(context.session_id, "session-one")
-        self.assertEqual(context.history_session_id, "session-one")
-        self.assertEqual(context.state_path, Path(tmpdir) / "agent_sessions" / "session-one.json")
-        self.assertEqual(
-            context.history_db_path,
-            Path(tmpdir) / "agent_sessions" / "session-one.sqlite",
-        )
+            self.assertEqual(context.session_id, "session-one")
+            self.assertEqual(context.history_session_id, "session-one")
+            self.assertEqual(
+                context.state_path,
+                Path(tmpdir) / "agent_sessions" / "session-one" / "state.json",
+            )
+            self.assertEqual(
+                context.history_db_path,
+                Path(tmpdir) / "agent_sessions" / "session-one" / "history.sqlite",
+            )
+            self.assertTrue(context.state_path.parent.exists())
+            self.assertTrue(context.history_db_path.parent.exists())
 
     def test_load_context_generates_fresh_session_id_when_missing(self) -> None:
         args = SimpleNamespace(
@@ -55,9 +41,7 @@ class CliRegressionTests(unittest.TestCase):
             model=None,
             session_id=None,
             history_db=None,
-            bibliography=None,
             pdf_dir=None,
-            download_pdfs=False,
             interactive=False,
         )
 
@@ -65,17 +49,38 @@ class CliRegressionTests(unittest.TestCase):
             with patch("paper_research.cli.SESSION_STORAGE_DIR", Path(tmpdir) / "agent_sessions"):
                 with patch("paper_research.cli._generate_session_id", return_value="fresh-session"):
                     context = load_context(args)
+            self.assertEqual(context.session_id, "fresh-session")
+            self.assertEqual(context.history_session_id, "fresh-session")
+            self.assertEqual(
+                context.state_path,
+                Path(tmpdir) / "agent_sessions" / "fresh-session" / "state.json",
+            )
+            self.assertEqual(
+                context.history_db_path,
+                Path(tmpdir) / "agent_sessions" / "fresh-session" / "history.sqlite",
+            )
+            self.assertTrue(context.state_path.parent.exists())
+            self.assertTrue(context.history_db_path.parent.exists())
 
-        self.assertEqual(context.session_id, "fresh-session")
-        self.assertEqual(context.history_session_id, "fresh-session")
-        self.assertEqual(
-            context.state_path,
-            Path(tmpdir) / "agent_sessions" / "fresh-session.json",
+    def test_load_context_creates_parent_directory_for_custom_history_db(self) -> None:
+        args = SimpleNamespace(
+            prompt=[],
+            model=None,
+            session_id="session-one",
+            history_db="custom/history/history.sqlite",
+            pdf_dir=None,
+            interactive=False,
         )
-        self.assertEqual(
-            context.history_db_path,
-            Path(tmpdir) / "agent_sessions" / "fresh-session.sqlite",
-        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch("paper_research.cli.SESSION_STORAGE_DIR", Path(tmpdir) / "agent_sessions"):
+                with patch("paper_research.cli.Path.expanduser", autospec=True, side_effect=lambda path: Path(tmpdir) / path):
+                    context = load_context(args)
+                self.assertEqual(
+                    context.history_db_path,
+                    Path(tmpdir) / "custom/history/history.sqlite",
+                )
+                self.assertTrue(context.history_db_path.parent.exists())
 
     @patch("paper_research.cli.SQLiteSession")
     @patch("paper_research.cli.load_client")

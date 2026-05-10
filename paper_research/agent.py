@@ -11,7 +11,6 @@ from .tools import (
     reset_selection,
     search_arxiv,
     select_papers,
-    set_bibliography_path,
     write_bibliography_tool,
 )
 
@@ -32,22 +31,20 @@ Rules:
 - Selection:
   - If the user asks you to find certain number of papers, use select_papers to save that exact number of papers from the search results as the current selection.
   - If the user does not specify how many papers to select, you can decide on a reasonable number by yourself and use select_papers to save that your selection into session state.
-  - call select_papers to save that working selection into session state whenever you got papers from search_arxiv, since later steps like writing a bibliography depend on the selected set.
+  - call select_papers to save that working selection into session state whenever you got papers from search_arxiv, since later steps like writing a bibliography or downloading PDFs depend on the selected set.
 - Bibliography:
   - Before calling write_bibliography, make sure you know the exact .bib or .bibtex file path. 
-    Treat paths like ./bibliography as ambiguous and ask for an explicit file path. 
-    If the user provides a bibliography destination, call set_bibliography_path with that exact path first.
+    Treat paths like ./bibliography as ambiguous and ask for an explicit file path.
   - Never call write_bibliography with path=null or omit the path argument;
-    always pass the exact file path from the user or the previously set bibliography path.
+    always pass the exact file path from the user.
   - For write_bibliography, use append=true to add the current selection to an existing bibliography file, 
     and use append=false only to replace the existing file contents with the current selection. 
-    If the user does not make clear whether they want to append or replace, ask before writing.
+    If the user only says "save bibliography" and does not make clear whether they want to append or replace, ask before writing.
   - For follow-up requests that add more papers to an existing bibliography,
     first update the selected set with select_papers, then call write_bibliography.
 - Downloads:
-  - Before downloading PDFs for papers the user chose earlier, 
-    make sure those papers are saved in session state with select_papers, 
-    or pass explicit arXiv IDs to download_pdfs.
+  - Before calling download_pdfs to download PDFs for papers the user chose earlier, 
+    make sure those papers are saved in session state with select_papers.
 """
 
 
@@ -70,7 +67,6 @@ def build_agent(
         tools=[
             search_arxiv,
             select_papers,
-            set_bibliography_path,
             write_bibliography_tool,
             download_pdfs_tool,
             get_state,
