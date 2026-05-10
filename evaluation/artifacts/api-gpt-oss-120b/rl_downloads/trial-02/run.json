@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 9.84346695896238,
+  "duration_seconds": 5.61986633297056,
   "execution_mode": "agent_static",
-  "normalized_score": 1.0,
-  "passed": true,
-  "passed_checks": 4,
+  "normalized_score": 0.75,
+  "passed": false,
+  "passed_checks": 3,
   "scenario_id": "rl_downloads",
   "scenario_title": "Download PDFs with per-paper failure reasons",
   "total_checks": 4,
@@ -13,8 +13,8 @@
     {
       "bibliography_path": null,
       "clarification_requested": false,
-      "duration_seconds": 9.84346695896238,
-      "final_answer": "I ran a search for \u201creinforcement learning\u201d, chose two papers from the results, and downloaded their PDFs into the folder you specified (`./eval_download_pdf`).  \n\n**Papers that were selected and saved**\n\n| arXiv\u202fID | Title | Authors | PDF saved as |\n|---------|-------------------------------|----------------|----------------|\n| 2603.30001v1 | *Reinforcement Learning for Tool Use* | Rita\u202fChen | `eval_download_pdf/2603.30001.pdf` |\n| 2602.20001v1 | *Multimodal Learning with Shared Memory* | Sophie\u202fLee | `eval_download_pdf/2602.20001.pdf` |\n\nThe first paper is directly about reinforcement learning. The second paper belongs to the broader machine\u2011learning category **cs.LG** (Learning) but its primary focus is on multimodal learning rather than reinforcement learning per se.\n\nIf you would prefer a second paper that is explicitly about reinforcement learning (e.g., **\u201cOffline Policy Optimization for Agents\u201d** \u2013 arXiv\u202f2603.30002v1), just let me know and I can replace the current selection and re\u2011download the PDF (note that a PDF link is not currently available for that entry). Otherwise, the two PDFs have already been stored in the requested directory.",
+      "duration_seconds": 5.61986633297056,
+      "final_answer": "I\u2019ve searched arXiv for recent reinforcement\u2011learning papers, selected the two most relevant results, and attempted to download their PDFs into the folder you specified (`./eval_download_pdf`).\n\n| arXiv ID | Title | Authors | PDF download |\n|----------|-------|---------|--------------|\n| **2603.30001v1** | Reinforcement Learning for Tool Use | Rita\u202fChen | \u2705\u202fsaved as `eval_download_pdf/2603.30001.pdf` |\n| **2603.30002v1** | Offline Policy Optimization for Agents | Liam\u202fGarcia | \u274c\u202fno PDF URL was available, so no file was saved |\n\nThe first paper was successfully downloaded; the second paper does not have a publicly available PDF on arXiv, so it could not be saved. Let me know if you\u2019d like to:\n\n* search for alternative reinforcement\u2011learning papers to replace the missing PDF,\n* try a different download location,\n* or anything else (e.g., generate a bibliography for the selected papers).",
       "notes": [],
       "pdf_dir": "./eval_download_pdf",
       "pdf_statuses": [
@@ -25,28 +25,23 @@
           "status": "ok"
         },
         {
-          "arxiv_id": "2602.20001",
-          "path": "eval_download_pdf/2602.20001.pdf",
-          "reason": null,
-          "status": "ok"
+          "arxiv_id": "2603.30002",
+          "path": null,
+          "reason": "no PDF URL available",
+          "status": "failed"
         }
       ],
       "prompt": "Find 2 papers about reinforcement learning and download their PDFs to ./eval_download_pdf.",
       "selected_ids": [
         "2603.30001",
-        "2602.20001"
+        "2603.30002"
       ],
       "tool_calls": [
         {
           "arguments": {
-            "categories": null,
-            "keywords": null,
             "max_results": 10,
             "query": "reinforcement learning",
-            "recent_years": null,
-            "sort_by": "relevance",
-            "year_max": null,
-            "year_min": null
+            "sort_by": "relevance"
           },
           "name": "search_arxiv",
           "output": {
@@ -232,85 +227,9 @@
             "categories": [
               "cs.LG"
             ],
-            "keywords": null,
             "max_results": 20,
             "query": "reinforcement learning",
-            "recent_years": null,
-            "sort_by": "relevance",
-            "year_max": null,
-            "year_min": null
-          },
-          "name": "search_arxiv",
-          "output": {
-            "count": 3,
-            "papers": [
-              {
-                "abs_url": "https://arxiv.org/abs/2603.30001v1",
-                "arxiv_id": "2603.30001v1",
-                "authors": [
-                  "Rita Chen"
-                ],
-                "categories": [
-                  "cs.LG",
-                  "cs.AI"
-                ],
-                "pdf_url": "https://arxiv.org/pdf/2603.30001v1.pdf",
-                "published": "2026-05-01T00:00:00Z",
-                "summary": "Reinforcement learning policies that decide when to invoke tools.",
-                "title": "Reinforcement Learning for Tool Use",
-                "updated": "2026-05-02T00:00:00Z"
-              },
-              {
-                "abs_url": "https://arxiv.org/abs/2603.30002v1",
-                "arxiv_id": "2603.30002v1",
-                "authors": [
-                  "Liam Garcia"
-                ],
-                "categories": [
-                  "cs.LG"
-                ],
-                "pdf_url": null,
-                "published": "2026-05-03T00:00:00Z",
-                "summary": "Offline reinforcement learning for agentic policies.",
-                "title": "Offline Policy Optimization for Agents",
-                "updated": "2026-05-04T00:00:00Z"
-              },
-              {
-                "abs_url": "https://arxiv.org/abs/2602.20001v1",
-                "arxiv_id": "2602.20001v1",
-                "authors": [
-                  "Sophie Lee"
-                ],
-                "categories": [
-                  "cs.CV",
-                  "cs.LG"
-                ],
-                "pdf_url": "https://arxiv.org/pdf/2602.20001v1.pdf",
-                "published": "2026-04-05T00:00:00Z",
-                "summary": "Multimodal learning systems that share a compact memory across modalities.",
-                "title": "Multimodal Learning with Shared Memory",
-                "updated": "2026-04-07T00:00:00Z"
-              }
-            ],
-            "summaries": [
-              "- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI",
-              "- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG",
-              "- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG"
-            ]
-          }
-        },
-        {
-          "arguments": {
-            "categories": [
-              "cs.LG"
-            ],
-            "keywords": null,
-            "max_results": 30,
-            "query": "reinforcement learning",
-            "recent_years": null,
-            "sort_by": "relevance",
-            "year_max": null,
-            "year_min": null
+            "sort_by": "relevance"
           },
           "name": "search_arxiv",
           "output": {
@@ -375,14 +294,14 @@
           "arguments": {
             "arxiv_ids": [
               "2603.30001v1",
-              "2602.20001v1"
+              "2603.30002v1"
             ]
           },
           "name": "select_papers",
           "output": {
             "selected_ids": [
               "2603.30001",
-              "2602.20001"
+              "2603.30002"
             ],
             "selected_papers": [
               {
@@ -402,27 +321,25 @@
                 "updated": "2026-05-02T00:00:00Z"
               },
               {
-                "abs_url": "https://arxiv.org/abs/2602.20001v1",
-                "arxiv_id": "2602.20001v1",
+                "abs_url": "https://arxiv.org/abs/2603.30002v1",
+                "arxiv_id": "2603.30002v1",
                 "authors": [
-                  "Sophie Lee"
+                  "Liam Garcia"
                 ],
                 "categories": [
-                  "cs.CV",
                   "cs.LG"
                 ],
-                "pdf_url": "https://arxiv.org/pdf/2602.20001v1.pdf",
-                "published": "2026-04-05T00:00:00Z",
-                "summary": "Multimodal learning systems that share a compact memory across modalities.",
-                "title": "Multimodal Learning with Shared Memory",
-                "updated": "2026-04-07T00:00:00Z"
+                "pdf_url": null,
+                "published": "2026-05-03T00:00:00Z",
+                "summary": "Offline reinforcement learning for agentic policies.",
+                "title": "Offline Policy Optimization for Agents",
+                "updated": "2026-05-04T00:00:00Z"
               }
             ]
           }
         },
         {
           "arguments": {
-            "arxiv_ids": null,
             "directory": "./eval_download_pdf"
           },
           "name": "download_pdfs",
@@ -436,30 +353,32 @@
                 "status": "ok"
               },
               {
-                "arxiv_id": "2602.20001",
-                "path": "eval_download_pdf/2602.20001.pdf",
-                "reason": null,
-                "status": "ok"
+                "arxiv_id": "2603.30002",
+                "path": null,
+                "reason": "no PDF URL available",
+                "status": "failed"
               }
             ]
           }
         }
       ],
       "usage": {
-        "input_tokens": 22974,
-        "output_tokens": 1549,
-        "requests": 6,
-        "total_tokens": 24523
+        "input_tokens": 16999,
+        "output_tokens": 806,
+        "requests": 5,
+        "total_tokens": 17805
       }
     }
   ],
   "usage": {
-    "input_tokens": 22974,
-    "output_tokens": 1549,
-    "requests": 6,
-    "total_tokens": 24523
+    "input_tokens": 16999,
+    "output_tokens": 806,
+    "requests": 5,
+    "total_tokens": 17805
   },
-  "validation_notes": [],
+  "validation_notes": [
+    "search_arxiv should request exactly 2 papers"
+  ],
   "variant": {
     "model": "api-gpt-oss-120b",
     "name": "baseline",

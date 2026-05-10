@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 5.867638250114396,
+  "duration_seconds": 7.061950874980539,
   "execution_mode": "agent_static",
-  "normalized_score": 0.875,
+  "normalized_score": 0.75,
   "passed": false,
-  "passed_checks": 7,
+  "passed_checks": 6,
   "scenario_id": "rag_write_bib",
   "scenario_title": "Write 3 RAG papers to BibTeX",
   "total_checks": 8,
@@ -13,7 +13,7 @@
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 5.867638250114396,
+      "duration_seconds": 7.061950874980539,
       "final_answer": "I have found 3 papers about RAG published after 2024 and appended them to `./references.bib`.\n\n**Selected Papers:**\n1. **Retrieval-Augmented Generation for Enterprise QA** (2025) - Alex Kim, Priya Patel\n2. **RAG with Structured Knowledge Graphs** (2025) - Mina Park\n3. **RAG Evaluation Without Human Labels** (2025) - Iris Chen",
       "notes": [],
       "pdf_dir": null,
@@ -27,32 +27,48 @@
       "tool_calls": [
         {
           "arguments": {
-            "categories": "cs.CL,cs.AI,cs.LG",
+            "categories": "",
             "keywords": "RAG",
             "max_results": 10,
             "query": "RAG",
+            "recent_years": "",
+            "sort_by": "relevance",
+            "year_max": "",
+            "year_min": "2025"
+          },
+          "name": "search_arxiv",
+          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 4 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='RAG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\nyear_max\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing\nrecent_years\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing"
+        },
+        {
+          "arguments": {
+            "categories": [],
+            "keywords": [
+              "RAG"
+            ],
+            "max_results": 10,
+            "query": "RAG",
+            "recent_years": 0,
             "sort_by": "relevance",
             "year_max": 2030,
             "year_min": 2025
           },
           "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='RAG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL,cs.AI,cs.LG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
+          "output": {
+            "count": 0,
+            "papers": [],
+            "summaries": []
+          }
         },
         {
           "arguments": {
-            "categories": [
-              "cs.CL",
-              "cs.AI",
-              "cs.LG"
-            ],
+            "categories": [],
             "keywords": [
               "RAG"
             ],
             "max_results": 10,
-            "query": "Retrieval-Augmented Generation",
+            "query": "RAG",
             "sort_by": "relevance",
-            "year_max": 2030,
-            "year_min": 2025
+            "year_min": 2024
           },
           "name": "search_arxiv",
           "output": {
@@ -184,7 +200,6 @@
         {
           "arguments": {
             "append": true,
-            "download_pdfs": false,
             "path": "./references.bib"
           },
           "name": "write_bibliography",
@@ -199,7 +214,6 @@
                 "2507.10003"
               ]
             },
-            "downloads": [],
             "entry_count": 3,
             "path": "references.bib",
             "selected_ids": [
@@ -217,21 +231,22 @@
         }
       ],
       "usage": {
-        "input_tokens": 12347,
-        "output_tokens": 1752,
-        "requests": 5,
-        "total_tokens": 14099
+        "input_tokens": 14921,
+        "output_tokens": 2132,
+        "requests": 6,
+        "total_tokens": 17053
       }
     }
   ],
   "usage": {
-    "input_tokens": 12347,
-    "output_tokens": 1752,
-    "requests": 5,
-    "total_tokens": 14099
+    "input_tokens": 14921,
+    "output_tokens": 2132,
+    "requests": 6,
+    "total_tokens": 17053
   },
   "validation_notes": [
-    "expected the model to persist the explicit bibliography path"
+    "search_arxiv should request exactly 3 papers",
+    "search_arxiv should filter to post-2024 RAG papers"
   ],
   "variant": {
     "model": "api-gemma-4-26b",

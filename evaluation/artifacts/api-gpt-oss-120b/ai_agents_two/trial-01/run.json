@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 4.024972958024591,
+  "duration_seconds": 4.062507249880582,
   "execution_mode": "agent_static",
-  "normalized_score": 0.3333333333333333,
+  "normalized_score": 0.6666666666666666,
   "passed": false,
-  "passed_checks": 1,
+  "passed_checks": 2,
   "scenario_id": "ai_agents_two",
   "scenario_title": "Find 2 AI-agent papers",
   "total_checks": 3,
@@ -13,19 +13,22 @@
     {
       "bibliography_path": null,
       "clarification_requested": false,
-      "duration_seconds": 4.024972958024591,
-      "final_answer": "Here are two recent papers (published\u202f2026) that focus on AI agents:\n\n| # | arXiv\u202fID | Title | Authors | Primary Category |\n|---|----------|----------------------------------------------|---------------------------|----------------|\n| 1 | **2601.00003v1** | Tool\u2011Using LLMs for Long\u2011Horizon Control | Alan\u202fTuring, Joan\u202fClarke | cs.AI |\n| 2 | **2601.00001v1** | A Survey of AI Agents for Scientific Workflows | Ada\u202fLovelace, Grace\u202fHopper | cs.AI |\n\nI\u2019ll save these two papers as the current selection so we can later write a bibliography or download the PDFs.\n\n**Next step:**  \nTo create a bibliography file, I need an exact path (e.g., `./my_papers.bib`). Would you like me to:\n\n1. Write a `.bib` file now (please give the full path and tell me whether to **append** to an existing file or **replace** it),  \n2. Or download the PDFs instead (and tell me the directory you\u2019d like them saved to)?\n\nLet me know how you\u2019d like to proceed!",
+      "duration_seconds": 4.062507249880582,
+      "final_answer": "Here are two recent arXiv papers (published in\u202f2026) that focus on AI agents:\n\n| # | arXiv ID | Title | Authors | Published |\n|---|----------|-----------------------------------------------|---------------------------|------------|\n| 1 | **2601.00003v1** | *Tool\u2011Using LLMs for Long\u2011Horizon Control* | Alan\u202fTuring, Joan\u202fClarke | 2026\u201103\u201101 |\n| 2 | **2601.00002v1** | *Planning with Autonomous Agents* | Katherine\u202fJohnson | 2026\u201102\u201114 |\n\nYou can view each paper on arXiv via the links below:  \n\n* https://arxiv.org/abs/2601.00003v1  \n* https://arxiv.org/abs/2601.00002v1  \n\n---\n\n**Next steps** (just let me know which you\u2019d like):\n\n* **Create a bibliography entry** \u2013 tell me the exact `.bib`/`.bibtex` file path and whether to replace the file or append to it.  \n* **Download the PDFs** \u2013 I can save the PDFs locally (you can specify a target folder).  \n* **More papers or different filters** \u2013 I can run another search.  \n\nWhat would you like to do?",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
       "prompt": "Find 2 papers about AI agents published after 2025.",
-      "selected_ids": [],
+      "selected_ids": [
+        "2601.00003",
+        "2601.00002"
+      ],
       "tool_calls": [
         {
           "arguments": {
-            "max_results": 20,
+            "max_results": 10,
             "query": "AI agents",
-            "sort_by": "relevance",
+            "sort_by": "recent",
             "year_min": 2026
           },
           "name": "search_arxiv",
@@ -155,25 +158,73 @@
               "- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL"
             ]
           }
+        },
+        {
+          "arguments": {
+            "arxiv_ids": [
+              "2601.00003v1",
+              "2601.00002v1"
+            ]
+          },
+          "name": "select_papers",
+          "output": {
+            "selected_ids": [
+              "2601.00003",
+              "2601.00002"
+            ],
+            "selected_papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00003v1",
+                "arxiv_id": "2601.00003v1",
+                "authors": [
+                  "Alan Turing",
+                  "Joan Clarke"
+                ],
+                "categories": [
+                  "cs.CL",
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00003v1.pdf",
+                "published": "2026-03-01T00:00:00Z",
+                "summary": "Tool-using LLMs that preserve state across multiple reasoning steps.",
+                "title": "Tool-Using LLMs for Long-Horizon Control",
+                "updated": "2026-03-02T00:00:00Z"
+              },
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00002v1",
+                "arxiv_id": "2601.00002v1",
+                "authors": [
+                  "Katherine Johnson"
+                ],
+                "categories": [
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00002v1.pdf",
+                "published": "2026-02-14T00:00:00Z",
+                "summary": "Autonomous agents that plan over long horizons with external tools.",
+                "title": "Planning with Autonomous Agents",
+                "updated": "2026-02-20T00:00:00Z"
+              }
+            ]
+          }
         }
       ],
       "usage": {
-        "input_tokens": 4245,
-        "output_tokens": 571,
-        "requests": 2,
-        "total_tokens": 4816
+        "input_tokens": 7338,
+        "output_tokens": 586,
+        "requests": 3,
+        "total_tokens": 7924
       }
     }
   ],
   "usage": {
-    "input_tokens": 4245,
-    "output_tokens": 571,
-    "requests": 2,
-    "total_tokens": 4816
+    "input_tokens": 7338,
+    "output_tokens": 586,
+    "requests": 3,
+    "total_tokens": 7924
   },
   "validation_notes": [
-    "expected the model to select papers",
-    "expected exactly 2 selected papers"
+    "search_arxiv should request exactly 2 papers"
   ],
   "variant": {
     "model": "api-gpt-oss-120b",

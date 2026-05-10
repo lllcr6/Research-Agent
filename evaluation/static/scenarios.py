@@ -234,6 +234,15 @@ def _extract_tool_outputs(input_items: str | list[Any]) -> list[dict[str, Any]]:
     return outputs
 
 
+def _normalize_artifact_path(path_value: str, expected_path: Path, *, display_name: str) -> str:
+    try:
+        if Path(path_value).expanduser().resolve() == expected_path.resolve():
+            return f"./{display_name}"
+    except OSError:
+        pass
+    return path_value
+
+
 def _response_text(text: str, *, response_id: str) -> ResponseOutputMessage:
     return ResponseOutputMessage(
         type="message",
@@ -360,7 +369,7 @@ class FixturePolicyModel(Model):
                 return [
                     _tool_call(
                         "write_bibliography",
-                        {"path": "./references.bib", "append": True, "download_pdfs": False},
+                        {"path": "./references.bib", "append": True},
                         call_id="tool-using-llms-write",
                     )
                 ]
@@ -377,7 +386,7 @@ class FixturePolicyModel(Model):
                     final_answer=_SCENARIO_PROMPTS[scenario_id][0].final_answer,
                 )
             if not outputs:
-                return [_tool_call("write_bibliography", {"path": "./references.bib", "append": True, "download_pdfs": False}, call_id="duplicate-bib-write")]
+                return [_tool_call("write_bibliography", {"path": "./references.bib", "append": True}, call_id="duplicate-bib-write")]
             return [_response_text(_SCENARIO_PROMPTS[scenario_id][1].final_answer, response_id=f"msg-{self._response_index}")]
         if scenario_id == "rl_downloads":
             if not outputs:
@@ -469,12 +478,10 @@ class FixturePolicyModel(Model):
                 )
             ]
         if len(outputs) == 2:
-            return [_tool_call("set_bibliography_path", {"path": bib_path}, call_id="set-bib-path")]
-        if len(outputs) == 3:
             return [
                 _tool_call(
                     "write_bibliography",
-                    {"path": bib_path, "append": append, "download_pdfs": False},
+                    {"path": bib_path, "append": append},
                     call_id="write-bib",
                 )
             ]
@@ -604,12 +611,23 @@ def _run_turn(
     while getattr(result, "interruptions", None):
         result = Runner.run_sync(agent, _approve_interruptions(result), session=session, max_turns=10)
     tool_calls = _extract_tool_calls(getattr(result, "new_items", []) or [])
+    bibliography_path: str | None = None
+    for tool in reversed(tool_calls):
+        if tool.name == "write_bibliography":
+            raw_path = tool.arguments.get("path")
+            if isinstance(raw_path, str):
+                bibliography_path = _normalize_artifact_path(
+                    raw_path,
+                    Path.cwd() / "references.bib",
+                    display_name="references.bib",
+                )
+            break
     turn = TurnResult(
         prompt=prompt.prompt,
         tool_calls=tool_calls,
         final_answer=_final_output_text(result),
         selected_ids=list(context.session.selected_ids),
-        bibliography_path=context.session.bibliography_path,
+        bibliography_path=bibliography_path,
         pdf_dir=context.session.pdf_dir,
         pdf_statuses=[
             PDFStatus(arxiv_id=item.arxiv_id, status=item.status, path=item.path, reason=item.reason)
@@ -661,21 +679,18 @@ def _run_scenario(scenario_id: str, title: str, variant: VariantSpec, trial: int
     with _fixture_backend(), _working_directory(output_dir):
         for prompt in _SCENARIO_PROMPTS[scenario_id]:
             turn = _run_turn(agent, prompt, context=context, session=session)
-            if turn.bibliography_path in {str(output_dir / "references.bib"), "references.bib"}:
-                turn.bibliography_path = "./references.bib"
+            if turn.bibliography_path is not None:
+                turn.bibliography_path = _normalize_artifact_path(
+                    turn.bibliography_path,
+                    output_dir / "references.bib",
+                    display_name="references.bib",
+                )
                 for tool in turn.tool_calls:
-                    if tool.name in {"set_bibliography_path", "write_bibliography"} and tool.arguments.get("path") == "./references.bib":
-                        continue
-                    if tool.name in {"set_bibliography_path", "write_bibliography"} and tool.arguments.get("path") in {
+                    if tool.name == "write_bibliography" and tool.arguments.get("path") in {
                         str(output_dir / "references.bib"),
                         "references.bib",
                     }:
                         tool.arguments["path"] = "./references.bib"
-                    if tool.name == "set_bibliography_path" and tool.output.get("bibliography_path") in {
-                        str(output_dir / "references.bib"),
-                        "references.bib",
-                    }:
-                        tool.output["bibliography_path"] = "./references.bib"
             if turn.pdf_dir in {str(output_dir / "eval_download_pdf"), "eval_download_pdf"}:
                 turn.pdf_dir = "./eval_download_pdf"
                 for tool in turn.tool_calls:

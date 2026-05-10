@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 7.613939415896311,
+  "duration_seconds": 2.3395520409103483,
   "execution_mode": "agent_static",
-  "normalized_score": 1.0,
-  "passed": true,
-  "passed_checks": 8,
+  "normalized_score": 0.875,
+  "passed": false,
+  "passed_checks": 7,
   "scenario_id": "rag_write_bib",
   "scenario_title": "Write 3 RAG papers to BibTeX",
   "total_checks": 8,
@@ -13,8 +13,8 @@
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 7.613939415896311,
-      "final_answer": "I have found 3 papers about RAG published in 2025 and appended them to `./references.bib`.\n\n**Selected Papers:**\n1. **Retrieval-Augmented Generation for Enterprise QA** (2509.10001v1)\n2. **RAG with Structured Knowledge Graphs** (2508.10002v1)\n3. **RAG Evaluation Without Human Labels** (2507.10003v1)",
+      "duration_seconds": 2.3395520409103483,
+      "final_answer": "I have found 3 papers about RAG published in 2025 and appended them to `./references.bib`.\n\n**Selected Papers:**\n1. **Retrieval-Augmented Generation for Enterprise QA** by Alex Kim and Priya Patel (2025)\n2. **RAG with Structured Knowledge Graphs** by Mina Park (2025)\n3. **RAG Evaluation Without Human Labels** by Iris Chen (2025)",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
@@ -27,32 +27,16 @@
       "tool_calls": [
         {
           "arguments": {
-            "categories": "cs.CL,cs.AI",
-            "keywords": "RAG, Retrieval-Augmented Generation",
-            "max_results": 10,
-            "query": "RAG",
-            "recent_years": "2024,2025",
-            "sort_by": "submittedDate",
-            "year_max": 2025,
-            "year_min": 2025
-          },
-          "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 3 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='RAG, Retrieval-Augmented Generation', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL,cs.AI', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\nrecent_years\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2024,2025', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing"
-        },
-        {
-          "arguments": {
-            "categories": [
-              "cs.CL",
-              "cs.AI"
-            ],
+            "categories": [],
             "keywords": [
               "RAG",
               "Retrieval-Augmented Generation"
             ],
             "max_results": 10,
             "query": "RAG",
-            "sort_by": "submittedDate",
-            "year_min": 2025
+            "recent_years": "2025",
+            "sort_by": "recent",
+            "year_min": "2025"
           },
           "name": "search_arxiv",
           "output": {
@@ -183,17 +167,7 @@
         },
         {
           "arguments": {
-            "path": "./references.bib"
-          },
-          "name": "set_bibliography_path",
-          "output": {
-            "bibliography_path": "references.bib"
-          }
-        },
-        {
-          "arguments": {
             "append": true,
-            "download_pdfs": false,
             "path": "./references.bib"
           },
           "name": "write_bibliography",
@@ -208,7 +182,6 @@
                 "2507.10003"
               ]
             },
-            "downloads": [],
             "entry_count": 3,
             "path": "references.bib",
             "selected_ids": [
@@ -226,20 +199,22 @@
         }
       ],
       "usage": {
-        "input_tokens": 16021,
-        "output_tokens": 2051,
-        "requests": 6,
-        "total_tokens": 18072
+        "input_tokens": 9775,
+        "output_tokens": 638,
+        "requests": 4,
+        "total_tokens": 10413
       }
     }
   ],
   "usage": {
-    "input_tokens": 16021,
-    "output_tokens": 2051,
-    "requests": 6,
-    "total_tokens": 18072
+    "input_tokens": 9775,
+    "output_tokens": 638,
+    "requests": 4,
+    "total_tokens": 10413
   },
-  "validation_notes": [],
+  "validation_notes": [
+    "search_arxiv should request exactly 3 papers"
+  ],
   "variant": {
     "model": "api-gemma-4-26b",
     "name": "baseline",

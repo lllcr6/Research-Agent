@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 1.167676624841988,
+  "duration_seconds": 1.5352876670658588,
   "execution_mode": "agent_static",
-  "normalized_score": 0.125,
+  "normalized_score": 0.375,
   "passed": false,
-  "passed_checks": 1,
+  "passed_checks": 3,
   "scenario_id": "rag_write_bib",
   "scenario_title": "Write 3 RAG papers to BibTeX",
   "total_checks": 8,
@@ -13,8 +13,8 @@
     {
       "bibliography_path": null,
       "clarification_requested": false,
-      "duration_seconds": 1.167676624841988,
-      "final_answer": "[search_arxiv(query=\"RAG\", max_results=10, keywords=[\"RAG\"], categories=null, year_min=2024, year_max=null, recent_years=null, sort_by=\"relevance\"), select_papers(arxiv_ids=[\"arxiv_id_1\", \"arxiv_id_2\", \"arxiv_id_3\"]), set_bibliography_path(path=\"./references.bib\"), write_bibliography(path=\"./references.bib\", append=true, download_pdfs=null)]",
+      "duration_seconds": 1.5352876670658588,
+      "final_answer": "[search_arxiv(query=\"RAG\", max_results=10, year_min=2024, sort_by=\"recent\"), select_papers(arxiv_ids=[\"arxiv_id_1\", \"arxiv_id_2\", \"arxiv_id_3\"]), write_bibliography(path=\"./references.bib\", append=true)]",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
@@ -22,27 +22,25 @@
       "selected_ids": [],
       "tool_calls": [],
       "usage": {
-        "input_tokens": 2424,
-        "output_tokens": 97,
+        "input_tokens": 2309,
+        "output_tokens": 63,
         "requests": 1,
-        "total_tokens": 2521
+        "total_tokens": 2372
       }
     }
   ],
   "usage": {
-    "input_tokens": 2424,
-    "output_tokens": 97,
+    "input_tokens": 2309,
+    "output_tokens": 63,
     "requests": 1,
-    "total_tokens": 2521
+    "total_tokens": 2372
   },
   "validation_notes": [
     "expected the model to search arXiv",
     "expected the model to select papers",
-    "expected the model to persist the explicit bibliography path",
     "expected the model to write the bibliography",
-    "bibliography path was not the requested file path",
-    "missing bibliography write output",
-    "bibliography file was not written to the artifact directory"
+    "bibliography file was not written to the artifact directory",
+    "bibliography path was not normalized to the requested file path"
   ],
   "variant": {
     "model": "api-llama-4-scout",

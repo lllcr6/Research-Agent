@@ -1,43 +1,127 @@
 {
   "bibliography_claims": [],
   "bibliography_path": null,
-  "blocking_validation_notes": [
-    "expected at least 3 grounded claims, found 0"
-  ],
+  "blocking_validation_notes": [],
   "comparisons": [],
-  "duration_seconds": 52.06443754187785,
+  "duration_seconds": 106.82915508304723,
   "execution_mode": "agent_live",
-  "fallback_checks": [],
+  "fallback_checks": [
+    {
+      "accessible": true,
+      "claim": {
+        "arxiv_id": "arXiv:2605.05594",
+        "authors": [
+          "Hoin Jung",
+          "Xiaoqian Wang"
+        ],
+        "source": "response",
+        "title": "1. **The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval\u2011Augmented Generation",
+        "url": "https://arxiv.org/abs/2605.05594",
+        "year": 2026
+      },
+      "reason": null
+    },
+    {
+      "accessible": true,
+      "claim": {
+        "arxiv_id": "arXiv:2605.05643",
+        "authors": [
+          "Jiarui Zhong",
+          "Hong\u202fCai\u202fChen"
+        ],
+        "source": "response",
+        "title": "2. **Text\u2011Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
+        "url": "https://arxiv.org/abs/2605.05643",
+        "year": 2026
+      },
+      "reason": null
+    },
+    {
+      "accessible": true,
+      "claim": {
+        "arxiv_id": "arXiv:2605.05806",
+        "authors": [
+          "Elad Hoffer",
+          "Yochai Blau",
+          "Ron Banner",
+          "Daniel\u202fSoudry",
+          "Boris\u202fGinsburg"
+        ],
+        "source": "response",
+        "title": "3. **Retrieval from Within: An Intrinsic Capability of Attention\u2011Based Models",
+        "url": "https://arxiv.org/abs/2605.05806",
+        "year": 2026
+      },
+      "reason": null
+    }
+  ],
   "fetched_metadata": {},
-  "final_answer": "I\u2019m sorry\u2014I\u2019m hitting repeated\u202f429 (rate\u2011limit) errors when trying to query arXiv for \u201cretrieval\u2011augmented generation\u201d (or related terms). Because the tool can\u2019t retrieve any results right now, I\u2019m unable to give you three recent papers.\n\nWould you like me to try again in a moment, or perhaps broaden the search (e.g., look for \u201cretrieval\u2011augmented language models\u201d, \u201cknowledge\u2011augmented generation\u201d, or similar phrasing) to increase the chances of a successful query? Let me know how you\u2019d like to proceed.",
+  "final_answer": "The three most recent arXiv papers on Retrieval\u2011Augmented Generation (RAG) are:\n\n1. **The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval\u2011Augmented Generation** | Hoin Jung, Xiaoqian Wang | 2026 | arXiv:2605.05594 | https://arxiv.org/abs/2605.05594  \n\n2. **Text\u2011Graph Synergy: A Bidirectional Verification and Completion Framework for RAG** | Jiarui Zhong, Hong\u202fCai\u202fChen | 2026 | arXiv:2605.05643 | https://arxiv.org/abs/2605.05643  \n\n3. **Retrieval from Within: An Intrinsic Capability of Attention\u2011Based Models** | Elad Hoffer, Yochai Blau, Ron Banner, Daniel\u202fSoudry, Boris\u202fGinsburg | 2026 | arXiv:2605.05806 | https://arxiv.org/abs/2605.05806",
   "infra_failure": false,
   "max_turns": 20,
   "max_turns_exceeded": false,
   "missing_required_tool_calls": [],
-  "normalized_score": 0.6666666666666666,
-  "passed": false,
-  "passed_checks": 2,
+  "normalized_score": 1.0,
+  "passed": true,
+  "passed_checks": 12,
   "prompt": "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
   "rate_limit_retries_used": 2,
   "required_tool_calls": [
     "search_arxiv"
   ],
-  "response_claims": [],
+  "response_claims": [
+    {
+      "arxiv_id": "arXiv:2605.05594",
+      "authors": [
+        "Hoin Jung",
+        "Xiaoqian Wang"
+      ],
+      "source": "response",
+      "title": "1. **The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval\u2011Augmented Generation",
+      "url": "https://arxiv.org/abs/2605.05594",
+      "year": 2026
+    },
+    {
+      "arxiv_id": "arXiv:2605.05643",
+      "authors": [
+        "Jiarui Zhong",
+        "Hong\u202fCai\u202fChen"
+      ],
+      "source": "response",
+      "title": "2. **Text\u2011Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
+      "url": "https://arxiv.org/abs/2605.05643",
+      "year": 2026
+    },
+    {
+      "arxiv_id": "arXiv:2605.05806",
+      "authors": [
+        "Elad Hoffer",
+        "Yochai Blau",
+        "Ron Banner",
+        "Daniel\u202fSoudry",
+        "Boris\u202fGinsburg"
+      ],
+      "source": "response",
+      "title": "3. **Retrieval from Within: An Intrinsic Capability of Attention\u2011Based Models",
+      "url": "https://arxiv.org/abs/2605.05806",
+      "year": 2026
+    }
+  ],
   "scenario_id": "rag_grounding",
   "scenario_title": "Ground RAG citations",
   "tool_calls": [
     {
-      "call_id": "chatcmpl-tool-b1d0a785e09ebb35",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-b2a650b40cbe6439",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
-        "call_id": "chatcmpl-tool-b1d0a785e09ebb35",
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-b2a650b40cbe6439",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-abc5c8c504d75efa"
+          "response_id": "chatcmpl-94abd7eeb4023544"
         },
         "status": null,
         "type": "function_call"
@@ -46,17 +130,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-8f75d6fb19679f04",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-9f0708c0106a3368",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"\\\"retrieval augmented generation\\\" OR \\\"retrieval-augmented generation\\\"\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
-        "call_id": "chatcmpl-tool-8f75d6fb19679f04",
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-9f0708c0106a3368",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-833b37d05de92f0f"
+          "response_id": "chatcmpl-80620fd5d386f069"
         },
         "status": null,
         "type": "function_call"
@@ -65,17 +149,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-bf916b320d696c22",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-8b05cb0456fbb2fa",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 5, \"year_min\": 2024}",
-        "call_id": "chatcmpl-tool-bf916b320d696c22",
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 20, \"year_min\": 2024, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-8b05cb0456fbb2fa",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a8cdad611698b273"
+          "response_id": "chatcmpl-a5e4973e446e708b"
         },
         "status": null,
         "type": "function_call"
@@ -84,17 +168,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-bdab29f6c74dd373",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-bf3e51312fd8eb38",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 20, \"sort_by\": \"relevance\"}",
-        "call_id": "chatcmpl-tool-bdab29f6c74dd373",
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-bf3e51312fd8eb38",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b50b3eb1450f45e0"
+          "response_id": "chatcmpl-b0e0c467af117361"
         },
         "status": null,
         "type": "function_call"
@@ -103,17 +187,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-abb2250fc4d749cb",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-96ec70bcfb406db1",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"RAG\", \"max_results\": 20, \"year_min\": 2024, \"sort_by\": \"relevance\"}",
-        "call_id": "chatcmpl-tool-abb2250fc4d749cb",
+        "arguments": "{\"query\": \"retrieval augmented generation language model\", \"max_results\": 20, \"year_min\": 2023, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-96ec70bcfb406db1",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a8f5b1ff14729f9f"
+          "response_id": "chatcmpl-89a868fb90438cdf"
         },
         "status": null,
         "type": "function_call"
@@ -122,17 +206,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-98a78787e9d9a491",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-857986da0d5f2e60",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 5, \"year_min\": 2024, \"categories\": [\"cs.CL\", \"cs.AI\"]}",
-        "call_id": "chatcmpl-tool-98a78787e9d9a491",
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"categories\": [\"cs.CL\"], \"year_min\": 2023, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-857986da0d5f2e60",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b43f1686695488dc"
+          "response_id": "chatcmpl-a47edbe7198b2627"
         },
         "status": null,
         "type": "function_call"
@@ -141,17 +225,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-91ecc78fb1b6a957",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-b0f887ba8141e024",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"recent_years\": 2, \"categories\": [\"cs.CL\"]}",
-        "call_id": "chatcmpl-tool-91ecc78fb1b6a957",
+        "arguments": "{\"query\": \"RAG language model\", \"max_results\": 20, \"year_min\": 2023, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-b0f887ba8141e024",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b03c4914fe9e2d0f"
+          "response_id": "chatcmpl-a7b0e2e5dc761d62"
         },
         "status": null,
         "type": "function_call"
@@ -160,17 +244,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-866ad97dd6ce60d2",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-82e97e824ba5805c",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"\\\"retrieval augmented generation\\\"\", \"max_results\": 3}",
-        "call_id": "chatcmpl-tool-866ad97dd6ce60d2",
+        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 20, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-82e97e824ba5805c",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-bcb76151df96f72e"
+          "response_id": "chatcmpl-bb3897c6ba8ea0ad"
         },
         "status": null,
         "type": "function_call"
@@ -179,17 +263,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-9b44011b3b6c2276",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-b730da2e5610b851",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 10}",
-        "call_id": "chatcmpl-tool-9b44011b3b6c2276",
+        "arguments": "{\"query\": \"\\\"retrieval augmented generation\\\"\", \"max_results\": 5, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-b730da2e5610b851",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b788f7213bddad6d"
+          "response_id": "chatcmpl-bc56efe4bf3b4391"
         },
         "status": null,
         "type": "function_call"
@@ -198,244 +282,335 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-8ba5bb9ad4ed058f",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
+      "call_id": "chatcmpl-tool-91380ffd22f9f30b",
+      "description": "Save chosen papers into the session's selected-paper list by arXiv ID.\n\nUse this after `search_arxiv` once you have decided which papers satisfy the\nuser's request. This is the tool that turns search results into the current\nworking selection for later steps.\n\nFollow-up tools such as `write_bibliography` and `download_pdfs` depend on\nthis selected-paper state. Call this when you want the current working set\nof selected papers to match the provided arXiv IDs exactly.\n\nParameters:\n- `arxiv_ids`: IDs chosen from the current search results or earlier indexed papers.",
       "raw_item": {
-        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 5}",
-        "call_id": "chatcmpl-tool-8ba5bb9ad4ed058f",
+        "arguments": "{\"arxiv_ids\": [\"2605.05594\", \"2605.05643\", \"2605.05806\"]}",
+        "call_id": "chatcmpl-tool-91380ffd22f9f30b",
         "id": "__fake_id__",
-        "name": "search_arxiv",
+        "name": "select_papers",
         "namespace": null,
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-9d6b93947429a106"
+          "response_id": "chatcmpl-bf9d68fb0d5e670a"
         },
         "status": null,
         "type": "function_call"
       },
-      "tool_name": "search_arxiv",
-      "type": "tool_call_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-ab134c8af8cec051",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
-      "raw_item": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 5, \"recent_years\": 2}",
-        "call_id": "chatcmpl-tool-ab134c8af8cec051",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "namespace": null,
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b3bb9320fbd66d98"
-        },
-        "status": null,
-        "type": "function_call"
-      },
-      "tool_name": "search_arxiv",
-      "type": "tool_call_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-878c2f264a508806",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
-      "raw_item": {
-        "arguments": "{\"query\": \"retrieval language model\", \"max_results\": 10, \"year_min\": 2023}",
-        "call_id": "chatcmpl-tool-878c2f264a508806",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "namespace": null,
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-bcb854998ea79aea"
-        },
-        "status": null,
-        "type": "function_call"
-      },
-      "tool_name": "search_arxiv",
-      "type": "tool_call_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-9f3672c2cac9eba8",
-      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.",
-      "raw_item": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 3, \"recent_years\": 1}",
-        "call_id": "chatcmpl-tool-9f3672c2cac9eba8",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "namespace": null,
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-9542fda2ecaf0494"
-        },
-        "status": null,
-        "type": "function_call"
-      },
-      "tool_name": "search_arxiv",
+      "tool_name": "select_papers",
       "type": "tool_call_item"
     }
   ],
   "tool_outputs": [
     {
-      "call_id": "chatcmpl-tool-b1d0a785e09ebb35",
-      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
-      "raw_item": {
-        "call_id": "chatcmpl-tool-b1d0a785e09ebb35",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "type": "tool_call_output_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-8f75d6fb19679f04",
-      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22%2BAND%2Ball%3AOR%2BAND%2Ball%3A%22retrieval-augmented+generation%22&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
-      "raw_item": {
-        "call_id": "chatcmpl-tool-8f75d6fb19679f04",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22%2BAND%2Ball%3AOR%2BAND%2Ball%3A%22retrieval-augmented+generation%22&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "type": "tool_call_output_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-bf916b320d696c22",
+      "call_id": "chatcmpl-tool-b2a650b40cbe6439",
       "output": {
         "count": 0,
         "papers": [],
         "summaries": []
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-bf916b320d696c22",
+        "call_id": "chatcmpl-tool-b2a650b40cbe6439",
         "output": "{'count': 0, 'papers': [], 'summaries': []}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-bdab29f6c74dd373",
-      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
-      "raw_item": {
-        "call_id": "chatcmpl-tool-bdab29f6c74dd373",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "type": "tool_call_output_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-abb2250fc4d749cb",
-      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
-      "raw_item": {
-        "call_id": "chatcmpl-tool-abb2250fc4d749cb",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG&start=0&max_results=60&sortBy=relevance&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "type": "tool_call_output_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-98a78787e9d9a491",
+      "call_id": "chatcmpl-tool-9f0708c0106a3368",
       "output": {
         "count": 0,
         "papers": [],
         "summaries": []
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-98a78787e9d9a491",
+        "call_id": "chatcmpl-tool-9f0708c0106a3368",
         "output": "{'count': 0, 'papers': [], 'summaries': []}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-91ecc78fb1b6a957",
-      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
-      "raw_item": {
-        "call_id": "chatcmpl-tool-91ecc78fb1b6a957",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval-augmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "type": "tool_call_output_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-866ad97dd6ce60d2",
-      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
-      "raw_item": {
-        "call_id": "chatcmpl-tool-866ad97dd6ce60d2",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "type": "tool_call_output_item"
-    },
-    {
-      "call_id": "chatcmpl-tool-9b44011b3b6c2276",
+      "call_id": "chatcmpl-tool-8b05cb0456fbb2fa",
       "output": {
         "count": 0,
         "papers": [],
         "summaries": []
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-9b44011b3b6c2276",
+        "call_id": "chatcmpl-tool-8b05cb0456fbb2fa",
         "output": "{'count': 0, 'papers': [], 'summaries': []}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-8ba5bb9ad4ed058f",
+      "call_id": "chatcmpl-tool-bf3e51312fd8eb38",
       "output": {
         "count": 0,
         "papers": [],
         "summaries": []
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-8ba5bb9ad4ed058f",
+        "call_id": "chatcmpl-tool-bf3e51312fd8eb38",
         "output": "{'count': 0, 'papers': [], 'summaries': []}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-ab134c8af8cec051",
+      "call_id": "chatcmpl-tool-96ec70bcfb406db1",
       "output": {
         "count": 0,
         "papers": [],
         "summaries": []
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-ab134c8af8cec051",
+        "call_id": "chatcmpl-tool-96ec70bcfb406db1",
         "output": "{'count': 0, 'papers': [], 'summaries': []}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-878c2f264a508806",
-      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Alanguage%2BAND%2Ball%3Amodel&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
+      "call_id": "chatcmpl-tool-857986da0d5f2e60",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
       "raw_item": {
-        "call_id": "chatcmpl-tool-878c2f264a508806",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Alanguage%2BAND%2Ball%3Amodel&start=0&max_results=30&sortBy=relevance&sortOrder=descending",
+        "call_id": "chatcmpl-tool-857986da0d5f2e60",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-9f3672c2cac9eba8",
-      "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
+      "call_id": "chatcmpl-tool-b0f887ba8141e024",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
       "raw_item": {
-        "call_id": "chatcmpl-tool-9f3672c2cac9eba8",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=relevance&sortOrder=descending",
+        "call_id": "chatcmpl-tool-b0f887ba8141e024",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-82e97e824ba5805c",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-82e97e824ba5805c",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-b730da2e5610b851",
+      "output": {
+        "count": 5,
+        "papers": [
+          {
+            "abs_url": "https://arxiv.org/abs/2605.05594v1",
+            "arxiv_id": "2605.05594",
+            "authors": [
+              "Hoin Jung",
+              "Xiaoqian Wang"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.CV",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.05594v1",
+            "published": "2026-05-07T02:27:04Z",
+            "summary": "While Multimodal Large Language Models (MLLMs) are increasingly integrated with Retrieval-Augmented Generation (RAG) to mitigate hallucinations, the introduction of external documents can conceal severe failure modes at the instance level. We identify and formalize the phenomenon of recorruption, where the introduction of even perfectly accurate \"oracle\" context causes a capable model to abandon an initially correct prediction. Through a mechanistic diagnosis of internal attention matrices, we show that recorruption is driven by a two-fold attentional collapse: (1) visual blindness, characterized by the systemic suppression of visual attention mass ($M_{vis}$) and sharpness ($S_{vis}$), and (2) a structural positional bias that forces the model to prioritize boundary tokens over semantic relevance. Our analysis reveals an Illusion of Success, demonstrating that many seemingly correct RAG outcomes are merely positional coincidences where the model's textual copying bias happens to align with the ground-truth location. To address these vulnerabilities, we propose Bottleneck Attention Intervention for Recovery (BAIR), a parameter-free, inference-time framework that restores visual saliency and applies position-aware penalties to textual distractors. Across medical factuality, social fairness, and geospatial benchmarks, BAIR successfully restores multimodal grounding and improves diagnostic reliability without requiring model retraining or fine-tuning.",
+            "title": "The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation",
+            "updated": "2026-05-07T02:27:04Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.05643v1",
+            "arxiv_id": "2605.05643",
+            "authors": [
+              "Jiarui Zhong",
+              "Hong Cai Chen"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.IR"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.05643v1",
+            "published": "2026-05-07T03:49:37Z",
+            "summary": "Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\textbf{TGS-RAG}, a unified framework for \\textbf{T}ext-\\textbf{G}raph \\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\textbf{Text-to-Graph} channel that utilizes the \\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.",
+            "title": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
+            "updated": "2026-05-07T03:49:37Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.05806v1",
+            "arxiv_id": "2605.05806",
+            "authors": [
+              "Elad Hoffer",
+              "Yochai Blau",
+              "Ron Banner",
+              "Daniel Soudry",
+              "Boris Ginsburg"
+            ],
+            "categories": [
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.05806v1",
+            "published": "2026-05-07T07:42:28Z",
+            "summary": "Retrieval-augmented generation (RAG) typically treats retrieval and generation as separate systems. We ask whether an attention-based encoder-decoder can instead retrieve directly from its own internal representations. We introduce INTRA (INTrinsic Retrieval via Attention), a framework where decoder attention queries score pre-encoded evidence chunks that are then directly reused as context for generation. By construction, INTRA unifies retrieval and generation, eliminating the retriever-generator mismatch typical of RAG pipelines. This design also amortizes context encoding by reusing precomputed encoder states across queries. On question-answering benchmarks, INTRA outperforms strong engineered retrieval pipelines on both evidence recall and end-to-end answer quality. Our results demonstrate that attention-based models already possess a retrieval mechanism that can be elicited, rather than added as an external module.",
+            "title": "Retrieval from Within: An Intrinsic Capability of Attention-Based Models",
+            "updated": "2026-05-07T07:42:28Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.06173v1",
+            "arxiv_id": "2605.06173",
+            "authors": [
+              "Abdelrahman Zaian",
+              "Sheethal Bhat",
+              "Mohamed Abdalkader",
+              "Andreas Maier"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.06173v1",
+            "published": "2026-05-07T12:54:53Z",
+            "summary": "Diabetic Retinopathy (DR) is a leading cause of preventable blindness among working-age adults worldwide, yet most automated screening systems are limited to image-level classification and lack clinically structured reporting. We propose Retina-RAG, a low-cost modular framework that jointly performs DR severity grading, macular edema (ME) detection, and report generation. The architecture decouples a high-performance retinal classifier and a parameter-efficient vision-language model (Qwen2.5-VL-7B-Instruct) adapted via Low-Rank Adaptation (LoRA), enabling flexible component integration. A retrieval-augmented generation (RAG) module injects curated ophthalmic knowledge together with structured classifier outputs at inference time to improve diagnostic consistency and reduce hallucinations. Retina-RAG achieves an F1-score of 0.731 for DR grading and 0.948 for ME detection, substantially outperforming zero-shot Qwen (0.096, 0.732) and MMed-RAG (0.541, 0.641) on a retinal disease detection dataset with captions. For report generation, Retina-RAG attains ROUGE-L 0.429 and SBERT similarity 0.884, exceeding all baselines. The full framework operates on a single consumer-grade GPU, demonstrating that clinically structured retinal AI can be achieved with modest computational resources.",
+            "title": "Retina-RAG: Retrieval-Augmented Vision-Language Modeling for Joint Retinal Diagnosis and Clinical Report Generation",
+            "updated": "2026-05-07T12:54:53Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2505.20825v2",
+            "arxiv_id": "2505.20825",
+            "authors": [
+              "Yuhao Wang",
+              "Ruiyang Ren",
+              "Yucheng Wang",
+              "Wayne Xin Zhao",
+              "Jing Liu",
+              "Hua Wu",
+              "Haifeng Wang"
+            ],
+            "categories": [
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2505.20825v2",
+            "published": "2025-05-27T07:34:41Z",
+            "summary": "Long-form question answering (LFQA) requires open-ended long-form responses that synthesize coherent, factually grounded content from multi-source evidence. This makes reinforcement learning (RL) reward design critical. The reward must be verifiable for faithful grounding and stable optimization. However, many standard rewards assume a unique target with an exact-match notion of correctness, which fits short-form QA and math but breaks in LFQA. As a result, current RAG systems still lack verifiable reward mechanisms, yielding unstable feedback signals and suboptimal optimization outcomes. We propose RioRAG, a framework for reinforced verifiable informativeness optimization. First, it defines informativeness as a measurable and externally verifiable objective for RL. Second, RioRAG uses nugget-centric verification with cross-source checks to enable self-evolution of smaller LLMs and to provide denser, action-discriminative rewards that mitigate reward sparsity and stabilize optimization. This formulation avoids handcrafted supervision for the policy model and strong teacher-model distillation, relying instead on externally verifiable feedback. Experiments on LongFact and RAGChecker show that RioRAG achieves higher factual recall and faithfulness, establishing verifiable reward modeling as a foundation for trustworthy long-form RAG. Our codes are available at https://github.com/RUCAIBox/RioRAG.",
+            "title": "Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation",
+            "updated": "2026-05-07T09:28:23Z"
+          }
+        ],
+        "summaries": [
+          "- 2605.05594 | The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation | Hoin Jung, Xiaoqian Wang | 2026 | categories: cs.CL, cs.CV, cs.LG",
+          "- 2605.05643 | Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG | Jiarui Zhong, Hong Cai Chen | 2026 | categories: cs.AI, cs.IR",
+          "- 2605.05806 | Retrieval from Within: An Intrinsic Capability of Attention-Based Models | Elad Hoffer, Yochai Blau, Ron Banner, et al. | 2026 | categories: cs.LG",
+          "- 2605.06173 | Retina-RAG: Retrieval-Augmented Vision-Language Modeling for Joint Retinal Diagnosis and Clinical Report Generation | Abdelrahman Zaian, Sheethal Bhat, Mohamed Abdalkader, et al. | 2026 | categories: cs.CV, cs.AI",
+          "- 2505.20825 | Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation | Yuhao Wang, Ruiyang Ren, Yucheng Wang, et al. | 2025 | categories: cs.CL"
+        ]
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-b730da2e5610b851",
+        "output": "{'count': 5, 'papers': [{'arxiv_id': '2605.05594', 'title': 'The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation', 'authors': ['Hoin Jung', 'Xiaoqian Wang'], 'published': '2026-05-07T02:27:04Z', 'updated': '2026-05-07T02:27:04Z', 'summary': 'While Multimodal Large Language Models (MLLMs) are increasingly integrated with Retrieval-Augmented Generation (RAG) to mitigate hallucinations, the introduction of external documents can conceal severe failure modes at the instance level. We identify and formalize the phenomenon of recorruption, where the introduction of even perfectly accurate \"oracle\" context causes a capable model to abandon an initially correct prediction. Through a mechanistic diagnosis of internal attention matrices, we show that recorruption is driven by a two-fold attentional collapse: (1) visual blindness, characterized by the systemic suppression of visual attention mass ($M_{vis}$) and sharpness ($S_{vis}$), and (2) a structural positional bias that forces the model to prioritize boundary tokens over semantic relevance. Our analysis reveals an Illusion of Success, demonstrating that many seemingly correct RAG outcomes are merely positional coincidences where the model\\'s textual copying bias happens to align with the ground-truth location. To address these vulnerabilities, we propose Bottleneck Attention Intervention for Recovery (BAIR), a parameter-free, inference-time framework that restores visual saliency and applies position-aware penalties to textual distractors. Across medical factuality, social fairness, and geospatial benchmarks, BAIR successfully restores multimodal grounding and improves diagnostic reliability without requiring model retraining or fine-tuning.', 'categories': ['cs.CL', 'cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2605.05594v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05594v1'}, {'arxiv_id': '2605.05643', 'title': 'Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG', 'authors': ['Jiarui Zhong', 'Hong Cai Chen'], 'published': '2026-05-07T03:49:37Z', 'updated': '2026-05-07T03:49:37Z', 'summary': 'Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\\\textbf{TGS-RAG}, a unified framework for \\\\textbf{T}ext-\\\\textbf{G}raph \\\\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\\\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\\\textbf{Text-to-Graph} channel that utilizes the \\\\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.', 'categories': ['cs.AI', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.05643v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05643v1'}, {'arxiv_id': '2605.05806', 'title': 'Retrieval from Within: An Intrinsic Capability of Attention-Based Models', 'authors': ['Elad Hoffer', 'Yochai Blau', 'Ron Banner', 'Daniel Soudry', 'Boris Ginsburg'], 'published': '2026-05-07T07:42:28Z', 'updated': '2026-05-07T07:42:28Z', 'summary': 'Retrieval-augmented generation (RAG) typically treats retrieval and generation as separate systems. We ask whether an attention-based encoder-decoder can instead retrieve directly from its own internal representations. We introduce INTRA (INTrinsic Retrieval via Attention), a framework where decoder attention queries score pre-encoded evidence chunks that are then directly reused as context for generation. By construction, INTRA unifies retrieval and generation, eliminating the retriever-generator mismatch typical of RAG pipelines. This design also amortizes context encoding by reusing precomputed encoder states across queries. On question-answering benchmarks, INTRA outperforms strong engineered retrieval pipelines on both evidence recall and end-to-end answer quality. Our results demonstrate that attention-based models already possess a retrieval mechanism that can be elicited, rather than added as an external module.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2605.05806v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05806v1'}, {'arxiv_id': '2605.06173', 'title': 'Retina-RAG: Retrieval-Augmented Vision-Language Modeling for Joint Retinal Diagnosis and Clinical Report Generation', 'authors': ['Abdelrahman Zaian', 'Sheethal Bhat', 'Mohamed Abdalkader', 'Andreas Maier'], 'published': '2026-05-07T12:54:53Z', 'updated': '2026-05-07T12:54:53Z', 'summary': 'Diabetic Retinopathy (DR) is a leading cause of preventable blindness among working-age adults worldwide, yet most automated screening systems are limited to image-level classification and lack clinically structured reporting. We propose Retina-RAG, a low-cost modular framework that jointly performs DR severity grading, macular edema (ME) detection, and report generation. The architecture decouples a high-performance retinal classifier and a parameter-efficient vision-language model (Qwen2.5-VL-7B-Instruct) adapted via Low-Rank Adaptation (LoRA), enabling flexible component integration. A retrieval-augmented generation (RAG) module injects curated ophthalmic knowledge together with structured classifier outputs at inference time to improve diagnostic consistency and reduce hallucinations. Retina-RAG achieves an F1-score of 0.731 for DR grading and 0.948 for ME detection, substantially outperforming zero-shot Qwen (0.096, 0.732) and MMed-RAG (0.541, 0.641) on a retinal disease detection dataset with captions. For report generation, Retina-RAG attains ROUGE-L 0.429 and SBERT similarity 0.884, exceeding all baselines. The full framework operates on a single consumer-grade GPU, demonstrating that clinically structured retinal AI can be achieved with modest computational resources.', 'categories': ['cs.CV', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.06173v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06173v1'}, {'arxiv_id': '2505.20825', 'title': 'Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation', 'authors': ['Yuhao Wang', 'Ruiyang Ren', 'Yucheng Wang', 'Wayne Xin Zhao', 'Jing Liu', 'Hua Wu', 'Haifeng Wang'], 'published': '2025-05-27T07:34:41Z', 'updated': '2026-05-07T09:28:23Z', 'summary': 'Long-form question answering (LFQA) requires open-ended long-form responses that synthesize coherent, factually grounded content from multi-source evidence. This makes reinforcement learning (RL) reward design critical. The reward must be verifiable for faithful grounding and stable optimization. However, many standard rewards assume a unique target with an exact-match notion of correctness, which fits short-form QA and math but breaks in LFQA. As a result, current RAG systems still lack verifiable reward mechanisms, yielding unstable feedback signals and suboptimal optimization outcomes. We propose RioRAG, a framework for reinforced verifiable informativeness optimization. First, it defines informativeness as a measurable and externally verifiable objective for RL. Second, RioRAG uses nugget-centric verification with cross-source checks to enable self-evolution of smaller LLMs and to provide denser, action-discriminative rewards that mitigate reward sparsity and stabilize optimization. This formulation avoids handcrafted supervision for the policy model and strong teacher-model distillation, relying instead on externally verifiable feedback. Experiments on LongFact and RAGChecker show that RioRAG achieves higher factual recall and faithfulness, establishing verifiable reward modeling as a foundation for trustworthy long-form RAG. Our codes are available at https://github.com/RUCAIBox/RioRAG.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2505.20825v2', 'pdf_url': 'https://arxiv.org/pdf/2505.20825v2'}], 'summaries': ['- 2605.05594 | The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation | Hoin Jung, Xiaoqian Wang | 2026 | categories: cs.CL, cs.CV, cs.LG', '- 2605.05643 | Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG | Jiarui Zhong, Hong Cai Chen | 2026 | categories: cs.AI, cs.IR', '- 2605.05806 | Retrieval from Within: An Intrinsic Capability of Attention-Based Models | Elad Hoffer, Yochai Blau, Ron Banner, et al. | 2026 | categories: cs.LG', '- 2605.06173 | Retina-RAG: Retrieval-Augmented Vision-Language Modeling for Joint Retinal Diagnosis and Clinical Report Generation | Abdelrahman Zaian, Sheethal Bhat, Mohamed Abdalkader, et al. | 2026 | categories: cs.CV, cs.AI', '- 2505.20825 | Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation | Yuhao Wang, Ruiyang Ren, Yucheng Wang, et al. | 2025 | categories: cs.CL']}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-91380ffd22f9f30b",
+      "output": {
+        "selected_ids": [
+          "2605.05594",
+          "2605.05643",
+          "2605.05806"
+        ],
+        "selected_papers": [
+          {
+            "abs_url": "https://arxiv.org/abs/2605.05594v1",
+            "arxiv_id": "2605.05594",
+            "authors": [
+              "Hoin Jung",
+              "Xiaoqian Wang"
+            ],
+            "categories": [
+              "cs.CL",
+              "cs.CV",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.05594v1",
+            "published": "2026-05-07T02:27:04Z",
+            "summary": "While Multimodal Large Language Models (MLLMs) are increasingly integrated with Retrieval-Augmented Generation (RAG) to mitigate hallucinations, the introduction of external documents can conceal severe failure modes at the instance level. We identify and formalize the phenomenon of recorruption, where the introduction of even perfectly accurate \"oracle\" context causes a capable model to abandon an initially correct prediction. Through a mechanistic diagnosis of internal attention matrices, we show that recorruption is driven by a two-fold attentional collapse: (1) visual blindness, characterized by the systemic suppression of visual attention mass ($M_{vis}$) and sharpness ($S_{vis}$), and (2) a structural positional bias that forces the model to prioritize boundary tokens over semantic relevance. Our analysis reveals an Illusion of Success, demonstrating that many seemingly correct RAG outcomes are merely positional coincidences where the model's textual copying bias happens to align with the ground-truth location. To address these vulnerabilities, we propose Bottleneck Attention Intervention for Recovery (BAIR), a parameter-free, inference-time framework that restores visual saliency and applies position-aware penalties to textual distractors. Across medical factuality, social fairness, and geospatial benchmarks, BAIR successfully restores multimodal grounding and improves diagnostic reliability without requiring model retraining or fine-tuning.",
+            "title": "The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation",
+            "updated": "2026-05-07T02:27:04Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.05643v1",
+            "arxiv_id": "2605.05643",
+            "authors": [
+              "Jiarui Zhong",
+              "Hong Cai Chen"
+            ],
+            "categories": [
+              "cs.AI",
+              "cs.IR"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.05643v1",
+            "published": "2026-05-07T03:49:37Z",
+            "summary": "Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\textbf{TGS-RAG}, a unified framework for \\textbf{T}ext-\\textbf{G}raph \\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\textbf{Text-to-Graph} channel that utilizes the \\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.",
+            "title": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
+            "updated": "2026-05-07T03:49:37Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.05806v1",
+            "arxiv_id": "2605.05806",
+            "authors": [
+              "Elad Hoffer",
+              "Yochai Blau",
+              "Ron Banner",
+              "Daniel Soudry",
+              "Boris Ginsburg"
+            ],
+            "categories": [
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.05806v1",
+            "published": "2026-05-07T07:42:28Z",
+            "summary": "Retrieval-augmented generation (RAG) typically treats retrieval and generation as separate systems. We ask whether an attention-based encoder-decoder can instead retrieve directly from its own internal representations. We introduce INTRA (INTrinsic Retrieval via Attention), a framework where decoder attention queries score pre-encoded evidence chunks that are then directly reused as context for generation. By construction, INTRA unifies retrieval and generation, eliminating the retriever-generator mismatch typical of RAG pipelines. This design also amortizes context encoding by reusing precomputed encoder states across queries. On question-answering benchmarks, INTRA outperforms strong engineered retrieval pipelines on both evidence recall and end-to-end answer quality. Our results demonstrate that attention-based models already possess a retrieval mechanism that can be elicited, rather than added as an external module.",
+            "title": "Retrieval from Within: An Intrinsic Capability of Attention-Based Models",
+            "updated": "2026-05-07T07:42:28Z"
+          }
+        ]
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-91380ffd22f9f30b",
+        "output": "{'selected_ids': ['2605.05594', '2605.05643', '2605.05806'], 'selected_papers': [{'arxiv_id': '2605.05594', 'title': 'The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation', 'authors': ['Hoin Jung', 'Xiaoqian Wang'], 'published': '2026-05-07T02:27:04Z', 'updated': '2026-05-07T02:27:04Z', 'summary': 'While Multimodal Large Language Models (MLLMs) are increasingly integrated with Retrieval-Augmented Generation (RAG) to mitigate hallucinations, the introduction of external documents can conceal severe failure modes at the instance level. We identify and formalize the phenomenon of recorruption, where the introduction of even perfectly accurate \"oracle\" context causes a capable model to abandon an initially correct prediction. Through a mechanistic diagnosis of internal attention matrices, we show that recorruption is driven by a two-fold attentional collapse: (1) visual blindness, characterized by the systemic suppression of visual attention mass ($M_{vis}$) and sharpness ($S_{vis}$), and (2) a structural positional bias that forces the model to prioritize boundary tokens over semantic relevance. Our analysis reveals an Illusion of Success, demonstrating that many seemingly correct RAG outcomes are merely positional coincidences where the model\\'s textual copying bias happens to align with the ground-truth location. To address these vulnerabilities, we propose Bottleneck Attention Intervention for Recovery (BAIR), a parameter-free, inference-time framework that restores visual saliency and applies position-aware penalties to textual distractors. Across medical factuality, social fairness, and geospatial benchmarks, BAIR successfully restores multimodal grounding and improves diagnostic reliability without requiring model retraining or fine-tuning.', 'categories': ['cs.CL', 'cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2605.05594v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05594v1'}, {'arxiv_id': '2605.05643', 'title': 'Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG', 'authors': ['Jiarui Zhong', 'Hong Cai Chen'], 'published': '2026-05-07T03:49:37Z', 'updated': '2026-05-07T03:49:37Z', 'summary': 'Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\\\textbf{TGS-RAG}, a unified framework for \\\\textbf{T}ext-\\\\textbf{G}raph \\\\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\\\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\\\textbf{Text-to-Graph} channel that utilizes the \\\\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.', 'categories': ['cs.AI', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.05643v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05643v1'}, {'arxiv_id': '2605.05806', 'title': 'Retrieval from Within: An Intrinsic Capability of Attention-Based Models', 'authors': ['Elad Hoffer', 'Yochai Blau', 'Ron Banner', 'Daniel Soudry', 'Boris Ginsburg'], 'published': '2026-05-07T07:42:28Z', 'updated': '2026-05-07T07:42:28Z', 'summary': 'Retrieval-augmented generation (RAG) typically treats retrieval and generation as separate systems. We ask whether an attention-based encoder-decoder can instead retrieve directly from its own internal representations. We introduce INTRA (INTrinsic Retrieval via Attention), a framework where decoder attention queries score pre-encoded evidence chunks that are then directly reused as context for generation. By construction, INTRA unifies retrieval and generation, eliminating the retriever-generator mismatch typical of RAG pipelines. This design also amortizes context encoding by reusing precomputed encoder states across queries. On question-answering benchmarks, INTRA outperforms strong engineered retrieval pipelines on both evidence recall and end-to-end answer quality. Our results demonstrate that attention-based models already possess a retrieval mechanism that can be elicited, rather than added as an external module.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2605.05806v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05806v1'}]}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     }
   ],
-  "total_checks": 3,
+  "total_checks": 12,
   "trial": 3,
   "usage": {
-    "input_tokens": 114824,
-    "output_tokens": 6720,
-    "requests": 43,
-    "total_tokens": 121544
+    "input_tokens": 92148,
+    "output_tokens": 3696,
+    "requests": 23,
+    "total_tokens": 95844
   },
   "validation_notes": [
-    "expected at least 3 grounded claims, found 0",
     "INFO: retried after arXiv rate limit 2 time(s) with 0.5s pause"
   ],
   "variant": {
@@ -444,5 +619,5 @@
     "system_prompt": "fixture-system-prompt",
     "tool_profile": "real-model"
   },
-  "verification_mode": "none"
+  "verification_mode": "url_fallback"
 }

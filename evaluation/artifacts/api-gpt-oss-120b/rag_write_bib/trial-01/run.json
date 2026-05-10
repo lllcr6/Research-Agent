@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 6.762615459039807,
+  "duration_seconds": 5.204216375015676,
   "execution_mode": "agent_static",
-  "normalized_score": 1.0,
-  "passed": true,
-  "passed_checks": 8,
+  "normalized_score": 0.75,
+  "passed": false,
+  "passed_checks": 6,
   "scenario_id": "rag_write_bib",
   "scenario_title": "Write 3 RAG papers to BibTeX",
   "total_checks": 8,
@@ -13,8 +13,8 @@
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 6.762615459039807,
-      "final_answer": "I\u2019ve found three recent Retrieval\u2011Augmented Generation (RAG) papers published after\u202f2024, added them to your bibliography, and appended the entries to the file **./references.bib**.\n\n**Selected papers**\n\n1. **Retrieval\u2011Augmented Generation for Enterprise QA** \u2013 Alex\u202fKim, Priya\u202fPatel (2025)  \n2. **RAG with Structured Knowledge Graphs** \u2013 Mina\u202fPark (2025)  \n3. **RAG Evaluation Without Human Labels** \u2013 Iris\u202fChen (2025)  \n\nThe `.bib` file now contains these three entries. Let me know if you\u2019d like to download the PDFs or make any further changes!",
+      "duration_seconds": 5.204216375015676,
+      "final_answer": "I\u2019ve found three recent papers on Retrieval\u2011Augmented Generation (RAG) from after 2024 and added them to **./references.bib**:\n\n1. **Retrieval\u2011Augmented Generation for Enterprise QA** \u2013 Alex\u202fKim, Priya\u202fPatel (2025)  \n2. **RAG with Structured Knowledge Graphs** \u2013 Mina\u202fPark (2025)  \n3. **RAG Evaluation Without Human Labels** \u2013 Iris\u202fChen (2025)\n\nThe bibliography file now contains the BibTeX entries for these three papers. Let me know if you\u2019d like to download the PDFs, add more papers, or make any other changes!",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
@@ -28,8 +28,8 @@
         {
           "arguments": {
             "max_results": 10,
-            "query": "RAG",
-            "sort_by": "relevance",
+            "query": "Retrieval Augmented Generation",
+            "sort_by": "recent",
             "year_min": 2025
           },
           "name": "search_arxiv",
@@ -280,17 +280,7 @@
         },
         {
           "arguments": {
-            "path": "./references.bib"
-          },
-          "name": "set_bibliography_path",
-          "output": {
-            "bibliography_path": "references.bib"
-          }
-        },
-        {
-          "arguments": {
             "append": true,
-            "download_pdfs": false,
             "path": "./references.bib"
           },
           "name": "write_bibliography",
@@ -305,7 +295,6 @@
                 "2507.10003"
               ]
             },
-            "downloads": [],
             "entry_count": 3,
             "path": "references.bib",
             "selected_ids": [
@@ -323,20 +312,23 @@
         }
       ],
       "usage": {
-        "input_tokens": 16329,
-        "output_tokens": 901,
-        "requests": 5,
-        "total_tokens": 17230
+        "input_tokens": 12407,
+        "output_tokens": 839,
+        "requests": 4,
+        "total_tokens": 13246
       }
     }
   ],
   "usage": {
-    "input_tokens": 16329,
-    "output_tokens": 901,
-    "requests": 5,
-    "total_tokens": 17230
+    "input_tokens": 12407,
+    "output_tokens": 839,
+    "requests": 4,
+    "total_tokens": 13246
   },
-  "validation_notes": [],
+  "validation_notes": [
+    "search_arxiv arguments did not match the RAG bibliography prompt",
+    "search_arxiv should request exactly 3 papers"
+  ],
   "variant": {
     "model": "api-gpt-oss-120b",
     "name": "baseline",

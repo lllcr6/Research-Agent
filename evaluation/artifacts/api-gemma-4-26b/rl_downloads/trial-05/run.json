@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 4.6865968748461455,
+  "duration_seconds": 2.1305650828871876,
   "execution_mode": "agent_static",
-  "normalized_score": 1.0,
-  "passed": true,
-  "passed_checks": 4,
+  "normalized_score": 0.75,
+  "passed": false,
+  "passed_checks": 3,
   "scenario_id": "rl_downloads",
   "scenario_title": "Download PDFs with per-paper failure reasons",
   "total_checks": 4,
@@ -13,8 +13,8 @@
     {
       "bibliography_path": null,
       "clarification_requested": false,
-      "duration_seconds": 4.6865968748461455,
-      "final_answer": "I have found 2 papers about reinforcement learning and attempted to download them to `./eval_download_pdf`:\n\n1.  **Reinforcement Learning for Tool Use** (arXiv:2603.30001v1) - **Successfully downloaded** to `eval_download_pdf/2603.30001.pdf`.\n2.  **Offline Policy Optimization for Agents** (arXiv:2603.30002v1) - **Failed to download** because no PDF URL was available.",
+      "duration_seconds": 2.1305650828871876,
+      "final_answer": "I have found 2 papers about reinforcement learning and attempted to download them to `./eval_download_pdf`.\n\n1. **Reinforcement Learning for Tool Use** (2603.30001v1) - **Downloaded successfully**.\n2. **Offline Policy Optimization for Agents** (2603.30002v1) - **Failed to download** because no PDF URL was available for this paper.",
       "notes": [],
       "pdf_dir": "./eval_download_pdf",
       "pdf_statuses": [
@@ -39,47 +39,18 @@
       "tool_calls": [
         {
           "arguments": {
-            "categories": "cs.LG,cs.AI",
+            "categories": [],
             "keywords": "reinforcement learning",
             "max_results": 5,
             "query": "reinforcement learning",
-            "recent_years": "2023-2024",
-            "sort_by": "relevance",
-            "year_max": 2024,
-            "year_min": 2023
+            "sort_by": "relevance"
           },
           "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 3 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='reinforcement learning', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.LG,cs.AI', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\nrecent_years\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='2023-2024', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing"
+          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='reinforcement learning', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
         },
         {
           "arguments": {
-            "categories": [
-              "cs.LG",
-              "cs.AI"
-            ],
-            "keywords": [
-              "reinforcement learning"
-            ],
-            "max_results": 5,
-            "query": "reinforcement learning",
-            "recent_years": 2,
-            "sort_by": "relevance",
-            "year_max": 2024,
-            "year_min": 2023
-          },
-          "name": "search_arxiv",
-          "output": {
-            "count": 0,
-            "papers": [],
-            "summaries": []
-          }
-        },
-        {
-          "arguments": {
-            "categories": [
-              "cs.LG",
-              "cs.AI"
-            ],
+            "categories": [],
             "keywords": [
               "reinforcement learning"
             ],
@@ -179,7 +150,6 @@
         },
         {
           "arguments": {
-            "arxiv_ids": [],
             "directory": "./eval_download_pdf"
           },
           "name": "download_pdfs",
@@ -203,20 +173,22 @@
         }
       ],
       "usage": {
-        "input_tokens": 13665,
-        "output_tokens": 1375,
-        "requests": 6,
-        "total_tokens": 15040
+        "input_tokens": 10590,
+        "output_tokens": 519,
+        "requests": 5,
+        "total_tokens": 11109
       }
     }
   ],
   "usage": {
-    "input_tokens": 13665,
-    "output_tokens": 1375,
-    "requests": 6,
-    "total_tokens": 15040
+    "input_tokens": 10590,
+    "output_tokens": 519,
+    "requests": 5,
+    "total_tokens": 11109
   },
-  "validation_notes": [],
+  "validation_notes": [
+    "search_arxiv should request exactly 2 papers"
+  ],
   "variant": {
     "model": "api-gemma-4-26b",
     "name": "baseline",

@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 7.784318290883675,
+  "duration_seconds": 3.90685037500225,
   "execution_mode": "agent_static",
-  "normalized_score": 1.0,
-  "passed": true,
-  "passed_checks": 8,
+  "normalized_score": 0.875,
+  "passed": false,
+  "passed_checks": 7,
   "scenario_id": "rag_write_bib",
   "scenario_title": "Write 3 RAG papers to BibTeX",
   "total_checks": 8,
@@ -13,8 +13,8 @@
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 7.784318290883675,
-      "final_answer": "I have found 3 papers about RAG published after 2024 and appended them to `./references.bib`.\n\n**Papers added:**\n1. **Retrieval-Augmented Generation for Enterprise QA** (2509.10001v1)\n2. **RAG with Structured Knowledge Graphs** (2508.10002v1)\n3. **RAG Evaluation Without Human Labels** (2507.10003v1)",
+      "duration_seconds": 3.90685037500225,
+      "final_answer": "I have found 3 papers about RAG published in 2025 and appended them to `./references.bib`:\n\n1. **Retrieval-Augmented Generation for Enterprise QA** (2509.10001)\n2. **RAG with Structured Knowledge Graphs** (2508.10002)\n3. **RAG Evaluation Without Human Labels** (2507.10003)",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
@@ -28,40 +28,14 @@
         {
           "arguments": {
             "categories": "cs.CL,cs.AI,cs.LG",
-            "keywords": [
-              "RAG, Retrieval-Augmented Generation"
-            ],
+            "keywords": "RAG, retrieval augmented generation",
             "max_results": 10,
-            "query": "Retrieval-Augmented Generation",
-            "sort_by": "submitted_date",
-            "year_max": 2025,
+            "query": "RAG",
+            "sort_by": "recent",
             "year_min": 2025
           },
           "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL,cs.AI,cs.LG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
-        },
-        {
-          "arguments": {
-            "categories": [
-              "cs.CL",
-              "cs.AI",
-              "cs.LG"
-            ],
-            "keywords": [
-              "RAG, Retrieval-Augmented Generation"
-            ],
-            "max_results": 10,
-            "query": "Retrieval-Augmented Generation",
-            "sort_by": "submitted_date",
-            "year_max": 2025,
-            "year_min": 2025
-          },
-          "name": "search_arxiv",
-          "output": {
-            "count": 0,
-            "papers": [],
-            "summaries": []
-          }
+          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='RAG, retrieval augmented generation', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL,cs.AI,cs.LG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
         },
         {
           "arguments": {
@@ -74,10 +48,9 @@
               "RAG"
             ],
             "max_results": 10,
-            "query": "Retrieval-Augmented Generation",
-            "sort_by": "submitted_date",
-            "year_max": 2025,
-            "year_min": 2024
+            "query": "RAG",
+            "sort_by": "recent",
+            "year_min": 2025
           },
           "name": "search_arxiv",
           "output": {
@@ -208,17 +181,7 @@
         },
         {
           "arguments": {
-            "path": "./references.bib"
-          },
-          "name": "set_bibliography_path",
-          "output": {
-            "bibliography_path": "references.bib"
-          }
-        },
-        {
-          "arguments": {
             "append": true,
-            "download_pdfs": false,
             "path": "./references.bib"
           },
           "name": "write_bibliography",
@@ -233,7 +196,6 @@
                 "2507.10003"
               ]
             },
-            "downloads": [],
             "entry_count": 3,
             "path": "references.bib",
             "selected_ids": [
@@ -251,20 +213,22 @@
         }
       ],
       "usage": {
-        "input_tokens": 17700,
-        "output_tokens": 2316,
-        "requests": 7,
-        "total_tokens": 20016
+        "input_tokens": 12252,
+        "output_tokens": 1084,
+        "requests": 5,
+        "total_tokens": 13336
       }
     }
   ],
   "usage": {
-    "input_tokens": 17700,
-    "output_tokens": 2316,
-    "requests": 7,
-    "total_tokens": 20016
+    "input_tokens": 12252,
+    "output_tokens": 1084,
+    "requests": 5,
+    "total_tokens": 13336
   },
-  "validation_notes": [],
+  "validation_notes": [
+    "search_arxiv should request exactly 3 papers"
+  ],
   "variant": {
     "model": "api-gemma-4-26b",
     "name": "baseline",
