@@ -108,17 +108,10 @@ Evaluation outputs:
 
 - Per-run artifacts are written under `evaluation/artifacts/<model>/<scenario>/trial-xx/`.
 - Each model writes its summary to `evaluation/artifacts/<model>/summary.json`.
-- The currently completed summary available in this repo is [evaluation/artifacts/api-gpt-oss-120b/summary.json](evaluation/artifacts/api-gpt-oss-120b/summary.json).
 
 ## Demo video
 
-YouTube unlisted link: `PLACEHOLDER`
-
-Suggested contents for the 3-5 minute demo:
-
-- show the pipeline running end-to-end
-- show evaluation results
-- walk through the core code and prompting logic
+YouTube unlisted link: `https://www.youtube.com/watch?v=k-pLyCm3fco`
 
 ## Eval results
 
