@@ -11,6 +11,7 @@ from agents.memory.sqlite_session import SQLiteSession
 from .agent import build_agent
 from .config import load_client, resolve_model_name
 from .context import ResearchContext
+from .history_export import export_history_sqlite_to_json
 from .session import ResearchSession
 
 SESSION_STORAGE_DIR = Path("agent_sessions")
@@ -71,6 +72,21 @@ def _ensure_parent_dir(path: Path | None) -> None:
     if path is None:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
+
+
+def _history_json_path(history_db_path: Path | None) -> Path | None:
+    if history_db_path is None or str(history_db_path) == ":memory:":
+        return None
+    return history_db_path.with_suffix(".json")
+
+
+def _export_history_json(context: ResearchContext) -> None:
+    if context.history_db_path is None:
+        return
+    output_path = _history_json_path(context.history_db_path)
+    if output_path is None:
+        return
+    export_history_sqlite_to_json(context.history_db_path, output_path)
 
 
 def load_context(args: argparse.Namespace) -> ResearchContext:
@@ -168,9 +184,11 @@ def run_with_interruptions(context: ResearchContext, prompt: str, model_name: st
         next_input, denial_message = _handle_interruptions(result)
         if denial_message is not None:
             context.save()
+            _export_history_json(context)
             return denial_message
         result = Runner.run_sync(agent, next_input, session=history)
     context.save()
+    _export_history_json(context)
     final_output = str(getattr(result, "final_output", "") or "")
     if final_output.strip():
         return final_output
@@ -215,11 +233,13 @@ def run_interactive(context: ResearchContext, model_name: str | None) -> None:
                 next_input, denial_message = _handle_interruptions(result)
                 if denial_message is not None:
                     context.save()
+                    _export_history_json(context)
                     print(denial_message)
                     break
                 result = Runner.run_sync(agent, next_input, session=history)
             else:
                 context.save()
+                _export_history_json(context)
                 final_output = str(getattr(result, "final_output", "") or "")
                 if final_output.strip():
                     print(final_output)
@@ -230,6 +250,7 @@ def run_interactive(context: ResearchContext, model_name: str | None) -> None:
                 else:
                     print("No final text was produced, but the run completed.")
             context.save()
+            _export_history_json(context)
         except Exception as exc:  # noqa: BLE001
             print(f"Error: {exc}")
 
