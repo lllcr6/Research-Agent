@@ -87,6 +87,7 @@ class CliRegressionTests(unittest.TestCase):
     @patch("paper_research.cli.resolve_model_name", side_effect=lambda model: model)
     @patch("paper_research.cli.build_agent")
     @patch("paper_research.cli.Runner.run_sync")
+    @patch("paper_research.cli.export_history_sqlite_to_json")
     @patch(
         "paper_research.cli._handle_interruptions",
         return_value=(None, "Bibliography write cancelled because approval was denied."),
@@ -94,6 +95,7 @@ class CliRegressionTests(unittest.TestCase):
     def test_run_with_interruptions_stops_after_denial(
         self,
         handle_interruptions: MagicMock,
+        export_history: MagicMock,
         run_sync: MagicMock,
         build_agent: MagicMock,
         resolve_model_name: MagicMock,
@@ -118,6 +120,7 @@ class CliRegressionTests(unittest.TestCase):
         self.assertEqual(run_sync.call_count, 1)
         handle_interruptions.assert_called_once()
         context.save.assert_called_once()
+        export_history.assert_not_called()
 
     @patch("paper_research.cli._prompt_for_approval", return_value=True)
     def test_handle_interruptions_returns_resumed_state_after_approval(
@@ -144,10 +147,12 @@ class CliRegressionTests(unittest.TestCase):
     @patch("paper_research.cli.resolve_model_name", side_effect=lambda model: model)
     @patch("paper_research.cli.build_agent")
     @patch("paper_research.cli.Runner.run_sync")
+    @patch("paper_research.cli.export_history_sqlite_to_json")
     @patch("paper_research.cli._prompt_for_approval", return_value=True)
     def test_run_with_interruptions_omits_context_when_resuming(
         self,
         prompt_for_approval: MagicMock,
+        export_history: MagicMock,
         run_sync: MagicMock,
         build_agent: MagicMock,
         resolve_model_name: MagicMock,
@@ -179,6 +184,44 @@ class CliRegressionTests(unittest.TestCase):
         self.assertIs(first_call.kwargs["context"], context)
         self.assertNotIn("context", second_call.kwargs)
         prompt_for_approval.assert_called_once()
+        export_history.assert_not_called()
+
+    @patch("paper_research.cli.SQLiteSession")
+    @patch("paper_research.cli.load_client")
+    @patch("paper_research.cli.resolve_model_name", side_effect=lambda model: model)
+    @patch("paper_research.cli.build_agent")
+    @patch("paper_research.cli.Runner.run_sync")
+    @patch("paper_research.cli.export_history_sqlite_to_json")
+    def test_run_with_interruptions_exports_json_beside_history_db(
+        self,
+        export_history: MagicMock,
+        run_sync: MagicMock,
+        build_agent: MagicMock,
+        resolve_model_name: MagicMock,
+        load_client: MagicMock,
+        sqlite_session: MagicMock,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            history_db_path = Path(tmpdir) / "agent_sessions" / "test-session" / "history.sqlite"
+            context = SimpleNamespace(
+                session_id="test-session",
+                history_session_id="test",
+                history_db_path=history_db_path,
+                session=SimpleNamespace(selected_ids=[], last_results=[]),
+                save=MagicMock(),
+            )
+            run_sync.return_value = SimpleNamespace(interruptions=[], final_output="Done")
+            build_agent.return_value = object()
+            sqlite_session.return_value = object()
+            load_client.return_value = object()
+
+            output = run_with_interruptions(context, "write the bibliography", None)
+
+        self.assertEqual(output, "Done")
+        export_history.assert_called_once_with(
+            history_db_path,
+            history_db_path.with_suffix(".json"),
+        )
 
 
 if __name__ == "__main__":
