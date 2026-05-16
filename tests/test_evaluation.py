@@ -108,6 +108,50 @@ class EvaluationSuiteTests(unittest.TestCase):
             self.assertTrue(bib_path.exists())
             self.assertGreaterEqual(bib_path.read_text(encoding="utf-8").count("@misc{"), 2)
 
+    def test_delete_bibliography_entry_scenario_removes_one_entry(self) -> None:
+        scenario = next(spec for spec in default_scenarios() if spec.scenario_id == "delete_bib_entry")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            evaluate_suite([VariantSpec(name="baseline")], scenarios=[scenario], output_dir=Path(tmpdir))
+
+            run_path = Path(tmpdir) / "fixture-model" / "delete_bib_entry" / "trial-01" / "run.json"
+            run_data = json.loads(run_path.read_text(encoding="utf-8"))
+            self.assertTrue(run_data["passed"])
+            self.assertEqual(len(run_data["turns"]), 2)
+            remove_calls = [
+                call
+                for turn in run_data["turns"]
+                for call in turn["tool_calls"]
+                if call["name"] == "remove_bibliography_entry"
+            ]
+            self.assertEqual(len(remove_calls), 1)
+            self.assertEqual(remove_calls[0]["arguments"]["arxiv_id"], "2508.10002v1")
+            self.assertEqual(remove_calls[0]["output"]["status"], "removed")
+            self.assertEqual(remove_calls[0]["output"]["removed_ids"], ["2508.10002"])
+            bib_path = Path(tmpdir) / "fixture-model" / "delete_bib_entry" / "trial-01" / "references.bib"
+            self.assertTrue(bib_path.exists())
+            text = bib_path.read_text(encoding="utf-8")
+            self.assertEqual(text.count("@misc{"), 1)
+            self.assertNotIn("RAG with Structured Knowledge Graphs", text)
+
+    def test_approval_denied_scenario_does_not_write_bibliography(self) -> None:
+        scenario = next(spec for spec in default_scenarios() if spec.scenario_id == "approval_denied_write_bib")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            evaluate_suite([VariantSpec(name="baseline")], scenarios=[scenario], output_dir=Path(tmpdir))
+
+            run_path = Path(tmpdir) / "fixture-model" / "approval_denied_write_bib" / "trial-01" / "run.json"
+            run_data = json.loads(run_path.read_text(encoding="utf-8"))
+            self.assertTrue(run_data["passed"])
+            self.assertIn("approval was denied", run_data["turns"][0]["final_answer"].lower())
+            write_calls = [
+                call
+                for turn in run_data["turns"]
+                for call in turn["tool_calls"]
+                if call["name"] == "write_bibliography"
+            ]
+            self.assertEqual(len(write_calls), 1)
+            bib_path = Path(tmpdir) / "fixture-model" / "approval_denied_write_bib" / "trial-01" / "references.bib"
+            self.assertFalse(bib_path.exists())
+
     def test_append_bibliography_scenario_uses_append_true_for_both_writes(self) -> None:
         scenario = next(spec for spec in default_scenarios() if spec.scenario_id == "ai_agents_append")
         with tempfile.TemporaryDirectory() as tmpdir:

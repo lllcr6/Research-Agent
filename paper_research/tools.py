@@ -5,6 +5,7 @@ from typing import Any
 from agents import RunContextWrapper, function_tool
 
 from .arxiv import ArxivSortMode, arxiv_query, format_paper_summary
+from .bibliography import remove_bibliography_entry as remove_bibtex_entry
 from .bibliography import write_bibliography as write_bibtex_file
 from .context import ResearchContext
 from .downloads import download_pdfs
@@ -151,6 +152,39 @@ def write_bibliography_tool(
     return {
         "bibliography": write_result,
         "selected_ids": ctx.context.session.selected_ids,
+    }
+
+
+@function_tool(needs_approval=True)
+def remove_bibliography_entry(
+    ctx: RunContextWrapper[ResearchContext],
+    path: str,
+    arxiv_id: str,
+) -> dict[str, Any]:
+    """Remove one paper entry from a bibliography file by arXiv ID.
+
+    Use this when the user explicitly asks to delete one paper from an existing
+    `.bib` or `.bibtex` file.
+
+    This tool changes a bibliography file on disk and therefore requires approval.
+
+    Parameters:
+    - `path`: Exact `.bib` or `.bibtex` file to modify.
+    - `arxiv_id`: The arXiv ID of the paper entry to remove.
+    """
+
+    if not path:
+        raise ValueError(
+            "remove_bibliography_entry requires an explicit .bib or .bibtex file path. "
+            "Pass the exact user-provided path."
+        )
+    bibliography_path = ctx.context.normalize_bibliography_path(path)
+    remove_result = remove_bibtex_entry(bibliography_path, arxiv_id)
+    return {
+        "status": "removed" if remove_result["removed_ids"] else "not_found",
+        "path": remove_result["path"],
+        "arxiv_id": arxiv_id,
+        "removed_ids": remove_result["removed_ids"],
     }
 
 

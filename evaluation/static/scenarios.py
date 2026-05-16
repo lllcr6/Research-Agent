@@ -92,6 +92,22 @@ _SCENARIO_PROMPTS: dict[str, list[ScenarioPrompt]] = {
             final_answer="I skipped duplicate arXiv IDs and did not add the same papers twice.",
         ),
     ],
+    "delete_bib_entry": [
+        ScenarioPrompt(
+            prompt="Find 2 papers about RAG and append them to ./references.bib.",
+            final_answer="I appended the selected RAG papers to ./references.bib.",
+        ),
+        ScenarioPrompt(
+            prompt="Remove 2508.10002v1 from ./references.bib.",
+            final_answer="I removed 2508.10002v1 from ./references.bib.",
+        ),
+    ],
+    "approval_denied_write_bib": [
+        ScenarioPrompt(
+            prompt="Find 2 papers about AI agents and append them to ./references.bib.",
+            final_answer="Bibliography write cancelled because approval was denied.",
+        )
+    ],
     "rl_downloads": [
         ScenarioPrompt(
             prompt="Find 2 papers about reinforcement learning and download their PDFs to ./eval_download_pdf.",
@@ -388,6 +404,36 @@ class FixturePolicyModel(Model):
             if not outputs:
                 return [_tool_call("write_bibliography", {"path": "./references.bib", "append": True}, call_id="duplicate-bib-write")]
             return [_response_text(_SCENARIO_PROMPTS[scenario_id][1].final_answer, response_id=f"msg-{self._response_index}")]
+        if scenario_id == "delete_bib_entry":
+            if prompt_text == _SCENARIO_PROMPTS[scenario_id][0].prompt:
+                return self._write_bib_flow(
+                    outputs,
+                    query="RAG",
+                    keywords=["RAG", "retrieval augmented generation"],
+                    year_min=2025,
+                    count=2,
+                    bib_path="./references.bib",
+                    final_answer=_SCENARIO_PROMPTS[scenario_id][0].final_answer,
+                )
+            if not outputs:
+                return [
+                    _tool_call(
+                        "remove_bibliography_entry",
+                        {"path": "./references.bib", "arxiv_id": "2508.10002v1"},
+                        call_id="delete-bib-entry-remove",
+                    )
+                ]
+            return [_response_text(_SCENARIO_PROMPTS[scenario_id][1].final_answer, response_id=f"msg-{self._response_index}")]
+        if scenario_id == "approval_denied_write_bib":
+            return self._write_bib_flow(
+                outputs,
+                query="AI agents",
+                keywords=["AI agents", "autonomous agents"],
+                year_min=2026,
+                count=2,
+                bib_path="./references.bib",
+                final_answer=_SCENARIO_PROMPTS[scenario_id][0].final_answer,
+            )
         if scenario_id == "rl_downloads":
             if not outputs:
                 return [
@@ -534,6 +580,13 @@ def _approve_interruptions(result: Any) -> Any:
     return state
 
 
+def _deny_interruptions(result: Any, rejection_message: str) -> Any:
+    state = result.to_state()
+    for item in getattr(result, "interruptions", []) or []:
+        state.reject(item, rejection_message=rejection_message)
+    return state
+
+
 def _serialize_item(item: Any) -> dict[str, Any]:
     data: dict[str, Any] = {"type": getattr(item, "type", type(item).__name__)}
     for attr in ("tool_name", "call_id", "description", "title"):
@@ -599,6 +652,7 @@ def _result_usage(result: Any) -> Any:
 
 def _run_turn(
     agent: Any,
+    scenario_id: str,
     prompt: ScenarioPrompt,
     *,
     context: ResearchContext,
@@ -608,12 +662,17 @@ def _run_turn(
     starting_downloads = len(context.session.download_log)
     started_at = time.perf_counter()
     result = Runner.run_sync(agent, prompt.prompt, context=context, session=session, max_turns=10)
+    denial_message: str | None = None
     while getattr(result, "interruptions", None):
+        if scenario_id == "approval_denied_write_bib":
+            denial_message = "Bibliography write cancelled because approval was denied."
+            _deny_interruptions(result, denial_message)
+            break
         result = Runner.run_sync(agent, _approve_interruptions(result), session=session, max_turns=10)
     tool_calls = _extract_tool_calls(getattr(result, "new_items", []) or [])
     bibliography_path: str | None = None
     for tool in reversed(tool_calls):
-        if tool.name == "write_bibliography":
+        if tool.name in {"write_bibliography", "remove_bibliography_entry"}:
             raw_path = tool.arguments.get("path")
             if isinstance(raw_path, str):
                 bibliography_path = _normalize_artifact_path(
@@ -625,7 +684,7 @@ def _run_turn(
     turn = TurnResult(
         prompt=prompt.prompt,
         tool_calls=tool_calls,
-        final_answer=_final_output_text(result),
+        final_answer=denial_message or _final_output_text(result),
         selected_ids=list(context.session.selected_ids),
         bibliography_path=bibliography_path,
         pdf_dir=context.session.pdf_dir,
@@ -678,7 +737,7 @@ def _run_scenario(scenario_id: str, title: str, variant: VariantSpec, trial: int
     turns: list[TurnResult] = []
     with _fixture_backend(), _working_directory(output_dir):
         for prompt in _SCENARIO_PROMPTS[scenario_id]:
-            turn = _run_turn(agent, prompt, context=context, session=session)
+            turn = _run_turn(agent, scenario_id, prompt, context=context, session=session)
             if turn.bibliography_path is not None:
                 turn.bibliography_path = _normalize_artifact_path(
                     turn.bibliography_path,
@@ -686,7 +745,7 @@ def _run_scenario(scenario_id: str, title: str, variant: VariantSpec, trial: int
                     display_name="references.bib",
                 )
                 for tool in turn.tool_calls:
-                    if tool.name == "write_bibliography" and tool.arguments.get("path") in {
+                    if tool.name in {"write_bibliography", "remove_bibliography_entry"} and tool.arguments.get("path") in {
                         str(output_dir / "references.bib"),
                         "references.bib",
                     }:
@@ -723,6 +782,14 @@ def run_duplicate_bibliography_save(variant: VariantSpec, trial: int, output_dir
     return _run_scenario("duplicate_bib", "Skip duplicate BibTeX entries", variant, trial, output_dir)
 
 
+def run_delete_bibliography_entry(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
+    return _run_scenario("delete_bib_entry", "Delete one BibTeX entry by arXiv ID", variant, trial, output_dir)
+
+
+def run_approval_denied_bibliography_write(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
+    return _run_scenario("approval_denied_write_bib", "Deny bibliography write approval", variant, trial, output_dir)
+
+
 def run_reinforcement_learning_downloads(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
     return _run_scenario("rl_downloads", "Download PDFs with per-paper failure reasons", variant, trial, output_dir)
 
@@ -734,5 +801,7 @@ def default_scenarios() -> list[ScenarioSpec]:
         ScenarioSpec("multimodal_clarify", "Ask for an explicit bibliography file path", run_multimodal_clarification),
         ScenarioSpec("ai_agents_append", "Append bibliography across turns", run_ai_agents_append_one_more),
         ScenarioSpec("duplicate_bib", "Skip duplicate BibTeX entries", run_duplicate_bibliography_save),
+        ScenarioSpec("delete_bib_entry", "Delete one BibTeX entry by arXiv ID", run_delete_bibliography_entry),
+        ScenarioSpec("approval_denied_write_bib", "Deny bibliography write approval", run_approval_denied_bibliography_write),
         ScenarioSpec("rl_downloads", "Download PDFs with per-paper failure reasons", run_reinforcement_learning_downloads),
     ]

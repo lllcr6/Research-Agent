@@ -7,6 +7,12 @@ from .arxiv import normalize_arxiv_id
 from .models import Paper
 
 
+ARXIV_ID_FIELD_PATTERN = re.compile(r"(?:arxiv_id|eprint)\s*=\s*[{'\"]([^}\"]+)", flags=re.IGNORECASE)
+ARXIV_URL_FIELD_PATTERN = re.compile(
+    r"url\s*=\s*[{'\"](https?://arxiv\.org/abs/([^}\"]+))", flags=re.IGNORECASE
+)
+
+
 def bibtex_escape(value: str) -> str:
     value = value.replace("\\", "\\textbackslash{}")
     value = value.replace("{", "\\{").replace("}", "\\}")
@@ -24,12 +30,59 @@ def existing_bib_arxiv_ids(bib_path: Path) -> set[str]:
     if not bib_path.exists():
         return set()
     text = bib_path.read_text(encoding="utf-8")
+    return _extract_arxiv_ids_from_bibtex_text(text)
+
+
+def _extract_arxiv_ids_from_bibtex_text(text: str) -> set[str]:
     ids = set()
-    for match in re.finditer(r"(?:arxiv_id|eprint)\s*=\s*[{'\"]([^}\"]+)", text, flags=re.IGNORECASE):
+    for match in ARXIV_ID_FIELD_PATTERN.finditer(text):
         ids.add(normalize_arxiv_id(match.group(1)))
-    for match in re.finditer(r"url\s*=\s*[{'\"](https?://arxiv\.org/abs/([^}\"]+))", text, flags=re.IGNORECASE):
+    for match in ARXIV_URL_FIELD_PATTERN.finditer(text):
         ids.add(normalize_arxiv_id(match.group(2)))
     return ids
+
+
+def _split_bibtex_entries(text: str) -> list[str]:
+    entries: list[str] = []
+    i = 0
+    length = len(text)
+    while i < length:
+        start = text.find("@", i)
+        if start == -1:
+            break
+
+        brace_index = -1
+        opener = ""
+        for j in range(start, length):
+            char = text[j]
+            if char in "{(":
+                brace_index = j
+                opener = char
+                break
+            if char == "\n":
+                continue
+        if brace_index == -1:
+            break
+
+        closer = "}" if opener == "{" else ")"
+        depth = 0
+        end = brace_index
+        while end < length:
+            char = text[end]
+            if char == opener:
+                depth += 1
+            elif char == closer:
+                depth -= 1
+                if depth == 0:
+                    end += 1
+                    break
+            end += 1
+        else:
+            end = length
+
+        entries.append(text[start:end].strip())
+        i = end
+    return [entry for entry in entries if entry]
 
 
 def paper_to_bibtex(paper: Paper) -> str:
@@ -95,4 +148,43 @@ def write_bibliography(path: Path, papers: list[Paper], *, append: bool = True) 
         "written_ids": written_ids,
         "skipped_ids": skipped_ids,
         "entry_count": len(new_entries),
+    }
+
+
+def remove_bibliography_entry(path: Path, arxiv_id: str) -> dict[str, object]:
+    normalized = normalize_arxiv_id(arxiv_id)
+    if not path.exists():
+        return {
+            "path": str(path),
+            "removed_ids": [],
+            "entry_count": 0,
+        }
+
+    text = path.read_text(encoding="utf-8")
+    entries = _split_bibtex_entries(text)
+    kept_entries: list[str] = []
+    removed_ids: list[str] = []
+
+    for entry in entries:
+        entry_ids = _extract_arxiv_ids_from_bibtex_text(entry)
+        if normalized in entry_ids:
+            removed_ids.append(normalized)
+            continue
+        kept_entries.append(entry)
+
+    if not removed_ids:
+        return {
+            "path": str(path),
+            "removed_ids": [],
+            "entry_count": 0,
+        }
+
+    content = "\n\n".join(kept_entries)
+    if content:
+        content += "\n"
+    path.write_text(content, encoding="utf-8")
+    return {
+        "path": str(path),
+        "removed_ids": removed_ids,
+        "entry_count": len(removed_ids),
     }
