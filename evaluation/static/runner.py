@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import ast
+import contextlib
 import json
 import re
 import time
@@ -40,11 +42,29 @@ def _tool_calls(result: RunResult, tool_name: str) -> list[object]:
     return [tool for turn in result.turns for tool in turn.tool_calls if tool.name == tool_name]
 
 
-def _bib_output(tool_output: dict[str, object]) -> dict[str, object]:
-    nested = tool_output.get("bibliography")
+def _coerce_tool_output_dict(tool_output: object) -> dict[str, object]:
+    if isinstance(tool_output, dict):
+        return tool_output
+    if isinstance(tool_output, str):
+        with contextlib.suppress(ValueError, SyntaxError, json.JSONDecodeError):
+            parsed = ast.literal_eval(tool_output)
+            if isinstance(parsed, dict):
+                return parsed
+        with contextlib.suppress(json.JSONDecodeError):
+            parsed = json.loads(tool_output)
+            if isinstance(parsed, dict):
+                return parsed
+    return {}
+
+
+def _bib_output(tool_output: object) -> dict[str, object]:
+    tool_output_dict = _coerce_tool_output_dict(tool_output)
+    if not tool_output_dict:
+        return {}
+    nested = tool_output_dict.get("bibliography")
     if isinstance(nested, dict):
         return nested
-    return tool_output
+    return tool_output_dict
 
 
 def _tool_call_argument(tool: object, name: str) -> object:

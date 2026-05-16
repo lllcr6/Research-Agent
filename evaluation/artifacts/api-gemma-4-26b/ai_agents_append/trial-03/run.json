@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 12.799134416040033,
+  "duration_seconds": 8.172889875000692,
   "execution_mode": "agent_static",
-  "normalized_score": 1.0,
-  "passed": true,
-  "passed_checks": 10,
+  "normalized_score": 0.8,
+  "passed": false,
+  "passed_checks": 8,
   "scenario_id": "ai_agents_append",
   "scenario_title": "Append bibliography across turns",
   "total_checks": 10,
@@ -13,8 +13,8 @@
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 9.161884333007038,
-      "final_answer": "I have found two papers about AI agents and appended them to `./references.bib`:\n\n1.  **A Survey of AI Agents for Scientific Workflows** (arXiv:2601.00001v1)\n2.  **Planning with Autonomous Agents** (arXiv:2601.00002v1)",
+      "duration_seconds": 3.1225882500002626,
+      "final_answer": "I have found 2 papers about AI agents and appended them to `./references.bib`:\n\n1. **A Survey of AI Agents for Scientific Workflows** (2601.00001v1)\n2. **Planning with Autonomous Agents** (2601.00002v1)",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
@@ -27,40 +27,15 @@
         {
           "arguments": {
             "categories": [],
-            "keywords": [],
-            "max_results": 2,
-            "query": "AI agents",
-            "recent_years": [],
-            "sort_by": "relevance",
-            "year_max": null,
-            "year_min": null
-          },
-          "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nrecent_years\n  Input should be a valid integer [type=int_type, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_type"
-        },
-        {
-          "arguments": {
-            "categories": [],
-            "keywords": "AI agents",
-            "max_results": 2,
-            "query": "AI agents",
-            "sort_by": "relevance"
-          },
-          "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
-        },
-        {
-          "arguments": {
-            "categories": [],
             "keywords": [
               "AI agents"
             ],
-            "max_results": 2,
+            "max_results": 5,
             "query": "AI agents",
-            "recent_years": 0,
+            "recent_years": null,
             "sort_by": "relevance",
-            "year_max": 3000,
-            "year_min": 0
+            "year_max": null,
+            "year_min": null
           },
           "name": "search_arxiv",
           "output": {
@@ -95,9 +70,12 @@
             "keywords": [
               "LLM agents"
             ],
-            "max_results": 2,
+            "max_results": 5,
             "query": "LLM agents",
-            "sort_by": "relevance"
+            "recent_years": null,
+            "sort_by": "relevance",
+            "year_max": null,
+            "year_min": null
           },
           "name": "search_arxiv",
           "output": {
@@ -112,9 +90,12 @@
             "keywords": [
               "autonomous agents"
             ],
-            "max_results": 2,
-            "query": "autonomous AI agents",
-            "sort_by": "relevance"
+            "max_results": 5,
+            "query": "autonomous agents",
+            "recent_years": null,
+            "sort_by": "relevance",
+            "year_max": null,
+            "year_min": null
           },
           "name": "search_arxiv",
           "output": {
@@ -221,17 +202,17 @@
         }
       ],
       "usage": {
-        "input_tokens": 17906,
-        "output_tokens": 2458,
-        "requests": 8,
-        "total_tokens": 20364
+        "input_tokens": 15474,
+        "output_tokens": 764,
+        "requests": 6,
+        "total_tokens": 16238
       }
     },
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 3.6372500830329955,
-      "final_answer": "I have added one more paper about tool-using LLMs to `./references.bib`:\n\n1. **Tool-Using LLMs for Long-Horizon Control** (arXiv:2601.00003v1)",
+      "duration_seconds": 5.050301625000429,
+      "final_answer": "I have added the paper \"Tool-Using LLMs for Long-Horizon Control\" (2601.00003v1) to your `./references.bib` file.",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
@@ -246,9 +227,12 @@
             "keywords": [
               "tool-using LLMs"
             ],
-            "max_results": 1,
+            "max_results": 5,
             "query": "tool-using LLMs",
-            "sort_by": "relevance"
+            "recent_years": null,
+            "sort_by": "relevance",
+            "year_max": null,
+            "year_min": null
           },
           "name": "search_arxiv",
           "output": {
@@ -337,20 +321,23 @@
         }
       ],
       "usage": {
-        "input_tokens": 14082,
-        "output_tokens": 988,
+        "input_tokens": 14704,
+        "output_tokens": 1327,
         "requests": 4,
-        "total_tokens": 15070
+        "total_tokens": 16031
       }
     }
   ],
   "usage": {
-    "input_tokens": 31988,
-    "output_tokens": 3446,
-    "requests": 12,
-    "total_tokens": 35434
+    "input_tokens": 30178,
+    "output_tokens": 2091,
+    "requests": 10,
+    "total_tokens": 32269
   },
-  "validation_notes": [],
+  "validation_notes": [
+    "first turn should request exactly 2 papers",
+    "second turn should request exactly 1 paper"
+  ],
   "variant": {
     "model": "api-gemma-4-26b",
     "name": "baseline",

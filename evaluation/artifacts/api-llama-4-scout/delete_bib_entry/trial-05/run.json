@@ -1,0 +1,67 @@
+{
+  "checks": [],
+  "duration_seconds": 1.3475466659874655,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.625,
+  "passed": false,
+  "passed_checks": 5,
+  "scenario_id": "delete_bib_entry",
+  "scenario_title": "Delete one BibTeX entry by arXiv ID",
+  "total_checks": 8,
+  "trial": 5,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 0.9784735409921268,
+      "final_answer": "[search_arxiv(query=\"RAG\", max_results=2, keywords=[\"RAG\"], categories=null, year_min=null, year_max=null, recent_years=null, sort_by=\"relevance\"), select_papers(arxiv_ids=[\"arxiv_id_1\", \"arxiv_id_2\"]), write_bibliography(path=\"./references.bib\", append=true)]",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Find 2 papers about RAG and append them to ./references.bib.",
+      "selected_ids": [],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 2875,
+        "output_tokens": 73,
+        "requests": 1,
+        "total_tokens": 2948
+      }
+    },
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 0.36907312499533873,
+      "final_answer": "[remove_bibliography_entry(path=\"./references.bib\", arxiv_id=\"2508.10002v1\")]",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Remove 2508.10002v1 from ./references.bib.",
+      "selected_ids": [],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 2972,
+        "output_tokens": 24,
+        "requests": 1,
+        "total_tokens": 2996
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 5847,
+    "output_tokens": 97,
+    "requests": 2,
+    "total_tokens": 5944
+  },
+  "validation_notes": [
+    "expected the first turn to write the bibliography",
+    "expected the second turn to remove one bibliography entry",
+    "bibliography file was not written"
+  ],
+  "variant": {
+    "model": "api-llama-4-scout",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

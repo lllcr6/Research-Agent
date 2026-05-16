@@ -603,6 +603,21 @@ def _serialize_item(item: Any) -> dict[str, Any]:
     return data
 
 
+def _coerce_tool_output_dict(tool_output: object) -> dict[str, Any]:
+    if isinstance(tool_output, dict):
+        return tool_output
+    if isinstance(tool_output, str):
+        with contextlib.suppress(ValueError, SyntaxError, json.JSONDecodeError):
+            parsed = ast.literal_eval(tool_output)
+            if isinstance(parsed, dict):
+                return parsed
+        with contextlib.suppress(json.JSONDecodeError):
+            parsed = json.loads(tool_output)
+            if isinstance(parsed, dict):
+                return parsed
+    return {}
+
+
 def _extract_tool_calls(new_items: list[Any]) -> list[ToolCall]:
     call_map: dict[str, dict[str, Any]] = {}
     ordered_ids: list[str] = []
@@ -617,6 +632,10 @@ def _extract_tool_calls(new_items: list[Any]) -> list[ToolCall]:
             call_id = raw_item.get("call_id")
             if call_id in call_map:
                 output = item.output
+                if not isinstance(output, dict):
+                    coerced_output = _coerce_tool_output_dict(output)
+                    if coerced_output:
+                        output = coerced_output
                 if (
                     call_map[call_id]["name"] == "write_bibliography"
                     and isinstance(output, dict)

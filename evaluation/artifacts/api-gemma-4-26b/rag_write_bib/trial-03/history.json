@@ -2,7 +2,7 @@
   "message_count": 10,
   "messages": [
     {
-      "created_at": "2026-05-10 05:43:02",
+      "created_at": "2026-05-16 04:49:13",
       "id": 1,
       "message": {
         "content": "Find 3 papers about RAG after 2024 and append them to ./references.bib.",
@@ -12,160 +12,160 @@
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:04",
+      "created_at": "2026-05-16 04:49:14",
       "id": 2,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-82f77f11cbc8e679"
+          "response_id": "chatcmpl-8b054bca3dc10cf9"
         },
         "summary": [
           {
-            "text": "The user wants to find 3 papers about \"RAG\" published after 2024 and append them to a specific bibliography file `./references.bib`.\n\nFirst, I need to search for papers.\n- `query`: \"RAG\"\n- `max_results`: 10 (I'll search for more than 3 to ensure I have good options, then select 3)\n- `year_min`: 2025 (Since \"after 2024\" means 2025 onwards)\n- `sort_by`: 'relevance' or 'recent'. Let's go with 'relevance'.\n\nWait, \"after 2024\" could mean papers from 2025. If I set `year_min` to 2025, I'll get those.\n\nPlan:\n1. Call `search_arxiv` with `query=\"RAG\"`, `max_results=10`, `year_min=2025`, `sort_by=\"relevance\"`.\n2. From the results, I'll select 3 papers using `select_papers`.\n3. Use `write_bibliography` with `path=\"./references.bib\"` and `append=True`.\n\nLet's start with the search.",
+            "text": "The user wants to find 3 papers about \"RAG\" published after 2024 and then append them to a bibliography file located at `./references.bib`.\n\nFirst, I need to search for the papers.\nThe search query should be \"RAG\".\nThe year constraint is \"after 2024\", so `year_min` should be 2025 (since \"after 2024\" implies 2025 onwards, though usually users might mean \"from 2024 onwards\" or \"including 2024\". I'll assume 2025 to be strict or just search with `year_min=2024` if I want to be safe. Actually, \"after 2024\" usually means 2025. I'll try `year_min=2025`).\nWait, the current date is 2025 (or the model's context assumes it). Let's use `year_min=2025`.\nI'll set `max_results` to something higher than 3 to ensure I can pick 3 good ones, say 10.\nI'll use `sort_by='relevance'`.\n\nStep 1: Search for papers.\nStep 2: Select 3 papers.\nStep 3: Append to `./references.bib`.\n\nLet's start with the search.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 papers about \\\"RAG\\\" published after 2024 and append them to a specific bibliography file `./references.bib`.\\n\\nFirst, I need to search for papers.\\n- `query`: \\\"RAG\\\"\\n- `max_results`: 10 (I'll search for more than 3 to ensure I have good options, then select 3)\\n- `year_min`: 2025 (Since \\\"after 2024\\\" means 2025 onwards)\\n- `sort_by`: 'relevance' or 'recent'. Let's go with 'relevance'.\\n\\nWait, \\\"after 2024\\\" could mean papers from 2025. If I set `year_min` to 2025, I'll get those.\\n\\nPlan:\\n1. Call `search_arxiv` with `query=\\\"RAG\\\"`, `max_results=10`, `year_min=2025`, `sort_by=\\\"relevance\\\"`.\\n2. From the results, I'll select 3 papers using `select_papers`.\\n3. Use `write_bibliography` with `path=\\\"./references.bib\\\"` and `append=True`.\\n\\nLet's start with the search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-82f77f11cbc8e679\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 papers about \\\"RAG\\\" published after 2024 and then append them to a bibliography file located at `./references.bib`.\\n\\nFirst, I need to search for the papers.\\nThe search query should be \\\"RAG\\\".\\nThe year constraint is \\\"after 2024\\\", so `year_min` should be 2025 (since \\\"after 2024\\\" implies 2025 onwards, though usually users might mean \\\"from 2024 onwards\\\" or \\\"including 2024\\\". I'll assume 2025 to be strict or just search with `year_min=2024` if I want to be safe. Actually, \\\"after 2024\\\" usually means 2025. I'll try `year_min=2025`).\\nWait, the current date is 2025 (or the model's context assumes it). Let's use `year_min=2025`.\\nI'll set `max_results` to something higher than 3 to ensure I can pick 3 good ones, say 10.\\nI'll use `sort_by='relevance'`.\\n\\nStep 1: Search for papers.\\nStep 2: Select 3 papers.\\nStep 3: Append to `./references.bib`.\\n\\nLet's start with the search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8b054bca3dc10cf9\"}}",
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:04",
+      "created_at": "2026-05-16 04:49:14",
       "id": 3,
       "message": {
-        "arguments": "{\"max_results\": 10, \"query\": \"RAG\", \"sort_by\": \"relevance\", \"year_min\": \"2025\"}",
-        "call_id": "chatcmpl-tool-901b23cf9b6f633b",
+        "arguments": "{\"categories\": [], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"RAG\", \"sort_by\": \"relevance\", \"year_min\": 2025}",
+        "call_id": "chatcmpl-tool-a81d21c6b12b017a",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-82f77f11cbc8e679"
+          "response_id": "chatcmpl-8b054bca3dc10cf9"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"max_results\\\": 10, \\\"query\\\": \\\"RAG\\\", \\\"sort_by\\\": \\\"relevance\\\", \\\"year_min\\\": \\\"2025\\\"}\", \"call_id\": \"chatcmpl-tool-901b23cf9b6f633b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-82f77f11cbc8e679\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [\\\"RAG\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"RAG\\\", \\\"sort_by\\\": \\\"relevance\\\", \\\"year_min\\\": 2025}\", \"call_id\": \"chatcmpl-tool-a81d21c6b12b017a\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8b054bca3dc10cf9\"}}",
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:04",
+      "created_at": "2026-05-16 04:49:14",
       "id": 4,
       "message": {
-        "call_id": "chatcmpl-tool-901b23cf9b6f633b",
-        "output": "{'count': 10, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2602.20001v1', 'title': 'Multimodal Learning with Shared Memory', 'authors': ['Sophie Lee'], 'published': '2026-04-05T00:00:00Z', 'updated': '2026-04-07T00:00:00Z', 'summary': 'Multimodal learning systems that share a compact memory across modalities.', 'categories': ['cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2602.20001v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20001v1.pdf'}, {'arxiv_id': '2602.20002v1', 'title': 'Multimodal Learning Under Weak Supervision', 'authors': ['Noah Singh', 'Emma Brown'], 'published': '2026-04-18T00:00:00Z', 'updated': '2026-04-20T00:00:00Z', 'summary': 'Weakly supervised multimodal learning with cross-modal alignment.', 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2602.20002v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20002v1.pdf'}, {'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG', '- 2602.20002v1 | Multimodal Learning Under Weak Supervision | Noah Singh, Emma Brown | 2026 | categories: cs.CV', '- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}",
+        "call_id": "chatcmpl-tool-a81d21c6b12b017a",
+        "output": "{'count': 3, 'papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}], 'summaries': ['- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-901b23cf9b6f633b\", \"output\": \"{'count': 10, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2602.20001v1', 'title': 'Multimodal Learning with Shared Memory', 'authors': ['Sophie Lee'], 'published': '2026-04-05T00:00:00Z', 'updated': '2026-04-07T00:00:00Z', 'summary': 'Multimodal learning systems that share a compact memory across modalities.', 'categories': ['cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2602.20001v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20001v1.pdf'}, {'arxiv_id': '2602.20002v1', 'title': 'Multimodal Learning Under Weak Supervision', 'authors': ['Noah Singh', 'Emma Brown'], 'published': '2026-04-18T00:00:00Z', 'updated': '2026-04-20T00:00:00Z', 'summary': 'Weakly supervised multimodal learning with cross-modal alignment.', 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2602.20002v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20002v1.pdf'}, {'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG', '- 2602.20002v1 | Multimodal Learning Under Weak Supervision | Noah Singh, Emma Brown | 2026 | categories: cs.CV', '- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a81d21c6b12b017a\", \"output\": \"{'count': 3, 'papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}], 'summaries': ['- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:04",
+      "created_at": "2026-05-16 04:49:15",
       "id": 5,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-bb065b28d51ec8c2"
+          "response_id": "chatcmpl-a5a5e1e29c187a5b"
         },
         "summary": [
           {
-            "text": "The user wants 3 papers about \"RAG\" after 2024.\nThe search results for `query=\"RAG\"`, `year_min=\"2025\"` returned several papers.\nI need to pick 3 that are specifically about RAG.\nLooking at the results:\n1. `2509.10001v1` - \"Retrieval-Augmented Generation for Enterprise QA\" (RAG)\n2. `2508.10002v1` - \"RAG with Structured Knowledge Graphs\" (RAG)\n3. `2507.10003v1` - \"RAG Evaluation Without Human Labels\" (RAG)\n\nThese are the 3 most relevant papers about RAG.\nI will select these three and then append them to `./references.bib`.",
+            "text": "The user wants to find 3 papers about RAG after 2024 and append them to `./references.bib`.\nI have searched for RAG papers with `year_min=2025` (which covers \"after 2024\").\nThe search returned 3 papers:\n1. 2509.10001v1: Retrieval-Augmented Generation for Enterprise QA\n2. 2508.10002v1: RAG with Structured Knowledge Graphs\n3. 2507.10003v1: RAG Evaluation Without Human Labels\n\nI need to:\n1. Select these 3 papers using `select_papers`.\n2. Append them to `./references.bib` using `write_bibliography` with `append=true`.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 3 papers about \\\"RAG\\\" after 2024.\\nThe search results for `query=\\\"RAG\\\"`, `year_min=\\\"2025\\\"` returned several papers.\\nI need to pick 3 that are specifically about RAG.\\nLooking at the results:\\n1. `2509.10001v1` - \\\"Retrieval-Augmented Generation for Enterprise QA\\\" (RAG)\\n2. `2508.10002v1` - \\\"RAG with Structured Knowledge Graphs\\\" (RAG)\\n3. `2507.10003v1` - \\\"RAG Evaluation Without Human Labels\\\" (RAG)\\n\\nThese are the 3 most relevant papers about RAG.\\nI will select these three and then append them to `./references.bib`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-bb065b28d51ec8c2\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 papers about RAG after 2024 and append them to `./references.bib`.\\nI have searched for RAG papers with `year_min=2025` (which covers \\\"after 2024\\\").\\nThe search returned 3 papers:\\n1. 2509.10001v1: Retrieval-Augmented Generation for Enterprise QA\\n2. 2508.10002v1: RAG with Structured Knowledge Graphs\\n3. 2507.10003v1: RAG Evaluation Without Human Labels\\n\\nI need to:\\n1. Select these 3 papers using `select_papers`.\\n2. Append them to `./references.bib` using `write_bibliography` with `append=true`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a5a5e1e29c187a5b\"}}",
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:04",
+      "created_at": "2026-05-16 04:49:15",
       "id": 6,
       "message": {
         "arguments": "{\"arxiv_ids\": [\"2509.10001v1\", \"2508.10002v1\", \"2507.10003v1\"]}",
-        "call_id": "chatcmpl-tool-9582329e596dd940",
+        "call_id": "chatcmpl-tool-a165f9c981e94dfb",
         "id": "__fake_id__",
         "name": "select_papers",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-bb065b28d51ec8c2"
+          "response_id": "chatcmpl-a5a5e1e29c187a5b"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2509.10001v1\\\", \\\"2508.10002v1\\\", \\\"2507.10003v1\\\"]}\", \"call_id\": \"chatcmpl-tool-9582329e596dd940\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-bb065b28d51ec8c2\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2509.10001v1\\\", \\\"2508.10002v1\\\", \\\"2507.10003v1\\\"]}\", \"call_id\": \"chatcmpl-tool-a165f9c981e94dfb\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a5a5e1e29c187a5b\"}}",
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:04",
+      "created_at": "2026-05-16 04:49:15",
       "id": 7,
       "message": {
-        "call_id": "chatcmpl-tool-9582329e596dd940",
+        "call_id": "chatcmpl-tool-a165f9c981e94dfb",
         "output": "{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9582329e596dd940\", \"output\": \"{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a165f9c981e94dfb\", \"output\": \"{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:05",
+      "created_at": "2026-05-16 04:49:15",
       "id": 8,
       "message": {
         "arguments": "{\"append\": true, \"path\": \"./references.bib\"}",
-        "call_id": "chatcmpl-tool-8c1bf5d8a3dfaa4d",
+        "call_id": "chatcmpl-tool-99db141579e0a20a",
         "id": "__fake_id__",
         "name": "write_bibliography",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-b37274be7e8cedbf"
+          "response_id": "chatcmpl-a17f3e27b8638951"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"append\\\": true, \\\"path\\\": \\\"./references.bib\\\"}\", \"call_id\": \"chatcmpl-tool-8c1bf5d8a3dfaa4d\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b37274be7e8cedbf\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"append\\\": true, \\\"path\\\": \\\"./references.bib\\\"}\", \"call_id\": \"chatcmpl-tool-99db141579e0a20a\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a17f3e27b8638951\"}}",
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:05",
+      "created_at": "2026-05-16 04:49:15",
       "id": 9,
       "message": {
-        "call_id": "chatcmpl-tool-8c1bf5d8a3dfaa4d",
+        "call_id": "chatcmpl-tool-99db141579e0a20a",
         "output": "{'bibliography': {'path': 'references.bib', 'written_ids': ['2509.10001', '2508.10002', '2507.10003'], 'skipped_ids': [], 'entry_count': 3}, 'selected_ids': ['2509.10001', '2508.10002', '2507.10003']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8c1bf5d8a3dfaa4d\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2509.10001', '2508.10002', '2507.10003'], 'skipped_ids': [], 'entry_count': 3}, 'selected_ids': ['2509.10001', '2508.10002', '2507.10003']}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-99db141579e0a20a\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2509.10001', '2508.10002', '2507.10003'], 'skipped_ids': [], 'entry_count': 3}, 'selected_ids': ['2509.10001', '2508.10002', '2507.10003']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-3"
     },
     {
-      "created_at": "2026-05-10 05:43:05",
+      "created_at": "2026-05-16 04:49:15",
       "id": 10,
       "message": {
         "content": [
           {
             "annotations": [],
             "logprobs": [],
-            "text": "I have found 3 papers about RAG published after 2024 and appended them to `./references.bib`:\n\n1.  **Retrieval-Augmented Generation for Enterprise QA** (2509.10001v1)\n2.  **RAG with Structured Knowledge Graphs** (2508.10002v1)\n3.  **RAG Evaluation Without Human Labels** (2507.10003v1)",
+            "text": "I have found 3 papers about RAG published after 2024 and appended them to `./references.bib`.\n\n**Selected Papers:**\n1.  **Retrieval-Augmented Generation for Enterprise QA** (2509.10001)\n2.  **RAG with Structured Knowledge Graphs** (2508.10002)\n3.  **RAG Evaluation Without Human Labels** (2507.10003)",
             "type": "output_text"
           }
         ],
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-bc80f4c39b9fdc8c"
+          "response_id": "chatcmpl-ba0a4fb00d3b304e"
         },
         "role": "assistant",
         "status": "completed",
         "type": "message"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have found 3 papers about RAG published after 2024 and appended them to `./references.bib`:\\n\\n1.  **Retrieval-Augmented Generation for Enterprise QA** (2509.10001v1)\\n2.  **RAG with Structured Knowledge Graphs** (2508.10002v1)\\n3.  **RAG Evaluation Without Human Labels** (2507.10003v1)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-bc80f4c39b9fdc8c\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have found 3 papers about RAG published after 2024 and appended them to `./references.bib`.\\n\\n**Selected Papers:**\\n1.  **Retrieval-Augmented Generation for Enterprise QA** (2509.10001)\\n2.  **RAG with Structured Knowledge Graphs** (2508.10002)\\n3.  **RAG Evaluation Without Human Labels** (2507.10003)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-ba0a4fb00d3b304e\"}}",
       "session_id": "baseline-rag_write_bib-trial-3"
     }
   ],
   "session_count": 1,
   "sessions": [
     {
-      "created_at": "2026-05-10 05:43:02",
+      "created_at": "2026-05-16 04:49:13",
       "session_id": "baseline-rag_write_bib-trial-3",
-      "updated_at": "2026-05-10 05:43:05"
+      "updated_at": "2026-05-16 04:49:15"
     }
   ],
   "sqlite_path": "evaluation/artifacts/api-gemma-4-26b/rag_write_bib/trial-03/history.sqlite"

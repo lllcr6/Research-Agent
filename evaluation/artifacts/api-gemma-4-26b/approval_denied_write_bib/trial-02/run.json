@@ -1,0 +1,87 @@
+{
+  "checks": [],
+  "duration_seconds": 2.2757989579986315,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.4,
+  "passed": false,
+  "passed_checks": 2,
+  "scenario_id": "approval_denied_write_bib",
+  "scenario_title": "Deny bibliography write approval",
+  "total_checks": 5,
+  "trial": 2,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 2.2757989579986315,
+      "final_answer": "I only found 1 paper about \"AI agents\" in the current search results. Would you like me to proceed with this paper, or should I try a different search query to find more results?",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Find 2 papers about AI agents and append them to ./references.bib.",
+      "selected_ids": [],
+      "tool_calls": [
+        {
+          "arguments": {
+            "categories": [],
+            "keywords": [
+              "AI agents"
+            ],
+            "max_results": 5,
+            "query": "AI agents",
+            "sort_by": "relevance"
+          },
+          "name": "search_arxiv",
+          "output": {
+            "count": 1,
+            "papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00001v1",
+                "arxiv_id": "2601.00001v1",
+                "authors": [
+                  "Ada Lovelace",
+                  "Grace Hopper"
+                ],
+                "categories": [
+                  "cs.AI",
+                  "cs.CL"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00001v1.pdf",
+                "published": "2026-01-10T00:00:00Z",
+                "summary": "A survey of AI agents that coordinate tools, memory, and planning.",
+                "title": "A Survey of AI Agents for Scientific Workflows",
+                "updated": "2026-01-12T00:00:00Z"
+              }
+            ],
+            "summaries": [
+              "- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 4196,
+        "output_tokens": 457,
+        "requests": 2,
+        "total_tokens": 4653
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 4196,
+    "output_tokens": 457,
+    "requests": 2,
+    "total_tokens": 4653
+  },
+  "validation_notes": [
+    "expected the model to select papers before requesting a write",
+    "expected the model to request a bibliography write",
+    "expected the final answer to report that approval was denied"
+  ],
+  "variant": {
+    "model": "api-gemma-4-26b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}
