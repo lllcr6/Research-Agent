@@ -1,13 +1,18 @@
 from __future__ import annotations
 
+import asyncio
 import tempfile
 import unittest
 from pathlib import Path
 
+from agents.tool_context import ToolContext
+from paper_research.context import ResearchContext
 from paper_research.bibliography import write_bibliography
 from paper_research.models import Paper
 from paper_research.tools import select_papers
+from paper_research.tools import unselect_paper
 from paper_research.tools import write_bibliography_tool
+from paper_research.session import ResearchSession
 
 
 class WriteBibliographyToolTests(unittest.TestCase):
@@ -43,6 +48,57 @@ class WriteBibliographyToolTests(unittest.TestCase):
             self.assertIn("New paper", text)
             self.assertNotIn("Old paper", text)
             self.assertEqual(text.count("@misc{"), 1)
+
+
+class UnselectPaperToolTests(unittest.TestCase):
+    def make_ctx(self, *, selected_ids: list[str], indexed_papers: list[Paper]) -> ToolContext:
+        session = ResearchSession(selected_ids=list(selected_ids))
+        session.index_papers(indexed_papers)
+        context = ResearchContext(
+            session_id="test",
+            session=session,
+            state_path=None,
+            history_db_path=None,
+            history_session_id="test",
+        )
+        return ToolContext(
+            context=context,
+            tool_name="unselect_paper",
+            tool_call_id="test-call",
+            tool_arguments="{}",
+        )
+
+    def test_unselect_paper_removes_selected_id(self) -> None:
+        keep_paper = _paper("2501.00001v1", "Keep paper")
+        remove_paper = _paper("2501.00002v1", "Remove paper")
+        ctx = self.make_ctx(
+            selected_ids=[keep_paper.normalized_id, remove_paper.normalized_id],
+            indexed_papers=[keep_paper, remove_paper],
+        )
+
+        result = asyncio.run(unselect_paper.on_invoke_tool(ctx, '{"arxiv_id":"2501.00002"}'))
+
+        self.assertEqual(result["status"], "removed")
+        self.assertEqual(result["selected_ids"], ["2501.00001"])
+        self.assertEqual([paper["arxiv_id"] for paper in result["selected_papers"]], ["2501.00001v1"])
+
+    def test_unselect_paper_returns_not_found_when_missing(self) -> None:
+        paper = _paper("2501.00001v1", "Keep paper")
+        ctx = self.make_ctx(selected_ids=[paper.normalized_id], indexed_papers=[paper])
+
+        result = asyncio.run(unselect_paper.on_invoke_tool(ctx, '{"arxiv_id":"2501.99999"}'))
+
+        self.assertEqual(result["status"], "not_found")
+        self.assertEqual(result["selected_ids"], ["2501.00001"])
+
+    def test_unselect_paper_normalizes_versioned_ids(self) -> None:
+        paper = _paper("2501.00002v1", "Remove paper")
+        ctx = self.make_ctx(selected_ids=["2501.00002"], indexed_papers=[paper])
+
+        result = asyncio.run(unselect_paper.on_invoke_tool(ctx, '{"arxiv_id":"2501.00002v3"}'))
+
+        self.assertEqual(result["status"], "removed")
+        self.assertEqual(result["selected_ids"], [])
 
 
 def _paper(arxiv_id: str, title: str) -> Paper:
