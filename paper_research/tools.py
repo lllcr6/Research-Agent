@@ -88,6 +88,32 @@ def select_papers(
     }
 
 
+@function_tool(needs_approval=True)
+def unselect_paper(
+    ctx: RunContextWrapper[ResearchContext],
+    arxiv_id: str,
+) -> dict[str, Any]:
+    """Remove one paper from the current selected-paper list by arXiv ID.
+
+    Use this when the user explicitly asks to remove, unselect, or cancel one
+    previously selected paper without replacing the whole current selection.
+
+    This tool changes session state and therefore requires approval.
+
+    Parameters:
+    - `arxiv_id`: The arXiv ID of the paper to remove from the current selection.
+    """
+
+    removed = ctx.context.session.remove_selected_paper(arxiv_id)
+    ctx.context.save()
+    return {
+        "status": "removed" if removed else "not_found",
+        "arxiv_id": arxiv_id,
+        "selected_ids": ctx.context.session.selected_ids,
+        "selected_papers": [paper.to_dict() for paper in ctx.context.session.selected_papers()],
+    }
+
+
 @function_tool(name_override="write_bibliography", needs_approval=True)
 def write_bibliography_tool(
     ctx: RunContextWrapper[ResearchContext],

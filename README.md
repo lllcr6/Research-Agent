@@ -188,3 +188,107 @@ Each scenario row aggregates the five trials for that scenario.
 ## AI transcripts
 
 AI conversation transcripts are stored in the [transcripts/](transcripts/) folder.
+
+## New tool: cancel selected paper
+
+### Goal
+
+Add a new tool that removes one specified paper from the current selected-paper list by arXiv ID. This is meant for follow-up turns such as "remove 2501.01234 from the selected papers" without forcing the agent to replace the whole selection manually.
+
+The tool should require user approval before it mutates the saved selection state.
+
+### Tool name
+
+`unselect_paper`
+
+### Behavior
+
+- Input one arXiv ID.
+- Normalize the ID the same way the existing session logic already does for selection and lookup.
+- If the normalized ID is currently in `session.selected_ids`, remove that item from the selected list, save session state, and return a success result.
+- If the paper is not currently selected, do not raise an error. Return a non-failing result saying that the paper was not in the selected-paper list.
+- Only remove the matching selected entry. Do not clear the full selection and do not modify bibliography files or downloaded PDFs.
+- If the user asks to remove multiple papers, the agent should call `unselect_paper` once per arXiv ID.
+
+### Input / output contract
+
+Python signature:
+
+```python
+@function_tool(needs_approval=True)
+def unselect_paper(
+    ctx: RunContextWrapper[ResearchContext],
+    arxiv_id: str,
+) -> dict[str, Any]:
+```
+
+Docstring:
+
+```python
+"""Remove one paper from the current selected-paper list by arXiv ID.
+
+Use this when the user explicitly asks to remove, unselect, or cancel one
+previously selected paper without replacing the whole current selection.
+
+This tool changes session state and therefore requires approval.
+
+Parameters:
+- `arxiv_id`: The arXiv ID of the paper to remove from the current selection.
+"""
+```
+
+Return shape:
+
+```python
+{
+    "status": "removed" | "not_found",
+    "arxiv_id": "<user input or normalized id>",
+    "selected_ids": [...],
+    "selected_papers": [...],
+}
+```
+
+Result semantics:
+
+- `status="removed"`: the paper existed in the current selected list and was removed successfully.
+- `status="not_found"`: the paper was not present in the current selected list, so nothing changed.
+
+This matches the desired product behavior: return either success or "the paper was not in the selected papers".
+
+### Implementation files
+
+- `paper_research/tools.py`
+  Defines the new tool function, marks it with `needs_approval=True`, updates session state, saves, and returns the structured result.
+- `paper_research/agent.py`
+  Registers the tool in `build_agent(...).tools` and updates `SYSTEM_PROMPT` so the model knows when to use it.
+- `paper_research/session.py`
+  Holds the normalized-ID removal helper `remove_selected_paper(arxiv_id: str) -> bool` so selection mutation logic stays centralized.
+- `tests/test_tools.py`
+  Covers:
+  - removing an actually selected paper,
+  - attempting to remove a paper that is not selected,
+  - normalization behavior if the selected ID and requested ID use different raw forms.
+
+### Prompt changes
+
+`paper_research/agent.py` `SYSTEM_PROMPT` is updated in the Selection section so the agent knows this tool exists and when to use it.
+
+Current guidance:
+
+- If the user asks to remove one paper from the current selected set, use `unselect_paper` instead of resetting or overwriting the full selection.
+- Use `select_papers` when defining the full current working set after search.
+- Use `unselect_paper` only for targeted removal of one already selected paper.
+- Do not use `reset_selection` when the user only wants to remove one paper.
+
+### Approval behavior
+
+The tool should be gated with `needs_approval=True` because it mutates saved session state. The expected UX is consistent with the existing approved-write flow:
+
+- the run pauses before the tool executes,
+- the CLI asks the user for approval,
+- if approved, the run resumes and performs the removal,
+- if denied, the selected-paper list remains unchanged.
+
+### Notes on naming
+
+`unselect_paper` is the clearest pair with the existing `select_papers` tool and matches the user intent of "cancel selection". Another possible name is `remove_selected_paper`, but `unselect_paper` is shorter and maps more directly to the current selection workflow.

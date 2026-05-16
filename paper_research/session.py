@@ -72,3 +72,10 @@ class ResearchSession:
 
     def selected_papers(self) -> list[Paper]:
         return self.resolve_papers(self.selected_ids)
+
+    def remove_selected_paper(self, arxiv_id: str) -> bool:
+        normalized = normalize_arxiv_id(arxiv_id)
+        updated_ids = [selected_id for selected_id in self.selected_ids if normalize_arxiv_id(selected_id) != normalized]
+        removed = len(updated_ids) != len(self.selected_ids)
+        self.selected_ids = updated_ids
+        return removed

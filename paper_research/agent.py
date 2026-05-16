@@ -11,6 +11,7 @@ from .tools import (
     reset_selection,
     search_arxiv,
     select_papers,
+    unselect_paper,
     write_bibliography_tool,
 )
 
@@ -32,6 +33,9 @@ Rules:
   - If the user asks you to find certain number of papers, use select_papers to save that exact number of papers from the search results as the current selection.
   - If the user does not specify how many papers to select, you can decide on a reasonable number by yourself and use select_papers to save that your selection into session state.
   - call select_papers to save that working selection into session state whenever you got papers from search_arxiv, since later steps like writing a bibliography or downloading PDFs depend on the selected set.
+  - If the user asks to remove one specific paper from the current selected set, use unselect_paper instead of resetting or overwriting the whole selection.
+  - If the user asks to remove multiple specific selected papers, call unselect_paper once per paper.
+  - Do not use reset_selection when the user only wants to remove one or a few papers.
 - Bibliography:
   - Before calling write_bibliography, make sure you know the exact .bib or .bibtex file path. 
     Treat paths like ./bibliography as ambiguous and ask for an explicit file path.
@@ -67,6 +71,7 @@ def build_agent(
         tools=[
             search_arxiv,
             select_papers,
+            unselect_paper,
             write_bibliography_tool,
             download_pdfs_tool,
             get_state,
