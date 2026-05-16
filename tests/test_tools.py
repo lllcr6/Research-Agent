@@ -6,9 +6,11 @@ import unittest
 from pathlib import Path
 
 from agents.tool_context import ToolContext
+from paper_research.bibliography import remove_bibliography_entry as remove_bibliography_entry_file
 from paper_research.context import ResearchContext
 from paper_research.bibliography import write_bibliography
 from paper_research.models import Paper
+from paper_research.tools import remove_bibliography_entry
 from paper_research.tools import select_papers
 from paper_research.tools import unselect_paper
 from paper_research.tools import write_bibliography_tool
@@ -48,6 +50,35 @@ class WriteBibliographyToolTests(unittest.TestCase):
             self.assertIn("New paper", text)
             self.assertNotIn("Old paper", text)
             self.assertEqual(text.count("@misc{"), 1)
+
+    def test_remove_bibliography_entry_deletes_matching_entry(self) -> None:
+        keep_paper = _paper("2501.00001v1", "Keep paper")
+        remove_paper = _paper("2501.00002v1", "Remove paper")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bib_path = Path(tmpdir) / "references.bib"
+            write_bibliography(bib_path, [keep_paper, remove_paper], append=False)
+
+            result = remove_bibliography_entry_file(bib_path, "2501.00002v3")
+
+            text = bib_path.read_text(encoding="utf-8")
+            self.assertEqual(result["removed_ids"], ["2501.00002"])
+            self.assertIn("Keep paper", text)
+            self.assertNotIn("Remove paper", text)
+            self.assertEqual(text.count("@misc{"), 1)
+
+    def test_remove_bibliography_entry_returns_not_found_when_missing(self) -> None:
+        keep_paper = _paper("2501.00001v1", "Keep paper")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bib_path = Path(tmpdir) / "references.bib"
+            write_bibliography(bib_path, [keep_paper], append=False)
+
+            result = remove_bibliography_entry_file(bib_path, "2501.99999")
+
+            text = bib_path.read_text(encoding="utf-8")
+            self.assertEqual(result["removed_ids"], [])
+            self.assertIn("Keep paper", text)
 
 
 class UnselectPaperToolTests(unittest.TestCase):
@@ -99,6 +130,64 @@ class UnselectPaperToolTests(unittest.TestCase):
 
         self.assertEqual(result["status"], "removed")
         self.assertEqual(result["selected_ids"], [])
+
+
+class RemoveBibliographyEntryToolTests(unittest.TestCase):
+    def make_ctx(self) -> ToolContext:
+        context = ResearchContext(
+            session_id="test",
+            session=ResearchSession(),
+            state_path=None,
+            history_db_path=None,
+            history_session_id="test",
+        )
+        return ToolContext(
+            context=context,
+            tool_name="remove_bibliography_entry",
+            tool_call_id="test-call",
+            tool_arguments="{}",
+        )
+
+    def test_remove_bibliography_entry_tool_removes_entry(self) -> None:
+        keep_paper = _paper("2501.00001v1", "Keep paper")
+        remove_paper = _paper("2501.00002v1", "Remove paper")
+        ctx = self.make_ctx()
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bib_path = Path(tmpdir) / "references.bib"
+            write_bibliography(bib_path, [keep_paper, remove_paper], append=False)
+
+            result = asyncio.run(
+                remove_bibliography_entry.on_invoke_tool(
+                    ctx,
+                    f'{{"path":"{bib_path}","arxiv_id":"2501.00002"}}',
+                )
+            )
+
+            text = bib_path.read_text(encoding="utf-8")
+            self.assertEqual(result["status"], "removed")
+            self.assertEqual(result["removed_ids"], ["2501.00002"])
+            self.assertNotIn("Remove paper", text)
+
+    def test_remove_bibliography_entry_tool_returns_not_found(self) -> None:
+        keep_paper = _paper("2501.00001v1", "Keep paper")
+        ctx = self.make_ctx()
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bib_path = Path(tmpdir) / "references.bib"
+            write_bibliography(bib_path, [keep_paper], append=False)
+
+            result = asyncio.run(
+                remove_bibliography_entry.on_invoke_tool(
+                    ctx,
+                    f'{{"path":"{bib_path}","arxiv_id":"2501.99999"}}',
+                )
+            )
+
+            text = bib_path.read_text(encoding="utf-8")
+            self.assertEqual(result["status"], "not_found")
+            self.assertEqual(result["removed_ids"], [])
+            self.assertIn("Keep paper", text)
 
 
 def _paper(arxiv_id: str, title: str) -> Paper:

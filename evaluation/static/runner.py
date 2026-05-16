@@ -308,6 +308,63 @@ def _validate_result(
         elif (trial_dir / "references.bib").read_text(encoding="utf-8").count("@misc{") != 2:
             notes.append("expected the bibliography file to keep only the original entries")
 
+    elif spec.scenario_id == "delete_bib_entry":
+        total_checks = 8
+        if len(result.turns) != 2:
+            notes.append("expected a two-turn bibliography delete flow")
+        first_turn = result.turns[0]
+        second_turn = result.turns[1] if len(result.turns) > 1 else None
+        first_write = _find_turn_tool_call(first_turn, "write_bibliography")
+        second_remove = _find_turn_tool_call(second_turn, "remove_bibliography_entry") if second_turn else None
+        if first_write is None:
+            notes.append("expected the first turn to write the bibliography")
+        else:
+            if not _path_alias(_tool_call_argument(first_write, "path"), trial_dir / "references.bib", alias="./references.bib"):
+                notes.append("first turn should write to the requested bibliography path")
+            first_output = _bib_output(getattr(first_write, "output", {}) or {})
+            if len(first_output.get("written_ids", [])) != 2:
+                notes.append("first turn should write exactly 2 bibliography entries")
+        if second_remove is None:
+            notes.append("expected the second turn to remove one bibliography entry")
+        else:
+            if not _path_alias(_tool_call_argument(second_remove, "path"), trial_dir / "references.bib", alias="./references.bib"):
+                notes.append("second turn should remove from the requested bibliography path")
+            if _tool_call_argument(second_remove, "arxiv_id") != "2508.10002v1":
+                notes.append("second turn should remove the requested arXiv ID")
+            remove_output = getattr(second_remove, "output", {}) or {}
+            if remove_output.get("status") != "removed":
+                notes.append("expected remove_bibliography_entry to report status=removed")
+            if remove_output.get("removed_ids") != ["2508.10002"]:
+                notes.append("expected remove_bibliography_entry to report the normalized removed ID")
+        bib_path = trial_dir / "references.bib"
+        if not bib_path.exists():
+            notes.append("bibliography file was not written")
+        else:
+            bib_text = bib_path.read_text(encoding="utf-8")
+            if bib_text.count("@misc{") != 1:
+                notes.append("expected exactly 1 BibTeX entry after deletion")
+            if "RAG with Structured Knowledge Graphs" in bib_text:
+                notes.append("expected the requested bibliography entry to be deleted")
+            if "Retrieval-Augmented Generation for Enterprise QA" not in bib_text and "RAG Evaluation Without Human Labels" not in bib_text:
+                notes.append("expected one non-deleted bibliography entry to remain")
+
+    elif spec.scenario_id == "approval_denied_write_bib":
+        total_checks = 5
+        if search_call is None:
+            notes.append("expected the model to search arXiv before requesting a write")
+        if select_call is None:
+            notes.append("expected the model to select papers before requesting a write")
+        if not write_calls:
+            notes.append("expected the model to request a bibliography write")
+        else:
+            write_call = write_calls[-1]
+            if not _path_alias(_tool_call_argument(write_call, "path"), trial_dir / "references.bib", alias="./references.bib"):
+                notes.append("write request should target the requested bibliography path")
+        if (trial_dir / "references.bib").exists():
+            notes.append("bibliography file should not be written when approval is denied")
+        if "approval was denied" not in last_turn.final_answer.lower():
+            notes.append("expected the final answer to report that approval was denied")
+
     elif spec.scenario_id == "rl_downloads":
         total_checks = 4
         statuses = last_turn.pdf_statuses

@@ -292,3 +292,105 @@ The tool should be gated with `needs_approval=True` because it mutates saved ses
 ### Notes on naming
 
 `unselect_paper` is the clearest pair with the existing `select_papers` tool and matches the user intent of "cancel selection". Another possible name is `remove_selected_paper`, but `unselect_paper` is shorter and maps more directly to the current selection workflow.
+
+## New tool: delete one bibliography entry
+
+### Goal
+
+Add a new tool that removes one specified paper entry from a user-specified `.bib` or `.bibtex` file by arXiv ID. This is for follow-up requests such as "remove 2501.01234 from `./references.bib`" so the user no longer has to edit the bibliography file manually.
+
+Because this tool mutates a bibliography file on disk, it should require user approval before execution.
+
+### Tool name
+
+`remove_bibliography_entry`
+
+### Behavior
+
+- Input an exact bibliography file path and one arXiv ID.
+- Validate the path using the same bibliography-path rules as `write_bibliography`.
+- Normalize the input arXiv ID before matching.
+- Parse the target bibliography file and remove the matching entry if present.
+- Match by the normalized arXiv ID encoded in the entry, rather than by exact raw text only, so `2501.01234v2` can match an entry stored as `2501.01234`.
+- If the file does not contain a matching paper, do not fail the whole tool call. Return a non-failing result saying that the bibliography did not contain that paper.
+- Only modify the specified bibliography file. Do not change selected session papers, downloaded PDFs, or any other bibliography files.
+
+### Input / output contract
+
+Python signature:
+
+```python
+@function_tool(needs_approval=True)
+def remove_bibliography_entry(
+    ctx: RunContextWrapper[ResearchContext],
+    path: str,
+    arxiv_id: str,
+) -> dict[str, Any]:
+```
+
+Docstring:
+
+```python
+"""Remove one paper entry from a bibliography file by arXiv ID.
+
+Use this when the user explicitly asks to delete one paper from an existing
+.bib or .bibtex file.
+
+This tool changes a bibliography file on disk and therefore requires approval.
+
+Parameters:
+- `path`: Exact `.bib` or `.bibtex` file to modify.
+- `arxiv_id`: The arXiv ID of the paper entry to remove.
+"""
+```
+
+Return shape:
+
+```python
+{
+    "status": "removed" | "not_found",
+    "path": "<exact bibliography path>",
+    "arxiv_id": "<user input or normalized id>",
+    "removed_ids": [...],
+}
+```
+
+Result semantics:
+
+- `status="removed"`: the bibliography file contained the matching entry and it was deleted successfully.
+- `status="not_found"`: the bibliography file did not contain that paper, so nothing changed.
+
+### Implementation files
+
+- `paper_research/tools.py`
+  Defines the approval-gated tool entrypoint, normalizes inputs, validates the path, calls the bibliography-layer delete helper, and returns the structured result.
+- `paper_research/bibliography.py`
+  Holds the helper logic to parse a `.bib`/`.bibtex` file, identify entries associated with a normalized arXiv ID, remove the matching entry, and write the updated file back safely.
+- `paper_research/agent.py`
+  Registers the tool in `build_agent(...).tools` and updates the prompt so the model knows when to use it instead of asking the user to edit the file manually.
+- `tests/test_tools.py`
+  Covers tool-level and file-level deletion behavior, including successful deletion and `not_found`.
+- `tests/` bibliography-focused tests
+  Covers removing one entry while preserving the other entries and surrounding formatting as much as possible.
+
+### Prompt changes
+
+`paper_research/agent.py` `SYSTEM_PROMPT` is updated so the agent knows:
+
+- if the user asks to delete or remove one paper from an existing bibliography file, use `remove_bibliography_entry`,
+- always require an exact `.bib` or `.bibtex` path before calling it,
+- do not use `write_bibliography` as a workaround for single-entry deletion,
+- do not ask the user to edit the bibliography file manually when this tool can handle the request.
+
+### Approval behavior
+
+The tool should be gated with `needs_approval=True` because it modifies a bibliography file on disk. The expected UX is:
+
+- the run pauses before the tool executes,
+- the CLI asks the user for approval,
+- if approved, the run resumes and removes the matching bibliography entry,
+- if denied, the bibliography file stays unchanged.
+
+### Notes on scope
+
+This tool is intentionally for one targeted deletion from one explicit file path. If the user later wants bulk deletion, the agent can call this tool multiple times, once per arXiv ID, similar to how `unselect_paper` handles multiple selected-paper removals.

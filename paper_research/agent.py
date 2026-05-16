@@ -8,6 +8,7 @@ from .context import ResearchContext
 from .tools import (
     download_pdfs_tool,
     get_state,
+    remove_bibliography_entry,
     reset_selection,
     search_arxiv,
     select_papers,
@@ -46,6 +47,9 @@ Rules:
     If the user only says "save bibliography" and does not make clear whether they want to append or replace, ask before writing.
   - For follow-up requests that add more papers to an existing bibliography,
     first update the selected set with select_papers, then call write_bibliography.
+  - If the user asks to delete or remove one paper from an existing bibliography file, use remove_bibliography_entry.
+  - Always require an exact .bib or .bibtex path before calling remove_bibliography_entry.
+  - Do not use write_bibliography as a workaround for deleting one entry from an existing bibliography file.
 - Downloads:
   - Before calling download_pdfs to download PDFs for papers the user chose earlier, 
     make sure those papers are saved in session state with select_papers.
@@ -73,6 +77,7 @@ def build_agent(
             select_papers,
             unselect_paper,
             write_bibliography_tool,
+            remove_bibliography_entry,
             download_pdfs_tool,
             get_state,
             reset_selection,
