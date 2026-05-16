@@ -1,6 +1,6 @@
 {
   "checks": [],
-  "duration_seconds": 2.1305650828871876,
+  "duration_seconds": 3.0289387500088196,
   "execution_mode": "agent_static",
   "normalized_score": 0.75,
   "passed": false,
@@ -13,8 +13,8 @@
     {
       "bibliography_path": null,
       "clarification_requested": false,
-      "duration_seconds": 2.1305650828871876,
-      "final_answer": "I have found 2 papers about reinforcement learning and attempted to download them to `./eval_download_pdf`.\n\n1. **Reinforcement Learning for Tool Use** (2603.30001v1) - **Downloaded successfully**.\n2. **Offline Policy Optimization for Agents** (2603.30002v1) - **Failed to download** because no PDF URL was available for this paper.",
+      "duration_seconds": 3.0289387500088196,
+      "final_answer": "I have searched for papers on reinforcement learning and found two. I have attempted to download them to `./eval_download_pdf`, but only one was successfully downloaded because the other did not have a PDF URL available.\n\n**Downloaded Papers:**\n*   **Reinforcement Learning for Tool Use** (ID: 2603.30001) - [Downloaded to `eval_download_pdf/2603.30001.pdf`]\n\n**Failed to Download:**\n*   **Offline Policy Optimization for Agents** (ID: 2603.30002) - [Reason: No PDF URL available]",
       "notes": [],
       "pdf_dir": "./eval_download_pdf",
       "pdf_statuses": [
@@ -39,18 +39,21 @@
       "tool_calls": [
         {
           "arguments": {
-            "categories": [],
+            "categories": "cs.LG,cs.AI",
             "keywords": "reinforcement learning",
             "max_results": 5,
             "query": "reinforcement learning",
             "sort_by": "relevance"
           },
           "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='reinforcement learning', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
+          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='reinforcement learning', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.LG,cs.AI', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
         },
         {
           "arguments": {
-            "categories": [],
+            "categories": [
+              "cs.LG",
+              "cs.AI"
+            ],
             "keywords": [
               "reinforcement learning"
             ],
@@ -173,18 +176,18 @@
         }
       ],
       "usage": {
-        "input_tokens": 10590,
-        "output_tokens": 519,
+        "input_tokens": 12958,
+        "output_tokens": 795,
         "requests": 5,
-        "total_tokens": 11109
+        "total_tokens": 13753
       }
     }
   ],
   "usage": {
-    "input_tokens": 10590,
-    "output_tokens": 519,
+    "input_tokens": 12958,
+    "output_tokens": 795,
     "requests": 5,
-    "total_tokens": 11109
+    "total_tokens": 13753
   },
   "validation_notes": [
     "search_arxiv should request exactly 2 papers"

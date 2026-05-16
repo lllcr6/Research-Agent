@@ -5,165 +5,180 @@
   "comparisons": [
     {
       "claim": {
-        "arxiv_id": "2605.05643",
+        "arxiv_id": "2604.26649",
         "authors": [
-          "Jiarui Zhong",
-          "Hong Cai Chen"
+          "Dongxin Guo",
+          "Jikun Wu",
+          "Siu Ming Yiu"
         ],
         "source": "response",
-        "title": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
-        "url": "https://arxiv.org/abs/2605.05643v1",
+        "title": "When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models",
+        "url": "https://arxiv.org/abs/2604.26649v1",
         "year": 2026
       },
       "mismatches": [],
       "paper": {
-        "abs_url": "https://arxiv.org/abs/2605.05643v1",
-        "arxiv_id": "2605.05643",
+        "abs_url": "https://arxiv.org/abs/2604.26649v1",
+        "arxiv_id": "2604.26649",
         "authors": [
-          "Jiarui Zhong",
-          "Hong Cai Chen"
+          "Dongxin Guo",
+          "Jikun Wu",
+          "Siu Ming Yiu"
         ],
         "categories": [
-          "cs.AI",
-          "cs.IR"
-        ],
-        "pdf_url": "https://arxiv.org/pdf/2605.05643v1",
-        "published": "2026-05-07T03:49:37Z",
-        "summary": "Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\textbf{TGS-RAG}, a unified framework for \\textbf{T}ext-\\textbf{G}raph \\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\textbf{Text-to-Graph} channel that utilizes the \\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.",
-        "title": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
-        "updated": "2026-05-07T03:49:37Z"
-      }
-    },
-    {
-      "claim": {
-        "arxiv_id": "2604.07595",
-        "authors": [
-          "Matthew Penaroza"
-        ],
-        "source": "response",
-        "title": "ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback",
-        "url": "https://arxiv.org/abs/2604.07595v3",
-        "year": 2026
-      },
-      "mismatches": [],
-      "paper": {
-        "abs_url": "https://arxiv.org/abs/2604.07595v3",
-        "arxiv_id": "2604.07595",
-        "authors": [
-          "Matthew Penaroza"
-        ],
-        "categories": [
+          "cs.IR",
           "cs.AI",
           "cs.CL"
         ],
-        "pdf_url": "https://arxiv.org/pdf/2604.07595v3",
-        "published": "2026-04-08T20:57:21Z",
-        "summary": "Language model agents reason from scratch on every query, discarding their chain of thought after each run. The result is lower accuracy and high run-to-run variance. We introduce reasoning graphs, which persist the per-evidence chain of thought as structured edges. Unlike prior memory that retrieves distilled strategies by query similarity, reasoning graphs enable evidence-centric feedback: for every candidate item, the system traverses all incoming evaluation edges across prior runs to surface how that specific item has been judged before. We further introduce retrieval graphs, which feed a planner that prunes consistently-rejected candidates over successive runs. Together they form a ROZA graph: a self-improving feedback loop in which accuracy gains scale with gold-passage reuse (reasoning graph) and efficiency gains scale with candidate-pool overlap (retrieval graph). The base model remains frozen; all gains come from context engineering via graph traversal. We evaluate on MuSiQue and HotpotQA, plus a high-reuse deployment subset. Four findings stand out. (1) Dose-response: accuracy improves monotonically with evidence-profile coverage, reaching +10.6pp over Vanilla RAG at 50%+ coverage on the same questions (47% error reduction, $p<0.0001$; per-question Spearman $\u03c1=+0.144$, $p<10^{-6}$, $n=1{,}100$). (2) Multi-hop scaling: 4-hop accuracy improves by +11.0pp ($p=0.0001$). (3) Cross-cluster prediction: the cluster-level gain is predicted by gold-passage reuse density ($r=0.604$, $p=0.001$, $n=26$ clusters). (4) High-reuse Pareto dominance: highest or tied-for-highest accuracy alongside 46% lower cost and 46% lower latency. Per-passage decision consistency across repeated runs ($N=73$ paired probes, $K=10$ runs each, two model families, three temperatures) rises by +8 to +13pp on a fixed 20-passage context and by +12 to +21pp when the retrieval graph also prunes (all $p<0.005$).",
-        "title": "ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback",
-        "updated": "2026-05-06T03:10:11Z"
+        "pdf_url": "https://arxiv.org/pdf/2604.26649v1",
+        "published": "2026-04-29T13:15:44Z",
+        "summary": "Large reasoning models such as DeepSeek-R1 and OpenAI o1 generate extended chains of thought spanning thousands of tokens, yet their integration with retrieval-augmented generation (RAG) remains fundamentally misaligned. Current RAG systems optimize for providing context before reasoning begins, while reasoning models require evidence injection during multi-step inference chains. We introduce ReaLM-Retrieve, a reasoning-aware retrieval framework that addresses this mismatch through three key innovations: (1) a step-level uncertainty detector that identifies knowledge gaps at reasoning-step granularity rather than token or sentence level; (2) a retrieval intervention policy that learns when external evidence maximally benefits ongoing reasoning; and (3) an efficiency-optimized integration mechanism that reduces per-retrieval overhead by 3.2x compared to naive integration. Experiments on MuSiQue, HotpotQA, and 2WikiMultiHopQA demonstrate that ReaLM-Retrieve achieves on average 10.1% absolute improvement in answer F1 over standard RAG (range: 9.0-11.8% across the three benchmarks) while reducing retrieval calls by 47% compared to fixed-interval approaches like IRCoT (all improvements significant at p<0.01, paired bootstrap). On the challenging MuSiQue benchmark requiring 2-4 hop reasoning, our method achieves 71.2% F1 with an average of only 1.8 retrieval calls per question. Analysis shows that ReaLM-Retrieve also improves retrieval quality itself, achieving 81.3% Recall@5 with consistently higher precision and MRR than fixed-interval baselines on supporting evidence, establishing new state-of-the-art efficiency-accuracy trade-offs for reasoning-intensive retrieval tasks.",
+        "title": "When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models",
+        "updated": "2026-04-29T13:15:44Z"
       }
     },
     {
       "claim": {
-        "arxiv_id": "2505.20825",
+        "arxiv_id": "2601.11863",
         "authors": [
-          "Yuhao Wang",
-          "Ruiyang Ren",
-          "Yucheng Wang",
-          "Wayne Xin Zhao",
-          "Jing Liu",
-          "Hua Wu",
-          "Haifeng Wang"
+          "Raquib Bin Yousuf",
+          "Shengzhe Xu",
+          "Mandar Sharma",
+          "Andrew Neeser",
+          "Chris Latimer",
+          "Naren Ramakrishnan"
         ],
         "source": "response",
-        "title": "Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation",
-        "url": "https://arxiv.org/abs/2505.20825v2",
+        "title": "Utilizing Metadata for Better Retrieval-Augmented Generation",
+        "url": "https://arxiv.org/abs/2601.11863v1",
+        "year": 2026
+      },
+      "mismatches": [],
+      "paper": {
+        "abs_url": "https://arxiv.org/abs/2601.11863v1",
+        "arxiv_id": "2601.11863",
+        "authors": [
+          "Raquib Bin Yousuf",
+          "Shengzhe Xu",
+          "Mandar Sharma",
+          "Andrew Neeser",
+          "Chris Latimer",
+          "Naren Ramakrishnan"
+        ],
+        "categories": [
+          "cs.IR",
+          "cs.AI",
+          "cs.CE",
+          "cs.CL"
+        ],
+        "pdf_url": "https://arxiv.org/pdf/2601.11863v1",
+        "published": "2026-01-17T01:11:03Z",
+        "summary": "Retrieval-Augmented Generation systems depend on retrieving semantically relevant document chunks to support accurate, grounded outputs from large language models. In structured and repetitive corpora such as regulatory filings, chunk similarity alone often fails to distinguish between documents with overlapping language. Practitioners often flatten metadata into input text as a heuristic, but the impact and trade-offs of this practice remain poorly understood. We present a systematic study of metadata-aware retrieval strategies, comparing plain-text baselines with approaches that embed metadata directly. Our evaluation spans metadata-as-text (prefix and suffix), a dual-encoder unified embedding that fuses metadata and content in a single index, dual-encoder late-fusion retrieval, and metadata-aware query reformulation. Across multiple retrieval metrics and question types, we find that prefixing and unified embeddings consistently outperform plain-text baselines, with the unified at times exceeding prefixing while being easier to maintain. Beyond empirical comparisons, we analyze embedding space, showing that metadata integration improves effectiveness by increasing intra-document cohesion, reducing inter-document confusion, and widening the separation between relevant and irrelevant chunks. Field-level ablations show that structural cues provide strong disambiguating signals. Our code, evaluation framework, and the RAGMATE-10K dataset are publicly hosted.",
+        "title": "Utilizing Metadata for Better Retrieval-Augmented Generation",
+        "updated": "2026-01-17T01:11:03Z"
+      }
+    },
+    {
+      "claim": {
+        "arxiv_id": "2512.24268",
+        "authors": [
+          "Pankayaraj Pathmanathan",
+          "Michael-Andrei Panaitescu-Liess",
+          "Cho-Yu Jason Chiang",
+          "Furong Huang"
+        ],
+        "source": "response",
+        "title": "RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation",
+        "url": "https://arxiv.org/abs/2512.24268v1",
         "year": 2025
       },
       "mismatches": [],
       "paper": {
-        "abs_url": "https://arxiv.org/abs/2505.20825v2",
-        "arxiv_id": "2505.20825",
+        "abs_url": "https://arxiv.org/abs/2512.24268v1",
+        "arxiv_id": "2512.24268",
         "authors": [
-          "Yuhao Wang",
-          "Ruiyang Ren",
-          "Yucheng Wang",
-          "Wayne Xin Zhao",
-          "Jing Liu",
-          "Hua Wu",
-          "Haifeng Wang"
+          "Pankayaraj Pathmanathan",
+          "Michael-Andrei Panaitescu-Liess",
+          "Cho-Yu Jason Chiang",
+          "Furong Huang"
         ],
         "categories": [
-          "cs.CL"
+          "cs.IR"
         ],
-        "pdf_url": "https://arxiv.org/pdf/2505.20825v2",
-        "published": "2025-05-27T07:34:41Z",
-        "summary": "Long-form question answering (LFQA) requires open-ended long-form responses that synthesize coherent, factually grounded content from multi-source evidence. This makes reinforcement learning (RL) reward design critical. The reward must be verifiable for faithful grounding and stable optimization. However, many standard rewards assume a unique target with an exact-match notion of correctness, which fits short-form QA and math but breaks in LFQA. As a result, current RAG systems still lack verifiable reward mechanisms, yielding unstable feedback signals and suboptimal optimization outcomes. We propose RioRAG, a framework for reinforced verifiable informativeness optimization. First, it defines informativeness as a measurable and externally verifiable objective for RL. Second, RioRAG uses nugget-centric verification with cross-source checks to enable self-evolution of smaller LLMs and to provide denser, action-discriminative rewards that mitigate reward sparsity and stabilize optimization. This formulation avoids handcrafted supervision for the policy model and strong teacher-model distillation, relying instead on externally verifiable feedback. Experiments on LongFact and RAGChecker show that RioRAG achieves higher factual recall and faithfulness, establishing verifiable reward modeling as a foundation for trustworthy long-form RAG. Our codes are available at https://github.com/RUCAIBox/RioRAG.",
-        "title": "Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation",
-        "updated": "2026-05-07T09:28:23Z"
+        "pdf_url": "https://arxiv.org/pdf/2512.24268v1",
+        "published": "2025-12-30T14:43:57Z",
+        "summary": "Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm to enhance large language models (LLMs) with external knowledge, reducing hallucinations and compensating for outdated information. However, recent studies have exposed a critical vulnerability in RAG pipelines corpus poisoning where adversaries inject malicious documents into the retrieval corpus to manipulate model outputs. In this work, we propose two complementary retrieval-stage defenses: RAGPart and RAGMask. Our defenses operate directly on the retriever, making them computationally lightweight and requiring no modification to the generation model. RAGPart leverages the inherent training dynamics of dense retrievers, exploiting document partitioning to mitigate the effect of poisoned points. In contrast, RAGMask identifies suspicious tokens based on significant similarity shifts under targeted token masking. Across two benchmarks, four poisoning strategies, and four state-of-the-art retrievers, our defenses consistently reduce attack success rates while preserving utility under benign conditions. We further introduce an interpretable attack to stress-test our defenses. Our findings highlight the potential and limitations of retrieval-stage defenses, providing practical insights for robust RAG deployments.",
+        "title": "RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation",
+        "updated": "2025-12-30T14:43:57Z"
       }
     }
   ],
-  "duration_seconds": 65.22429183404893,
+  "duration_seconds": 20.12257112500083,
   "execution_mode": "agent_live",
   "fallback_checks": [],
   "fetched_metadata": {
-    "2505.20825": {
-      "abs_url": "https://arxiv.org/abs/2505.20825v2",
-      "arxiv_id": "2505.20825",
+    "2512.24268": {
+      "abs_url": "https://arxiv.org/abs/2512.24268v1",
+      "arxiv_id": "2512.24268",
       "authors": [
-        "Yuhao Wang",
-        "Ruiyang Ren",
-        "Yucheng Wang",
-        "Wayne Xin Zhao",
-        "Jing Liu",
-        "Hua Wu",
-        "Haifeng Wang"
+        "Pankayaraj Pathmanathan",
+        "Michael-Andrei Panaitescu-Liess",
+        "Cho-Yu Jason Chiang",
+        "Furong Huang"
       ],
       "categories": [
-        "cs.CL"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2505.20825v2",
-      "published": "2025-05-27T07:34:41Z",
-      "summary": "Long-form question answering (LFQA) requires open-ended long-form responses that synthesize coherent, factually grounded content from multi-source evidence. This makes reinforcement learning (RL) reward design critical. The reward must be verifiable for faithful grounding and stable optimization. However, many standard rewards assume a unique target with an exact-match notion of correctness, which fits short-form QA and math but breaks in LFQA. As a result, current RAG systems still lack verifiable reward mechanisms, yielding unstable feedback signals and suboptimal optimization outcomes. We propose RioRAG, a framework for reinforced verifiable informativeness optimization. First, it defines informativeness as a measurable and externally verifiable objective for RL. Second, RioRAG uses nugget-centric verification with cross-source checks to enable self-evolution of smaller LLMs and to provide denser, action-discriminative rewards that mitigate reward sparsity and stabilize optimization. This formulation avoids handcrafted supervision for the policy model and strong teacher-model distillation, relying instead on externally verifiable feedback. Experiments on LongFact and RAGChecker show that RioRAG achieves higher factual recall and faithfulness, establishing verifiable reward modeling as a foundation for trustworthy long-form RAG. Our codes are available at https://github.com/RUCAIBox/RioRAG.",
-      "title": "Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation",
-      "updated": "2026-05-07T09:28:23Z"
-    },
-    "2604.07595": {
-      "abs_url": "https://arxiv.org/abs/2604.07595v3",
-      "arxiv_id": "2604.07595",
-      "authors": [
-        "Matthew Penaroza"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CL"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2604.07595v3",
-      "published": "2026-04-08T20:57:21Z",
-      "summary": "Language model agents reason from scratch on every query, discarding their chain of thought after each run. The result is lower accuracy and high run-to-run variance. We introduce reasoning graphs, which persist the per-evidence chain of thought as structured edges. Unlike prior memory that retrieves distilled strategies by query similarity, reasoning graphs enable evidence-centric feedback: for every candidate item, the system traverses all incoming evaluation edges across prior runs to surface how that specific item has been judged before. We further introduce retrieval graphs, which feed a planner that prunes consistently-rejected candidates over successive runs. Together they form a ROZA graph: a self-improving feedback loop in which accuracy gains scale with gold-passage reuse (reasoning graph) and efficiency gains scale with candidate-pool overlap (retrieval graph). The base model remains frozen; all gains come from context engineering via graph traversal. We evaluate on MuSiQue and HotpotQA, plus a high-reuse deployment subset. Four findings stand out. (1) Dose-response: accuracy improves monotonically with evidence-profile coverage, reaching +10.6pp over Vanilla RAG at 50%+ coverage on the same questions (47% error reduction, $p<0.0001$; per-question Spearman $\u03c1=+0.144$, $p<10^{-6}$, $n=1{,}100$). (2) Multi-hop scaling: 4-hop accuracy improves by +11.0pp ($p=0.0001$). (3) Cross-cluster prediction: the cluster-level gain is predicted by gold-passage reuse density ($r=0.604$, $p=0.001$, $n=26$ clusters). (4) High-reuse Pareto dominance: highest or tied-for-highest accuracy alongside 46% lower cost and 46% lower latency. Per-passage decision consistency across repeated runs ($N=73$ paired probes, $K=10$ runs each, two model families, three temperatures) rises by +8 to +13pp on a fixed 20-passage context and by +12 to +21pp when the retrieval graph also prunes (all $p<0.005$).",
-      "title": "ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback",
-      "updated": "2026-05-06T03:10:11Z"
-    },
-    "2605.05643": {
-      "abs_url": "https://arxiv.org/abs/2605.05643v1",
-      "arxiv_id": "2605.05643",
-      "authors": [
-        "Jiarui Zhong",
-        "Hong Cai Chen"
-      ],
-      "categories": [
-        "cs.AI",
         "cs.IR"
       ],
-      "pdf_url": "https://arxiv.org/pdf/2605.05643v1",
-      "published": "2026-05-07T03:49:37Z",
-      "summary": "Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\textbf{TGS-RAG}, a unified framework for \\textbf{T}ext-\\textbf{G}raph \\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\textbf{Text-to-Graph} channel that utilizes the \\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.",
-      "title": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
-      "updated": "2026-05-07T03:49:37Z"
+      "pdf_url": "https://arxiv.org/pdf/2512.24268v1",
+      "published": "2025-12-30T14:43:57Z",
+      "summary": "Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm to enhance large language models (LLMs) with external knowledge, reducing hallucinations and compensating for outdated information. However, recent studies have exposed a critical vulnerability in RAG pipelines corpus poisoning where adversaries inject malicious documents into the retrieval corpus to manipulate model outputs. In this work, we propose two complementary retrieval-stage defenses: RAGPart and RAGMask. Our defenses operate directly on the retriever, making them computationally lightweight and requiring no modification to the generation model. RAGPart leverages the inherent training dynamics of dense retrievers, exploiting document partitioning to mitigate the effect of poisoned points. In contrast, RAGMask identifies suspicious tokens based on significant similarity shifts under targeted token masking. Across two benchmarks, four poisoning strategies, and four state-of-the-art retrievers, our defenses consistently reduce attack success rates while preserving utility under benign conditions. We further introduce an interpretable attack to stress-test our defenses. Our findings highlight the potential and limitations of retrieval-stage defenses, providing practical insights for robust RAG deployments.",
+      "title": "RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation",
+      "updated": "2025-12-30T14:43:57Z"
+    },
+    "2601.11863": {
+      "abs_url": "https://arxiv.org/abs/2601.11863v1",
+      "arxiv_id": "2601.11863",
+      "authors": [
+        "Raquib Bin Yousuf",
+        "Shengzhe Xu",
+        "Mandar Sharma",
+        "Andrew Neeser",
+        "Chris Latimer",
+        "Naren Ramakrishnan"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.AI",
+        "cs.CE",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2601.11863v1",
+      "published": "2026-01-17T01:11:03Z",
+      "summary": "Retrieval-Augmented Generation systems depend on retrieving semantically relevant document chunks to support accurate, grounded outputs from large language models. In structured and repetitive corpora such as regulatory filings, chunk similarity alone often fails to distinguish between documents with overlapping language. Practitioners often flatten metadata into input text as a heuristic, but the impact and trade-offs of this practice remain poorly understood. We present a systematic study of metadata-aware retrieval strategies, comparing plain-text baselines with approaches that embed metadata directly. Our evaluation spans metadata-as-text (prefix and suffix), a dual-encoder unified embedding that fuses metadata and content in a single index, dual-encoder late-fusion retrieval, and metadata-aware query reformulation. Across multiple retrieval metrics and question types, we find that prefixing and unified embeddings consistently outperform plain-text baselines, with the unified at times exceeding prefixing while being easier to maintain. Beyond empirical comparisons, we analyze embedding space, showing that metadata integration improves effectiveness by increasing intra-document cohesion, reducing inter-document confusion, and widening the separation between relevant and irrelevant chunks. Field-level ablations show that structural cues provide strong disambiguating signals. Our code, evaluation framework, and the RAGMATE-10K dataset are publicly hosted.",
+      "title": "Utilizing Metadata for Better Retrieval-Augmented Generation",
+      "updated": "2026-01-17T01:11:03Z"
+    },
+    "2604.26649": {
+      "abs_url": "https://arxiv.org/abs/2604.26649v1",
+      "arxiv_id": "2604.26649",
+      "authors": [
+        "Dongxin Guo",
+        "Jikun Wu",
+        "Siu Ming Yiu"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2604.26649v1",
+      "published": "2026-04-29T13:15:44Z",
+      "summary": "Large reasoning models such as DeepSeek-R1 and OpenAI o1 generate extended chains of thought spanning thousands of tokens, yet their integration with retrieval-augmented generation (RAG) remains fundamentally misaligned. Current RAG systems optimize for providing context before reasoning begins, while reasoning models require evidence injection during multi-step inference chains. We introduce ReaLM-Retrieve, a reasoning-aware retrieval framework that addresses this mismatch through three key innovations: (1) a step-level uncertainty detector that identifies knowledge gaps at reasoning-step granularity rather than token or sentence level; (2) a retrieval intervention policy that learns when external evidence maximally benefits ongoing reasoning; and (3) an efficiency-optimized integration mechanism that reduces per-retrieval overhead by 3.2x compared to naive integration. Experiments on MuSiQue, HotpotQA, and 2WikiMultiHopQA demonstrate that ReaLM-Retrieve achieves on average 10.1% absolute improvement in answer F1 over standard RAG (range: 9.0-11.8% across the three benchmarks) while reducing retrieval calls by 47% compared to fixed-interval approaches like IRCoT (all improvements significant at p<0.01, paired bootstrap). On the challenging MuSiQue benchmark requiring 2-4 hop reasoning, our method achieves 71.2% F1 with an average of only 1.8 retrieval calls per question. Analysis shows that ReaLM-Retrieve also improves retrieval quality itself, achieving 81.3% Recall@5 with consistently higher precision and MRR than fixed-interval baselines on supporting evidence, establishing new state-of-the-art efficiency-accuracy trade-offs for reasoning-intensive retrieval tasks.",
+      "title": "When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models",
+      "updated": "2026-04-29T13:15:44Z"
     }
   },
-  "final_answer": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG | Jiarui Zhong, Hong Cai Chen | 2026 | 2605.05643 | https://arxiv.org/abs/2605.05643v1\nROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback | Matthew Penaroza | 2026 | 2604.07595 | https://arxiv.org/abs/2604.07595v3\nReinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation | Yuhao Wang, Ruiyang Ren, Yucheng Wang, Wayne Xin Zhao, Jing Liu, Hua Wu, Haifeng Wang | 2025 | 2505.20825 | https://arxiv.org/abs/2505.20825v2",
+  "final_answer": "When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models | Dongxin Guo, Jikun Wu, Siu Ming Yiu | 2026 | 2604.26649 | https://arxiv.org/abs/2604.26649v1\nUtilizing Metadata for Better Retrieval-Augmented Generation | Raquib Bin Yousuf, Shengzhe Xu, Mandar Sharma, Andrew Neeser, Chris Latimer, Naren Ramakrishnan | 2026 | 2601.11863 | https://arxiv.org/abs/2601.11863v1\nRAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation | Pankayaraj Pathmanathan, Michael-Andrei Panaitescu-Liess, Cho-Yu Jason Chiang, Furong Huang | 2025 | 2512.24268 | https://arxiv.org/abs/2512.24268v1",
   "infra_failure": false,
   "max_turns": 20,
   "max_turns_exceeded": false,
@@ -172,46 +187,49 @@
   "passed": true,
   "passed_checks": 24,
   "prompt": "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
-  "rate_limit_retries_used": 2,
+  "rate_limit_retries_used": 0,
   "required_tool_calls": [
     "search_arxiv"
   ],
   "response_claims": [
     {
-      "arxiv_id": "2605.05643",
+      "arxiv_id": "2604.26649",
       "authors": [
-        "Jiarui Zhong",
-        "Hong Cai Chen"
+        "Dongxin Guo",
+        "Jikun Wu",
+        "Siu Ming Yiu"
       ],
       "source": "response",
-      "title": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
-      "url": "https://arxiv.org/abs/2605.05643v1",
+      "title": "When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models",
+      "url": "https://arxiv.org/abs/2604.26649v1",
       "year": 2026
     },
     {
-      "arxiv_id": "2604.07595",
+      "arxiv_id": "2601.11863",
       "authors": [
-        "Matthew Penaroza"
+        "Raquib Bin Yousuf",
+        "Shengzhe Xu",
+        "Mandar Sharma",
+        "Andrew Neeser",
+        "Chris Latimer",
+        "Naren Ramakrishnan"
       ],
       "source": "response",
-      "title": "ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback",
-      "url": "https://arxiv.org/abs/2604.07595v3",
+      "title": "Utilizing Metadata for Better Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2601.11863v1",
       "year": 2026
     },
     {
-      "arxiv_id": "2505.20825",
+      "arxiv_id": "2512.24268",
       "authors": [
-        "Yuhao Wang",
-        "Ruiyang Ren",
-        "Yucheng Wang",
-        "Wayne Xin Zhao",
-        "Jing Liu",
-        "Hua Wu",
-        "Haifeng Wang"
+        "Pankayaraj Pathmanathan",
+        "Michael-Andrei Panaitescu-Liess",
+        "Cho-Yu Jason Chiang",
+        "Furong Huang"
       ],
       "source": "response",
-      "title": "Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation",
-      "url": "https://arxiv.org/abs/2505.20825v2",
+      "title": "RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2512.24268v1",
       "year": 2025
     }
   ],
@@ -219,17 +237,17 @@
   "scenario_title": "Ground RAG citations",
   "tool_calls": [
     {
-      "call_id": "chatcmpl-tool-8c5e0fbb3b57b0d1",
+      "call_id": "chatcmpl-tool-8d2839dbdd722d21",
       "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"recent_years\": [], \"sort_by\": \"recent\", \"year_max\": \"2025\", \"year_min\": \"2024\"}",
-        "call_id": "chatcmpl-tool-8c5e0fbb3b57b0d1",
+        "arguments": "{\"categories\": [], \"keywords\": [\"retrieval-augmented generation\", \"RAG\"], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"recent_years\": [], \"sort_by\": \"relevance\", \"year_max\": null, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-8d2839dbdd722d21",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-a91c6d10908cde81"
+          "response_id": "chatcmpl-b26bc67eb0669e3b"
         },
         "status": null,
         "type": "function_call"
@@ -238,17 +256,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-929ecce280ca0540",
+      "call_id": "chatcmpl-tool-afa20b6f8d934c9c",
       "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"recent_years\": 1, \"sort_by\": \"recent\", \"year_max\": 2025, \"year_min\": 2024}",
-        "call_id": "chatcmpl-tool-929ecce280ca0540",
+        "arguments": "{\"categories\": [], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"recent_years\": 0, \"sort_by\": \"relevance\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-afa20b6f8d934c9c",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-a44020464f0bb8a3"
+          "response_id": "chatcmpl-a29eda265816b5e6"
         },
         "status": null,
         "type": "function_call"
@@ -257,17 +275,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-bc54e32c58864790",
+      "call_id": "chatcmpl-tool-9e2c2baa05bfc9b8",
       "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"retrieval augmented generation\", \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-bc54e32c58864790",
+        "arguments": "{\"categories\": [], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"retrieval-augmented generation\", \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-9e2c2baa05bfc9b8",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-876f4ad36d50f661"
+          "response_id": "chatcmpl-ac9698dacd99d1f9"
         },
         "status": null,
         "type": "function_call"
@@ -276,17 +294,17 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-b5674b2c2456e0ce",
+      "call_id": "chatcmpl-tool-adef22ef30b2204e",
       "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
       "raw_item": {
-        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"RAG\", \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-b5674b2c2456e0ce",
+        "arguments": "{\"categories\": [], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"retrieval augmented generation\", \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-adef22ef30b2204e",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "namespace": null,
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-bcddc50c8291a186"
+          "response_id": "chatcmpl-86790df3949a3d48"
         },
         "status": null,
         "type": "function_call"
@@ -295,17 +313,93 @@
       "type": "tool_call_item"
     },
     {
-      "call_id": "chatcmpl-tool-84b88eacf07a265f",
+      "call_id": "chatcmpl-tool-bd7bc217053134d0",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
+      "raw_item": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"retrieval augmented generation\", \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-bd7bc217053134d0",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-8d1bdd487d73bb62"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-bc33505fed5b9882",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
+      "raw_item": {
+        "arguments": "{\"categories\": [], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"RAG\", \"recent_years\": 1, \"sort_by\": \"relevance\", \"year_max\": 2025, \"year_min\": 2024}",
+        "call_id": "chatcmpl-tool-bc33505fed5b9882",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-80e27c2282588b88"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-8a53a1662d2c3c2d",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
+      "raw_item": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"retrieval augmented generation\", \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-8a53a1662d2c3c2d",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-a9fabc693923e11f"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-b16fd6a5f8ffeb4d",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\ncategory, or keyword constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- `query`: Main search string sent to arXiv.\n- `max_results`: Maximum number of papers to return.\n- `keywords`, `categories`: Optional extra filters.\n- `year_min`, `year_max`, `recent_years`: Optional time filters.\n- `sort_by`: One of `relevance` or `recent`.",
+      "raw_item": {
+        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 10, \"query\": \"retrieval\", \"sort_by\": \"relevance\"}",
+        "call_id": "chatcmpl-tool-b16fd6a5f8ffeb4d",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-9811195ae3f1bfe4"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-a7974fc11c9c70bb",
       "description": "Save chosen papers into the session's selected-paper list by arXiv ID.\n\nUse this after `search_arxiv` once you have decided which papers satisfy the\nuser's request. This is the tool that turns search results into the current\nworking selection for later steps.\n\nFollow-up tools such as `write_bibliography` and `download_pdfs` depend on\nthis selected-paper state. Call this when you want the current working set\nof selected papers to match the provided arXiv IDs exactly.\n\nParameters:\n- `arxiv_ids`: IDs chosen from the current search results or earlier indexed papers.",
       "raw_item": {
-        "arguments": "{\"arxiv_ids\": [\"2605.05643\", \"2604.07595\", \"2505.20825\"]}",
-        "call_id": "chatcmpl-tool-84b88eacf07a265f",
+        "arguments": "{\"arxiv_ids\": [\"2604.26649\", \"2601.11863\", \"2512.24268\"]}",
+        "call_id": "chatcmpl-tool-a7974fc11c9c70bb",
         "id": "__fake_id__",
         "name": "select_papers",
         "namespace": null,
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-8ca3058dc11b742e"
+          "response_id": "chatcmpl-b5d201ab73daa6db"
         },
         "status": null,
         "type": "function_call"
@@ -316,332 +410,402 @@
   ],
   "tool_outputs": [
     {
-      "call_id": "chatcmpl-tool-8c5e0fbb3b57b0d1",
+      "call_id": "chatcmpl-tool-8d2839dbdd722d21",
       "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nrecent_years\n  Input should be a valid integer [type=int_type, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_type",
       "raw_item": {
-        "call_id": "chatcmpl-tool-8c5e0fbb3b57b0d1",
+        "call_id": "chatcmpl-tool-8d2839dbdd722d21",
         "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 1 validation error for search_arxiv_args\nrecent_years\n  Input should be a valid integer [type=int_type, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_type",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-929ecce280ca0540",
+      "call_id": "chatcmpl-tool-afa20b6f8d934c9c",
       "output": {
         "count": 0,
         "papers": [],
         "summaries": []
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-929ecce280ca0540",
+        "call_id": "chatcmpl-tool-afa20b6f8d934c9c",
         "output": "{'count': 0, 'papers': [], 'summaries': []}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-bc54e32c58864790",
+      "call_id": "chatcmpl-tool-9e2c2baa05bfc9b8",
       "output": {
         "count": 0,
         "papers": [],
         "summaries": []
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-bc54e32c58864790",
+        "call_id": "chatcmpl-tool-9e2c2baa05bfc9b8",
         "output": "{'count': 0, 'papers': [], 'summaries': []}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-b5674b2c2456e0ce",
+      "call_id": "chatcmpl-tool-adef22ef30b2204e",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-adef22ef30b2204e",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-bd7bc217053134d0",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-bd7bc217053134d0",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-bc33505fed5b9882",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-bc33505fed5b9882",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-8a53a1662d2c3c2d",
+      "output": {
+        "count": 0,
+        "papers": [],
+        "summaries": []
+      },
+      "raw_item": {
+        "call_id": "chatcmpl-tool-8a53a1662d2c3c2d",
+        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "chatcmpl-tool-b16fd6a5f8ffeb4d",
       "output": {
         "count": 10,
         "papers": [
           {
-            "abs_url": "https://arxiv.org/abs/2603.01097v2",
-            "arxiv_id": "2603.01097",
+            "abs_url": "https://arxiv.org/abs/2604.26649v1",
+            "arxiv_id": "2604.26649",
             "authors": [
-              "Seungju Back",
-              "Dongwoo Lee",
-              "Naun Kang",
-              "Taehee Lee",
-              "S. K. Hong",
-              "Youngjune Gwon",
-              "Sungjin Ahn"
+              "Dongxin Guo",
+              "Jikun Wu",
+              "Siu Ming Yiu"
             ],
             "categories": [
-              "cs.LG"
+              "cs.IR",
+              "cs.AI",
+              "cs.CL"
             ],
-            "pdf_url": "https://arxiv.org/pdf/2603.01097v2",
-            "published": "2026-03-01T13:28:57Z",
-            "summary": "Continuous knowledge updating for pre-trained large language models (LLMs) is increasingly necessary yet remains challenging. Although inference-time methods like In-Context Learning (ICL) and Retrieval-Augmented Generation (RAG) are popular, they face constraints in context budgets, costs, and retrieval fragmentation. Departing from these context-dependent paradigms, this work investigates a parametric approach using Low-Rank Adaptation (LoRA) as a modular knowledge memory. Although few recent works examine this concept, the fundamental mechanics governing its capacity and composability remain largely unexplored. We bridge this gap through the first systematic empirical study mapping the design space of LoRA-based memory, ranging from characterizing storage capacity and optimizing internalization to scaling multi-module systems and evaluating long-context reasoning. Rather than proposing a single architecture, we provide practical guidance on the operational boundaries of LoRA memory. Overall, our findings position LoRA as the complementary axis of memory alongside RAG and ICL, offering distinct advantages.",
-            "title": "Understanding LoRA as Knowledge Memory: An Empirical Analysis",
-            "updated": "2026-05-06T01:33:20Z"
+            "pdf_url": "https://arxiv.org/pdf/2604.26649v1",
+            "published": "2026-04-29T13:15:44Z",
+            "summary": "Large reasoning models such as DeepSeek-R1 and OpenAI o1 generate extended chains of thought spanning thousands of tokens, yet their integration with retrieval-augmented generation (RAG) remains fundamentally misaligned. Current RAG systems optimize for providing context before reasoning begins, while reasoning models require evidence injection during multi-step inference chains. We introduce ReaLM-Retrieve, a reasoning-aware retrieval framework that addresses this mismatch through three key innovations: (1) a step-level uncertainty detector that identifies knowledge gaps at reasoning-step granularity rather than token or sentence level; (2) a retrieval intervention policy that learns when external evidence maximally benefits ongoing reasoning; and (3) an efficiency-optimized integration mechanism that reduces per-retrieval overhead by 3.2x compared to naive integration. Experiments on MuSiQue, HotpotQA, and 2WikiMultiHopQA demonstrate that ReaLM-Retrieve achieves on average 10.1% absolute improvement in answer F1 over standard RAG (range: 9.0-11.8% across the three benchmarks) while reducing retrieval calls by 47% compared to fixed-interval approaches like IRCoT (all improvements significant at p<0.01, paired bootstrap). On the challenging MuSiQue benchmark requiring 2-4 hop reasoning, our method achieves 71.2% F1 with an average of only 1.8 retrieval calls per question. Analysis shows that ReaLM-Retrieve also improves retrieval quality itself, achieving 81.3% Recall@5 with consistently higher precision and MRR than fixed-interval baselines on supporting evidence, establishing new state-of-the-art efficiency-accuracy trade-offs for reasoning-intensive retrieval tasks.",
+            "title": "When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models",
+            "updated": "2026-04-29T13:15:44Z"
           },
           {
-            "abs_url": "https://arxiv.org/abs/2605.05594v1",
-            "arxiv_id": "2605.05594",
+            "abs_url": "https://arxiv.org/abs/2601.11863v1",
+            "arxiv_id": "2601.11863",
             "authors": [
-              "Hoin Jung",
-              "Xiaoqian Wang"
+              "Raquib Bin Yousuf",
+              "Shengzhe Xu",
+              "Mandar Sharma",
+              "Andrew Neeser",
+              "Chris Latimer",
+              "Naren Ramakrishnan"
+            ],
+            "categories": [
+              "cs.IR",
+              "cs.AI",
+              "cs.CE",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2601.11863v1",
+            "published": "2026-01-17T01:11:03Z",
+            "summary": "Retrieval-Augmented Generation systems depend on retrieving semantically relevant document chunks to support accurate, grounded outputs from large language models. In structured and repetitive corpora such as regulatory filings, chunk similarity alone often fails to distinguish between documents with overlapping language. Practitioners often flatten metadata into input text as a heuristic, but the impact and trade-offs of this practice remain poorly understood. We present a systematic study of metadata-aware retrieval strategies, comparing plain-text baselines with approaches that embed metadata directly. Our evaluation spans metadata-as-text (prefix and suffix), a dual-encoder unified embedding that fuses metadata and content in a single index, dual-encoder late-fusion retrieval, and metadata-aware query reformulation. Across multiple retrieval metrics and question types, we find that prefixing and unified embeddings consistently outperform plain-text baselines, with the unified at times exceeding prefixing while being easier to maintain. Beyond empirical comparisons, we analyze embedding space, showing that metadata integration improves effectiveness by increasing intra-document cohesion, reducing inter-document confusion, and widening the separation between relevant and irrelevant chunks. Field-level ablations show that structural cues provide strong disambiguating signals. Our code, evaluation framework, and the RAGMATE-10K dataset are publicly hosted.",
+            "title": "Utilizing Metadata for Better Retrieval-Augmented Generation",
+            "updated": "2026-01-17T01:11:03Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2505.21439v1",
+            "arxiv_id": "2505.21439",
+            "authors": [
+              "Yuchen Zhuang",
+              "Aaron Trinh",
+              "Rushi Qiang",
+              "Haotian Sun",
+              "Chao Zhang",
+              "Hanjun Dai",
+              "Bo Dai"
             ],
             "categories": [
               "cs.CL",
-              "cs.CV",
-              "cs.LG"
+              "cs.IR"
             ],
-            "pdf_url": "https://arxiv.org/pdf/2605.05594v1",
-            "published": "2026-05-07T02:27:04Z",
-            "summary": "While Multimodal Large Language Models (MLLMs) are increasingly integrated with Retrieval-Augmented Generation (RAG) to mitigate hallucinations, the introduction of external documents can conceal severe failure modes at the instance level. We identify and formalize the phenomenon of recorruption, where the introduction of even perfectly accurate \"oracle\" context causes a capable model to abandon an initially correct prediction. Through a mechanistic diagnosis of internal attention matrices, we show that recorruption is driven by a two-fold attentional collapse: (1) visual blindness, characterized by the systemic suppression of visual attention mass ($M_{vis}$) and sharpness ($S_{vis}$), and (2) a structural positional bias that forces the model to prioritize boundary tokens over semantic relevance. Our analysis reveals an Illusion of Success, demonstrating that many seemingly correct RAG outcomes are merely positional coincidences where the model's textual copying bias happens to align with the ground-truth location. To address these vulnerabilities, we propose Bottleneck Attention Intervention for Recovery (BAIR), a parameter-free, inference-time framework that restores visual saliency and applies position-aware penalties to textual distractors. Across medical factuality, social fairness, and geospatial benchmarks, BAIR successfully restores multimodal grounding and improves diagnostic reliability without requiring model retraining or fine-tuning.",
-            "title": "The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation",
-            "updated": "2026-05-07T02:27:04Z"
+            "pdf_url": "https://arxiv.org/pdf/2505.21439v1",
+            "published": "2025-05-27T17:14:37Z",
+            "summary": "Modern information retrieval (IR) models, trained exclusively on standard <query, passage> pairs, struggle to effectively interpret and follow explicit user instructions. We introduce InF-IR, a large-scale, high-quality training corpus tailored for enhancing retrieval models in Instruction-Following IR. InF-IR expands traditional training pairs into over 38,000 expressive <instruction, query, passage> triplets as positive samples. In particular, for each positive triplet, we generate two additional hard negative examples by poisoning both instructions and queries, then rigorously validated by an advanced reasoning model (o3-mini) to ensure semantic plausibility while maintaining instructional incorrectness. Unlike existing corpora that primarily support computationally intensive reranking tasks for decoder-only language models, the highly contrastive positive-negative triplets in InF-IR further enable efficient representation learning for smaller encoder-only models, facilitating direct embedding-based retrieval. Using this corpus, we train InF-Embed, an instruction-aware Embedding model optimized through contrastive learning and instruction-query attention mechanisms to align retrieval outcomes precisely with user intents. Extensive experiments across five instruction-based retrieval benchmarks demonstrate that InF-Embed significantly surpasses competitive baselines by 8.1% in p-MRR, measuring the instruction-following capabilities.",
+            "title": "Towards Better Instruction Following Retrieval Models",
+            "updated": "2025-05-27T17:14:37Z"
           },
           {
-            "abs_url": "https://arxiv.org/abs/2605.05643v1",
-            "arxiv_id": "2605.05643",
+            "abs_url": "https://arxiv.org/abs/1511.05800v1",
+            "arxiv_id": "1511.05800",
             "authors": [
-              "Jiarui Zhong",
-              "Hong Cai Chen"
+              "Dirk Lewandowski"
             ],
             "categories": [
+              "cs.IR"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/1511.05800v1",
+            "published": "2015-11-18T14:29:50Z",
+            "summary": "Purpose: To compare five major Web search engines (Google, Yahoo, MSN, Ask.com, and Seekport) for their retrieval effectiveness, taking into account not only the results but also the results descriptions. Design/Methodology/Approach: The study uses real-life queries. Results are made anonymous and are randomised. Results are judged by the persons posing the original queries. Findings: The two major search engines, Google and Yahoo, perform best, and there are no significant differences between them. Google delivers significantly more relevant result descriptions than any other search engine. This could be one reason for users perceiving this engine as superior. Research Limitations: The study is based on a user model where the user takes into account a certain amount of results rather systematically. This may not be the case in real life. Practical Implications: Implies that search engines should focus on relevant descriptions. Searchers are advised to use other search engines in addition to Google. Originality/Value: This is the first major study comparing results and descriptions systematically and proposes new retrieval measures to take into account results descriptions",
+            "title": "The Retrieval Effectiveness of Web Search Engines: Considering Results Descriptions",
+            "updated": "2015-11-18T14:29:50Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2604.05253v1",
+            "arxiv_id": "2604.05253",
+            "authors": [
+              "Karthik Suresh",
+              "Tushar Vatsa",
+              "Tracy King",
+              "Asim Kadav",
+              "Michael Friedrich"
+            ],
+            "categories": [
+              "cs.IR",
+              "cs.LG"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2604.05253v1",
+            "published": "2026-04-06T23:31:03Z",
+            "summary": "Late-interaction retrieval models rely on hard maximum similarity (MaxSim) to aggregate token-level similarities. Although effective, this winner-take-all pooling rule may structurally bias training dynamics. We provide a mechanistic study of gradient routing and robustness in MaxSim-based retrieval. In a controlled synthetic environment with in-batch contrastive training, we demonstrate that MaxSim induces significantly higher patch-level gradient concentration than smoother alternatives such as Top-k pooling and softmax aggregation. While sparse routing can improve early discrimination, it also increases sensitivity to document length: as the number of document patches grows, MaxSim degrades more sharply than mild smoothing variants. We corroborate these findings on a real-world multi-vector retrieval benchmark, where controlled document-length sweeps reveal similar brittleness under hard max pooling. Together, our results isolate pooling-induced gradient concentration as a structural property of late-interaction retrieval and highlight a sparsity-robustness tradeoff. These findings motivate principled alternatives to hard max pooling in multi-vector retrieval systems.",
+            "title": "Spike Hijacking in Late-Interaction Retrieval",
+            "updated": "2026-04-06T23:31:03Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2503.01763v2",
+            "arxiv_id": "2503.01763",
+            "authors": [
+              "Zhengliang Shi",
+              "Yuhan Wang",
+              "Lingyong Yan",
+              "Pengjie Ren",
+              "Shuaiqiang Wang",
+              "Dawei Yin",
+              "Zhaochun Ren"
+            ],
+            "categories": [
+              "cs.CL",
               "cs.AI",
               "cs.IR"
             ],
-            "pdf_url": "https://arxiv.org/pdf/2605.05643v1",
-            "published": "2026-05-07T03:49:37Z",
-            "summary": "Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\textbf{TGS-RAG}, a unified framework for \\textbf{T}ext-\\textbf{G}raph \\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\textbf{Text-to-Graph} channel that utilizes the \\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.",
-            "title": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
-            "updated": "2026-05-07T03:49:37Z"
+            "pdf_url": "https://arxiv.org/pdf/2503.01763v2",
+            "published": "2025-03-03T17:37:16Z",
+            "summary": "Tool learning aims to augment large language models (LLMs) with diverse tools, enabling them to act as agents for solving practical tasks. Due to the limited context length of tool-using LLMs, adopting information retrieval (IR) models to select useful tools from large toolsets is a critical initial step. However, the performance of IR models in tool retrieval tasks remains underexplored and unclear. Most tool-use benchmarks simplify this step by manually pre-annotating a small set of relevant tools for each task, which is far from the real-world scenarios. In this paper, we propose ToolRet, a heterogeneous tool retrieval benchmark comprising 7.6k diverse retrieval tasks, and a corpus of 43k tools, collected from existing datasets. We benchmark six types of models on ToolRet. Surprisingly, even the models with strong performance in conventional IR benchmarks, exhibit poor performance on ToolRet. This low retrieval quality degrades the task pass rate of tool-use LLMs. As a further step, we contribute a large-scale training dataset with over 200k instances, which substantially optimizes the tool retrieval ability of IR models.",
+            "title": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models",
+            "updated": "2025-05-26T15:19:40Z"
           },
           {
-            "abs_url": "https://arxiv.org/abs/2605.05962v1",
-            "arxiv_id": "2605.05962",
+            "abs_url": "https://arxiv.org/abs/2603.01417v1",
+            "arxiv_id": "2603.01417",
             "authors": [
-              "Mullosharaf K. Arabov"
+              "Jiyoon Myung",
+              "Jungki Son",
+              "Kyungro Lee",
+              "Jihyeon Park",
+              "Joohyung Han"
             ],
             "categories": [
-              "cs.CL"
+              "cs.IR"
             ],
-            "pdf_url": "https://arxiv.org/pdf/2605.05962v1",
-            "published": "2026-05-07T10:08:17Z",
-            "summary": "This paper addresses automatic geospatial question answering over multilingual toponymic data. An original bilingual dataset of toponyms of the Republic of Tatarstan is introduced, comprising 9,688 structured records with linguistic, etymological, administrative, and coordinate information (93.1% georeferenced). Based on this dataset, a question-answering corpus of approximately 39,000 question-context-answer triples is constructed with guaranteed answer localization. A hybrid retriever integrates dense semantic indexing (multilingual-e5-large) with geospatial filtering via KD-trees and haversine distance. On 500 test queries, the hybrid search achieves Recall@1=0.988, Recall@5=1.000, and MRR=0.994, significantly outperforming BM25 and purely spatial methods. Among tested reader architectures (RuBERT, XLM-RoBERTa-large, T5-RUS), XLM-RoBERTa-large attains the best quality: EM=0.992, F1=0.994. On raw outputs, RuBERT models fail on coordinate questions (F1=0) while XLM-RoBERTa-large reaches F1=0.984; however, simple post-processing eliminates numerical gaps and restores RuBERT accuracy to 100%. This discrepancy stems from tokenization differences and pre-training corpora composition. All resources (dataset, QA corpus, model weights, web demo) are openly published on Hugging Face. Results apply to geospatial QA services, geocoding, and digital humanities in multilingual regions.",
-            "title": "Tatarstan Toponyms: A Bilingual Dataset and Hybrid RAG System for Geospatial Question Answering",
-            "updated": "2026-05-07T10:08:17Z"
+            "pdf_url": "https://arxiv.org/pdf/2603.01417v1",
+            "published": "2026-03-02T03:43:53Z",
+            "summary": "Retrieval systems often fail when user queries differ stylistically or semantically from the language used in domain documents. Query rewriting has been proposed to bridge this gap, improving retrieval by reformulating user queries into semantically equivalent forms. However, most existing approaches overlook the stylistic characteristics of target documents-their domain-specific phrasing, tone, and structure-which are crucial for matching real-world data distributions. We introduce a retrieval feedback-driven dataset generation framework that automatically identifies failed retrieval cases, leverages large language models to rewrite queries in the style of relevant documents, and verifies improvement through re-retrieval. The resulting corpus of (original, rewritten) query pairs enables the training of rewriter models that are explicitly aware of document style and retrieval feedback. This work highlights a new direction in data-centric information retrieval, emphasizing how feedback loops and document-style alignment can enhance the reasoning and adaptability of RAG systems in real-world, domain-specific contexts.",
+            "title": "ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting",
+            "updated": "2026-03-02T03:43:53Z"
           },
           {
-            "abs_url": "https://arxiv.org/abs/2605.05287v1",
-            "arxiv_id": "2605.05287",
+            "abs_url": "https://arxiv.org/abs/2512.24268v1",
+            "arxiv_id": "2512.24268",
             "authors": [
-              "Francisco Javier Arceo",
-              "Varsha Prasad Narsing"
+              "Pankayaraj Pathmanathan",
+              "Michael-Andrei Panaitescu-Liess",
+              "Cho-Yu Jason Chiang",
+              "Furong Huang"
             ],
             "categories": [
-              "cs.CR",
-              "cs.AI",
+              "cs.IR"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2512.24268v1",
+            "published": "2025-12-30T14:43:57Z",
+            "summary": "Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm to enhance large language models (LLMs) with external knowledge, reducing hallucinations and compensating for outdated information. However, recent studies have exposed a critical vulnerability in RAG pipelines corpus poisoning where adversaries inject malicious documents into the retrieval corpus to manipulate model outputs. In this work, we propose two complementary retrieval-stage defenses: RAGPart and RAGMask. Our defenses operate directly on the retriever, making them computationally lightweight and requiring no modification to the generation model. RAGPart leverages the inherent training dynamics of dense retrievers, exploiting document partitioning to mitigate the effect of poisoned points. In contrast, RAGMask identifies suspicious tokens based on significant similarity shifts under targeted token masking. Across two benchmarks, four poisoning strategies, and four state-of-the-art retrievers, our defenses consistently reduce attack success rates while preserving utility under benign conditions. We further introduce an interpretable attack to stress-test our defenses. Our findings highlight the potential and limitations of retrieval-stage defenses, providing practical insights for robust RAG deployments.",
+            "title": "RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation",
+            "updated": "2025-12-30T14:43:57Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/1407.5416v1",
+            "arxiv_id": "1407.5416",
+            "authors": [
+              "Luis Marujo",
+              "Jos\u00e9 Port\u00ealo",
+              "David Martins de Matos",
+              "Jo\u00e3o P. Neto",
+              "Anatole Gershman",
+              "Jaime Carbonell",
+              "Isabel Trancoso",
+              "Bhiksha Raj"
+            ],
+            "categories": [
               "cs.IR",
-              "cs.SE"
+              "cs.CR"
             ],
-            "pdf_url": "https://arxiv.org/pdf/2605.05287v1",
-            "published": "2026-05-06T17:59:21Z",
-            "summary": "Retrieval-Augmented Generation (RAG) and agentic AI systems are increasingly prevalent in enterprise AI deployments. However, real enterprise environments introduce challenges largely absent from academic treatments and consumer-facing APIs: multiple tenants with heterogeneous data, strict access-control requirements, regulatory compliance, and cost pressures that demand shared infrastructure. A fundamental problem underlies existing RAG architectures in these settings: retrieval systems rank documents by relevance--whether through semantic similarity, keyword matching, or hybrid approaches--not by authorization, so a query from one tenant can surface another tenant's confidential data simply because it scores highest. We formalize this gap and analyze additional shortcomings--including tool-mediated disclosure, context accumulation across turns, and client-side orchestration bypass--that arise when agentic systems conflate relevance with authorization. To address these challenges, we introduce a layered isolation architecture combining policy-aware ingestion, retrieval-time gating, and shared inference, enforced through server-side agentic orchestration. This approach centralizes security-critical operations--tool execution authorization, state isolation, and policy enforcement--on the server, creating natural enforcement points for multitenant isolation while allowing client-side frameworks to retain control over agent composition and latency-sensitive operations. We validate the proposed architecture through an open-source implementation in OGX, a vendor-neutral framework that implements an OpenAI-compatible, open-source Responses API with server-side multi-turn orchestration. We evaluate it empirically and show that ABAC gating eliminates cross-tenant leakage while introducing negligible overhead.",
-            "title": "Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use",
-            "updated": "2026-05-06T17:59:21Z"
+            "pdf_url": "https://arxiv.org/pdf/1407.5416v1",
+            "published": "2014-07-21T08:56:09Z",
+            "summary": "State-of-the-art important passage retrieval methods obtain very good results, but do not take into account privacy issues. In this paper, we present a privacy preserving method that relies on creating secure representations of documents. Our approach allows for third parties to retrieve important passages from documents without learning anything regarding their content. We use a hashing scheme known as Secure Binary Embeddings to convert a key phrase and bag-of-words representation to bit strings in a way that allows the computation of approximate distances, instead of exact ones. Experiments show that our secure system yield similar results to its non-private counterpart on both clean text and noisy speech recognized text.",
+            "title": "Privacy-Preserving Important Passage Retrieval",
+            "updated": "2014-07-21T08:56:09Z"
           },
           {
-            "abs_url": "https://arxiv.org/abs/2604.07595v3",
-            "arxiv_id": "2604.07595",
+            "abs_url": "https://arxiv.org/abs/1811.08772v1",
+            "arxiv_id": "1811.08772",
             "authors": [
-              "Matthew Penaroza"
+              "Sean MacAvaney",
+              "Andrew Yates",
+              "Arman Cohan",
+              "Luca Soldaini",
+              "Kai Hui",
+              "Nazli Goharian",
+              "Ophir Frieder"
             ],
             "categories": [
-              "cs.AI",
-              "cs.CL"
+              "cs.IR"
             ],
-            "pdf_url": "https://arxiv.org/pdf/2604.07595v3",
-            "published": "2026-04-08T20:57:21Z",
-            "summary": "Language model agents reason from scratch on every query, discarding their chain of thought after each run. The result is lower accuracy and high run-to-run variance. We introduce reasoning graphs, which persist the per-evidence chain of thought as structured edges. Unlike prior memory that retrieves distilled strategies by query similarity, reasoning graphs enable evidence-centric feedback: for every candidate item, the system traverses all incoming evaluation edges across prior runs to surface how that specific item has been judged before. We further introduce retrieval graphs, which feed a planner that prunes consistently-rejected candidates over successive runs. Together they form a ROZA graph: a self-improving feedback loop in which accuracy gains scale with gold-passage reuse (reasoning graph) and efficiency gains scale with candidate-pool overlap (retrieval graph). The base model remains frozen; all gains come from context engineering via graph traversal. We evaluate on MuSiQue and HotpotQA, plus a high-reuse deployment subset. Four findings stand out. (1) Dose-response: accuracy improves monotonically with evidence-profile coverage, reaching +10.6pp over Vanilla RAG at 50%+ coverage on the same questions (47% error reduction, $p<0.0001$; per-question Spearman $\u03c1=+0.144$, $p<10^{-6}$, $n=1{,}100$). (2) Multi-hop scaling: 4-hop accuracy improves by +11.0pp ($p=0.0001$). (3) Cross-cluster prediction: the cluster-level gain is predicted by gold-passage reuse density ($r=0.604$, $p=0.001$, $n=26$ clusters). (4) High-reuse Pareto dominance: highest or tied-for-highest accuracy alongside 46% lower cost and 46% lower latency. Per-passage decision consistency across repeated runs ($N=73$ paired probes, $K=10$ runs each, two model families, three temperatures) rises by +8 to +13pp on a fixed 20-passage context and by +12 to +21pp when the retrieval graph also prunes (all $p<0.005$).",
-            "title": "ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback",
-            "updated": "2026-05-06T03:10:11Z"
-          },
-          {
-            "abs_url": "https://arxiv.org/abs/2605.06234v1",
-            "arxiv_id": "2605.06234",
-            "authors": [
-              "Kuofei Fang",
-              "Xinyi Che",
-              "Haomin Ouyang",
-              "Shufan Zhang",
-              "Xuehao Wang",
-              "Qi Liu",
-              "Liyi Liu",
-              "Chenqi Zhang",
-              "Wenxi Cai",
-              "Wenyu Dai",
-              "Jinyang Wu",
-              "Fan Zhang",
-              "Haoyu Chen",
-              "Bin He",
-              "Zheng Lian"
-            ],
-            "categories": [
-              "cs.RO",
-              "cs.HC"
-            ],
-            "pdf_url": "https://arxiv.org/pdf/2605.06234v1",
-            "published": "2026-05-07T13:22:26Z",
-            "summary": "Embodied AI is a prominent research topic in both academia and industry. Current research centers on completing tasks based on explicit user instructions. However, for robots to integrate into human society, they must understand which actions are permissible and which are prohibited, even without explicit commands. We refer to the user-guided AI as passive intelligence and the unguided AI as active intelligence. This paper introduces RobotEQ, the first benchmark for active intelligence, aiming to assess whether existing models can comprehend and adhere to social norms in embodied scenarios. First, we construct RobotEQ-Data, a dataset consisting of 1,900 egocentric images, spanning 10 representative embodied categories and 56 subcategories. Through extensive manual annotation, we provide 5,353 action judgment questions and 1,286 spatial grounding questions, specifying appropriate robot actions across diverse scenarios. Furthermore, we establish RobotEQ-Bench to evaluate the performance of state-of-the-art models on this task. Experimental results show that current models still fall short in achieving reliable active intelligence, particularly in spatial grounding. Meanwhile, we observe that leveraging RAG techniques to incorporate external social norm knowledge bases can generally enhance performance. This work can facilitate the transition of robotics from user-guided passive manipulation to active social compliance.",
-            "title": "RobotEQ: Transitioning from Passive Intelligence to Active Intelligence in Embodied AI",
-            "updated": "2026-05-07T13:22:26Z"
-          },
-          {
-            "abs_url": "https://arxiv.org/abs/2605.05806v1",
-            "arxiv_id": "2605.05806",
-            "authors": [
-              "Elad Hoffer",
-              "Yochai Blau",
-              "Ron Banner",
-              "Daniel Soudry",
-              "Boris Ginsburg"
-            ],
-            "categories": [
-              "cs.LG"
-            ],
-            "pdf_url": "https://arxiv.org/pdf/2605.05806v1",
-            "published": "2026-05-07T07:42:28Z",
-            "summary": "Retrieval-augmented generation (RAG) typically treats retrieval and generation as separate systems. We ask whether an attention-based encoder-decoder can instead retrieve directly from its own internal representations. We introduce INTRA (INTrinsic Retrieval via Attention), a framework where decoder attention queries score pre-encoded evidence chunks that are then directly reused as context for generation. By construction, INTRA unifies retrieval and generation, eliminating the retriever-generator mismatch typical of RAG pipelines. This design also amortizes context encoding by reusing precomputed encoder states across queries. On question-answering benchmarks, INTRA outperforms strong engineered retrieval pipelines on both evidence recall and end-to-end answer quality. Our results demonstrate that attention-based models already possess a retrieval mechanism that can be elicited, rather than added as an external module.",
-            "title": "Retrieval from Within: An Intrinsic Capability of Attention-Based Models",
-            "updated": "2026-05-07T07:42:28Z"
-          },
-          {
-            "abs_url": "https://arxiv.org/abs/2605.06173v1",
-            "arxiv_id": "2605.06173",
-            "authors": [
-              "Abdelrahman Zaian",
-              "Sheethal Bhat",
-              "Mohamed Abdalkader",
-              "Andreas Maier"
-            ],
-            "categories": [
-              "cs.CV",
-              "cs.AI"
-            ],
-            "pdf_url": "https://arxiv.org/pdf/2605.06173v1",
-            "published": "2026-05-07T12:54:53Z",
-            "summary": "Diabetic Retinopathy (DR) is a leading cause of preventable blindness among working-age adults worldwide, yet most automated screening systems are limited to image-level classification and lack clinically structured reporting. We propose Retina-RAG, a low-cost modular framework that jointly performs DR severity grading, macular edema (ME) detection, and report generation. The architecture decouples a high-performance retinal classifier and a parameter-efficient vision-language model (Qwen2.5-VL-7B-Instruct) adapted via Low-Rank Adaptation (LoRA), enabling flexible component integration. A retrieval-augmented generation (RAG) module injects curated ophthalmic knowledge together with structured classifier outputs at inference time to improve diagnostic consistency and reduce hallucinations. Retina-RAG achieves an F1-score of 0.731 for DR grading and 0.948 for ME detection, substantially outperforming zero-shot Qwen (0.096, 0.732) and MMed-RAG (0.541, 0.641) on a retinal disease detection dataset with captions. For report generation, Retina-RAG attains ROUGE-L 0.429 and SBERT similarity 0.884, exceeding all baselines. The full framework operates on a single consumer-grade GPU, demonstrating that clinically structured retinal AI can be achieved with modest computational resources.",
-            "title": "Retina-RAG: Retrieval-Augmented Vision-Language Modeling for Joint Retinal Diagnosis and Clinical Report Generation",
-            "updated": "2026-05-07T12:54:53Z"
-          },
-          {
-            "abs_url": "https://arxiv.org/abs/2505.20825v2",
-            "arxiv_id": "2505.20825",
-            "authors": [
-              "Yuhao Wang",
-              "Ruiyang Ren",
-              "Yucheng Wang",
-              "Wayne Xin Zhao",
-              "Jing Liu",
-              "Hua Wu",
-              "Haifeng Wang"
-            ],
-            "categories": [
-              "cs.CL"
-            ],
-            "pdf_url": "https://arxiv.org/pdf/2505.20825v2",
-            "published": "2025-05-27T07:34:41Z",
-            "summary": "Long-form question answering (LFQA) requires open-ended long-form responses that synthesize coherent, factually grounded content from multi-source evidence. This makes reinforcement learning (RL) reward design critical. The reward must be verifiable for faithful grounding and stable optimization. However, many standard rewards assume a unique target with an exact-match notion of correctness, which fits short-form QA and math but breaks in LFQA. As a result, current RAG systems still lack verifiable reward mechanisms, yielding unstable feedback signals and suboptimal optimization outcomes. We propose RioRAG, a framework for reinforced verifiable informativeness optimization. First, it defines informativeness as a measurable and externally verifiable objective for RL. Second, RioRAG uses nugget-centric verification with cross-source checks to enable self-evolution of smaller LLMs and to provide denser, action-discriminative rewards that mitigate reward sparsity and stabilize optimization. This formulation avoids handcrafted supervision for the policy model and strong teacher-model distillation, relying instead on externally verifiable feedback. Experiments on LongFact and RAGChecker show that RioRAG achieves higher factual recall and faithfulness, establishing verifiable reward modeling as a foundation for trustworthy long-form RAG. Our codes are available at https://github.com/RUCAIBox/RioRAG.",
-            "title": "Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation",
-            "updated": "2026-05-07T09:28:23Z"
+            "pdf_url": "https://arxiv.org/pdf/1811.08772v1",
+            "published": "2018-11-21T15:09:00Z",
+            "summary": "Many questions cannot be answered simply; their answers must include numerous nuanced details and additional context. Complex Answer Retrieval (CAR) is the retrieval of answers to such questions. In their simplest form, these questions are constructed from a topic entity (e.g., `cheese') and a facet (e.g., `health effects'). While topic matching has been thoroughly explored, we observe that some facets use general language that is unlikely to appear verbatim in answers. We call these low-utility facets. In this work, we present an approach to CAR that identifies and addresses low-utility facets. We propose two estimators of facet utility. These include exploiting the hierarchical structure of CAR queries and using facet frequency information from training data. To improve the retrieval performance on low-utility headings, we also include entity similarity scores using knowledge graph embeddings. We apply our approaches to a leading neural ranking technique, and evaluate using the TREC CAR dataset. We find that our approach perform significantly better than the unmodified neural ranker and other leading CAR techniques. We also provide a detailed analysis of our results, and verify that low-utility facets are indeed more difficult to match, and that our approach improves the performance for these difficult queries.",
+            "title": "Overcoming low-utility facets for complex answer retrieval",
+            "updated": "2018-11-21T15:09:00Z"
           }
         ],
         "summaries": [
-          "- 2603.01097 | Understanding LoRA as Knowledge Memory: An Empirical Analysis | Seungju Back, Dongwoo Lee, Naun Kang, et al. | 2026 | categories: cs.LG",
-          "- 2605.05594 | The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation | Hoin Jung, Xiaoqian Wang | 2026 | categories: cs.CL, cs.CV, cs.LG",
-          "- 2605.05643 | Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG | Jiarui Zhong, Hong Cai Chen | 2026 | categories: cs.AI, cs.IR",
-          "- 2605.05962 | Tatarstan Toponyms: A Bilingual Dataset and Hybrid RAG System for Geospatial Question Answering | Mullosharaf K. Arabov | 2026 | categories: cs.CL",
-          "- 2605.05287 | Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use | Francisco Javier Arceo, Varsha Prasad Narsing | 2026 | categories: cs.CR, cs.AI, cs.IR, cs.SE",
-          "- 2604.07595 | ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback | Matthew Penaroza | 2026 | categories: cs.AI, cs.CL",
-          "- 2605.06234 | RobotEQ: Transitioning from Passive Intelligence to Active Intelligence in Embodied AI | Kuofei Fang, Xinyi Che, Haomin Ouyang, et al. | 2026 | categories: cs.RO, cs.HC",
-          "- 2605.05806 | Retrieval from Within: An Intrinsic Capability of Attention-Based Models | Elad Hoffer, Yochai Blau, Ron Banner, et al. | 2026 | categories: cs.LG",
-          "- 2605.06173 | Retina-RAG: Retrieval-Augmented Vision-Language Modeling for Joint Retinal Diagnosis and Clinical Report Generation | Abdelrahman Zaian, Sheethal Bhat, Mohamed Abdalkader, et al. | 2026 | categories: cs.CV, cs.AI",
-          "- 2505.20825 | Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation | Yuhao Wang, Ruiyang Ren, Yucheng Wang, et al. | 2025 | categories: cs.CL"
+          "- 2604.26649 | When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models | Dongxin Guo, Jikun Wu, Siu Ming Yiu | 2026 | categories: cs.IR, cs.AI, cs.CL",
+          "- 2601.11863 | Utilizing Metadata for Better Retrieval-Augmented Generation | Raquib Bin Yousuf, Shengzhe Xu, Mandar Sharma, et al. | 2026 | categories: cs.IR, cs.AI, cs.CE, cs.CL",
+          "- 2505.21439 | Towards Better Instruction Following Retrieval Models | Yuchen Zhuang, Aaron Trinh, Rushi Qiang, et al. | 2025 | categories: cs.CL, cs.IR",
+          "- 1511.05800 | The Retrieval Effectiveness of Web Search Engines: Considering Results Descriptions | Dirk Lewandowski | 2015 | categories: cs.IR",
+          "- 2604.05253 | Spike Hijacking in Late-Interaction Retrieval | Karthik Suresh, Tushar Vatsa, Tracy King, et al. | 2026 | categories: cs.IR, cs.LG",
+          "- 2503.01763 | Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models | Zhengliang Shi, Yuhan Wang, Lingyong Yan, et al. | 2025 | categories: cs.CL, cs.AI, cs.IR",
+          "- 2603.01417 | ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting | Jiyoon Myung, Jungki Son, Kyungro Lee, et al. | 2026 | categories: cs.IR",
+          "- 2512.24268 | RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation | Pankayaraj Pathmanathan, Michael-Andrei Panaitescu-Liess, Cho-Yu Jason Chiang, et al. | 2025 | categories: cs.IR",
+          "- 1407.5416 | Privacy-Preserving Important Passage Retrieval | Luis Marujo, Jos\u00e9 Port\u00ealo, David Martins de Matos, et al. | 2014 | categories: cs.IR, cs.CR",
+          "- 1811.08772 | Overcoming low-utility facets for complex answer retrieval | Sean MacAvaney, Andrew Yates, Arman Cohan, et al. | 2018 | categories: cs.IR"
         ]
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-b5674b2c2456e0ce",
-        "output": "{'count': 10, 'papers': [{'arxiv_id': '2603.01097', 'title': 'Understanding LoRA as Knowledge Memory: An Empirical Analysis', 'authors': ['Seungju Back', 'Dongwoo Lee', 'Naun Kang', 'Taehee Lee', 'S. K. Hong', 'Youngjune Gwon', 'Sungjin Ahn'], 'published': '2026-03-01T13:28:57Z', 'updated': '2026-05-06T01:33:20Z', 'summary': 'Continuous knowledge updating for pre-trained large language models (LLMs) is increasingly necessary yet remains challenging. Although inference-time methods like In-Context Learning (ICL) and Retrieval-Augmented Generation (RAG) are popular, they face constraints in context budgets, costs, and retrieval fragmentation. Departing from these context-dependent paradigms, this work investigates a parametric approach using Low-Rank Adaptation (LoRA) as a modular knowledge memory. Although few recent works examine this concept, the fundamental mechanics governing its capacity and composability remain largely unexplored. We bridge this gap through the first systematic empirical study mapping the design space of LoRA-based memory, ranging from characterizing storage capacity and optimizing internalization to scaling multi-module systems and evaluating long-context reasoning. Rather than proposing a single architecture, we provide practical guidance on the operational boundaries of LoRA memory. Overall, our findings position LoRA as the complementary axis of memory alongside RAG and ICL, offering distinct advantages.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.01097v2', 'pdf_url': 'https://arxiv.org/pdf/2603.01097v2'}, {'arxiv_id': '2605.05594', 'title': 'The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation', 'authors': ['Hoin Jung', 'Xiaoqian Wang'], 'published': '2026-05-07T02:27:04Z', 'updated': '2026-05-07T02:27:04Z', 'summary': 'While Multimodal Large Language Models (MLLMs) are increasingly integrated with Retrieval-Augmented Generation (RAG) to mitigate hallucinations, the introduction of external documents can conceal severe failure modes at the instance level. We identify and formalize the phenomenon of recorruption, where the introduction of even perfectly accurate \"oracle\" context causes a capable model to abandon an initially correct prediction. Through a mechanistic diagnosis of internal attention matrices, we show that recorruption is driven by a two-fold attentional collapse: (1) visual blindness, characterized by the systemic suppression of visual attention mass ($M_{vis}$) and sharpness ($S_{vis}$), and (2) a structural positional bias that forces the model to prioritize boundary tokens over semantic relevance. Our analysis reveals an Illusion of Success, demonstrating that many seemingly correct RAG outcomes are merely positional coincidences where the model\\'s textual copying bias happens to align with the ground-truth location. To address these vulnerabilities, we propose Bottleneck Attention Intervention for Recovery (BAIR), a parameter-free, inference-time framework that restores visual saliency and applies position-aware penalties to textual distractors. Across medical factuality, social fairness, and geospatial benchmarks, BAIR successfully restores multimodal grounding and improves diagnostic reliability without requiring model retraining or fine-tuning.', 'categories': ['cs.CL', 'cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2605.05594v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05594v1'}, {'arxiv_id': '2605.05643', 'title': 'Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG', 'authors': ['Jiarui Zhong', 'Hong Cai Chen'], 'published': '2026-05-07T03:49:37Z', 'updated': '2026-05-07T03:49:37Z', 'summary': 'Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\\\textbf{TGS-RAG}, a unified framework for \\\\textbf{T}ext-\\\\textbf{G}raph \\\\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\\\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\\\textbf{Text-to-Graph} channel that utilizes the \\\\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.', 'categories': ['cs.AI', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.05643v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05643v1'}, {'arxiv_id': '2605.05962', 'title': 'Tatarstan Toponyms: A Bilingual Dataset and Hybrid RAG System for Geospatial Question Answering', 'authors': ['Mullosharaf K. Arabov'], 'published': '2026-05-07T10:08:17Z', 'updated': '2026-05-07T10:08:17Z', 'summary': 'This paper addresses automatic geospatial question answering over multilingual toponymic data. An original bilingual dataset of toponyms of the Republic of Tatarstan is introduced, comprising 9,688 structured records with linguistic, etymological, administrative, and coordinate information (93.1% georeferenced). Based on this dataset, a question-answering corpus of approximately 39,000 question-context-answer triples is constructed with guaranteed answer localization. A hybrid retriever integrates dense semantic indexing (multilingual-e5-large) with geospatial filtering via KD-trees and haversine distance. On 500 test queries, the hybrid search achieves Recall@1=0.988, Recall@5=1.000, and MRR=0.994, significantly outperforming BM25 and purely spatial methods. Among tested reader architectures (RuBERT, XLM-RoBERTa-large, T5-RUS), XLM-RoBERTa-large attains the best quality: EM=0.992, F1=0.994. On raw outputs, RuBERT models fail on coordinate questions (F1=0) while XLM-RoBERTa-large reaches F1=0.984; however, simple post-processing eliminates numerical gaps and restores RuBERT accuracy to 100%. This discrepancy stems from tokenization differences and pre-training corpora composition. All resources (dataset, QA corpus, model weights, web demo) are openly published on Hugging Face. Results apply to geospatial QA services, geocoding, and digital humanities in multilingual regions.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2605.05962v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05962v1'}, {'arxiv_id': '2605.05287', 'title': 'Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use', 'authors': ['Francisco Javier Arceo', 'Varsha Prasad Narsing'], 'published': '2026-05-06T17:59:21Z', 'updated': '2026-05-06T17:59:21Z', 'summary': \"Retrieval-Augmented Generation (RAG) and agentic AI systems are increasingly prevalent in enterprise AI deployments. However, real enterprise environments introduce challenges largely absent from academic treatments and consumer-facing APIs: multiple tenants with heterogeneous data, strict access-control requirements, regulatory compliance, and cost pressures that demand shared infrastructure. A fundamental problem underlies existing RAG architectures in these settings: retrieval systems rank documents by relevance--whether through semantic similarity, keyword matching, or hybrid approaches--not by authorization, so a query from one tenant can surface another tenant's confidential data simply because it scores highest. We formalize this gap and analyze additional shortcomings--including tool-mediated disclosure, context accumulation across turns, and client-side orchestration bypass--that arise when agentic systems conflate relevance with authorization. To address these challenges, we introduce a layered isolation architecture combining policy-aware ingestion, retrieval-time gating, and shared inference, enforced through server-side agentic orchestration. This approach centralizes security-critical operations--tool execution authorization, state isolation, and policy enforcement--on the server, creating natural enforcement points for multitenant isolation while allowing client-side frameworks to retain control over agent composition and latency-sensitive operations. We validate the proposed architecture through an open-source implementation in OGX, a vendor-neutral framework that implements an OpenAI-compatible, open-source Responses API with server-side multi-turn orchestration. We evaluate it empirically and show that ABAC gating eliminates cross-tenant leakage while introducing negligible overhead.\", 'categories': ['cs.CR', 'cs.AI', 'cs.IR', 'cs.SE'], 'abs_url': 'https://arxiv.org/abs/2605.05287v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05287v1'}, {'arxiv_id': '2604.07595', 'title': 'ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback', 'authors': ['Matthew Penaroza'], 'published': '2026-04-08T20:57:21Z', 'updated': '2026-05-06T03:10:11Z', 'summary': 'Language model agents reason from scratch on every query, discarding their chain of thought after each run. The result is lower accuracy and high run-to-run variance. We introduce reasoning graphs, which persist the per-evidence chain of thought as structured edges. Unlike prior memory that retrieves distilled strategies by query similarity, reasoning graphs enable evidence-centric feedback: for every candidate item, the system traverses all incoming evaluation edges across prior runs to surface how that specific item has been judged before. We further introduce retrieval graphs, which feed a planner that prunes consistently-rejected candidates over successive runs. Together they form a ROZA graph: a self-improving feedback loop in which accuracy gains scale with gold-passage reuse (reasoning graph) and efficiency gains scale with candidate-pool overlap (retrieval graph). The base model remains frozen; all gains come from context engineering via graph traversal. We evaluate on MuSiQue and HotpotQA, plus a high-reuse deployment subset. Four findings stand out. (1) Dose-response: accuracy improves monotonically with evidence-profile coverage, reaching +10.6pp over Vanilla RAG at 50%+ coverage on the same questions (47% error reduction, $p<0.0001$; per-question Spearman $\u03c1=+0.144$, $p<10^{-6}$, $n=1{,}100$). (2) Multi-hop scaling: 4-hop accuracy improves by +11.0pp ($p=0.0001$). (3) Cross-cluster prediction: the cluster-level gain is predicted by gold-passage reuse density ($r=0.604$, $p=0.001$, $n=26$ clusters). (4) High-reuse Pareto dominance: highest or tied-for-highest accuracy alongside 46% lower cost and 46% lower latency. Per-passage decision consistency across repeated runs ($N=73$ paired probes, $K=10$ runs each, two model families, three temperatures) rises by +8 to +13pp on a fixed 20-passage context and by +12 to +21pp when the retrieval graph also prunes (all $p<0.005$).', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2604.07595v3', 'pdf_url': 'https://arxiv.org/pdf/2604.07595v3'}, {'arxiv_id': '2605.06234', 'title': 'RobotEQ: Transitioning from Passive Intelligence to Active Intelligence in Embodied AI', 'authors': ['Kuofei Fang', 'Xinyi Che', 'Haomin Ouyang', 'Shufan Zhang', 'Xuehao Wang', 'Qi Liu', 'Liyi Liu', 'Chenqi Zhang', 'Wenxi Cai', 'Wenyu Dai', 'Jinyang Wu', 'Fan Zhang', 'Haoyu Chen', 'Bin He', 'Zheng Lian'], 'published': '2026-05-07T13:22:26Z', 'updated': '2026-05-07T13:22:26Z', 'summary': 'Embodied AI is a prominent research topic in both academia and industry. Current research centers on completing tasks based on explicit user instructions. However, for robots to integrate into human society, they must understand which actions are permissible and which are prohibited, even without explicit commands. We refer to the user-guided AI as passive intelligence and the unguided AI as active intelligence. This paper introduces RobotEQ, the first benchmark for active intelligence, aiming to assess whether existing models can comprehend and adhere to social norms in embodied scenarios. First, we construct RobotEQ-Data, a dataset consisting of 1,900 egocentric images, spanning 10 representative embodied categories and 56 subcategories. Through extensive manual annotation, we provide 5,353 action judgment questions and 1,286 spatial grounding questions, specifying appropriate robot actions across diverse scenarios. Furthermore, we establish RobotEQ-Bench to evaluate the performance of state-of-the-art models on this task. Experimental results show that current models still fall short in achieving reliable active intelligence, particularly in spatial grounding. Meanwhile, we observe that leveraging RAG techniques to incorporate external social norm knowledge bases can generally enhance performance. This work can facilitate the transition of robotics from user-guided passive manipulation to active social compliance.', 'categories': ['cs.RO', 'cs.HC'], 'abs_url': 'https://arxiv.org/abs/2605.06234v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06234v1'}, {'arxiv_id': '2605.05806', 'title': 'Retrieval from Within: An Intrinsic Capability of Attention-Based Models', 'authors': ['Elad Hoffer', 'Yochai Blau', 'Ron Banner', 'Daniel Soudry', 'Boris Ginsburg'], 'published': '2026-05-07T07:42:28Z', 'updated': '2026-05-07T07:42:28Z', 'summary': 'Retrieval-augmented generation (RAG) typically treats retrieval and generation as separate systems. We ask whether an attention-based encoder-decoder can instead retrieve directly from its own internal representations. We introduce INTRA (INTrinsic Retrieval via Attention), a framework where decoder attention queries score pre-encoded evidence chunks that are then directly reused as context for generation. By construction, INTRA unifies retrieval and generation, eliminating the retriever-generator mismatch typical of RAG pipelines. This design also amortizes context encoding by reusing precomputed encoder states across queries. On question-answering benchmarks, INTRA outperforms strong engineered retrieval pipelines on both evidence recall and end-to-end answer quality. Our results demonstrate that attention-based models already possess a retrieval mechanism that can be elicited, rather than added as an external module.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2605.05806v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05806v1'}, {'arxiv_id': '2605.06173', 'title': 'Retina-RAG: Retrieval-Augmented Vision-Language Modeling for Joint Retinal Diagnosis and Clinical Report Generation', 'authors': ['Abdelrahman Zaian', 'Sheethal Bhat', 'Mohamed Abdalkader', 'Andreas Maier'], 'published': '2026-05-07T12:54:53Z', 'updated': '2026-05-07T12:54:53Z', 'summary': 'Diabetic Retinopathy (DR) is a leading cause of preventable blindness among working-age adults worldwide, yet most automated screening systems are limited to image-level classification and lack clinically structured reporting. We propose Retina-RAG, a low-cost modular framework that jointly performs DR severity grading, macular edema (ME) detection, and report generation. The architecture decouples a high-performance retinal classifier and a parameter-efficient vision-language model (Qwen2.5-VL-7B-Instruct) adapted via Low-Rank Adaptation (LoRA), enabling flexible component integration. A retrieval-augmented generation (RAG) module injects curated ophthalmic knowledge together with structured classifier outputs at inference time to improve diagnostic consistency and reduce hallucinations. Retina-RAG achieves an F1-score of 0.731 for DR grading and 0.948 for ME detection, substantially outperforming zero-shot Qwen (0.096, 0.732) and MMed-RAG (0.541, 0.641) on a retinal disease detection dataset with captions. For report generation, Retina-RAG attains ROUGE-L 0.429 and SBERT similarity 0.884, exceeding all baselines. The full framework operates on a single consumer-grade GPU, demonstrating that clinically structured retinal AI can be achieved with modest computational resources.', 'categories': ['cs.CV', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.06173v1', 'pdf_url': 'https://arxiv.org/pdf/2605.06173v1'}, {'arxiv_id': '2505.20825', 'title': 'Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation', 'authors': ['Yuhao Wang', 'Ruiyang Ren', 'Yucheng Wang', 'Wayne Xin Zhao', 'Jing Liu', 'Hua Wu', 'Haifeng Wang'], 'published': '2025-05-27T07:34:41Z', 'updated': '2026-05-07T09:28:23Z', 'summary': 'Long-form question answering (LFQA) requires open-ended long-form responses that synthesize coherent, factually grounded content from multi-source evidence. This makes reinforcement learning (RL) reward design critical. The reward must be verifiable for faithful grounding and stable optimization. However, many standard rewards assume a unique target with an exact-match notion of correctness, which fits short-form QA and math but breaks in LFQA. As a result, current RAG systems still lack verifiable reward mechanisms, yielding unstable feedback signals and suboptimal optimization outcomes. We propose RioRAG, a framework for reinforced verifiable informativeness optimization. First, it defines informativeness as a measurable and externally verifiable objective for RL. Second, RioRAG uses nugget-centric verification with cross-source checks to enable self-evolution of smaller LLMs and to provide denser, action-discriminative rewards that mitigate reward sparsity and stabilize optimization. This formulation avoids handcrafted supervision for the policy model and strong teacher-model distillation, relying instead on externally verifiable feedback. Experiments on LongFact and RAGChecker show that RioRAG achieves higher factual recall and faithfulness, establishing verifiable reward modeling as a foundation for trustworthy long-form RAG. Our codes are available at https://github.com/RUCAIBox/RioRAG.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2505.20825v2', 'pdf_url': 'https://arxiv.org/pdf/2505.20825v2'}], 'summaries': ['- 2603.01097 | Understanding LoRA as Knowledge Memory: An Empirical Analysis | Seungju Back, Dongwoo Lee, Naun Kang, et al. | 2026 | categories: cs.LG', '- 2605.05594 | The Cost of Context: Mitigating Textual Bias in Multimodal Retrieval-Augmented Generation | Hoin Jung, Xiaoqian Wang | 2026 | categories: cs.CL, cs.CV, cs.LG', '- 2605.05643 | Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG | Jiarui Zhong, Hong Cai Chen | 2026 | categories: cs.AI, cs.IR', '- 2605.05962 | Tatarstan Toponyms: A Bilingual Dataset and Hybrid RAG System for Geospatial Question Answering | Mullosharaf K. Arabov | 2026 | categories: cs.CL', '- 2605.05287 | Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use | Francisco Javier Arceo, Varsha Prasad Narsing | 2026 | categories: cs.CR, cs.AI, cs.IR, cs.SE', '- 2604.07595 | ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback | Matthew Penaroza | 2026 | categories: cs.AI, cs.CL', '- 2605.06234 | RobotEQ: Transitioning from Passive Intelligence to Active Intelligence in Embodied AI | Kuofei Fang, Xinyi Che, Haomin Ouyang, et al. | 2026 | categories: cs.RO, cs.HC', '- 2605.05806 | Retrieval from Within: An Intrinsic Capability of Attention-Based Models | Elad Hoffer, Yochai Blau, Ron Banner, et al. | 2026 | categories: cs.LG', '- 2605.06173 | Retina-RAG: Retrieval-Augmented Vision-Language Modeling for Joint Retinal Diagnosis and Clinical Report Generation | Abdelrahman Zaian, Sheethal Bhat, Mohamed Abdalkader, et al. | 2026 | categories: cs.CV, cs.AI', '- 2505.20825 | Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation | Yuhao Wang, Ruiyang Ren, Yucheng Wang, et al. | 2025 | categories: cs.CL']}",
+        "call_id": "chatcmpl-tool-b16fd6a5f8ffeb4d",
+        "output": "{'count': 10, 'papers': [{'arxiv_id': '2604.26649', 'title': 'When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models', 'authors': ['Dongxin Guo', 'Jikun Wu', 'Siu Ming Yiu'], 'published': '2026-04-29T13:15:44Z', 'updated': '2026-04-29T13:15:44Z', 'summary': 'Large reasoning models such as DeepSeek-R1 and OpenAI o1 generate extended chains of thought spanning thousands of tokens, yet their integration with retrieval-augmented generation (RAG) remains fundamentally misaligned. Current RAG systems optimize for providing context before reasoning begins, while reasoning models require evidence injection during multi-step inference chains. We introduce ReaLM-Retrieve, a reasoning-aware retrieval framework that addresses this mismatch through three key innovations: (1) a step-level uncertainty detector that identifies knowledge gaps at reasoning-step granularity rather than token or sentence level; (2) a retrieval intervention policy that learns when external evidence maximally benefits ongoing reasoning; and (3) an efficiency-optimized integration mechanism that reduces per-retrieval overhead by 3.2x compared to naive integration. Experiments on MuSiQue, HotpotQA, and 2WikiMultiHopQA demonstrate that ReaLM-Retrieve achieves on average 10.1% absolute improvement in answer F1 over standard RAG (range: 9.0-11.8% across the three benchmarks) while reducing retrieval calls by 47% compared to fixed-interval approaches like IRCoT (all improvements significant at p<0.01, paired bootstrap). On the challenging MuSiQue benchmark requiring 2-4 hop reasoning, our method achieves 71.2% F1 with an average of only 1.8 retrieval calls per question. Analysis shows that ReaLM-Retrieve also improves retrieval quality itself, achieving 81.3% Recall@5 with consistently higher precision and MRR than fixed-interval baselines on supporting evidence, establishing new state-of-the-art efficiency-accuracy trade-offs for reasoning-intensive retrieval tasks.', 'categories': ['cs.IR', 'cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2604.26649v1', 'pdf_url': 'https://arxiv.org/pdf/2604.26649v1'}, {'arxiv_id': '2601.11863', 'title': 'Utilizing Metadata for Better Retrieval-Augmented Generation', 'authors': ['Raquib Bin Yousuf', 'Shengzhe Xu', 'Mandar Sharma', 'Andrew Neeser', 'Chris Latimer', 'Naren Ramakrishnan'], 'published': '2026-01-17T01:11:03Z', 'updated': '2026-01-17T01:11:03Z', 'summary': 'Retrieval-Augmented Generation systems depend on retrieving semantically relevant document chunks to support accurate, grounded outputs from large language models. In structured and repetitive corpora such as regulatory filings, chunk similarity alone often fails to distinguish between documents with overlapping language. Practitioners often flatten metadata into input text as a heuristic, but the impact and trade-offs of this practice remain poorly understood. We present a systematic study of metadata-aware retrieval strategies, comparing plain-text baselines with approaches that embed metadata directly. Our evaluation spans metadata-as-text (prefix and suffix), a dual-encoder unified embedding that fuses metadata and content in a single index, dual-encoder late-fusion retrieval, and metadata-aware query reformulation. Across multiple retrieval metrics and question types, we find that prefixing and unified embeddings consistently outperform plain-text baselines, with the unified at times exceeding prefixing while being easier to maintain. Beyond empirical comparisons, we analyze embedding space, showing that metadata integration improves effectiveness by increasing intra-document cohesion, reducing inter-document confusion, and widening the separation between relevant and irrelevant chunks. Field-level ablations show that structural cues provide strong disambiguating signals. Our code, evaluation framework, and the RAGMATE-10K dataset are publicly hosted.', 'categories': ['cs.IR', 'cs.AI', 'cs.CE', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.11863v1', 'pdf_url': 'https://arxiv.org/pdf/2601.11863v1'}, {'arxiv_id': '2505.21439', 'title': 'Towards Better Instruction Following Retrieval Models', 'authors': ['Yuchen Zhuang', 'Aaron Trinh', 'Rushi Qiang', 'Haotian Sun', 'Chao Zhang', 'Hanjun Dai', 'Bo Dai'], 'published': '2025-05-27T17:14:37Z', 'updated': '2025-05-27T17:14:37Z', 'summary': 'Modern information retrieval (IR) models, trained exclusively on standard <query, passage> pairs, struggle to effectively interpret and follow explicit user instructions. We introduce InF-IR, a large-scale, high-quality training corpus tailored for enhancing retrieval models in Instruction-Following IR. InF-IR expands traditional training pairs into over 38,000 expressive <instruction, query, passage> triplets as positive samples. In particular, for each positive triplet, we generate two additional hard negative examples by poisoning both instructions and queries, then rigorously validated by an advanced reasoning model (o3-mini) to ensure semantic plausibility while maintaining instructional incorrectness. Unlike existing corpora that primarily support computationally intensive reranking tasks for decoder-only language models, the highly contrastive positive-negative triplets in InF-IR further enable efficient representation learning for smaller encoder-only models, facilitating direct embedding-based retrieval. Using this corpus, we train InF-Embed, an instruction-aware Embedding model optimized through contrastive learning and instruction-query attention mechanisms to align retrieval outcomes precisely with user intents. Extensive experiments across five instruction-based retrieval benchmarks demonstrate that InF-Embed significantly surpasses competitive baselines by 8.1% in p-MRR, measuring the instruction-following capabilities.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2505.21439v1', 'pdf_url': 'https://arxiv.org/pdf/2505.21439v1'}, {'arxiv_id': '1511.05800', 'title': 'The Retrieval Effectiveness of Web Search Engines: Considering Results Descriptions', 'authors': ['Dirk Lewandowski'], 'published': '2015-11-18T14:29:50Z', 'updated': '2015-11-18T14:29:50Z', 'summary': 'Purpose: To compare five major Web search engines (Google, Yahoo, MSN, Ask.com, and Seekport) for their retrieval effectiveness, taking into account not only the results but also the results descriptions. Design/Methodology/Approach: The study uses real-life queries. Results are made anonymous and are randomised. Results are judged by the persons posing the original queries. Findings: The two major search engines, Google and Yahoo, perform best, and there are no significant differences between them. Google delivers significantly more relevant result descriptions than any other search engine. This could be one reason for users perceiving this engine as superior. Research Limitations: The study is based on a user model where the user takes into account a certain amount of results rather systematically. This may not be the case in real life. Practical Implications: Implies that search engines should focus on relevant descriptions. Searchers are advised to use other search engines in addition to Google. Originality/Value: This is the first major study comparing results and descriptions systematically and proposes new retrieval measures to take into account results descriptions', 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/1511.05800v1', 'pdf_url': 'https://arxiv.org/pdf/1511.05800v1'}, {'arxiv_id': '2604.05253', 'title': 'Spike Hijacking in Late-Interaction Retrieval', 'authors': ['Karthik Suresh', 'Tushar Vatsa', 'Tracy King', 'Asim Kadav', 'Michael Friedrich'], 'published': '2026-04-06T23:31:03Z', 'updated': '2026-04-06T23:31:03Z', 'summary': 'Late-interaction retrieval models rely on hard maximum similarity (MaxSim) to aggregate token-level similarities. Although effective, this winner-take-all pooling rule may structurally bias training dynamics. We provide a mechanistic study of gradient routing and robustness in MaxSim-based retrieval. In a controlled synthetic environment with in-batch contrastive training, we demonstrate that MaxSim induces significantly higher patch-level gradient concentration than smoother alternatives such as Top-k pooling and softmax aggregation. While sparse routing can improve early discrimination, it also increases sensitivity to document length: as the number of document patches grows, MaxSim degrades more sharply than mild smoothing variants. We corroborate these findings on a real-world multi-vector retrieval benchmark, where controlled document-length sweeps reveal similar brittleness under hard max pooling. Together, our results isolate pooling-induced gradient concentration as a structural property of late-interaction retrieval and highlight a sparsity-robustness tradeoff. These findings motivate principled alternatives to hard max pooling in multi-vector retrieval systems.', 'categories': ['cs.IR', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2604.05253v1', 'pdf_url': 'https://arxiv.org/pdf/2604.05253v1'}, {'arxiv_id': '2503.01763', 'title': \"Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models\", 'authors': ['Zhengliang Shi', 'Yuhan Wang', 'Lingyong Yan', 'Pengjie Ren', 'Shuaiqiang Wang', 'Dawei Yin', 'Zhaochun Ren'], 'published': '2025-03-03T17:37:16Z', 'updated': '2025-05-26T15:19:40Z', 'summary': 'Tool learning aims to augment large language models (LLMs) with diverse tools, enabling them to act as agents for solving practical tasks. Due to the limited context length of tool-using LLMs, adopting information retrieval (IR) models to select useful tools from large toolsets is a critical initial step. However, the performance of IR models in tool retrieval tasks remains underexplored and unclear. Most tool-use benchmarks simplify this step by manually pre-annotating a small set of relevant tools for each task, which is far from the real-world scenarios. In this paper, we propose ToolRet, a heterogeneous tool retrieval benchmark comprising 7.6k diverse retrieval tasks, and a corpus of 43k tools, collected from existing datasets. We benchmark six types of models on ToolRet. Surprisingly, even the models with strong performance in conventional IR benchmarks, exhibit poor performance on ToolRet. This low retrieval quality degrades the task pass rate of tool-use LLMs. As a further step, we contribute a large-scale training dataset with over 200k instances, which substantially optimizes the tool retrieval ability of IR models.', 'categories': ['cs.CL', 'cs.AI', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2503.01763v2', 'pdf_url': 'https://arxiv.org/pdf/2503.01763v2'}, {'arxiv_id': '2603.01417', 'title': 'ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting', 'authors': ['Jiyoon Myung', 'Jungki Son', 'Kyungro Lee', 'Jihyeon Park', 'Joohyung Han'], 'published': '2026-03-02T03:43:53Z', 'updated': '2026-03-02T03:43:53Z', 'summary': 'Retrieval systems often fail when user queries differ stylistically or semantically from the language used in domain documents. Query rewriting has been proposed to bridge this gap, improving retrieval by reformulating user queries into semantically equivalent forms. However, most existing approaches overlook the stylistic characteristics of target documents-their domain-specific phrasing, tone, and structure-which are crucial for matching real-world data distributions. We introduce a retrieval feedback-driven dataset generation framework that automatically identifies failed retrieval cases, leverages large language models to rewrite queries in the style of relevant documents, and verifies improvement through re-retrieval. The resulting corpus of (original, rewritten) query pairs enables the training of rewriter models that are explicitly aware of document style and retrieval feedback. This work highlights a new direction in data-centric information retrieval, emphasizing how feedback loops and document-style alignment can enhance the reasoning and adaptability of RAG systems in real-world, domain-specific contexts.', 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2603.01417v1', 'pdf_url': 'https://arxiv.org/pdf/2603.01417v1'}, {'arxiv_id': '2512.24268', 'title': 'RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation', 'authors': ['Pankayaraj Pathmanathan', 'Michael-Andrei Panaitescu-Liess', 'Cho-Yu Jason Chiang', 'Furong Huang'], 'published': '2025-12-30T14:43:57Z', 'updated': '2025-12-30T14:43:57Z', 'summary': 'Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm to enhance large language models (LLMs) with external knowledge, reducing hallucinations and compensating for outdated information. However, recent studies have exposed a critical vulnerability in RAG pipelines corpus poisoning where adversaries inject malicious documents into the retrieval corpus to manipulate model outputs. In this work, we propose two complementary retrieval-stage defenses: RAGPart and RAGMask. Our defenses operate directly on the retriever, making them computationally lightweight and requiring no modification to the generation model. RAGPart leverages the inherent training dynamics of dense retrievers, exploiting document partitioning to mitigate the effect of poisoned points. In contrast, RAGMask identifies suspicious tokens based on significant similarity shifts under targeted token masking. Across two benchmarks, four poisoning strategies, and four state-of-the-art retrievers, our defenses consistently reduce attack success rates while preserving utility under benign conditions. We further introduce an interpretable attack to stress-test our defenses. Our findings highlight the potential and limitations of retrieval-stage defenses, providing practical insights for robust RAG deployments.', 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2512.24268v1', 'pdf_url': 'https://arxiv.org/pdf/2512.24268v1'}, {'arxiv_id': '1407.5416', 'title': 'Privacy-Preserving Important Passage Retrieval', 'authors': ['Luis Marujo', 'Jos\u00e9 Port\u00ealo', 'David Martins de Matos', 'Jo\u00e3o P. Neto', 'Anatole Gershman', 'Jaime Carbonell', 'Isabel Trancoso', 'Bhiksha Raj'], 'published': '2014-07-21T08:56:09Z', 'updated': '2014-07-21T08:56:09Z', 'summary': 'State-of-the-art important passage retrieval methods obtain very good results, but do not take into account privacy issues. In this paper, we present a privacy preserving method that relies on creating secure representations of documents. Our approach allows for third parties to retrieve important passages from documents without learning anything regarding their content. We use a hashing scheme known as Secure Binary Embeddings to convert a key phrase and bag-of-words representation to bit strings in a way that allows the computation of approximate distances, instead of exact ones. Experiments show that our secure system yield similar results to its non-private counterpart on both clean text and noisy speech recognized text.', 'categories': ['cs.IR', 'cs.CR'], 'abs_url': 'https://arxiv.org/abs/1407.5416v1', 'pdf_url': 'https://arxiv.org/pdf/1407.5416v1'}, {'arxiv_id': '1811.08772', 'title': 'Overcoming low-utility facets for complex answer retrieval', 'authors': ['Sean MacAvaney', 'Andrew Yates', 'Arman Cohan', 'Luca Soldaini', 'Kai Hui', 'Nazli Goharian', 'Ophir Frieder'], 'published': '2018-11-21T15:09:00Z', 'updated': '2018-11-21T15:09:00Z', 'summary': \"Many questions cannot be answered simply; their answers must include numerous nuanced details and additional context. Complex Answer Retrieval (CAR) is the retrieval of answers to such questions. In their simplest form, these questions are constructed from a topic entity (e.g., `cheese') and a facet (e.g., `health effects'). While topic matching has been thoroughly explored, we observe that some facets use general language that is unlikely to appear verbatim in answers. We call these low-utility facets. In this work, we present an approach to CAR that identifies and addresses low-utility facets. We propose two estimators of facet utility. These include exploiting the hierarchical structure of CAR queries and using facet frequency information from training data. To improve the retrieval performance on low-utility headings, we also include entity similarity scores using knowledge graph embeddings. We apply our approaches to a leading neural ranking technique, and evaluate using the TREC CAR dataset. We find that our approach perform significantly better than the unmodified neural ranker and other leading CAR techniques. We also provide a detailed analysis of our results, and verify that low-utility facets are indeed more difficult to match, and that our approach improves the performance for these difficult queries.\", 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/1811.08772v1', 'pdf_url': 'https://arxiv.org/pdf/1811.08772v1'}], 'summaries': ['- 2604.26649 | When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models | Dongxin Guo, Jikun Wu, Siu Ming Yiu | 2026 | categories: cs.IR, cs.AI, cs.CL', '- 2601.11863 | Utilizing Metadata for Better Retrieval-Augmented Generation | Raquib Bin Yousuf, Shengzhe Xu, Mandar Sharma, et al. | 2026 | categories: cs.IR, cs.AI, cs.CE, cs.CL', '- 2505.21439 | Towards Better Instruction Following Retrieval Models | Yuchen Zhuang, Aaron Trinh, Rushi Qiang, et al. | 2025 | categories: cs.CL, cs.IR', '- 1511.05800 | The Retrieval Effectiveness of Web Search Engines: Considering Results Descriptions | Dirk Lewandowski | 2015 | categories: cs.IR', '- 2604.05253 | Spike Hijacking in Late-Interaction Retrieval | Karthik Suresh, Tushar Vatsa, Tracy King, et al. | 2026 | categories: cs.IR, cs.LG', \"- 2503.01763 | Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models | Zhengliang Shi, Yuhan Wang, Lingyong Yan, et al. | 2025 | categories: cs.CL, cs.AI, cs.IR\", '- 2603.01417 | ReFeed: Retrieval Feedback-Guided Dataset Construction for Style-Aware Query Rewriting | Jiyoon Myung, Jungki Son, Kyungro Lee, et al. | 2026 | categories: cs.IR', '- 2512.24268 | RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation | Pankayaraj Pathmanathan, Michael-Andrei Panaitescu-Liess, Cho-Yu Jason Chiang, et al. | 2025 | categories: cs.IR', '- 1407.5416 | Privacy-Preserving Important Passage Retrieval | Luis Marujo, Jos\u00e9 Port\u00ealo, David Martins de Matos, et al. | 2014 | categories: cs.IR, cs.CR', '- 1811.08772 | Overcoming low-utility facets for complex answer retrieval | Sean MacAvaney, Andrew Yates, Arman Cohan, et al. | 2018 | categories: cs.IR']}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
     },
     {
-      "call_id": "chatcmpl-tool-84b88eacf07a265f",
+      "call_id": "chatcmpl-tool-a7974fc11c9c70bb",
       "output": {
         "selected_ids": [
-          "2605.05643",
-          "2604.07595",
-          "2505.20825"
+          "2604.26649",
+          "2601.11863",
+          "2512.24268"
         ],
         "selected_papers": [
           {
-            "abs_url": "https://arxiv.org/abs/2605.05643v1",
-            "arxiv_id": "2605.05643",
+            "abs_url": "https://arxiv.org/abs/2604.26649v1",
+            "arxiv_id": "2604.26649",
             "authors": [
-              "Jiarui Zhong",
-              "Hong Cai Chen"
+              "Dongxin Guo",
+              "Jikun Wu",
+              "Siu Ming Yiu"
             ],
             "categories": [
+              "cs.IR",
               "cs.AI",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2604.26649v1",
+            "published": "2026-04-29T13:15:44Z",
+            "summary": "Large reasoning models such as DeepSeek-R1 and OpenAI o1 generate extended chains of thought spanning thousands of tokens, yet their integration with retrieval-augmented generation (RAG) remains fundamentally misaligned. Current RAG systems optimize for providing context before reasoning begins, while reasoning models require evidence injection during multi-step inference chains. We introduce ReaLM-Retrieve, a reasoning-aware retrieval framework that addresses this mismatch through three key innovations: (1) a step-level uncertainty detector that identifies knowledge gaps at reasoning-step granularity rather than token or sentence level; (2) a retrieval intervention policy that learns when external evidence maximally benefits ongoing reasoning; and (3) an efficiency-optimized integration mechanism that reduces per-retrieval overhead by 3.2x compared to naive integration. Experiments on MuSiQue, HotpotQA, and 2WikiMultiHopQA demonstrate that ReaLM-Retrieve achieves on average 10.1% absolute improvement in answer F1 over standard RAG (range: 9.0-11.8% across the three benchmarks) while reducing retrieval calls by 47% compared to fixed-interval approaches like IRCoT (all improvements significant at p<0.01, paired bootstrap). On the challenging MuSiQue benchmark requiring 2-4 hop reasoning, our method achieves 71.2% F1 with an average of only 1.8 retrieval calls per question. Analysis shows that ReaLM-Retrieve also improves retrieval quality itself, achieving 81.3% Recall@5 with consistently higher precision and MRR than fixed-interval baselines on supporting evidence, establishing new state-of-the-art efficiency-accuracy trade-offs for reasoning-intensive retrieval tasks.",
+            "title": "When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models",
+            "updated": "2026-04-29T13:15:44Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2601.11863v1",
+            "arxiv_id": "2601.11863",
+            "authors": [
+              "Raquib Bin Yousuf",
+              "Shengzhe Xu",
+              "Mandar Sharma",
+              "Andrew Neeser",
+              "Chris Latimer",
+              "Naren Ramakrishnan"
+            ],
+            "categories": [
+              "cs.IR",
+              "cs.AI",
+              "cs.CE",
+              "cs.CL"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2601.11863v1",
+            "published": "2026-01-17T01:11:03Z",
+            "summary": "Retrieval-Augmented Generation systems depend on retrieving semantically relevant document chunks to support accurate, grounded outputs from large language models. In structured and repetitive corpora such as regulatory filings, chunk similarity alone often fails to distinguish between documents with overlapping language. Practitioners often flatten metadata into input text as a heuristic, but the impact and trade-offs of this practice remain poorly understood. We present a systematic study of metadata-aware retrieval strategies, comparing plain-text baselines with approaches that embed metadata directly. Our evaluation spans metadata-as-text (prefix and suffix), a dual-encoder unified embedding that fuses metadata and content in a single index, dual-encoder late-fusion retrieval, and metadata-aware query reformulation. Across multiple retrieval metrics and question types, we find that prefixing and unified embeddings consistently outperform plain-text baselines, with the unified at times exceeding prefixing while being easier to maintain. Beyond empirical comparisons, we analyze embedding space, showing that metadata integration improves effectiveness by increasing intra-document cohesion, reducing inter-document confusion, and widening the separation between relevant and irrelevant chunks. Field-level ablations show that structural cues provide strong disambiguating signals. Our code, evaluation framework, and the RAGMATE-10K dataset are publicly hosted.",
+            "title": "Utilizing Metadata for Better Retrieval-Augmented Generation",
+            "updated": "2026-01-17T01:11:03Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2512.24268v1",
+            "arxiv_id": "2512.24268",
+            "authors": [
+              "Pankayaraj Pathmanathan",
+              "Michael-Andrei Panaitescu-Liess",
+              "Cho-Yu Jason Chiang",
+              "Furong Huang"
+            ],
+            "categories": [
               "cs.IR"
             ],
-            "pdf_url": "https://arxiv.org/pdf/2605.05643v1",
-            "published": "2026-05-07T03:49:37Z",
-            "summary": "Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\textbf{TGS-RAG}, a unified framework for \\textbf{T}ext-\\textbf{G}raph \\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\textbf{Text-to-Graph} channel that utilizes the \\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.",
-            "title": "Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG",
-            "updated": "2026-05-07T03:49:37Z"
-          },
-          {
-            "abs_url": "https://arxiv.org/abs/2604.07595v3",
-            "arxiv_id": "2604.07595",
-            "authors": [
-              "Matthew Penaroza"
-            ],
-            "categories": [
-              "cs.AI",
-              "cs.CL"
-            ],
-            "pdf_url": "https://arxiv.org/pdf/2604.07595v3",
-            "published": "2026-04-08T20:57:21Z",
-            "summary": "Language model agents reason from scratch on every query, discarding their chain of thought after each run. The result is lower accuracy and high run-to-run variance. We introduce reasoning graphs, which persist the per-evidence chain of thought as structured edges. Unlike prior memory that retrieves distilled strategies by query similarity, reasoning graphs enable evidence-centric feedback: for every candidate item, the system traverses all incoming evaluation edges across prior runs to surface how that specific item has been judged before. We further introduce retrieval graphs, which feed a planner that prunes consistently-rejected candidates over successive runs. Together they form a ROZA graph: a self-improving feedback loop in which accuracy gains scale with gold-passage reuse (reasoning graph) and efficiency gains scale with candidate-pool overlap (retrieval graph). The base model remains frozen; all gains come from context engineering via graph traversal. We evaluate on MuSiQue and HotpotQA, plus a high-reuse deployment subset. Four findings stand out. (1) Dose-response: accuracy improves monotonically with evidence-profile coverage, reaching +10.6pp over Vanilla RAG at 50%+ coverage on the same questions (47% error reduction, $p<0.0001$; per-question Spearman $\u03c1=+0.144$, $p<10^{-6}$, $n=1{,}100$). (2) Multi-hop scaling: 4-hop accuracy improves by +11.0pp ($p=0.0001$). (3) Cross-cluster prediction: the cluster-level gain is predicted by gold-passage reuse density ($r=0.604$, $p=0.001$, $n=26$ clusters). (4) High-reuse Pareto dominance: highest or tied-for-highest accuracy alongside 46% lower cost and 46% lower latency. Per-passage decision consistency across repeated runs ($N=73$ paired probes, $K=10$ runs each, two model families, three temperatures) rises by +8 to +13pp on a fixed 20-passage context and by +12 to +21pp when the retrieval graph also prunes (all $p<0.005$).",
-            "title": "ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback",
-            "updated": "2026-05-06T03:10:11Z"
-          },
-          {
-            "abs_url": "https://arxiv.org/abs/2505.20825v2",
-            "arxiv_id": "2505.20825",
-            "authors": [
-              "Yuhao Wang",
-              "Ruiyang Ren",
-              "Yucheng Wang",
-              "Wayne Xin Zhao",
-              "Jing Liu",
-              "Hua Wu",
-              "Haifeng Wang"
-            ],
-            "categories": [
-              "cs.CL"
-            ],
-            "pdf_url": "https://arxiv.org/pdf/2505.20825v2",
-            "published": "2025-05-27T07:34:41Z",
-            "summary": "Long-form question answering (LFQA) requires open-ended long-form responses that synthesize coherent, factually grounded content from multi-source evidence. This makes reinforcement learning (RL) reward design critical. The reward must be verifiable for faithful grounding and stable optimization. However, many standard rewards assume a unique target with an exact-match notion of correctness, which fits short-form QA and math but breaks in LFQA. As a result, current RAG systems still lack verifiable reward mechanisms, yielding unstable feedback signals and suboptimal optimization outcomes. We propose RioRAG, a framework for reinforced verifiable informativeness optimization. First, it defines informativeness as a measurable and externally verifiable objective for RL. Second, RioRAG uses nugget-centric verification with cross-source checks to enable self-evolution of smaller LLMs and to provide denser, action-discriminative rewards that mitigate reward sparsity and stabilize optimization. This formulation avoids handcrafted supervision for the policy model and strong teacher-model distillation, relying instead on externally verifiable feedback. Experiments on LongFact and RAGChecker show that RioRAG achieves higher factual recall and faithfulness, establishing verifiable reward modeling as a foundation for trustworthy long-form RAG. Our codes are available at https://github.com/RUCAIBox/RioRAG.",
-            "title": "Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation",
-            "updated": "2026-05-07T09:28:23Z"
+            "pdf_url": "https://arxiv.org/pdf/2512.24268v1",
+            "published": "2025-12-30T14:43:57Z",
+            "summary": "Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm to enhance large language models (LLMs) with external knowledge, reducing hallucinations and compensating for outdated information. However, recent studies have exposed a critical vulnerability in RAG pipelines corpus poisoning where adversaries inject malicious documents into the retrieval corpus to manipulate model outputs. In this work, we propose two complementary retrieval-stage defenses: RAGPart and RAGMask. Our defenses operate directly on the retriever, making them computationally lightweight and requiring no modification to the generation model. RAGPart leverages the inherent training dynamics of dense retrievers, exploiting document partitioning to mitigate the effect of poisoned points. In contrast, RAGMask identifies suspicious tokens based on significant similarity shifts under targeted token masking. Across two benchmarks, four poisoning strategies, and four state-of-the-art retrievers, our defenses consistently reduce attack success rates while preserving utility under benign conditions. We further introduce an interpretable attack to stress-test our defenses. Our findings highlight the potential and limitations of retrieval-stage defenses, providing practical insights for robust RAG deployments.",
+            "title": "RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation",
+            "updated": "2025-12-30T14:43:57Z"
           }
         ]
       },
       "raw_item": {
-        "call_id": "chatcmpl-tool-84b88eacf07a265f",
-        "output": "{'selected_ids': ['2605.05643', '2604.07595', '2505.20825'], 'selected_papers': [{'arxiv_id': '2605.05643', 'title': 'Text-Graph Synergy: A Bidirectional Verification and Completion Framework for RAG', 'authors': ['Jiarui Zhong', 'Hong Cai Chen'], 'published': '2026-05-07T03:49:37Z', 'updated': '2026-05-07T03:49:37Z', 'summary': 'Retrieval-Augmented Generation (RAG) has become a core paradigm for enhancing factual grounding and multi-hop reasoning in Large Language Models (LLMs). Traditional text-based RAG often retrieves logically irrelevant pseudo-evidence, while graph-based RAG is frequently hindered by search-time pruning, which may discard potentially valid reasoning paths. Existing hybrid approaches primarily adopt simple evidence concatenation or unidirectional enhancement, which fails to address the fundamental \"Information Island\" problem caused by asymmetric reasoning flows between unstructured text and structured graphs. We propose \\\\textbf{TGS-RAG}, a unified framework for \\\\textbf{T}ext-\\\\textbf{G}raph \\\\textbf{S}ynergistic enhancement. TGS-RAG introduces a bidirectional mechanism: (i) a \\\\textbf{Graph-to-Text} channel that employs a Global Voting strategy from visited graph nodes to re-rank and refine textual evidence, filtering out semantic noise; and (ii) a \\\\textbf{Text-to-Graph} channel that utilizes the \\\\textbf{Memory-based Orphan Entity Bridging} algorithm. This algorithm utilizes textual cues to proactively resurrect valid but previously pruned reasoning paths from the search history without additional database overhead. Experimental results on multiple multi-hop reasoning benchmarks demonstrate that TGS-RAG significantly outperforms state-of-the-art baselines, achieving a superior balance between retrieval precision and computational efficiency.', 'categories': ['cs.AI', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.05643v1', 'pdf_url': 'https://arxiv.org/pdf/2605.05643v1'}, {'arxiv_id': '2604.07595', 'title': 'ROZA Graphs: Self-Improving Near-Deterministic RAG through Evidence-Centric Feedback', 'authors': ['Matthew Penaroza'], 'published': '2026-04-08T20:57:21Z', 'updated': '2026-05-06T03:10:11Z', 'summary': 'Language model agents reason from scratch on every query, discarding their chain of thought after each run. The result is lower accuracy and high run-to-run variance. We introduce reasoning graphs, which persist the per-evidence chain of thought as structured edges. Unlike prior memory that retrieves distilled strategies by query similarity, reasoning graphs enable evidence-centric feedback: for every candidate item, the system traverses all incoming evaluation edges across prior runs to surface how that specific item has been judged before. We further introduce retrieval graphs, which feed a planner that prunes consistently-rejected candidates over successive runs. Together they form a ROZA graph: a self-improving feedback loop in which accuracy gains scale with gold-passage reuse (reasoning graph) and efficiency gains scale with candidate-pool overlap (retrieval graph). The base model remains frozen; all gains come from context engineering via graph traversal. We evaluate on MuSiQue and HotpotQA, plus a high-reuse deployment subset. Four findings stand out. (1) Dose-response: accuracy improves monotonically with evidence-profile coverage, reaching +10.6pp over Vanilla RAG at 50%+ coverage on the same questions (47% error reduction, $p<0.0001$; per-question Spearman $\u03c1=+0.144$, $p<10^{-6}$, $n=1{,}100$). (2) Multi-hop scaling: 4-hop accuracy improves by +11.0pp ($p=0.0001$). (3) Cross-cluster prediction: the cluster-level gain is predicted by gold-passage reuse density ($r=0.604$, $p=0.001$, $n=26$ clusters). (4) High-reuse Pareto dominance: highest or tied-for-highest accuracy alongside 46% lower cost and 46% lower latency. Per-passage decision consistency across repeated runs ($N=73$ paired probes, $K=10$ runs each, two model families, three temperatures) rises by +8 to +13pp on a fixed 20-passage context and by +12 to +21pp when the retrieval graph also prunes (all $p<0.005$).', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2604.07595v3', 'pdf_url': 'https://arxiv.org/pdf/2604.07595v3'}, {'arxiv_id': '2505.20825', 'title': 'Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation', 'authors': ['Yuhao Wang', 'Ruiyang Ren', 'Yucheng Wang', 'Wayne Xin Zhao', 'Jing Liu', 'Hua Wu', 'Haifeng Wang'], 'published': '2025-05-27T07:34:41Z', 'updated': '2026-05-07T09:28:23Z', 'summary': 'Long-form question answering (LFQA) requires open-ended long-form responses that synthesize coherent, factually grounded content from multi-source evidence. This makes reinforcement learning (RL) reward design critical. The reward must be verifiable for faithful grounding and stable optimization. However, many standard rewards assume a unique target with an exact-match notion of correctness, which fits short-form QA and math but breaks in LFQA. As a result, current RAG systems still lack verifiable reward mechanisms, yielding unstable feedback signals and suboptimal optimization outcomes. We propose RioRAG, a framework for reinforced verifiable informativeness optimization. First, it defines informativeness as a measurable and externally verifiable objective for RL. Second, RioRAG uses nugget-centric verification with cross-source checks to enable self-evolution of smaller LLMs and to provide denser, action-discriminative rewards that mitigate reward sparsity and stabilize optimization. This formulation avoids handcrafted supervision for the policy model and strong teacher-model distillation, relying instead on externally verifiable feedback. Experiments on LongFact and RAGChecker show that RioRAG achieves higher factual recall and faithfulness, establishing verifiable reward modeling as a foundation for trustworthy long-form RAG. Our codes are available at https://github.com/RUCAIBox/RioRAG.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2505.20825v2', 'pdf_url': 'https://arxiv.org/pdf/2505.20825v2'}]}",
+        "call_id": "chatcmpl-tool-a7974fc11c9c70bb",
+        "output": "{'selected_ids': ['2604.26649', '2601.11863', '2512.24268'], 'selected_papers': [{'arxiv_id': '2604.26649', 'title': 'When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models', 'authors': ['Dongxin Guo', 'Jikun Wu', 'Siu Ming Yiu'], 'published': '2026-04-29T13:15:44Z', 'updated': '2026-04-29T13:15:44Z', 'summary': 'Large reasoning models such as DeepSeek-R1 and OpenAI o1 generate extended chains of thought spanning thousands of tokens, yet their integration with retrieval-augmented generation (RAG) remains fundamentally misaligned. Current RAG systems optimize for providing context before reasoning begins, while reasoning models require evidence injection during multi-step inference chains. We introduce ReaLM-Retrieve, a reasoning-aware retrieval framework that addresses this mismatch through three key innovations: (1) a step-level uncertainty detector that identifies knowledge gaps at reasoning-step granularity rather than token or sentence level; (2) a retrieval intervention policy that learns when external evidence maximally benefits ongoing reasoning; and (3) an efficiency-optimized integration mechanism that reduces per-retrieval overhead by 3.2x compared to naive integration. Experiments on MuSiQue, HotpotQA, and 2WikiMultiHopQA demonstrate that ReaLM-Retrieve achieves on average 10.1% absolute improvement in answer F1 over standard RAG (range: 9.0-11.8% across the three benchmarks) while reducing retrieval calls by 47% compared to fixed-interval approaches like IRCoT (all improvements significant at p<0.01, paired bootstrap). On the challenging MuSiQue benchmark requiring 2-4 hop reasoning, our method achieves 71.2% F1 with an average of only 1.8 retrieval calls per question. Analysis shows that ReaLM-Retrieve also improves retrieval quality itself, achieving 81.3% Recall@5 with consistently higher precision and MRR than fixed-interval baselines on supporting evidence, establishing new state-of-the-art efficiency-accuracy trade-offs for reasoning-intensive retrieval tasks.', 'categories': ['cs.IR', 'cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2604.26649v1', 'pdf_url': 'https://arxiv.org/pdf/2604.26649v1'}, {'arxiv_id': '2601.11863', 'title': 'Utilizing Metadata for Better Retrieval-Augmented Generation', 'authors': ['Raquib Bin Yousuf', 'Shengzhe Xu', 'Mandar Sharma', 'Andrew Neeser', 'Chris Latimer', 'Naren Ramakrishnan'], 'published': '2026-01-17T01:11:03Z', 'updated': '2026-01-17T01:11:03Z', 'summary': 'Retrieval-Augmented Generation systems depend on retrieving semantically relevant document chunks to support accurate, grounded outputs from large language models. In structured and repetitive corpora such as regulatory filings, chunk similarity alone often fails to distinguish between documents with overlapping language. Practitioners often flatten metadata into input text as a heuristic, but the impact and trade-offs of this practice remain poorly understood. We present a systematic study of metadata-aware retrieval strategies, comparing plain-text baselines with approaches that embed metadata directly. Our evaluation spans metadata-as-text (prefix and suffix), a dual-encoder unified embedding that fuses metadata and content in a single index, dual-encoder late-fusion retrieval, and metadata-aware query reformulation. Across multiple retrieval metrics and question types, we find that prefixing and unified embeddings consistently outperform plain-text baselines, with the unified at times exceeding prefixing while being easier to maintain. Beyond empirical comparisons, we analyze embedding space, showing that metadata integration improves effectiveness by increasing intra-document cohesion, reducing inter-document confusion, and widening the separation between relevant and irrelevant chunks. Field-level ablations show that structural cues provide strong disambiguating signals. Our code, evaluation framework, and the RAGMATE-10K dataset are publicly hosted.', 'categories': ['cs.IR', 'cs.AI', 'cs.CE', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.11863v1', 'pdf_url': 'https://arxiv.org/pdf/2601.11863v1'}, {'arxiv_id': '2512.24268', 'title': 'RAGPart & RAGMask: Retrieval-Stage Defenses Against Corpus Poisoning in Retrieval-Augmented Generation', 'authors': ['Pankayaraj Pathmanathan', 'Michael-Andrei Panaitescu-Liess', 'Cho-Yu Jason Chiang', 'Furong Huang'], 'published': '2025-12-30T14:43:57Z', 'updated': '2025-12-30T14:43:57Z', 'summary': 'Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm to enhance large language models (LLMs) with external knowledge, reducing hallucinations and compensating for outdated information. However, recent studies have exposed a critical vulnerability in RAG pipelines corpus poisoning where adversaries inject malicious documents into the retrieval corpus to manipulate model outputs. In this work, we propose two complementary retrieval-stage defenses: RAGPart and RAGMask. Our defenses operate directly on the retriever, making them computationally lightweight and requiring no modification to the generation model. RAGPart leverages the inherent training dynamics of dense retrievers, exploiting document partitioning to mitigate the effect of poisoned points. In contrast, RAGMask identifies suspicious tokens based on significant similarity shifts under targeted token masking. Across two benchmarks, four poisoning strategies, and four state-of-the-art retrievers, our defenses consistently reduce attack success rates while preserving utility under benign conditions. We further introduce an interpretable attack to stress-test our defenses. Our findings highlight the potential and limitations of retrieval-stage defenses, providing practical insights for robust RAG deployments.', 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2512.24268v1', 'pdf_url': 'https://arxiv.org/pdf/2512.24268v1'}]}",
         "type": "function_call_output"
       },
       "type": "tool_call_output_item"
@@ -650,14 +814,12 @@
   "total_checks": 24,
   "trial": 2,
   "usage": {
-    "input_tokens": 105972,
-    "output_tokens": 15753,
-    "requests": 26,
-    "total_tokens": 121725
+    "input_tokens": 35259,
+    "output_tokens": 4489,
+    "requests": 10,
+    "total_tokens": 39748
   },
-  "validation_notes": [
-    "INFO: retried after arXiv rate limit 2 time(s) with 0.5s pause"
-  ],
+  "validation_notes": [],
   "variant": {
     "model": "api-gemma-4-26b",
     "name": "baseline",

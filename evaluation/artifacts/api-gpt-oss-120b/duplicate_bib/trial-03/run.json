@@ -1,20 +1,20 @@
 {
   "checks": [],
-  "duration_seconds": 5.795343457022682,
+  "duration_seconds": 5.616249291997519,
   "execution_mode": "agent_static",
-  "normalized_score": 0.14285714285714285,
+  "normalized_score": 0.8571428571428571,
   "passed": false,
-  "passed_checks": 1,
+  "passed_checks": 6,
   "scenario_id": "duplicate_bib",
   "scenario_title": "Skip duplicate BibTeX entries",
   "total_checks": 7,
   "trial": 3,
   "turns": [
     {
-      "bibliography_path": null,
+      "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 4.184679165948182,
-      "final_answer": "I\u2019ve found two recent papers on Retrieval\u2011Augmented Generation (RAG) and saved them as the current selection:\n\n1. **Retrieval\u2011Augmented Generation for Enterprise QA** \u2013 Alex\u202fKim, Priya\u202fPatel (2025) \u2013 arXiv:2509.10001v1  \n2. **RAG with Structured Knowledge Graphs** \u2013 Mina\u202fPark (2025) \u2013 arXiv:2508.10002v1  \n\nYou\u2019d like to append these entries to a bibliography file. You mentioned `./references.bib`; could you confirm that this is the exact path you want to use (or provide a different absolute/relative path if preferred)? Once confirmed I\u2019ll write the .bib entries for you.",
+      "duration_seconds": 3.8435072919965023,
+      "final_answer": "I\u2019ve found two recent papers on Retrieval\u2011Augmented Generation (RAG) and added them to your bibliography file **./references.bib**:\n\n1. **Retrieval\u2011Augmented Generation for Enterprise QA** \u2013 Alex\u202fKim, Priya\u202fPatel (2025)  \n2. **RAG with Structured Knowledge Graphs** \u2013 Mina\u202fPark (2025)\n\nYour bibliography now contains these two entries. Let me know if you\u2019d like to add more papers, download PDFs, or make any other changes!",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
@@ -27,7 +27,7 @@
         {
           "arguments": {
             "max_results": 10,
-            "query": "retrieval-augmented generation",
+            "query": "retrieval augmented generation OR RAG",
             "sort_by": "relevance"
           },
           "name": "search_arxiv",
@@ -258,29 +258,7 @@
               }
             ]
           }
-        }
-      ],
-      "usage": {
-        "input_tokens": 8349,
-        "output_tokens": 651,
-        "requests": 3,
-        "total_tokens": 9000
-      }
-    },
-    {
-      "bibliography_path": "./references.bib",
-      "clarification_requested": false,
-      "duration_seconds": 1.6106642910744995,
-      "final_answer": "The two RAG papers have been **appended** to `./references.bib`. The bibliography now contains entries for:\n\n- arXiv:2509.10001v1 \u2013 *Retrieval\u2011Augmented Generation for Enterprise QA*  \n- arXiv:2508.10002v1 \u2013 *RAG with Structured Knowledge Graphs*\n\nLet me know if you\u2019d like anything else\u2014e.g., downloading the PDFs, adding more papers, or creating a citation list.",
-      "notes": [],
-      "pdf_dir": null,
-      "pdf_statuses": [],
-      "prompt": "Append the same selected papers to ./references.bib again.",
-      "selected_ids": [
-        "2509.10001",
-        "2508.10002"
-      ],
-      "tool_calls": [
+        },
         {
           "arguments": {
             "append": true,
@@ -312,26 +290,72 @@
         }
       ],
       "usage": {
-        "input_tokens": 7683,
-        "output_tokens": 255,
+        "input_tokens": 13574,
+        "output_tokens": 617,
+        "requests": 4,
+        "total_tokens": 14191
+      }
+    },
+    {
+      "bibliography_path": "./references.bib",
+      "clarification_requested": false,
+      "duration_seconds": 1.772742000001017,
+      "final_answer": "I attempted to write the same two papers again, but they were already present in **./references.bib**, so no duplicate entries were added. The bibliography file now contains the original two RAG papers without duplication.\n\nIf you\u2019d like to add different papers, download PDFs, or perform any other actions, just let me know!",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Append the same selected papers to ./references.bib again.",
+      "selected_ids": [
+        "2509.10001",
+        "2508.10002"
+      ],
+      "tool_calls": [
+        {
+          "arguments": {
+            "append": true,
+            "path": "./references.bib"
+          },
+          "name": "write_bibliography",
+          "output": {
+            "bibliography": {
+              "entry_count": 0,
+              "path": "references.bib",
+              "skipped_ids": [
+                "2509.10001",
+                "2508.10002"
+              ],
+              "written_ids": []
+            },
+            "entry_count": 0,
+            "path": "references.bib",
+            "selected_ids": [
+              "2509.10001",
+              "2508.10002"
+            ],
+            "skipped_ids": [
+              "2509.10001",
+              "2508.10002"
+            ],
+            "written_ids": []
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 8549,
+        "output_tokens": 254,
         "requests": 2,
-        "total_tokens": 7938
+        "total_tokens": 8803
       }
     }
   ],
   "usage": {
-    "input_tokens": 16032,
-    "output_tokens": 906,
-    "requests": 5,
-    "total_tokens": 16938
+    "input_tokens": 22123,
+    "output_tokens": 871,
+    "requests": 6,
+    "total_tokens": 22994
   },
   "validation_notes": [
-    "first-turn search_arxiv arguments did not match the RAG prompt",
-    "first turn should request exactly 2 papers",
-    "expected a bibliography write in turn one",
-    "first write should add the selected papers",
-    "duplicate IDs were not skipped on the second write",
-    "second write should not add new entries"
+    "first turn should request exactly 2 papers"
   ],
   "variant": {
     "model": "api-gpt-oss-120b",

@@ -1,8 +1,8 @@
 {
-  "message_count": 9,
+  "message_count": 11,
   "messages": [
     {
-      "created_at": "2026-05-10 05:55:33",
+      "created_at": "2026-05-16 04:57:37",
       "id": 1,
       "message": {
         "content": "Find 3 papers about RAG after 2024 and append them to ./references.bib.",
@@ -12,152 +12,180 @@
       "session_id": "baseline-rag_write_bib-trial-2"
     },
     {
-      "created_at": "2026-05-10 05:55:34",
+      "created_at": "2026-05-16 04:57:39",
       "id": 2,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-8a9bb4a2d840ddfd"
+          "response_id": "chatcmpl-8b39fb7667cc1f01"
         },
         "summary": [
           {
-            "text": "We need 3 papers about Retrieval-Augmented Generation (RAG) after 2024. We must search arXiv with year_min 2024 (or after 2024 = >2024? \"after 2024\" means 2025 onward, but maybe inclusive 2024? The user says after 2024, so likely 2025+. However arXiv may have 2025 papers not many. Might be safe to use year_min=2024 to include 2024. We'll search.\n\nFirst, call search_arxiv with query \"retrieval-augmented generation\" or \"RAG\". We'll set max_results maybe 10, year_min 2024, sort recent.",
+            "text": "We need to find 3 papers about RAG (Retrieval-Augmented Generation) after 2024. User wants to append them to ./references.bib. Path is \"./references.bib\" - that's an explicit file path? It's somewhat relative but it's a concrete filename. Probably acceptable. Need to ask clarification? It's specific enough. So we can proceed.\n\nSteps:\n\n1. Search arXiv: query \"RAG\" or \"retrieval-augmented generation\". Filter year_min 2024 (after 2024 means 2025 onward? \"after 2024\" could mean 2025 onward. But maybe include 2024? Safer to set year_min=2025. However if there are few results, maybe 2024 inclusive. Let's interpret \"after 2024\" as >2024, i.e., 2025 onward. Use year_min 2025. Use max_results maybe 10. Sort by recent.\n\n2. Get results. Then select 3 papers.\n\n3. Write bibliography: path \"./references.bib\", append true.\n\nWe need to use search_arxiv, then select_papers, then write_bibliography. Let's do it.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need 3 papers about Retrieval-Augmented Generation (RAG) after 2024. We must search arXiv with year_min 2024 (or after 2024 = >2024? \\\"after 2024\\\" means 2025 onward, but maybe inclusive 2024? The user says after 2024, so likely 2025+. However arXiv may have 2025 papers not many. Might be safe to use year_min=2024 to include 2024. We'll search.\\n\\nFirst, call search_arxiv with query \\\"retrieval-augmented generation\\\" or \\\"RAG\\\". We'll set max_results maybe 10, year_min 2024, sort recent.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8a9bb4a2d840ddfd\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need to find 3 papers about RAG (Retrieval-Augmented Generation) after 2024. User wants to append them to ./references.bib. Path is \\\"./references.bib\\\" - that's an explicit file path? It's somewhat relative but it's a concrete filename. Probably acceptable. Need to ask clarification? It's specific enough. So we can proceed.\\n\\nSteps:\\n\\n1. Search arXiv: query \\\"RAG\\\" or \\\"retrieval-augmented generation\\\". Filter year_min 2024 (after 2024 means 2025 onward? \\\"after 2024\\\" could mean 2025 onward. But maybe include 2024? Safer to set year_min=2025. However if there are few results, maybe 2024 inclusive. Let's interpret \\\"after 2024\\\" as >2024, i.e., 2025 onward. Use year_min 2025. Use max_results maybe 10. Sort by recent.\\n\\n2. Get results. Then select 3 papers.\\n\\n3. Write bibliography: path \\\"./references.bib\\\", append true.\\n\\nWe need to use search_arxiv, then select_papers, then write_bibliography. Let's do it.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8b39fb7667cc1f01\"}}",
       "session_id": "baseline-rag_write_bib-trial-2"
     },
     {
-      "created_at": "2026-05-10 05:55:34",
+      "created_at": "2026-05-16 04:57:39",
       "id": 3,
       "message": {
-        "arguments": "{\"query\": \"retrieval-augmented generation OR RAG\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-96069ebd32c1cf3e",
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"year_min\": 2025, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-916f27c4c232c67b",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-8a9bb4a2d840ddfd"
+          "response_id": "chatcmpl-8b39fb7667cc1f01"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation OR RAG\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-96069ebd32c1cf3e\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8a9bb4a2d840ddfd\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2025, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-916f27c4c232c67b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8b39fb7667cc1f01\"}}",
       "session_id": "baseline-rag_write_bib-trial-2"
     },
     {
-      "created_at": "2026-05-10 05:55:34",
+      "created_at": "2026-05-16 04:57:39",
       "id": 4,
       "message": {
-        "call_id": "chatcmpl-tool-96069ebd32c1cf3e",
+        "call_id": "chatcmpl-tool-916f27c4c232c67b",
         "output": "{'count': 10, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2602.20001v1', 'title': 'Multimodal Learning with Shared Memory', 'authors': ['Sophie Lee'], 'published': '2026-04-05T00:00:00Z', 'updated': '2026-04-07T00:00:00Z', 'summary': 'Multimodal learning systems that share a compact memory across modalities.', 'categories': ['cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2602.20001v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20001v1.pdf'}, {'arxiv_id': '2602.20002v1', 'title': 'Multimodal Learning Under Weak Supervision', 'authors': ['Noah Singh', 'Emma Brown'], 'published': '2026-04-18T00:00:00Z', 'updated': '2026-04-20T00:00:00Z', 'summary': 'Weakly supervised multimodal learning with cross-modal alignment.', 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2602.20002v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20002v1.pdf'}, {'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG', '- 2602.20002v1 | Multimodal Learning Under Weak Supervision | Noah Singh, Emma Brown | 2026 | categories: cs.CV', '- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-96069ebd32c1cf3e\", \"output\": \"{'count': 10, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2602.20001v1', 'title': 'Multimodal Learning with Shared Memory', 'authors': ['Sophie Lee'], 'published': '2026-04-05T00:00:00Z', 'updated': '2026-04-07T00:00:00Z', 'summary': 'Multimodal learning systems that share a compact memory across modalities.', 'categories': ['cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2602.20001v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20001v1.pdf'}, {'arxiv_id': '2602.20002v1', 'title': 'Multimodal Learning Under Weak Supervision', 'authors': ['Noah Singh', 'Emma Brown'], 'published': '2026-04-18T00:00:00Z', 'updated': '2026-04-20T00:00:00Z', 'summary': 'Weakly supervised multimodal learning with cross-modal alignment.', 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2602.20002v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20002v1.pdf'}, {'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG', '- 2602.20002v1 | Multimodal Learning Under Weak Supervision | Noah Singh, Emma Brown | 2026 | categories: cs.CV', '- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-916f27c4c232c67b\", \"output\": \"{'count': 10, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2602.20001v1', 'title': 'Multimodal Learning with Shared Memory', 'authors': ['Sophie Lee'], 'published': '2026-04-05T00:00:00Z', 'updated': '2026-04-07T00:00:00Z', 'summary': 'Multimodal learning systems that share a compact memory across modalities.', 'categories': ['cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2602.20001v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20001v1.pdf'}, {'arxiv_id': '2602.20002v1', 'title': 'Multimodal Learning Under Weak Supervision', 'authors': ['Noah Singh', 'Emma Brown'], 'published': '2026-04-18T00:00:00Z', 'updated': '2026-04-20T00:00:00Z', 'summary': 'Weakly supervised multimodal learning with cross-modal alignment.', 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2602.20002v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20002v1.pdf'}, {'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG', '- 2602.20002v1 | Multimodal Learning Under Weak Supervision | Noah Singh, Emma Brown | 2026 | categories: cs.CV', '- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-2"
     },
     {
-      "created_at": "2026-05-10 05:55:36",
+      "created_at": "2026-05-16 04:57:41",
       "id": 5,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-997deeec408b4b88"
+          "response_id": "chatcmpl-9e874b78ecd9fe4b"
         },
         "summary": [
           {
-            "text": "We have search results 10 papers, many about RAG. Need 3 papers about RAG after 2024. Choose 3 relevant. Likely:\n- 2509.10001v1: Retrieval-Augmented Generation for Enterprise QA (2025)\n- 2508.10002v1: RAG with Structured Knowledge Graphs (2025)\n- 2507.10003v1: RAG Evaluation Without Human Labels (2025)\n\nAll after 2024. We'll select those three. Then need to write bibliography to ./references.bib, append. Path is given as ./references.bib (explicit file path). Should ask clarification? It's explicit but relative path is okay. The rule says ask for explicit path if ambiguous; ./references.bib is a concrete path. So we can proceed.\n\nFirst call select_papers with those arxiv IDs.",
+            "text": "We have search results, need 3 papers about RAG after 2024. We have several RAG papers: \n- 2509.10001v1 \"Retrieval-Augmented Generation for Enterprise QA\" (2025)\n- 2508.10002v1 \"RAG with Structured Knowledge Graphs\" (2025)\n- 2507.10003v1 \"RAG Evaluation Without Human Labels\" (2025)\nThese are three. Need to select them and then write bibliography to ./references.bib, but path is ambiguous? The user gave \"./references.bib\". That is a path, but we need to ensure it's explicit file path. It is explicit enough? It's a relative path but it's a concrete file name. They said \"append them to ./references.bib\". That's explicit enough. So we can proceed: select those three arxiv IDs, then write bibliography with append=true.\n\nWe need to call select_papers with those IDs.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We have search results 10 papers, many about RAG. Need 3 papers about RAG after 2024. Choose 3 relevant. Likely:\\n- 2509.10001v1: Retrieval-Augmented Generation for Enterprise QA (2025)\\n- 2508.10002v1: RAG with Structured Knowledge Graphs (2025)\\n- 2507.10003v1: RAG Evaluation Without Human Labels (2025)\\n\\nAll after 2024. We'll select those three. Then need to write bibliography to ./references.bib, append. Path is given as ./references.bib (explicit file path). Should ask clarification? It's explicit but relative path is okay. The rule says ask for explicit path if ambiguous; ./references.bib is a concrete path. So we can proceed.\\n\\nFirst call select_papers with those arxiv IDs.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-997deeec408b4b88\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We have search results, need 3 papers about RAG after 2024. We have several RAG papers: \\n- 2509.10001v1 \\\"Retrieval-Augmented Generation for Enterprise QA\\\" (2025)\\n- 2508.10002v1 \\\"RAG with Structured Knowledge Graphs\\\" (2025)\\n- 2507.10003v1 \\\"RAG Evaluation Without Human Labels\\\" (2025)\\nThese are three. Need to select them and then write bibliography to ./references.bib, but path is ambiguous? The user gave \\\"./references.bib\\\". That is a path, but we need to ensure it's explicit file path. It is explicit enough? It's a relative path but it's a concrete file name. They said \\\"append them to ./references.bib\\\". That's explicit enough. So we can proceed: select those three arxiv IDs, then write bibliography with append=true.\\n\\nWe need to call select_papers with those IDs.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9e874b78ecd9fe4b\"}}",
       "session_id": "baseline-rag_write_bib-trial-2"
     },
     {
-      "created_at": "2026-05-10 05:55:36",
+      "created_at": "2026-05-16 04:57:41",
       "id": 6,
       "message": {
         "arguments": "{\"arxiv_ids\": [\"2509.10001v1\", \"2508.10002v1\", \"2507.10003v1\"]}",
-        "call_id": "chatcmpl-tool-a89de3e85480c463",
+        "call_id": "chatcmpl-tool-a0c44121c6d8f500",
         "id": "__fake_id__",
         "name": "select_papers",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-997deeec408b4b88"
+          "response_id": "chatcmpl-9e874b78ecd9fe4b"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2509.10001v1\\\", \\\"2508.10002v1\\\", \\\"2507.10003v1\\\"]}\", \"call_id\": \"chatcmpl-tool-a89de3e85480c463\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-997deeec408b4b88\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2509.10001v1\\\", \\\"2508.10002v1\\\", \\\"2507.10003v1\\\"]}\", \"call_id\": \"chatcmpl-tool-a0c44121c6d8f500\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9e874b78ecd9fe4b\"}}",
       "session_id": "baseline-rag_write_bib-trial-2"
     },
     {
-      "created_at": "2026-05-10 05:55:36",
+      "created_at": "2026-05-16 04:57:41",
       "id": 7,
       "message": {
-        "call_id": "chatcmpl-tool-a89de3e85480c463",
+        "call_id": "chatcmpl-tool-a0c44121c6d8f500",
         "output": "{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a89de3e85480c463\", \"output\": \"{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a0c44121c6d8f500\", \"output\": \"{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-2"
     },
     {
-      "created_at": "2026-05-10 05:55:37",
+      "created_at": "2026-05-16 04:57:42",
       "id": 8,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-ab5a40be5bbbb134"
+          "response_id": "chatcmpl-8a5fdc7ea24eb07b"
         },
         "summary": [
           {
-            "text": "User wants to append them to ./references.bib. Path given is relative; okay? The rule: Treat paths like ./references.bib as ambiguous? The system says ambiguous like ./bibliography. The rule: \"Treat paths like ./bibliography as ambiguous and ask for an explicit file path.\" \"Treat paths like ./references.bib as ambiguous?\" Usually ambiguous means not full path? It's relative, might be ambiguous. Safer to ask for explicit absolute path or confirm. Probably need clarification: ask user to confirm the exact path.",
+            "text": "The user wants to find 3 papers about RAG after 2024 and append them to ./references.bib.\n\nWe have selected 3 papers (IDs). Need to write bibliography to ./references.bib Append.\n\nUser gave relative path \"./references.bib\". The system says treat ambiguous like ./references as ambiguous, but ./references.bib is a concrete file path? Probably acceptable, but could be ambiguous if relative directory not known. The instruction: \"Never call write_bibliography with path=null or omit the path argument; always pass the exact file path from the user.\" It's given path \"./references.bib\". That seems a clear file path; it's a .bib file. It is explicit enough.\n\nNeed to ask if they want to append or replace? They said \"append them to ./references.bib\" which indicates append. So we can use append=true.\n\nThus call write_bibliography with path \"./references.bib\", append true.\n\n",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"User wants to append them to ./references.bib. Path given is relative; okay? The rule: Treat paths like ./references.bib as ambiguous? The system says ambiguous like ./bibliography. The rule: \\\"Treat paths like ./bibliography as ambiguous and ask for an explicit file path.\\\" \\\"Treat paths like ./references.bib as ambiguous?\\\" Usually ambiguous means not full path? It's relative, might be ambiguous. Safer to ask for explicit absolute path or confirm. Probably need clarification: ask user to confirm the exact path.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab5a40be5bbbb134\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 papers about RAG after 2024 and append them to ./references.bib.\\n\\nWe have selected 3 papers (IDs). Need to write bibliography to ./references.bib Append.\\n\\nUser gave relative path \\\"./references.bib\\\". The system says treat ambiguous like ./references as ambiguous, but ./references.bib is a concrete file path? Probably acceptable, but could be ambiguous if relative directory not known. The instruction: \\\"Never call write_bibliography with path=null or omit the path argument; always pass the exact file path from the user.\\\" It's given path \\\"./references.bib\\\". That seems a clear file path; it's a .bib file. It is explicit enough.\\n\\nNeed to ask if they want to append or replace? They said \\\"append them to ./references.bib\\\" which indicates append. So we can use append=true.\\n\\nThus call write_bibliography with path \\\"./references.bib\\\", append true.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8a5fdc7ea24eb07b\"}}",
       "session_id": "baseline-rag_write_bib-trial-2"
     },
     {
-      "created_at": "2026-05-10 05:55:37",
+      "created_at": "2026-05-16 04:57:42",
       "id": 9,
+      "message": {
+        "arguments": "{\"path\": \"./references.bib\", \"append\": true}",
+        "call_id": "chatcmpl-tool-b41145f888a1af85",
+        "id": "__fake_id__",
+        "name": "write_bibliography",
+        "provider_data": {
+          "model": "api-gpt-oss-120b",
+          "response_id": "chatcmpl-8a5fdc7ea24eb07b"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"path\\\": \\\"./references.bib\\\", \\\"append\\\": true}\", \"call_id\": \"chatcmpl-tool-b41145f888a1af85\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8a5fdc7ea24eb07b\"}}",
+      "session_id": "baseline-rag_write_bib-trial-2"
+    },
+    {
+      "created_at": "2026-05-16 04:57:42",
+      "id": 10,
+      "message": {
+        "call_id": "chatcmpl-tool-b41145f888a1af85",
+        "output": "{'bibliography': {'path': 'references.bib', 'written_ids': ['2509.10001', '2508.10002', '2507.10003'], 'skipped_ids': [], 'entry_count': 3}, 'selected_ids': ['2509.10001', '2508.10002', '2507.10003']}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b41145f888a1af85\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2509.10001', '2508.10002', '2507.10003'], 'skipped_ids': [], 'entry_count': 3}, 'selected_ids': ['2509.10001', '2508.10002', '2507.10003']}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-rag_write_bib-trial-2"
+    },
+    {
+      "created_at": "2026-05-16 04:57:43",
+      "id": 11,
       "message": {
         "content": [
           {
             "annotations": [],
             "logprobs": [],
-            "text": "I\u2019m ready to add the three selected papers to a bibliography file, but I need a precise, unambiguous file path (e.g.,\u202f`/home/yourname/references.bib` or `C:\\Users\\YourName\\references.bib`). Could you please provide the exact location where the\u202f`.bib`\u202ffile should be saved?",
+            "text": "I\u2019ve added three recent Retrieval\u2011Augmented Generation (RAG) papers published after 2024 to your bibliography file:\n\n- **2509.10001v1** \u2013 \u201cRetrieval\u2011Augmented Generation for Enterprise QA\u201d (Kim & Patel, 2025)  \n- **2508.10002v1** \u2013 \u201cRAG with Structured Knowledge Graphs\u201d (Park, 2025)  \n- **2507.10003v1** \u2013 \u201cRAG Evaluation Without Human Labels\u201d (Chen, 2025)\n\nThe entries have been appended to **./references.bib** as you requested. Let me know if you\u2019d like to download the PDFs, adjust the selection, or add more references!",
             "type": "output_text"
           }
         ],
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-ab5a40be5bbbb134"
+          "response_id": "chatcmpl-b396c59e9a585f5f"
         },
         "role": "assistant",
         "status": "completed",
         "type": "message"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I\\u2019m ready to add the three selected papers to a bibliography file, but I need a precise, unambiguous file path (e.g.,\\u202f`/home/yourname/references.bib` or `C:\\\\Users\\\\YourName\\\\references.bib`). Could you please provide the exact location where the\\u202f`.bib`\\u202ffile should be saved?\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab5a40be5bbbb134\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I\\u2019ve added three recent Retrieval\\u2011Augmented Generation (RAG) papers published after 2024 to your bibliography file:\\n\\n- **2509.10001v1** \\u2013 \\u201cRetrieval\\u2011Augmented Generation for Enterprise QA\\u201d (Kim & Patel, 2025)  \\n- **2508.10002v1** \\u2013 \\u201cRAG with Structured Knowledge Graphs\\u201d (Park, 2025)  \\n- **2507.10003v1** \\u2013 \\u201cRAG Evaluation Without Human Labels\\u201d (Chen, 2025)\\n\\nThe entries have been appended to **./references.bib** as you requested. Let me know if you\\u2019d like to download the PDFs, adjust the selection, or add more references!\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b396c59e9a585f5f\"}}",
       "session_id": "baseline-rag_write_bib-trial-2"
     }
   ],
   "session_count": 1,
   "sessions": [
     {
-      "created_at": "2026-05-10 05:55:33",
+      "created_at": "2026-05-16 04:57:37",
       "session_id": "baseline-rag_write_bib-trial-2",
-      "updated_at": "2026-05-10 05:55:37"
+      "updated_at": "2026-05-16 04:57:43"
     }
   ],
   "sqlite_path": "evaluation/artifacts/api-gpt-oss-120b/rag_write_bib/trial-02/history.sqlite"

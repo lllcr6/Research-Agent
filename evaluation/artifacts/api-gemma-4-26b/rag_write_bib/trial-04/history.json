@@ -2,7 +2,7 @@
   "message_count": 13,
   "messages": [
     {
-      "created_at": "2026-05-10 05:43:05",
+      "created_at": "2026-05-16 04:49:15",
       "id": 1,
       "message": {
         "content": "Find 3 papers about RAG after 2024 and append them to ./references.bib.",
@@ -12,208 +12,208 @@
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:08",
+      "created_at": "2026-05-16 04:49:17",
       "id": 2,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-b18163a937807b12"
+          "response_id": "chatcmpl-b81f9c48eb610f09"
         },
         "summary": [
           {
-            "text": "The user wants to find 3 papers about \"RAG\" (Retrieval-Augmented Generation) published after 2024 and then append them to a specific bibliography file `./references.bib`.\n\nFirst, I need to search for the papers.\nThe query should be \"RAG\".\nThe `year_min` should be 2025 (since \"after 2024\" implies 2025 onwards).\nWait, if it's \"after 2024\", it could mean 2025, 2026, etc.\nI'll set `year_min` to 2025.\nI need to request 3 papers.\n\nStep 1: `search_arxiv(query=\"RAG\", max_results=10, year_min=2025, sort_by=\"relevance\")` (using 10 to have a pool to select from).\nActually, the tool `search_arxiv` has `max_results`. I'll ask for a few more than 3 to ensure I find good ones.\nWait, the `search_arxiv` tool signature includes `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by` as required.\nActually, they are listed in `properties` and `required`.\nRequired: `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`.\nThis is a lot of required parameters. I'll have to provide dummy/empty values for the ones not specified by the user.\n\nLet's check the parameter requirements for `search_arxiv`:\n- `query`: \"RAG\"\n- `max_results`: 10 (to pick 3)\n- `keywords`: \"\" (or a relevant keyword if I can, but the user just said \"about RAG\")\n- `categories`: \"\"\n- `year_min`: 2025\n- `year_max`: 2026 (arbitrary high)\n- `recent_years`: \"\"\n- `sort_by`: \"relevance\"\n\nWait, if I can't find papers for 2025 (it's currently early 2025 or maybe late 2024 depending on the system date, but I should assume current year), I might need to adjust. Let's try `year_min=2025`.\n\nLet's refine the plan:\n1. Call `search_arxiv` with `query=\"RAG\"`, `max_results=5`, `year_min=2025`, and other required params.\n2. After getting results, I will `select_papers` with the IDs of the top 3.\n3. Call `write_bibliography` with `path=\"./references.bib\"` and `append=True`.\n\nLet's start with the search.",
+            "text": "The user wants to find 3 papers about \"RAG\" (Retrieval-Augmented Generation) published after 2024 and then append them to a bibliography file named `./references.bib`.\n\nFirst, I need to search for papers.\nThe constraints are:\n- Topic: RAG\n- Year: after 2024 (meaning 2025 and onwards, or maybe they mean 2024 is the cutoff? \"after 2024\" usually implies `year_min=2025`. However, it's currently 2025, so I'll search for papers from 2025. Actually, since we are in 2025, `year_min=2025` is correct for \"after 2024\").\n- Number of papers: 3.\n\nSteps:\n1. Call `search_arxiv` with `query=\"RAG\"`, `year_min=2025`, `max_results=10` (to have a pool to choose from), and `sort_by=\"recent\"`. I'll set `keywords=\"\"` and `categories=\"\"` as they aren't specified, but the tool documentation says they are required. Wait, the `search_arxiv` tool definition shows `keywords` and `categories` are in `required`. I must provide them even if empty.\n2. After getting results, I will select 3 papers using `select_papers`.\n3. Then I will append them to `./references.bib` using `write_bibliography` with `append=true`.\n\nLet's start by searching.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 papers about \\\"RAG\\\" (Retrieval-Augmented Generation) published after 2024 and then append them to a specific bibliography file `./references.bib`.\\n\\nFirst, I need to search for the papers.\\nThe query should be \\\"RAG\\\".\\nThe `year_min` should be 2025 (since \\\"after 2024\\\" implies 2025 onwards).\\nWait, if it's \\\"after 2024\\\", it could mean 2025, 2026, etc.\\nI'll set `year_min` to 2025.\\nI need to request 3 papers.\\n\\nStep 1: `search_arxiv(query=\\\"RAG\\\", max_results=10, year_min=2025, sort_by=\\\"relevance\\\")` (using 10 to have a pool to select from).\\nActually, the tool `search_arxiv` has `max_results`. I'll ask for a few more than 3 to ensure I find good ones.\\nWait, the `search_arxiv` tool signature includes `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by` as required.\\nActually, they are listed in `properties` and `required`.\\nRequired: `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`.\\nThis is a lot of required parameters. I'll have to provide dummy/empty values for the ones not specified by the user.\\n\\nLet's check the parameter requirements for `search_arxiv`:\\n- `query`: \\\"RAG\\\"\\n- `max_results`: 10 (to pick 3)\\n- `keywords`: \\\"\\\" (or a relevant keyword if I can, but the user just said \\\"about RAG\\\")\\n- `categories`: \\\"\\\"\\n- `year_min`: 2025\\n- `year_max`: 2026 (arbitrary high)\\n- `recent_years`: \\\"\\\"\\n- `sort_by`: \\\"relevance\\\"\\n\\nWait, if I can't find papers for 2025 (it's currently early 2025 or maybe late 2024 depending on the system date, but I should assume current year), I might need to adjust. Let's try `year_min=2025`.\\n\\nLet's refine the plan:\\n1. Call `search_arxiv` with `query=\\\"RAG\\\"`, `max_results=5`, `year_min=2025`, and other required params.\\n2. After getting results, I will `select_papers` with the IDs of the top 3.\\n3. Call `write_bibliography` with `path=\\\"./references.bib\\\"` and `append=True`.\\n\\nLet's start with the search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b18163a937807b12\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 papers about \\\"RAG\\\" (Retrieval-Augmented Generation) published after 2024 and then append them to a bibliography file named `./references.bib`.\\n\\nFirst, I need to search for papers.\\nThe constraints are:\\n- Topic: RAG\\n- Year: after 2024 (meaning 2025 and onwards, or maybe they mean 2024 is the cutoff? \\\"after 2024\\\" usually implies `year_min=2025`. However, it's currently 2025, so I'll search for papers from 2025. Actually, since we are in 2025, `year_min=2025` is correct for \\\"after 2024\\\").\\n- Number of papers: 3.\\n\\nSteps:\\n1. Call `search_arxiv` with `query=\\\"RAG\\\"`, `year_min=2025`, `max_results=10` (to have a pool to choose from), and `sort_by=\\\"recent\\\"`. I'll set `keywords=\\\"\\\"` and `categories=\\\"\\\"` as they aren't specified, but the tool documentation says they are required. Wait, the `search_arxiv` tool definition shows `keywords` and `categories` are in `required`. I must provide them even if empty.\\n2. After getting results, I will select 3 papers using `select_papers`.\\n3. Then I will append them to `./references.bib` using `write_bibliography` with `append=true`.\\n\\nLet's start by searching.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b81f9c48eb610f09\"}}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:08",
+      "created_at": "2026-05-16 04:49:17",
       "id": 3,
       "message": {
-        "arguments": "{\"categories\": \"\", \"keywords\": \"RAG\", \"max_results\": 5, \"query\": \"RAG\", \"recent_years\": \"\", \"sort_by\": \"relevance\", \"year_max\": \"2026\", \"year_min\": \"2025\"}",
-        "call_id": "chatcmpl-tool-b17c378ce77bcf35",
+        "arguments": "{\"categories\": \"\", \"keywords\": \"RAG\", \"max_results\": 10, \"query\": \"RAG\", \"sort_by\": \"recent\", \"year_min\": 2025}",
+        "call_id": "chatcmpl-tool-868976478f1a6220",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-b18163a937807b12"
+          "response_id": "chatcmpl-b81f9c48eb610f09"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": \\\"\\\", \\\"keywords\\\": \\\"RAG\\\", \\\"max_results\\\": 5, \\\"query\\\": \\\"RAG\\\", \\\"recent_years\\\": \\\"\\\", \\\"sort_by\\\": \\\"relevance\\\", \\\"year_max\\\": \\\"2026\\\", \\\"year_min\\\": \\\"2025\\\"}\", \"call_id\": \"chatcmpl-tool-b17c378ce77bcf35\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b18163a937807b12\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": \\\"\\\", \\\"keywords\\\": \\\"RAG\\\", \\\"max_results\\\": 10, \\\"query\\\": \\\"RAG\\\", \\\"sort_by\\\": \\\"recent\\\", \\\"year_min\\\": 2025}\", \"call_id\": \"chatcmpl-tool-868976478f1a6220\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b81f9c48eb610f09\"}}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:08",
+      "created_at": "2026-05-16 04:49:17",
       "id": 4,
       "message": {
-        "call_id": "chatcmpl-tool-b17c378ce77bcf35",
-        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 3 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='RAG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\nrecent_years\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+        "call_id": "chatcmpl-tool-868976478f1a6220",
+        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='RAG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b17c378ce77bcf35\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 3 validation errors for search_arxiv_args\\nkeywords\\n  Input should be a valid list [type=list_type, input_value='RAG', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\\ncategories\\n  Input should be a valid list [type=list_type, input_value='', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\\nrecent_years\\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-868976478f1a6220\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\\nkeywords\\n  Input should be a valid list [type=list_type, input_value='RAG', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\\ncategories\\n  Input should be a valid list [type=list_type, input_value='', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:09",
+      "created_at": "2026-05-16 04:49:17",
       "id": 5,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-ade0f3c283fd2325"
+          "response_id": "chatcmpl-a56f1b3e7f8dc604"
         },
         "summary": [
           {
-            "text": "The previous tool call failed because I passed strings instead of lists for `keywords` and `categories`, and an empty string instead of an integer for `recent_years`. The user wants papers about RAG after 2024 (meaning 2025 onwards).\n\nCorrected parameters:\n- `query`: \"RAG\"\n- `max_results`: 5 (to ensure I find at least 3)\n- `keywords`: [\"RAG\"]\n- `categories`: []\n- `year_min`: 2025\n- `year_max`: 2026 (or just leave it or set to a future year)\n- `sort_by`: \"relevance\"\n\nWait, the `search_arxiv` documentation says `recent_years` is an optional time filter. The error says `recent_years` should be an integer. But I'm already using `year_min`. Let's try to avoid `recent_years` if `year_min` is provided.\n\nActually, looking at the error message again:\n- `keywords` should be a list.\n- `categories` should be a list.\n- `recent_years` should be an integer.\n\nI will try again with the correct types.",
+            "text": "The previous attempt to call `search_arxiv` failed because `keywords` and `categories` were passed as strings instead of lists. I need to fix the arguments. Also, the user requested papers \"after 2024\", which means 2025 and onwards. I will try searching for \"RAG\" with `year_min=2025`.\n\nWait, the error message says `keywords` and `categories` must be lists.\nThe user wants 3 papers.\n\nLet's retry `search_arxiv` with correct types.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous tool call failed because I passed strings instead of lists for `keywords` and `categories`, and an empty string instead of an integer for `recent_years`. The user wants papers about RAG after 2024 (meaning 2025 onwards).\\n\\nCorrected parameters:\\n- `query`: \\\"RAG\\\"\\n- `max_results`: 5 (to ensure I find at least 3)\\n- `keywords`: [\\\"RAG\\\"]\\n- `categories`: []\\n- `year_min`: 2025\\n- `year_max`: 2026 (or just leave it or set to a future year)\\n- `sort_by`: \\\"relevance\\\"\\n\\nWait, the `search_arxiv` documentation says `recent_years` is an optional time filter. The error says `recent_years` should be an integer. But I'm already using `year_min`. Let's try to avoid `recent_years` if `year_min` is provided.\\n\\nActually, looking at the error message again:\\n- `keywords` should be a list.\\n- `categories` should be a list.\\n- `recent_years` should be an integer.\\n\\nI will try again with the correct types.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-ade0f3c283fd2325\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous attempt to call `search_arxiv` failed because `keywords` and `categories` were passed as strings instead of lists. I need to fix the arguments. Also, the user requested papers \\\"after 2024\\\", which means 2025 and onwards. I will try searching for \\\"RAG\\\" with `year_min=2025`.\\n\\nWait, the error message says `keywords` and `categories` must be lists.\\nThe user wants 3 papers.\\n\\nLet's retry `search_arxiv` with correct types.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a56f1b3e7f8dc604\"}}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:09",
+      "created_at": "2026-05-16 04:49:17",
       "id": 6,
       "message": {
-        "arguments": "{\"categories\": [], \"keywords\": [\"RAG\"], \"max_results\": 5, \"query\": \"RAG\", \"sort_by\": \"relevance\", \"year_min\": 2025}",
-        "call_id": "chatcmpl-tool-b55367e04aac9655",
+        "arguments": "{\"categories\": [], \"keywords\": [\"RAG\"], \"max_results\": 10, \"query\": \"RAG\", \"sort_by\": \"recent\", \"year_min\": 2025}",
+        "call_id": "chatcmpl-tool-bca3f393a72790ca",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-ade0f3c283fd2325"
+          "response_id": "chatcmpl-a56f1b3e7f8dc604"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [\\\"RAG\\\"], \\\"max_results\\\": 5, \\\"query\\\": \\\"RAG\\\", \\\"sort_by\\\": \\\"relevance\\\", \\\"year_min\\\": 2025}\", \"call_id\": \"chatcmpl-tool-b55367e04aac9655\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-ade0f3c283fd2325\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [\\\"RAG\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"RAG\\\", \\\"sort_by\\\": \\\"recent\\\", \\\"year_min\\\": 2025}\", \"call_id\": \"chatcmpl-tool-bca3f393a72790ca\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a56f1b3e7f8dc604\"}}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:09",
+      "created_at": "2026-05-16 04:49:17",
       "id": 7,
       "message": {
-        "call_id": "chatcmpl-tool-b55367e04aac9655",
+        "call_id": "chatcmpl-tool-bca3f393a72790ca",
         "output": "{'count': 3, 'papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}], 'summaries': ['- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b55367e04aac9655\", \"output\": \"{'count': 3, 'papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}], 'summaries': ['- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL']}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bca3f393a72790ca\", \"output\": \"{'count': 3, 'papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}], 'summaries': ['- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR', '- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR', '- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:09",
+      "created_at": "2026-05-16 04:49:18",
       "id": 8,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-91f47c4e94fc96db"
+          "response_id": "chatcmpl-a2fbf3aca2a43948"
         },
         "summary": [
           {
-            "text": "The user wants to find 3 papers about RAG published after 2024 and append them to `./references.bib`.\nI have already searched for papers and found 3 papers from 2025 that match the topic \"RAG\".\nThe papers are:\n1. 2509.10001v1: Retrieval-Augmented Generation for Enterprise QA\n2. 2508.10002v1: RAG with Structured Knowledge Graphs\n3. 2507.10003v1: RAG Evaluation Without Human Labels\n\nNow I need to:\n1. Select these 3 papers using `select_papers`.\n2. Append them to `./references.bib` using `write_bibliography`.",
+            "text": "The user wants to find 3 papers about RAG after 2024 and append them to `./references.bib`.\nI have found 3 papers from the search results:\n1. 2509.10001v1: \"Retrieval-Augmented Generation for Enterprise QA\"\n2. 2508.10002v1: \"RAG with Structured Knowledge Graphs\"\n3. 2507.10003v1: \"RAG Evaluation Without Human Labels\"\n\nAll three are from 2025, which satisfies \"after 2024\".\n\nNow I need to:\n1. Select these 3 papers.\n2. Append them to `./references.bib`.\n\nI will call `select_papers` with these IDs first.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 papers about RAG published after 2024 and append them to `./references.bib`.\\nI have already searched for papers and found 3 papers from 2025 that match the topic \\\"RAG\\\".\\nThe papers are:\\n1. 2509.10001v1: Retrieval-Augmented Generation for Enterprise QA\\n2. 2508.10002v1: RAG with Structured Knowledge Graphs\\n3. 2507.10003v1: RAG Evaluation Without Human Labels\\n\\nNow I need to:\\n1. Select these 3 papers using `select_papers`.\\n2. Append them to `./references.bib` using `write_bibliography`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-91f47c4e94fc96db\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 3 papers about RAG after 2024 and append them to `./references.bib`.\\nI have found 3 papers from the search results:\\n1. 2509.10001v1: \\\"Retrieval-Augmented Generation for Enterprise QA\\\"\\n2. 2508.10002v1: \\\"RAG with Structured Knowledge Graphs\\\"\\n3. 2507.10003v1: \\\"RAG Evaluation Without Human Labels\\\"\\n\\nAll three are from 2025, which satisfies \\\"after 2024\\\".\\n\\nNow I need to:\\n1. Select these 3 papers.\\n2. Append them to `./references.bib`.\\n\\nI will call `select_papers` with these IDs first.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a2fbf3aca2a43948\"}}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:09",
+      "created_at": "2026-05-16 04:49:18",
       "id": 9,
       "message": {
         "arguments": "{\"arxiv_ids\": [\"2509.10001v1\", \"2508.10002v1\", \"2507.10003v1\"]}",
-        "call_id": "chatcmpl-tool-a6dda416195066d8",
+        "call_id": "chatcmpl-tool-b095c6f1025c9e74",
         "id": "__fake_id__",
         "name": "select_papers",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-91f47c4e94fc96db"
+          "response_id": "chatcmpl-a2fbf3aca2a43948"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2509.10001v1\\\", \\\"2508.10002v1\\\", \\\"2507.10003v1\\\"]}\", \"call_id\": \"chatcmpl-tool-a6dda416195066d8\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-91f47c4e94fc96db\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2509.10001v1\\\", \\\"2508.10002v1\\\", \\\"2507.10003v1\\\"]}\", \"call_id\": \"chatcmpl-tool-b095c6f1025c9e74\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a2fbf3aca2a43948\"}}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:09",
+      "created_at": "2026-05-16 04:49:18",
       "id": 10,
       "message": {
-        "call_id": "chatcmpl-tool-a6dda416195066d8",
+        "call_id": "chatcmpl-tool-b095c6f1025c9e74",
         "output": "{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a6dda416195066d8\", \"output\": \"{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b095c6f1025c9e74\", \"output\": \"{'selected_ids': ['2509.10001', '2508.10002', '2507.10003'], 'selected_papers': [{'arxiv_id': '2509.10001v1', 'title': 'Retrieval-Augmented Generation for Enterprise QA', 'authors': ['Alex Kim', 'Priya Patel'], 'published': '2025-09-03T00:00:00Z', 'updated': '2025-09-08T00:00:00Z', 'summary': 'RAG systems for enterprise question answering and document grounding.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2509.10001v1', 'pdf_url': 'https://arxiv.org/pdf/2509.10001v1.pdf'}, {'arxiv_id': '2508.10002v1', 'title': 'RAG with Structured Knowledge Graphs', 'authors': ['Mina Park'], 'published': '2025-08-21T00:00:00Z', 'updated': '2025-08-23T00:00:00Z', 'summary': 'Structured retrieval augmented generation with graph reasoning.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2508.10002v1', 'pdf_url': 'https://arxiv.org/pdf/2508.10002v1.pdf'}, {'arxiv_id': '2507.10003v1', 'title': 'RAG Evaluation Without Human Labels', 'authors': ['Iris Chen'], 'published': '2025-07-19T00:00:00Z', 'updated': '2025-07-20T00:00:00Z', 'summary': 'Evaluation methodology for retrieval augmented generation systems.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2507.10003v1', 'pdf_url': 'https://arxiv.org/pdf/2507.10003v1.pdf'}]}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:10",
+      "created_at": "2026-05-16 04:49:19",
       "id": 11,
       "message": {
         "arguments": "{\"append\": true, \"path\": \"./references.bib\"}",
-        "call_id": "chatcmpl-tool-8ebef02dc0815f5b",
+        "call_id": "chatcmpl-tool-82a25d3c9e0aa6f6",
         "id": "__fake_id__",
         "name": "write_bibliography",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-937255aa7a604f6c"
+          "response_id": "chatcmpl-a8caa7cd409e2af3"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"append\\\": true, \\\"path\\\": \\\"./references.bib\\\"}\", \"call_id\": \"chatcmpl-tool-8ebef02dc0815f5b\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-937255aa7a604f6c\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"append\\\": true, \\\"path\\\": \\\"./references.bib\\\"}\", \"call_id\": \"chatcmpl-tool-82a25d3c9e0aa6f6\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a8caa7cd409e2af3\"}}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:10",
+      "created_at": "2026-05-16 04:49:19",
       "id": 12,
       "message": {
-        "call_id": "chatcmpl-tool-8ebef02dc0815f5b",
+        "call_id": "chatcmpl-tool-82a25d3c9e0aa6f6",
         "output": "{'bibliography': {'path': 'references.bib', 'written_ids': ['2509.10001', '2508.10002', '2507.10003'], 'skipped_ids': [], 'entry_count': 3}, 'selected_ids': ['2509.10001', '2508.10002', '2507.10003']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8ebef02dc0815f5b\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2509.10001', '2508.10002', '2507.10003'], 'skipped_ids': [], 'entry_count': 3}, 'selected_ids': ['2509.10001', '2508.10002', '2507.10003']}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-82a25d3c9e0aa6f6\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2509.10001', '2508.10002', '2507.10003'], 'skipped_ids': [], 'entry_count': 3}, 'selected_ids': ['2509.10001', '2508.10002', '2507.10003']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_write_bib-trial-4"
     },
     {
-      "created_at": "2026-05-10 05:43:10",
+      "created_at": "2026-05-16 04:49:19",
       "id": 13,
       "message": {
         "content": [
           {
             "annotations": [],
             "logprobs": [],
-            "text": "I have found 3 papers about RAG published after 2024 and appended them to `./references.bib`:\n\n1.  **Retrieval-Augmented Generation for Enterprise QA** (2509.10001v1)\n2.  **RAG with Structured Knowledge Graphs** (2508.10002v1)\n3.  **RAG Evaluation Without Human Labels** (2507.10003v1)",
+            "text": "I have found 3 papers about RAG from 2025 and appended them to `./references.bib`.\n\n**Papers added:**\n1. **Retrieval-Augmented Generation for Enterprise QA** (2509.10001)\n2. **RAG with Structured Knowledge Graphs** (2508.10002)\n3. **RAG Evaluation Without Human Labels** (2507.10003)",
             "type": "output_text"
           }
         ],
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-b4034e94dafd44cf"
+          "response_id": "chatcmpl-8bf1950787966ffb"
         },
         "role": "assistant",
         "status": "completed",
         "type": "message"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have found 3 papers about RAG published after 2024 and appended them to `./references.bib`:\\n\\n1.  **Retrieval-Augmented Generation for Enterprise QA** (2509.10001v1)\\n2.  **RAG with Structured Knowledge Graphs** (2508.10002v1)\\n3.  **RAG Evaluation Without Human Labels** (2507.10003v1)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b4034e94dafd44cf\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have found 3 papers about RAG from 2025 and appended them to `./references.bib`.\\n\\n**Papers added:**\\n1. **Retrieval-Augmented Generation for Enterprise QA** (2509.10001)\\n2. **RAG with Structured Knowledge Graphs** (2508.10002)\\n3. **RAG Evaluation Without Human Labels** (2507.10003)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8bf1950787966ffb\"}}",
       "session_id": "baseline-rag_write_bib-trial-4"
     }
   ],
   "session_count": 1,
   "sessions": [
     {
-      "created_at": "2026-05-10 05:43:05",
+      "created_at": "2026-05-16 04:49:15",
       "session_id": "baseline-rag_write_bib-trial-4",
-      "updated_at": "2026-05-10 05:43:10"
+      "updated_at": "2026-05-16 04:49:19"
     }
   ],
   "sqlite_path": "evaluation/artifacts/api-gemma-4-26b/rag_write_bib/trial-04/history.sqlite"
