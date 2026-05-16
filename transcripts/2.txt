@@ -1,0 +1,114 @@
+User:
+Add another new tool plan2 to the README. This time write one for deletion. For example, if a paper was previously saved to some BibTeX file, deleting an entry currently has to be done manually. Now change it so the agent can delete the paper corresponding to a specified arXiv ID from a given BibTeX file. This operation also requires user approval.
+
+sistant:
+
+I only changed the README as requested. I added a `New tool plan2: delete one bibliography entry` section to the end, describing a planned `remove_bibliography_entry`:
+- Delete one entry from a specified `.bib` / `.bibtex` file by `arxiv_id`
+- Requires `needs_approval=True`
+- Clearly documents the input/output, docstring, planned file changes, and how the prompt should tell the agent about it
+- Also explains that if multiple papers need to be deleted in the future, the tool can be called multiple times
+
+This `plan2` is currently only a local README change and has not been committed or pushed yet.
+
+::git-stage{cwd="/Users/liuchenrui/Documents/ucsd courses/cse291P/03-agents-cr-agent"}
+::git-commit{cwd="/Users/liuchenrui/Documents/ucsd courses/cse291P/03-agents-cr-agent"}
+::git-push{cwd="/Users/liuchenrui/Documents/ucsd courses/cse291P/03-agents-cr-agent" branch="feature/unselect_paper"}
+
+User:
+Please implement it.
+
+Assistant:
+I’ll implement `remove_bibliography_entry`: first I’ll inspect the existing BibTeX writing logic and test structure, then add the tool, the file-level deletion helper, the agent prompt update, and tests.
+
+Assistant:
+I’ve reviewed the existing BibTeX writing logic. I’ll put the core “delete entry by arXiv ID” behavior in `paper_research/bibliography.py`, while the tool layer only handles approval, path validation, and the return value. This should make the tests more stable.
+
+Assistant:
+The core implementation is now connected: the tool layer and prompt both recognize `remove_bibliography_entry`. I’ll continue by adding tests for both file-level deletion and the tool’s return value / `not_found` branch.
+
+Assistant:
+The implementation and tests have both been added. I’m now running targeted validation in your `research-agent` environment to confirm the BibTeX deletion logic, tool return values, and compilation all work.
+
+Assistant:
+The BibTeX entry deletion tool has been implemented.
+
+The new `remove_bibliography_entry` is in [paper_research/tools.py](/Users/liuchenrui/Documents/ucsd%20courses/cse291P/03-agents-cr-agent/paper_research/tools.py:157). It requires approval, validates an exact `.bib`/`.bibtex` path, then deletes the corresponding entry by `arxiv_id`, returning `status: "removed" | "not_found"`. The actual BibTeX deletion logic is in [paper_research/bibliography.py](/Users/liuchenrui/Documents/ucsd%20courses/cse291P/03-agents-cr-agent/paper_research/bibliography.py:98). It matches using normalized arXiv IDs, so something like `2501.00002v3` can also match `2501.00002` stored in the file. The agent prompt and tool registration were also updated in [paper_research/agent.py](/Users/liuchenrui/Documents/ucsd%20courses/cse291P/03-agents-cr-agent/paper_research/agent.py:49).
+
+I also added tests in [tests/test_tools.py](/Users/liuchenrui/Documents/ucsd%20courses/cse291P/03-agents-cr-agent/tests/test_tools.py:51), covering:
+- Successful file-level deletion
+- File-level `not_found`
+- Successful tool-level deletion
+- Tool-level `not_found`
+
+Validation passed:
+- `conda run -n research-agent python -m unittest tests.test_tools tests.test_context`
+- `PYTHONPYCACHEPREFIX=/tmp/codex-pyc conda run -n research-agent python -m compileall paper_research`
+
+If you would like, I can next commit this `remove_bibliography_entry` implementation separately and push it to a branch.
+
+User:
+Can you add a scenario to evaluation for deleting a specific BibTeX entry? Also, evaluation currently defaults to user approval. Can you add a scenario where the user disapproves? So add two scenarios.
+
+Assistant:
+I’ll first inspect the evaluation scenario definitions, how approval is handled by default in the harness, and the existing bibliography-related grading logic, then add the two new scenarios together.
+
+Assistant:
+I still need to fully check the static evaluation scenario format and scoring points, especially how turn-level artifacts are organized, so the two new scenarios will be compatible with the existing report structure.
+
+Assistant:
+I also need to confirm where live evaluation scenarios are registered, because if “default approval / new disapprove scenario” is only changed in static, the two default scenario lists could become inconsistent. I’ll first inspect the live default list.
+
+Assistant:
+I’m going to make the “delete BibTeX entry” scenario a two-turn static scenario: first write 2 RAG papers into `./references.bib`, then ask the agent to delete the specified `arxiv_id` from the same file. That way it tests the new tool and also verifies that the file contents really changed.
+
+Assistant:
+I’m missing one small detail: to make the deletion scenario use a fixed assertable ID, I need to confirm which arXiv IDs this type of query returns from the fixture corpus. I’ll check that and then the prompt can be made stable.
+
+Assistant:
+I’m ready to edit the evaluation code: one change to add the new scenario prompt and fixture strategy, one change to add an “auto approve / auto reject” policy switch to the static runner, and one change to add corresponding assertion tests.
+
+Assistant:
+Both types of scenarios are now connected to static evaluation. I’m now adding regression tests to ensure:
+- `delete_bib_entry` really removes the entry from the file
+- `approval_denied_write_bib` does not write `references.bib` after approval is denied
+
+Assistant:
+The tests have been added. I’ll now run the evaluation-related unit tests and a compile check to see whether these two new scenarios conflict with existing defaults.
+
+Assistant:
+Two new static evaluation scenarios have been added:
+
+- `delete_bib_entry`
+  First writes 2 RAG papers into `./references.bib`, then asks the agent to call `remove_bibliography_entry` to delete the specified `arxiv_id`
+- `approval_denied_write_bib`
+  Keeps the evaluation default behavior as “auto approve,” but changes this scenario alone to “auto deny,” verifying that no bibliography file is written after rejection
+
+The main changes are in:
+- [evaluation/static/scenarios.py](/Users/liuchenrui/Documents/ucsd%20courses/cse291P/03-agents-cr-agent/evaluation/static/scenarios.py)
+- [evaluation/static/runner.py](/Users/liuchenrui/Documents/ucsd%20courses/cse291P/03-agents-cr-agent/evaluation/static/runner.py)
+- [tests/test_evaluation.py](/Users/liuchenrui/Documents/ucsd%20courses/cse291P/03-agents-cr-agent/tests/test_evaluation.py)
+
+For implementation details, I also added a branch in the static runner to decide approval behavior by scenario:
+- Default scenarios still auto `approve`
+- `approval_denied_write_bib` uses `reject(...)` when interrupted, sets the final answer to a rejection message, and asserts that `references.bib` does not exist
+
+Validation passed:
+- `conda run -n research-agent python -m unittest tests.test_evaluation tests.test_tools tests.test_context`
+- `PYTHONPYCACHEPREFIX=/tmp/codex-pyc conda run -n research-agent python -m compileall evaluation paper_research`
+
+If you want, I can next commit these evaluation changes and push them to a branch.
+
+User:
+`New tool plan2` is no longer a plan. Change it.
+
+Assistant:
+I’ll change the `New tool plan2` section in the README into an implemented-tool description so the documentation matches the code state.
+
+Assistant:
+I see that the README section is indeed still written as a plan. I’ll update the title and wording to an “implemented” description, while keeping the input/output, approval, and multiple-call behavior details.
+
+Assistant:
+The README has been updated. `New tool plan2` is now an implemented-tool section titled `New tool: delete one bibliography entry`, and the related subsections have also been changed from `Planned ...` wording into formal documentation.
+
+The change is in [README.md](/Users/liuchenrui/Documents/ucsd%20courses/cse291P/03-agents-cr-agent/README.md). If you’d like, I can next commit the recent `remove_bibliography_entry` and evaluation scenario changes together.
