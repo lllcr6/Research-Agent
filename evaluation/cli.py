@@ -13,6 +13,12 @@ from .runner import evaluate_all
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run the full paper-research evaluation suite in one command")
     parser.add_argument(
+        "--backend",
+        choices=["openai", "ollama"],
+        default=None,
+        help="Model backend override",
+    )
+    parser.add_argument(
         "--artifacts-dir",
         default="evaluation/artifacts",
         help="Directory for per-scenario run artifacts and intermediate suite reports",
@@ -30,7 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
-    model_name = resolve_model_name(args.model)
+    model_name = resolve_model_name(args.model, backend=args.backend)
     summary = evaluate_all(
         VariantSpec(name="baseline", model=model_name, tool_profile="real-model"),
         trials=args.trials,

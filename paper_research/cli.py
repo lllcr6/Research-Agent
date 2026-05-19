@@ -21,9 +21,15 @@ SESSION_HISTORY_DB_FILENAME = "history.sqlite"
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Triton-backed paper research agent")
+    parser = argparse.ArgumentParser(description="OpenAI-compatible paper research agent")
     parser.add_argument("prompt", nargs="*", help="User request to start the session")
-    parser.add_argument("--model", default=None, help="Triton model name")
+    parser.add_argument(
+        "--backend",
+        choices=["openai", "ollama"],
+        default=None,
+        help="Model backend override",
+    )
+    parser.add_argument("--model", default=None, help="Model name override")
     parser.add_argument(
         "--session-id",
         help="Reuse an existing session ID or set the ID for a new session",
@@ -173,8 +179,8 @@ def _handle_interruptions(result) -> tuple[object, str | None]:
     return state, None
 
 
-def run_with_interruptions(context: ResearchContext, prompt: str, model_name: str | None) -> str:
-    agent = build_agent(model_name=resolve_model_name(model_name), client=load_client())
+def run_with_interruptions(context: ResearchContext, prompt: str, model_name: str | None, backend: str | None) -> str:
+    agent = build_agent(model_name=resolve_model_name(model_name, backend=backend), client=load_client(backend=backend))
     history = SQLiteSession(
         session_id=context.history_session_id,
         db_path=context.history_db_path or ":memory:",
@@ -199,12 +205,12 @@ def run_with_interruptions(context: ResearchContext, prompt: str, model_name: st
     return "No final text was produced, but the run completed."
 
 
-def run_interactive(context: ResearchContext, model_name: str | None) -> None:
+def run_interactive(context: ResearchContext, model_name: str | None, backend: str | None) -> None:
     print(
         f"Paper research agent ready. Session ID: {context.session_id}. "
         "Type a request, or ':state', ':reset', ':quit'."
     )
-    agent = build_agent(model_name=resolve_model_name(model_name), client=load_client())
+    agent = build_agent(model_name=resolve_model_name(model_name, backend=backend), client=load_client(backend=backend))
     history = SQLiteSession(
         session_id=context.history_session_id,
         db_path=context.history_db_path or ":memory:",
@@ -261,6 +267,6 @@ def main() -> None:
     context = load_context(args)
     prompt = " ".join(args.prompt).strip()
     if args.interactive or not prompt:
-        run_interactive(context, args.model)
+        run_interactive(context, args.model, args.backend)
         return
-    print(run_with_interruptions(context, prompt, args.model))
+    print(run_with_interruptions(context, prompt, args.model, args.backend))
