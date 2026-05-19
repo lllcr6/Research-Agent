@@ -2,7 +2,7 @@
 
 ## Project description
 
-This project is a paper research agent built with the OpenAI Agents SDK and an OpenAI-compatible API backend. It searches arXiv, keeps conversational state across turns, lets users refine and curate a paper set, writes BibTeX entries, and can optionally download PDFs for the selected papers. 
+This project is a paper research agent built with the OpenAI Agents SDK and an OpenAI-compatible API backend. It now works with either a remote endpoint or a local Ollama server. It searches arXiv, keeps conversational state across turns, lets users refine and curate a paper set, writes BibTeX entries, and can optionally download PDFs for the selected papers.
 
 ## Repository structure
 
@@ -27,9 +27,9 @@ conda activate paper-research-agent
 pip install -r requirements.txt
 ```
 
-### 3. Configure API keys
+### 3. Configure the model backend
 
-Copy the example file and fill in your real credentials locally:
+For local Ollama usage, copy the example file and adjust the values if needed. You can also pass `--backend ollama` on the CLI to force the local backend without relying on `MODEL_BACKEND` in the environment.
 
 ```bash
 cp .env.example .env
@@ -38,24 +38,36 @@ cp .env.example .env
 `.env.example`:
 
 ```dotenv
-OPENAI_API_KEY=your-openai-compatible-api-key-here
-OPENAI_BASE_URL=https://tritonai-api.ucsd.edu/v1
-OPENAI_MODEL=api-llama-4-scout
+MODEL_BACKEND=ollama
+OLLAMA_BASE_URL=http://localhost:11434/v1
+OLLAMA_MODEL=qwen3.5:2b
+OLLAMA_API_KEY=ollama
 ```
 
 Environment variable notes:
 
-- `OPENAI_API_KEY`: required; used to authenticate to the OpenAI-compatible endpoint.
+- `MODEL_BACKEND`: optional; set to `ollama` for local inference or `openai` for a remote OpenAI-compatible backend.
+- `OLLAMA_BASE_URL`: optional; defaults to `http://localhost:11434/v1` when `MODEL_BACKEND=ollama`.
+- `OLLAMA_MODEL`: optional; defaults to `qwen3.5:2b` when `MODEL_BACKEND=ollama`.
+- `OLLAMA_API_KEY`: optional; defaults to `ollama` for local Ollama usage.
+- `OPENAI_API_KEY`: required for remote OpenAI-compatible backends.
 - `OPENAI_BASE_URL`: optional; defaults to `https://tritonai-api.ucsd.edu/v1` in this repo.
 - `OPENAI_MODEL`: optional; sets the default model if `--model` is not passed on the CLI.
 - `TRITON_API_KEY`, `TRITON_BASE_URL`, and `TRITON_MODEL` are still accepted as backward-compatible aliases.
+
+To start Ollama locally, make sure the server is running and the model is pulled:
+
+```bash
+ollama pull qwen3.5:2b
+ollama serve
+```
 
 ## How to run
 
 ### Run the paper research pipeline
 
 ```bash
-python paper_research_agent.py --interactive
+python paper_research_agent.py --interactive --backend ollama
 ```
 
 Interactive mode starts a conversational research session that keeps context across follow-up turns. The agent prints a session ID at startup; you can reuse it later to continue the same session state.
@@ -71,7 +83,8 @@ Pipeline CLI arguments:
 | Argument | Meaning |
 | --- | --- |
 | `prompt` | Optional. Free-form user request. If omitted, the program enters interactive mode. Default: none. |
-| `--model` | Optional. Overrides the model name for this run. Default: uses `OPENAI_MODEL` from `.env`, otherwise `TRITON_MODEL`, then falls back to `api-llama-4-scout`. |
+| `--backend` | Optional. Forces the model backend for this run. Use `ollama` for local inference or `openai` for a remote OpenAI-compatible backend. |
+| `--model` | Optional. Overrides the model name for this run. Default: uses `OLLAMA_MODEL` when `--backend ollama` or `MODEL_BACKEND=ollama`, otherwise `OPENAI_MODEL` from `.env`, then `TRITON_MODEL`, and finally `api-llama-4-scout`. |
 | `--session-id` | Optional. Reuses an existing session or assigns a fixed ID to a new one. Default: starts a new session with an auto-generated session ID. |
 | `--history-db` | Optional. Custom SQLite path for SDK conversation history. Default: `agent_sessions/<session-id>/history.sqlite`. |
 | `--pdf-dir` | Optional. Default directory for downloaded PDFs. Default: unset; the agent derives a directory when needed. |
@@ -89,8 +102,8 @@ Run multiple trials for one model:
 
 ```bash
 python -m evaluation \
+  --backend ollama \
   --artifacts-dir evaluation/artifacts \
-  --model api-gemma-4-26b \
   --trials 5
 ```
 
@@ -98,8 +111,9 @@ Evaluation CLI arguments:
 
 | Argument | Meaning |
 | --- | --- |
+| `--backend` | Optional. Forces the model backend used for every evaluation scenario. Use `ollama` for local inference or `openai` for a remote OpenAI-compatible backend. |
 | `--artifacts-dir` | Optional. Directory for per-scenario artifacts and intermediate reports. Default: `evaluation/artifacts`. |
-| `--model` | Optional. Overrides the model used for every evaluation scenario. Default: uses `OPENAI_MODEL` from `.env`, otherwise `TRITON_MODEL`, then falls back to `api-llama-4-scout`. |
+| `--model` | Optional. Overrides the model used for every evaluation scenario. Default: uses `OLLAMA_MODEL` when `--backend ollama` or `MODEL_BACKEND=ollama`, otherwise `OPENAI_MODEL` from `.env`, then `TRITON_MODEL`, and finally `api-llama-4-scout`. |
 | `--trials` | Optional. Number of runs per scenario for the model. Default: `1`. |
 | `--bibliography` | Optional. Bibliography path used in grounding-related scenarios. Default: none. |
 | `--max-turns` | Optional. Maximum dialogue turns allowed in each scenario. Default: `20`. |

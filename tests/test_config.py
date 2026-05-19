@@ -4,7 +4,15 @@ import os
 import unittest
 from unittest.mock import patch
 
-from paper_research.config import DEFAULT_BASE_URL, DEFAULT_MODEL, load_client, resolve_model_name
+from paper_research.config import (
+    DEFAULT_BASE_URL,
+    DEFAULT_MODEL,
+    DEFAULT_OLLAMA_BASE_URL,
+    DEFAULT_OLLAMA_MODEL,
+    load_client,
+    resolve_model_backend,
+    resolve_model_name,
+)
 
 
 class ConfigTests(unittest.TestCase):
@@ -25,6 +33,38 @@ class ConfigTests(unittest.TestCase):
         del load_dotenv
         with patch.dict(os.environ, {"TRITON_MODEL": "legacy-model"}, clear=True):
             self.assertEqual(resolve_model_name(), "legacy-model")
+
+    @patch("paper_research.config.load_dotenv")
+    def test_resolve_model_backend_prefers_explicit_argument(self, load_dotenv) -> None:
+        del load_dotenv
+        with patch.dict(os.environ, {"MODEL_BACKEND": "openai"}, clear=True):
+            self.assertEqual(resolve_model_backend("ollama"), "ollama")
+
+    @patch("paper_research.config.load_dotenv")
+    def test_resolve_model_backend_detects_ollama_env(self, load_dotenv) -> None:
+        del load_dotenv
+        with patch.dict(os.environ, {"OLLAMA_MODEL": "qwen3.5:2b"}, clear=True):
+            self.assertEqual(resolve_model_backend(), "ollama")
+
+    @patch("paper_research.config.load_dotenv")
+    def test_resolve_model_name_uses_ollama_default_when_backend_is_ollama(self, load_dotenv) -> None:
+        del load_dotenv
+        with patch.dict(
+            os.environ,
+            {"MODEL_BACKEND": "ollama"},
+            clear=True,
+        ):
+            self.assertEqual(resolve_model_name(), DEFAULT_OLLAMA_MODEL)
+
+    @patch("paper_research.config.load_dotenv")
+    def test_resolve_model_name_prefers_backend_argument_over_env(self, load_dotenv) -> None:
+        del load_dotenv
+        with patch.dict(
+            os.environ,
+            {"MODEL_BACKEND": "openai", "OLLAMA_MODEL": "qwen3.5:2b"},
+            clear=True,
+        ):
+            self.assertEqual(resolve_model_name(backend="ollama"), "qwen3.5:2b")
 
     @patch("paper_research.config.load_dotenv")
     def test_resolve_model_name_uses_default_when_env_missing(self, load_dotenv) -> None:
@@ -82,6 +122,59 @@ class ConfigTests(unittest.TestCase):
         async_openai.assert_called_once_with(
             base_url=DEFAULT_BASE_URL,
             api_key="openai-key",
+        )
+
+    @patch("paper_research.config.AsyncOpenAI")
+    @patch("paper_research.config.load_dotenv")
+    def test_load_client_uses_ollama_defaults_when_backend_is_ollama(self, load_dotenv, async_openai) -> None:
+        del load_dotenv
+        with patch.dict(
+            os.environ,
+            {"MODEL_BACKEND": "ollama", "OLLAMA_MODEL": "qwen3.5:2b"},
+            clear=True,
+        ):
+            load_client()
+
+        async_openai.assert_called_once_with(
+            base_url=DEFAULT_OLLAMA_BASE_URL,
+            api_key="ollama",
+        )
+
+    @patch("paper_research.config.AsyncOpenAI")
+    @patch("paper_research.config.load_dotenv")
+    def test_load_client_prefers_explicit_ollama_env_names(self, load_dotenv, async_openai) -> None:
+        del load_dotenv
+        with patch.dict(
+            os.environ,
+            {
+                "MODEL_BACKEND": "ollama",
+                "OLLAMA_API_KEY": "ollama-key",
+                "OLLAMA_BASE_URL": "http://127.0.0.1:11434/v1",
+                "OLLAMA_MODEL": "qwen3.5:2b",
+            },
+            clear=True,
+        ):
+            load_client()
+
+        async_openai.assert_called_once_with(
+            base_url="http://127.0.0.1:11434/v1",
+            api_key="ollama-key",
+        )
+
+    @patch("paper_research.config.AsyncOpenAI")
+    @patch("paper_research.config.load_dotenv")
+    def test_load_client_prefers_backend_argument_over_env(self, load_dotenv, async_openai) -> None:
+        del load_dotenv
+        with patch.dict(
+            os.environ,
+            {"MODEL_BACKEND": "openai"},
+            clear=True,
+        ):
+            load_client(backend="ollama")
+
+        async_openai.assert_called_once_with(
+            base_url=DEFAULT_OLLAMA_BASE_URL,
+            api_key="ollama",
         )
 
     @patch("paper_research.config.load_dotenv")

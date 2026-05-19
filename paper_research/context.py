@@ -15,6 +15,7 @@ class ResearchContext:
     state_path: Path | None
     history_db_path: Path | None
     history_session_id: str
+    default_bibliography_path: Path | None = None
     default_pdf_dir: Path | None = None
 
     def save(self) -> None:

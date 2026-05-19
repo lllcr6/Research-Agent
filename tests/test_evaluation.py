@@ -11,6 +11,7 @@ from agents.exceptions import MaxTurnsExceeded
 
 from evaluation.metrics import normalized_score, summarize_scores
 from evaluation.models import RunResult, TurnResult, VariantSpec
+from evaluation.static.runner import _bib_output
 from evaluation.static.runner import evaluate_suite
 from evaluation.static.scenarios import ScenarioSpec, default_scenarios
 
@@ -28,6 +29,11 @@ class NormalizedScoreTests(unittest.TestCase):
 
     def test_summarize_scores_reports_avg_max_min(self) -> None:
         self.assertEqual(summarize_scores([0.25, 0.75, 1.0]), {"avg": 2.0 / 3.0, "max": 1.0, "min": 0.25})
+
+    def test_bib_output_handles_stringified_dict(self) -> None:
+        parsed = _bib_output("{'bibliography': {'written_ids': ['2501.00001'], 'entry_count': 1}}")
+        self.assertEqual(parsed["written_ids"], ["2501.00001"])
+        self.assertEqual(parsed["entry_count"], 1)
 
 
 class EvaluationSuiteTests(unittest.TestCase):
