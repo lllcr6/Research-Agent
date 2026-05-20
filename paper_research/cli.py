@@ -5,14 +5,23 @@ import re
 from pathlib import Path
 from uuid import uuid4
 
-from agents import Runner, set_tracing_disabled
-from agents.memory.sqlite_session import SQLiteSession
+try:
+    from agents import Runner, set_tracing_disabled
+    from agents.memory.sqlite_session import SQLiteSession
+except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
+    from ._compat_agents import Runner, set_tracing_disabled
+
+    class SQLiteSession:  # type: ignore[no-redef]
+        def __init__(self, session_id: str, db_path: str | Path):
+            self.session_id = session_id
+            self.db_path = db_path
 
 from .agent import build_agent
 from .config import load_client, resolve_model_name
 from .context import ResearchContext
 from .history_export import export_history_sqlite_to_json
 from .session import ResearchSession
+from .web_api import run_web_app
 
 SESSION_STORAGE_DIR = Path("agent_sessions")
 SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -47,6 +56,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Keep accepting follow-up prompts in a loop",
     )
+    parser.add_argument(
+        "--web",
+        action="store_true",
+        help="Run the browser UI instead of the terminal interface",
+    )
+    parser.add_argument("--host", default="127.0.0.1", help="Host for the browser UI server")
+    parser.add_argument("--port", type=int, default=8000, help="Port for the browser UI server")
     return parser
 
 
@@ -93,6 +109,11 @@ def _export_history_json(context: ResearchContext) -> None:
     if output_path is None:
         return
     export_history_sqlite_to_json(context.history_db_path, output_path)
+
+
+def _flush_history_artifacts(context: ResearchContext) -> None:
+    context.save()
+    _export_history_json(context)
 
 
 def load_context(args: argparse.Namespace) -> ResearchContext:
@@ -179,30 +200,42 @@ def _handle_interruptions(result) -> tuple[object, str | None]:
     return state, None
 
 
-def run_with_interruptions(context: ResearchContext, prompt: str, model_name: str | None, backend: str | None) -> str:
-    agent = build_agent(model_name=resolve_model_name(model_name, backend=backend), client=load_client(backend=backend))
+def run_with_interruptions(
+    context: ResearchContext,
+    prompt: str,
+    model_name: str | None,
+    backend: str | None = None,
+) -> str:
+    resolved_model_name = (
+        resolve_model_name(model_name, backend=backend)
+        if backend is not None
+        else resolve_model_name(model_name)
+    )
+    agent = build_agent(
+        model_name=resolved_model_name,
+        client=load_client(backend=backend) if backend is not None else load_client(),
+    )
     history = SQLiteSession(
         session_id=context.history_session_id,
         db_path=context.history_db_path or ":memory:",
     )
-    result = Runner.run_sync(agent, prompt, context=context, session=history)
-    while getattr(result, "interruptions", None):
-        next_input, denial_message = _handle_interruptions(result)
-        if denial_message is not None:
-            context.save()
-            _export_history_json(context)
-            return denial_message
-        result = Runner.run_sync(agent, next_input, session=history)
-    context.save()
-    _export_history_json(context)
-    final_output = str(getattr(result, "final_output", "") or "")
-    if final_output.strip():
-        return final_output
-    if context.session.selected_ids:
-        return format_selected_papers(context)
-    if context.session.last_results:
-        return format_search_results(context)
-    return "No final text was produced, but the run completed."
+    try:
+        result = Runner.run_sync(agent, prompt, context=context, session=history)
+        while getattr(result, "interruptions", None):
+            next_input, denial_message = _handle_interruptions(result)
+            if denial_message is not None:
+                return denial_message
+            result = Runner.run_sync(agent, next_input, session=history)
+        final_output = str(getattr(result, "final_output", "") or "")
+        if final_output.strip():
+            return final_output
+        if context.session.selected_ids:
+            return format_selected_papers(context)
+        if context.session.last_results:
+            return format_search_results(context)
+        return "No final text was produced, but the run completed."
+    finally:
+        _flush_history_artifacts(context)
 
 
 def run_interactive(context: ResearchContext, model_name: str | None, backend: str | None) -> None:
@@ -210,7 +243,15 @@ def run_interactive(context: ResearchContext, model_name: str | None, backend: s
         f"Paper research agent ready. Session ID: {context.session_id}. "
         "Type a request, or ':state', ':reset', ':quit'."
     )
-    agent = build_agent(model_name=resolve_model_name(model_name, backend=backend), client=load_client(backend=backend))
+    resolved_model_name = (
+        resolve_model_name(model_name, backend=backend)
+        if backend is not None
+        else resolve_model_name(model_name)
+    )
+    agent = build_agent(
+        model_name=resolved_model_name,
+        client=load_client(backend=backend) if backend is not None else load_client(),
+    )
     history = SQLiteSession(
         session_id=context.history_session_id,
         db_path=context.history_db_path or ":memory:",
@@ -238,14 +279,10 @@ def run_interactive(context: ResearchContext, model_name: str | None, backend: s
             while getattr(result, "interruptions", None):
                 next_input, denial_message = _handle_interruptions(result)
                 if denial_message is not None:
-                    context.save()
-                    _export_history_json(context)
                     print(denial_message)
                     break
                 result = Runner.run_sync(agent, next_input, session=history)
             else:
-                context.save()
-                _export_history_json(context)
                 final_output = str(getattr(result, "final_output", "") or "")
                 if final_output.strip():
                     print(final_output)
@@ -255,15 +292,18 @@ def run_interactive(context: ResearchContext, model_name: str | None, backend: s
                     print(format_search_results(context))
                 else:
                     print("No final text was produced, but the run completed.")
-            context.save()
-            _export_history_json(context)
         except Exception as exc:  # noqa: BLE001
             print(f"Error: {exc}")
+        finally:
+            _flush_history_artifacts(context)
 
 
 def main() -> None:
     set_tracing_disabled(True)
     args = build_arg_parser().parse_args()
+    if args.web:
+        run_web_app(host=args.host, port=args.port)
+        return
     context = load_context(args)
     prompt = " ".join(args.prompt).strip()
     if args.interactive or not prompt:

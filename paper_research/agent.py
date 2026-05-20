@@ -1,7 +1,14 @@
 from __future__ import annotations
 
-from agents import Agent, Model, OpenAIChatCompletionsModel
-from openai import AsyncOpenAI
+try:
+    from agents import Agent, Model, OpenAIChatCompletionsModel
+except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
+    from ._compat_agents import Agent, Model, OpenAIChatCompletionsModel
+
+try:
+    from openai import AsyncOpenAI
+except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
+    from ._compat_openai import AsyncOpenAI
 
 from .config import DEFAULT_MODEL
 from .context import ResearchContext
