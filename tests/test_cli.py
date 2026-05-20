@@ -223,6 +223,43 @@ class CliRegressionTests(unittest.TestCase):
             history_db_path.with_suffix(".json"),
         )
 
+    @patch("paper_research.cli.SQLiteSession")
+    @patch("paper_research.cli.load_client")
+    @patch("paper_research.cli.resolve_model_name", side_effect=lambda model: model)
+    @patch("paper_research.cli.build_agent")
+    @patch("paper_research.cli.Runner.run_sync")
+    @patch("paper_research.cli.export_history_sqlite_to_json")
+    def test_run_with_interruptions_exports_json_on_exception(
+        self,
+        export_history: MagicMock,
+        run_sync: MagicMock,
+        build_agent: MagicMock,
+        resolve_model_name: MagicMock,
+        load_client: MagicMock,
+        sqlite_session: MagicMock,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            history_db_path = Path(tmpdir) / "agent_sessions" / "test-session" / "history.sqlite"
+            context = SimpleNamespace(
+                session_id="test-session",
+                history_session_id="test",
+                history_db_path=history_db_path,
+                session=SimpleNamespace(selected_ids=[], last_results=[]),
+                save=MagicMock(),
+            )
+            run_sync.side_effect = RuntimeError("Max turns (10) exceeded")
+            build_agent.return_value = object()
+            sqlite_session.return_value = object()
+            load_client.return_value = object()
+
+            with self.assertRaises(RuntimeError):
+                run_with_interruptions(context, "find 3 papers about ai agent", None)
+
+        export_history.assert_called_once_with(
+            history_db_path,
+            history_db_path.with_suffix(".json"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

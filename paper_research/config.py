@@ -3,7 +3,10 @@ from __future__ import annotations
 import os
 
 from dotenv import load_dotenv
-from openai import AsyncOpenAI
+try:
+    from openai import AsyncOpenAI
+except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
+    from ._compat_openai import AsyncOpenAI
 
 DEFAULT_MODEL = "api-llama-4-scout"
 DEFAULT_BASE_URL = "https://tritonai-api.ucsd.edu/v1"

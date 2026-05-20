@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from agents import RunContextWrapper, function_tool
+try:
+    from agents import RunContextWrapper, function_tool
+except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
+    from ._compat_agents import RunContextWrapper, function_tool
 
 from .arxiv import ArxivSortMode, arxiv_query, format_paper_summary
 from .bibliography import remove_bibliography_entry as remove_bibtex_entry
