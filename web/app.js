@@ -11,8 +11,11 @@ const state = {
   menuSessionId: null,
   renameSessionId: null,
   pendingBySession: {},
+  progressOpenById: {},
   loading: false,
 };
+
+const progressTimers = {};
 
 const els = {
   sessionList: document.getElementById("session-list"),
@@ -84,15 +87,6 @@ function appendSessionMessage(sessionId, message) {
   setSessionMessages(sessionId, [...getSessionMessages(sessionId), message]);
 }
 
-function insertProgressMessage(messages, progressMessage) {
-  const items = [...messages];
-  const lastAssistantIndex = [...items].reverse().findIndex((message) => message.role === "assistant");
-  const insertAt =
-    lastAssistantIndex === -1 ? items.length : items.length - lastAssistantIndex - 1;
-  items.splice(insertAt, 0, progressMessage);
-  return items;
-}
-
 function pendingSession(sessionId) {
   return state.pendingBySession[sessionId] || null;
 }
@@ -150,6 +144,105 @@ function renderModelOptions(models, selectedModel = "") {
   } else {
     els.modelSelect.selectedIndex = 0;
   }
+}
+
+function updateMessageInSession(sessionId, messageId, patch) {
+  const messages = getSessionMessages(sessionId).map((message) =>
+    message.id === messageId ? { ...message, ...patch } : message
+  );
+  setSessionMessages(sessionId, messages);
+}
+
+function updateProgressMessage(sessionId, progressId, patch) {
+  updateMessageInSession(sessionId, progressId, patch);
+}
+
+function progressIsOpen(progressId, fallbackOpen = true) {
+  if (Object.prototype.hasOwnProperty.call(state.progressOpenById, progressId)) {
+    return Boolean(state.progressOpenById[progressId]);
+  }
+  return fallbackOpen;
+}
+
+function setProgressIsOpen(progressId, isOpen) {
+  state.progressOpenById = {
+    ...state.progressOpenById,
+    [progressId]: isOpen,
+  };
+}
+
+function stopProgressPolling(sessionId) {
+  const timerId = progressTimers[sessionId];
+  if (timerId) {
+    window.clearInterval(timerId);
+    delete progressTimers[sessionId];
+  }
+}
+
+async function refreshProgress(sessionId) {
+  try {
+    const pending = pendingSession(sessionId);
+    const turnId = pending?.turnId || "";
+    const data = await api(`/api/sessions/${encodeURIComponent(sessionId)}/messages`);
+    const messages = data.messages || [];
+    if (!pending?.progressId) {
+      return messages.find((message) => message.type === "progress" && message.turn_id === turnId) || null;
+    }
+
+    const serverProgress =
+      messages.find((message) => message.id === pending.progressId) ||
+      messages.find((message) => message.type === "progress" && message.turn_id === turnId) ||
+      null;
+    if (!serverProgress) {
+      return null;
+    }
+
+    const isPlaceholderProgress =
+      !serverProgress.active &&
+      !serverProgress.events?.length &&
+      !serverProgress.final_output &&
+      !serverProgress.error &&
+      (!serverProgress.status || serverProgress.status === "Idle");
+    if (isPlaceholderProgress) {
+      return serverProgress;
+    }
+
+    updateProgressMessage(sessionId, pending.progressId, {
+      ...serverProgress,
+      active: Boolean(serverProgress.active),
+    });
+    if (serverProgress.active) {
+      setPendingSession(sessionId, {
+        ...pending,
+        status: serverProgress.status || "Working",
+      });
+      return serverProgress;
+    }
+
+    setPendingSession(sessionId, null);
+    stopProgressPolling(sessionId);
+    return serverProgress;
+  } catch (error) {
+    if (pendingSession(sessionId)) {
+      return null;
+    }
+    if (sessionId === state.activeSessionId) {
+      toast(error.message, "error");
+    }
+    return null;
+  }
+}
+
+function startProgressPolling(sessionId) {
+  stopProgressPolling(sessionId);
+  const poll = async () => {
+    const progress = await refreshProgress(sessionId);
+    if (!pendingSession(sessionId) && (!progress || !progress.active)) {
+      stopProgressPolling(sessionId);
+    }
+  };
+  progressTimers[sessionId] = window.setInterval(poll, 900);
+  void poll();
 }
 
 async function api(path, options = {}) {
@@ -288,30 +381,54 @@ function renderMessages() {
 
   for (const message of messages) {
     if (message.type === "progress") {
-      const detailsOpen = Boolean(message.open);
-      const steps = message.steps || [];
-      const progressItems = steps.length
-        ? `<ul class="progress-list">${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ul>`
+      const detailsOpen = progressIsOpen(message.id, message.active !== false);
+      const events = Array.isArray(message.events) ? message.events : [];
+      const eventItems = events.length
+        ? `<ul class="progress-events">${events
+            .map((event) => {
+              const title = escapeHtml(event.title || "");
+              const detail = event.detail ? `<div class="progress-event__detail">${escapeHtml(event.detail)}</div>` : "";
+              const meta = event.created_at
+                ? `<div class="progress-event__meta">${escapeHtml(formatTimestamp(event.created_at))}</div>`
+                : "";
+              return `
+                <li class="progress-event progress-event--${escapeHtml(event.level || "info")}">
+                  <div class="progress-event__title">${title}</div>
+                  ${detail}
+                  ${meta}
+                </li>
+              `;
+            })
+            .join("")}</ul>`
         : "";
-      const body = message.note
-        ? `<div class="progress-note">${escapeHtml(message.note)}</div>`
-        : "";
-      const currentStatus = message.status ? `<div class="progress-status">${escapeHtml(message.status)}</div>` : "";
+      const errorBlock = message.error ? `<div class="progress-error">${escapeHtml(message.error)}</div>` : "";
+      const finalOutputBlock =
+        message.final_output && message.active === false
+          ? `<div class="progress-final"><strong>Final output</strong><div>${escapeHtml(message.final_output)}</div></div>`
+          : "";
       const card = document.createElement("article");
-      card.className = "message message--assistant message--progress";
+      card.className = `message message--assistant message--progress${message.active ? " message--progress--live" : ""}`;
+      const summaryLabel = detailsOpen ? "expanded" : "collapsed";
       card.innerHTML = `
         <details ${detailsOpen ? "open" : ""}>
           <summary>
             <span>Thinking / progress</span>
-            <span class="progress-summary">${escapeHtml(message.live ? "live" : "collapsed")}</span>
+            <span class="progress-summary">${escapeHtml(summaryLabel)}</span>
           </summary>
           <div class="progress-body">
-            ${currentStatus}
-            ${body}
-            ${progressItems}
+            <div class="progress-status">${escapeHtml(message.status || (message.active ? "Working" : "Completed"))}</div>
+            ${errorBlock}
+            ${eventItems}
+            ${finalOutputBlock}
           </div>
         </details>
       `;
+      const details = card.querySelector("details");
+      if (details) {
+        details.addEventListener("toggle", () => {
+          setProgressIsOpen(message.id, details.open);
+        });
+      }
       els.messageList.appendChild(card);
       continue;
     }
@@ -386,17 +503,13 @@ async function loadSettings() {
 
 async function loadMessages(sessionId) {
   const data = await api(`/api/sessions/${encodeURIComponent(sessionId)}/messages`);
-  const pending = pendingSession(sessionId);
-  if (pending && getSessionMessages(sessionId).length) {
-    setSessionMessages(sessionId, getSessionMessages(sessionId));
-  } else {
-    setSessionMessages(sessionId, data.messages || []);
-  }
+  setSessionMessages(sessionId, data.messages || []);
   state.sessions = state.sessions.map((session) =>
     session.id === sessionId ? { ...session, ...data.session } : session
   );
   renderSessions();
   updateHeader();
+  await refreshProgress(sessionId);
 }
 
 async function selectSession(sessionId) {
@@ -407,6 +520,10 @@ async function selectSession(sessionId) {
   setLoading(true, "Loading chat");
   try {
     await loadMessages(sessionId);
+    const pending = pendingSession(sessionId);
+    if (pending && pending.progressId) {
+      startProgressPolling(sessionId);
+    }
   } catch (error) {
     toast(error.message, "error");
   } finally {
@@ -479,14 +596,9 @@ async function deleteChat(sessionId) {
     await api(`/api/sessions/${encodeURIComponent(sessionId)}`, {
       method: "DELETE",
     });
-    const pending = pendingSession(sessionId);
-    if (pending?.timerId) {
-      window.clearInterval(pending.timerId);
-    }
     setPendingSession(sessionId, null);
-    const nextMessagesBySession = { ...state.messagesBySession };
-    delete nextMessagesBySession[sessionId];
-    state.messagesBySession = nextMessagesBySession;
+    delete state.messagesBySession[sessionId];
+    stopProgressPolling(sessionId);
     state.sessions = state.sessions.filter((item) => item.id !== sessionId);
     if (state.activeSessionId === sessionId) {
       state.activeSessionId = state.sessions[0]?.id || null;
@@ -519,138 +631,67 @@ async function sendMessage(content) {
     return;
   }
   const createdAt = new Date().toISOString();
+  const turnId = createMessageId("turn");
+  const progressId = `progress-${turnId}`;
   const userMessage = {
     id: createMessageId("user"),
     role: "user",
     content: outgoing,
     created_at: createdAt,
   };
-  const progressId = createMessageId("progress");
   const progressMessage = {
     id: progressId,
     role: "assistant",
     type: "progress",
+    turn_id: turnId,
     status: "Queued request",
-    note: "The app does not expose private chain-of-thought. This panel shows visible progress and tool activity.",
-    steps: [
-      "Queued request",
-      "Sending to the model",
-      "Waiting for the assistant",
-      "Wrapping up",
+    note: "Visible model and tool activity for this turn.",
+    events: [
+      {
+        kind: "user_prompt",
+        title: "Queued request",
+        detail: outgoing,
+        created_at: createdAt,
+        level: "info",
+      },
     ],
-    live: true,
+    final_output: "",
+    error: "",
+    active: true,
     open: true,
     created_at: createdAt,
   };
   appendSessionMessage(session.id, userMessage);
   appendSessionMessage(session.id, progressMessage);
+  setProgressIsOpen(progressId, true);
   setPendingSession(session.id, {
     progressId,
-    status: progressMessage.status,
-    stepIndex: 0,
-    timerId: null,
+    turnId,
+    status: "Queued request",
   });
   els.composerInput.value = "";
   renderMessages();
   updateHeader();
   refreshComposerState();
 
-  const timerId = window.setInterval(() => {
-    const pending = pendingSession(session.id);
-    if (!pending) {
-      window.clearInterval(timerId);
-      return;
-    }
-    const stepIndex = Math.min(pending.stepIndex + 1, progressMessage.steps.length - 1);
-    const stepStatus = progressMessage.steps[stepIndex] || "Generating response";
-    const messages = getSessionMessages(session.id).map((message) =>
-      message.id === pending.progressId
-        ? {
-            ...message,
-            status: stepStatus,
-            live: true,
-          }
-        : message
-    );
-    state.pendingBySession = {
-      ...state.pendingBySession,
-      [session.id]: {
-        ...pending,
-        stepIndex,
-        status: stepStatus,
-      },
-    };
-    setSessionMessages(session.id, messages);
-  }, 1200);
-
-  state.pendingBySession = {
-    ...state.pendingBySession,
-    [session.id]: {
-      ...pendingSession(session.id),
-      timerId,
-    },
-  };
+  startProgressPolling(session.id);
   try {
     const data = await api(`/api/sessions/${encodeURIComponent(session.id)}/messages`, {
       method: "POST",
-      body: JSON.stringify({ content: outgoing }),
+      body: JSON.stringify({ content: outgoing, turn_id: turnId }),
     });
-    const finalMessages = data.messages || [];
-    const pending = pendingSession(session.id);
-    const completedProgress = pending
-      ? {
-          ...progressMessage,
-          status: "Completed",
-          live: false,
-          open: false,
-        }
-      : null;
-    const mergedMessages = completedProgress
-      ? insertProgressMessage(finalMessages, completedProgress)
-      : finalMessages;
-    setSessionMessages(session.id, mergedMessages);
+    setSessionMessages(session.id, data.messages || []);
     state.sessions = state.sessions.map((item) => (item.id === session.id ? data.session : item));
     renderSessions();
     updateHeader();
+    await refreshProgress(session.id);
     toast("Response ready");
   } catch (error) {
-    const pending = pendingSession(session.id);
-    if (pending?.timerId) {
-      window.clearInterval(pending.timerId);
-    }
-    if (pending) {
-      setSessionMessages(
-        session.id,
-        getSessionMessages(session.id).map((message) =>
-          message.id === pending.progressId
-            ? {
-                ...message,
-                status: "Failed",
-                live: false,
-                open: false,
-              }
-            : message
-        )
-      );
-    }
     toast(error.message, "error");
   } finally {
-    const pending = pendingSession(session.id);
-    if (pending?.timerId) {
-      window.clearInterval(pending.timerId);
-    }
     setPendingSession(session.id, null);
-    const finalMessages = getSessionMessages(session.id).map((message) =>
-      message.type === "progress"
-        ? {
-            ...message,
-            live: false,
-            open: false,
-            status: message.status === "Completed" ? message.status : message.status || "Completed",
-          }
-        : message
-    );
-    setSessionMessages(session.id, finalMessages);
+    await refreshProgress(session.id);
+    stopProgressPolling(session.id);
   }
 }
 
@@ -752,6 +793,10 @@ async function bootstrap() {
       updateHeader();
     } else if (state.activeSessionId) {
       await loadMessages(state.activeSessionId);
+      const pending = pendingSession(state.activeSessionId);
+      if (pending && pending.progressId) {
+        startProgressPolling(state.activeSessionId);
+      }
     }
   } catch (error) {
     toast(error.message, "error");
