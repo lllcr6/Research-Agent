@@ -6,6 +6,7 @@ import re
 import sqlite3
 import shutil
 import threading
+import webbrowser
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -42,10 +43,11 @@ from .config import (
 )
 from .context import ResearchContext
 from .history_export import export_history_json_for_context, export_history_sqlite_to_json
+from .paths import get_session_storage_dir, get_web_assets_dir
 from .session import ResearchSession
 
 
-SESSION_STORAGE_DIR = Path("agent_sessions")
+SESSION_STORAGE_DIR = get_session_storage_dir()
 SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
 SESSION_STATE_FILENAME = "state.json"
 SESSION_HISTORY_DB_FILENAME = "history.sqlite"
@@ -1861,7 +1863,7 @@ class WebRequestHandler(BaseHTTPRequestHandler):
 
 class WebAppStore:
     def __init__(self, web_dir: Path | None = None):
-        self.web_dir = web_dir or (Path(__file__).resolve().parents[1] / "web")
+        self.web_dir = web_dir or get_web_assets_dir()
         self.settings_lock = threading.Lock()
         self.session_mutation_lock = threading.Lock()
 
@@ -1918,11 +1920,17 @@ class WebAppStore:
             return test_settings_connection(payload=payload)
 
 
-def run_web_app(host: str = "127.0.0.1", port: int = 8000) -> None:
+def run_web_app(host: str = "127.0.0.1", port: int = 8000, *, open_browser: bool = False) -> None:
     set_tracing_disabled(True)
     SESSION_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer((host, port), WebRequestHandler)
     server.store = WebAppStore()  # type: ignore[attr-defined]
+    if open_browser:
+        browser_host = "127.0.0.1" if host in {"0.0.0.0", "::"} else host
+        browser_url = f"http://{browser_host}:{port}"
+        browser_timer = threading.Timer(0.5, webbrowser.open, args=(browser_url,), kwargs={"new": 1})
+        browser_timer.daemon = True
+        browser_timer.start()
     print(f"Paper Research web UI running at http://{host}:{port}")
     try:
         server.serve_forever()

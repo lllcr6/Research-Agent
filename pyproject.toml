@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-research-agent"
+version = "0.1.0"
+description = "A paper research agent with a browser UI and local or cloud LLM backends."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "openai-agents",
+  "openai",
+  "python-dotenv",
+  "requests",
+]
+
+[project.scripts]
+paper-research-app = "paper_research.launcher:main"
+paper-research-cli = "paper_research.cli:main"
+
+[project.optional-dependencies]
+macos = [
+  "pyinstaller>=6.0",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["paper_research*", "evaluation*"]
+
+[tool.setuptools.package-data]
+paper_research = [
+  "web/index.html",
+  "web/app.js",
+  "web/styles.css",
+  "web/src/*.js",
+  "web/styles/*.css",
+]

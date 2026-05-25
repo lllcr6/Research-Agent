@@ -20,10 +20,11 @@ from .agent import build_agent
 from .config import load_client, resolve_model_name
 from .context import ResearchContext
 from .history_export import export_history_sqlite_to_json
+from .paths import get_session_storage_dir
 from .session import ResearchSession
 from .web_api import run_web_app
 
-SESSION_STORAGE_DIR = Path("agent_sessions")
+SESSION_STORAGE_DIR = get_session_storage_dir()
 SESSION_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
 SESSION_STATE_FILENAME = "state.json"
 SESSION_HISTORY_DB_FILENAME = "history.sqlite"
