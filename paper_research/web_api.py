@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.error import URLError
 from urllib.parse import parse_qs, urlparse, unquote
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 try:
     from agents import Runner, set_tracing_disabled
     from agents.memory.sqlite_session import SQLiteSession
@@ -59,6 +59,8 @@ _PROGRESS_LOCKS: dict[str, threading.Lock] = {}
 _PROGRESS_LOCKS_LOCK = threading.Lock()
 _TURN_LOCKS: dict[str, threading.Lock] = {}
 _TURN_LOCKS_LOCK = threading.Lock()
+_APPROVAL_REQUESTS: dict[str, "PendingApprovalRequest"] = {}
+_APPROVAL_REQUESTS_LOCK = threading.Lock()
 
 
 def _utc_now() -> str:
@@ -69,6 +71,12 @@ def _generate_session_id() -> str:
     from uuid import uuid4
 
     return uuid4().hex[:12]
+
+
+def _generate_approval_id() -> str:
+    from uuid import uuid4
+
+    return f"approval-{uuid4().hex[:12]}"
 
 
 def _normalize_session_id(raw_session_id: str) -> str:
@@ -143,11 +151,73 @@ def _default_model(backend: str) -> str:
     return _first_env("OPENAI_MODEL", "TRITON_MODEL") or DEFAULT_MODEL
 
 
+def _normalize_backend(value: str | None) -> str:
+    backend = str(value or "").strip().lower()
+    if backend == "ollama":
+        return "ollama"
+    return "llm_api"
+
+
+def _payload_value(payload: dict[str, Any], key: str, fallback: str) -> str:
+    value = payload.get(key)
+    if value is None:
+        return fallback
+    text = str(value).strip()
+    return text or fallback
+
+
+def _approval_item_preview(item: Any) -> dict[str, str]:
+    tool_name = _truncate_text(
+        getattr(item, "qualified_name", None)
+        or getattr(item, "qualified_tool_name", None)
+        or getattr(item, "tool_name", None)
+        or getattr(item, "name", None)
+        or "tool",
+        80,
+    )
+    arguments = _format_json_preview(
+        getattr(item, "arguments", None) or getattr(item, "tool_arguments", None) or "{}",
+        260,
+    )
+    return {
+        "tool_name": tool_name,
+        "title": f"Tool call: {tool_name}",
+        "arguments": arguments or "{}",
+    }
+
+
+@dataclasses.dataclass
+class PendingApprovalRequest:
+    approval_id: str
+    session_id: str
+    turn_id: str
+    context: ResearchContext
+    agent: Any
+    state: Any
+    history: Any
+    hooks: RunProgressHooks
+    interruptions: list[Any]
+    prompt: str
+    created_at: str
+
+    def to_payload(self) -> dict[str, Any]:
+        return {
+            "approval_id": self.approval_id,
+            "session_id": self.session_id,
+            "turn_id": self.turn_id,
+            "created_at": self.created_at,
+            "items": [_approval_item_preview(item) for item in self.interruptions],
+        }
+
+
 @dataclasses.dataclass
 class WebSettings:
     backend: str
-    base_url: str
-    model: str
+    ollama_base_url: str
+    ollama_model: str
+    api_base_url: str
+    api_model: str
+    api_key: str
 
     @classmethod
     def load(cls) -> "WebSettings":
@@ -155,19 +225,104 @@ class WebSettings:
         path = SESSION_STORAGE_DIR / WEB_SETTINGS_FILENAME
         if path.exists():
             raw = json.loads(path.read_text(encoding="utf-8"))
-            backend = str(raw.get("backend") or _default_backend()).strip().lower()
+            backend = _normalize_backend(raw.get("backend") or _default_backend())
+            base_url = str(raw.get("base_url") or "").strip()
+            model = str(raw.get("model") or "").strip()
             return cls(
                 backend=backend,
-                base_url=str(raw.get("base_url") or _default_base_url(backend)),
-                model=str(raw.get("model") or _default_model(backend)),
+                ollama_base_url=str(
+                    raw.get("ollama_base_url")
+                    or (base_url if backend == "ollama" else _default_base_url("ollama"))
+                    or _default_base_url("ollama")
+                ),
+                ollama_model=str(
+                    raw.get("ollama_model")
+                    or (model if backend == "ollama" else _default_model("ollama"))
+                    or _default_model("ollama")
+                ),
+                api_base_url=str(
+                    raw.get("api_base_url")
+                    or (base_url if backend != "ollama" else _default_base_url("llm_api"))
+                    or _default_base_url("llm_api")
+                ),
+                api_model=str(
+                    raw.get("api_model")
+                    or (model if backend != "ollama" else _default_model("llm_api"))
+                    or _default_model("llm_api")
+                ),
+                api_key=str(raw.get("api_key") or ""),
             )
-        backend = "ollama"
-        return cls(backend=backend, base_url=_default_base_url(backend), model=_default_model(backend))
+        backend = _normalize_backend(_default_backend())
+        return cls(
+            backend=backend,
+            ollama_base_url=_default_base_url("ollama"),
+            ollama_model=_default_model("ollama"),
+            api_base_url=_default_base_url("llm_api"),
+            api_model=_default_model("llm_api"),
+            api_key="",
+        )
+
+    @classmethod
+    def from_payload(
+        cls,
+        payload: dict[str, Any] | None = None,
+        current: "WebSettings" | None = None,
+    ) -> "WebSettings":
+        current = current or cls.load()
+        payload = payload or {}
+        backend = _normalize_backend(payload.get("backend") or current.backend)
+        active_base_url = _payload_value(
+            payload,
+            "base_url",
+            current.ollama_base_url if backend == "ollama" else current.api_base_url,
+        )
+        active_model = _payload_value(
+            payload,
+            "model",
+            current.ollama_model if backend == "ollama" else current.api_model,
+        )
+        ollama_base_url = _payload_value(payload, "ollama_base_url", current.ollama_base_url)
+        ollama_model = _payload_value(payload, "ollama_model", current.ollama_model)
+        api_base_url = _payload_value(payload, "api_base_url", current.api_base_url)
+        api_model = _payload_value(payload, "api_model", current.api_model)
+        if backend == "ollama":
+            ollama_base_url = active_base_url
+            ollama_model = active_model
+        else:
+            api_base_url = active_base_url
+            api_model = active_model
+        api_key = payload.get("api_key")
+        if api_key is None:
+            api_key = current.api_key
+        else:
+            api_key = str(api_key).strip() or current.api_key
+        return cls(
+            backend=backend,
+            ollama_base_url=ollama_base_url,
+            ollama_model=ollama_model,
+            api_base_url=api_base_url,
+            api_model=api_model,
+            api_key=str(api_key),
+        )
+
+    def active_base_url(self) -> str:
+        return self.ollama_base_url if self.backend == "ollama" else self.api_base_url
+
+    def active_model(self) -> str:
+        return self.ollama_model if self.backend == "ollama" else self.api_model
+
+    def active_api_key(self) -> str:
+        if self.backend == "ollama":
+            return _first_env("OLLAMA_API_KEY", "OPENAI_API_KEY", "TRITON_API_KEY") or DEFAULT_OLLAMA_API_KEY
+        return self.api_key.strip() or _first_env("OPENAI_API_KEY", "TRITON_API_KEY") or ""
 
     def save(self) -> None:
         SESSION_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
         path = SESSION_STORAGE_DIR / WEB_SETTINGS_FILENAME
-        path.write_text(json.dumps(dataclasses.asdict(self), indent=2, sort_keys=True), encoding="utf-8")
+        data = dataclasses.asdict(self)
+        data["base_url"] = self.active_base_url()
+        data["model"] = self.active_model()
+        path.write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
 
 
 @dataclasses.dataclass
@@ -315,6 +470,20 @@ def _normalize_turn_record(turn: dict[str, Any]) -> dict[str, Any]:
         "created_at": str(turn.get("created_at") or _utc_now()),
         "final_output": str(turn.get("final_output") or ""),
         "error": str(turn.get("error") or ""),
+        "approval_required": bool(turn.get("approval_required")),
+        "approval_id": str(turn.get("approval_id") or ""),
+        "approval_requested_at": str(turn.get("approval_requested_at") or ""),
+        "approval_decided_at": str(turn.get("approval_decided_at") or ""),
+        "approval_decision": str(turn.get("approval_decision") or ""),
+        "approval_items": [
+            {
+                "tool_name": str(item.get("tool_name") or ""),
+                "title": str(item.get("title") or ""),
+                "arguments": str(item.get("arguments") or ""),
+            }
+            for item in (turn.get("approval_items") or [])
+            if isinstance(item, dict)
+        ],
         "events": [
             {
                 "kind": str(event.get("kind") or "event"),
@@ -340,6 +509,12 @@ def _turn_state_to_progress(session_id: str, turn: dict[str, Any]) -> dict[str, 
     state["turn_id"] = str(turn.get("turn_id") or "")
     state["turn_index"] = int(turn.get("turn_index") or 0)
     state["prompt"] = str(turn.get("prompt") or "")
+    state["approval_required"] = bool(turn.get("approval_required"))
+    state["approval_id"] = str(turn.get("approval_id") or "")
+    state["approval_requested_at"] = str(turn.get("approval_requested_at") or "")
+    state["approval_decided_at"] = str(turn.get("approval_decided_at") or "")
+    state["approval_decision"] = str(turn.get("approval_decision") or "")
+    state["approval_items"] = list(turn.get("approval_items") or [])
     return state
 
 
@@ -542,6 +717,12 @@ def _turns_begin_turn(session_id: str, *, turn_id: str, prompt: str) -> dict[str
             "created_at": now,
             "final_output": "",
             "error": "",
+            "approval_required": False,
+            "approval_id": "",
+            "approval_requested_at": "",
+            "approval_decided_at": "",
+            "approval_decision": "",
+            "approval_items": [],
             "events": [],
         }
         turns.append(turn)
@@ -560,6 +741,12 @@ def _turns_update(
     final_output: str | None = None,
     error: str | None = None,
     prompt: str | None = None,
+    approval_required: bool | None = None,
+    approval_id: str | None = None,
+    approval_requested_at: str | None = None,
+    approval_decided_at: str | None = None,
+    approval_decision: str | None = None,
+    approval_items: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     with _turn_lock(session_id):
         state = _turns_load_unlocked(session_id)
@@ -579,6 +766,18 @@ def _turns_update(
                 turn["error"] = error
             if prompt is not None:
                 turn["prompt"] = prompt
+            if approval_required is not None:
+                turn["approval_required"] = approval_required
+            if approval_id is not None:
+                turn["approval_id"] = approval_id
+            if approval_requested_at is not None:
+                turn["approval_requested_at"] = approval_requested_at
+            if approval_decided_at is not None:
+                turn["approval_decided_at"] = approval_decided_at
+            if approval_decision is not None:
+                turn["approval_decision"] = approval_decision
+            if approval_items is not None:
+                turn["approval_items"] = approval_items
             turn["updated_at"] = now
             turns[index] = _normalize_turn_record(turn)
             updated_turn = turns[index]
@@ -632,6 +831,28 @@ def _turns_append(
         state["turns"] = turns
         _turns_save_unlocked(session_id, state)
         return updated_turn
+
+
+def _approval_requests_store(request: PendingApprovalRequest) -> None:
+    with _APPROVAL_REQUESTS_LOCK:
+        _APPROVAL_REQUESTS[request.approval_id] = request
+
+
+def _approval_requests_pop(approval_id: str) -> PendingApprovalRequest | None:
+    with _APPROVAL_REQUESTS_LOCK:
+        return _APPROVAL_REQUESTS.pop(approval_id, None)
+
+
+def _approval_requests_get(approval_id: str) -> PendingApprovalRequest | None:
+    with _APPROVAL_REQUESTS_LOCK:
+        return _APPROVAL_REQUESTS.get(approval_id)
+
+
+def _approval_requests_clear_session(session_id: str) -> None:
+    with _APPROVAL_REQUESTS_LOCK:
+        stale = [approval_id for approval_id, request in _APPROVAL_REQUESTS.items() if request.session_id == session_id]
+        for approval_id in stale:
+            _APPROVAL_REQUESTS.pop(approval_id, None)
 
 
 def _progress_save_unlocked(session_id: str, state: dict[str, Any]) -> None:
@@ -713,6 +934,7 @@ def read_progress(session_id: str) -> dict[str, Any]:
 class RunProgressHooks(RunHooksBase[ResearchContext, Any]):
     session_id: str
     turn_id: str
+    agent_start_label: str | None = None
 
     def _record(
         self,
@@ -724,11 +946,16 @@ class RunProgressHooks(RunHooksBase[ResearchContext, Any]):
         active: bool | None = None,
         status: str | None = None,
     ) -> None:
+        event_title = (
+            self.agent_start_label
+            if kind == "agent_start" and self.agent_start_label
+            else title
+        )
         _turns_append(
             self.session_id,
             self.turn_id,
             kind=kind,
-            title=title,
+            title=event_title,
             detail=detail,
             level=level,
             active=active,
@@ -736,11 +963,12 @@ class RunProgressHooks(RunHooksBase[ResearchContext, Any]):
         )
 
     async def on_agent_start(self, context, agent) -> None:  # noqa: ANN001
+        is_resume = bool(self.agent_start_label)
         self._record(
             kind="agent_start",
             title=f"Agent started: {getattr(agent, 'name', 'assistant')}",
-            detail="Preparing the next response.",
-            status="Starting agent",
+            detail="Continuing after the tool call was approved." if is_resume else "Preparing the next response.",
+            status="Resuming agent" if is_resume else "Starting agent",
         )
 
     async def on_llm_start(self, context, agent, system_prompt, input_items) -> None:  # noqa: ANN001
@@ -807,7 +1035,7 @@ class RunProgressHooks(RunHooksBase[ResearchContext, Any]):
         self._record(
             kind="agent_end",
             title=f"Agent finished: {getattr(agent, 'name', 'assistant')}",
-            detail=_truncate_text(output, 280),
+            detail="Run completed.",
             level="success",
             active=False,
             status="Wrapping up",
@@ -910,6 +1138,7 @@ def delete_session(session_id: str) -> None:
     session_dir = _session_dir(session_id)
     if not session_dir.exists():
         raise FileNotFoundError(f"Session '{session_id}' does not exist.")
+    _approval_requests_clear_session(session_id)
     shutil.rmtree(session_dir)
 
 
@@ -1011,6 +1240,12 @@ def load_messages(session_id: str) -> list[dict[str, Any]]:
                         "created_at": str(turn.get("created_at") or row["created_at"]),
                         "updated_at": str(turn.get("updated_at") or row["created_at"]),
                         "prompt": str(turn.get("prompt") or ""),
+                        "approval_required": bool(turn.get("approval_required")),
+                        "approval_id": str(turn.get("approval_id") or ""),
+                        "approval_requested_at": str(turn.get("approval_requested_at") or ""),
+                        "approval_decided_at": str(turn.get("approval_decided_at") or ""),
+                        "approval_decision": str(turn.get("approval_decision") or ""),
+                        "approval_items": list(turn.get("approval_items") or []),
                     }
                 )
             continue
@@ -1044,23 +1279,250 @@ def read_session_progress(session_id: str, turn_id: str | None = None) -> dict[s
 
 
 def _client_from_settings(settings: WebSettings) -> AsyncOpenAI:
-    backend = settings.backend.strip().lower()
+    backend = _normalize_backend(settings.backend)
     if backend == "ollama":
         api_key = _first_env("OLLAMA_API_KEY", "OPENAI_API_KEY", "TRITON_API_KEY") or DEFAULT_OLLAMA_API_KEY
-        return AsyncOpenAI(base_url=settings.base_url or DEFAULT_OLLAMA_BASE_URL, api_key=api_key)
+        return AsyncOpenAI(base_url=settings.ollama_base_url or DEFAULT_OLLAMA_BASE_URL, api_key=api_key)
 
-    api_key = _first_env("OPENAI_API_KEY", "TRITON_API_KEY")
+    api_key = settings.api_key.strip() or _first_env("OPENAI_API_KEY", "TRITON_API_KEY")
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY or TRITON_API_KEY must be set in your environment or .env file.")
-    return AsyncOpenAI(base_url=settings.base_url or DEFAULT_BASE_URL, api_key=api_key)
+    return AsyncOpenAI(base_url=settings.api_base_url or DEFAULT_BASE_URL, api_key=api_key)
 
 
-def _handle_interruptions(result, agent, history, hooks=None) -> object:
-    state = result.to_state()
+def _build_final_response(session_id: str, turn_id: str, final_output: str = "") -> dict[str, Any]:
+    messages = load_messages(session_id)
+    assistant_message = next((item for item in reversed(messages) if item["role"] == "assistant"), None)
+    if assistant_message and assistant_message.get("content"):
+        final_output = str(assistant_message["content"])
+    record = _build_session_record(session_id)
+    return {
+        "session": record.to_dict(),
+        "message": final_output,
+        "final_output": final_output,
+        "messages": messages,
+        "turn_id": turn_id,
+    }
+
+
+def _queue_approval_request(
+    *,
+    session_id: str,
+    turn_id: str,
+    context: ResearchContext,
+    agent,
+    history,
+    hooks,
+    prompt: str,
+    result,
+) -> dict[str, Any]:
     interruptions = list(getattr(result, "interruptions", []) or [])
-    for item in interruptions:
-        state.approve(item)
-    return Runner.run_sync(agent, state, session=history, hooks=hooks)
+    if not interruptions:
+        final_output = str(getattr(result, "final_output", "") or "").strip()
+        return _build_final_response(session_id, turn_id, final_output=final_output)
+
+    approval_id = _generate_approval_id()
+    approval_items = [_approval_item_preview(item) for item in interruptions]
+    state = None
+    to_state = getattr(result, "to_state", None)
+    if callable(to_state):
+        state = to_state()
+    pending = PendingApprovalRequest(
+        approval_id=approval_id,
+        session_id=session_id,
+        turn_id=turn_id,
+        context=context,
+        agent=agent,
+        state=state,
+        history=history,
+        hooks=hooks,
+        interruptions=interruptions,
+        prompt=prompt,
+        created_at=_utc_now(),
+    )
+    _approval_requests_store(pending)
+    _turns_update(
+        session_id,
+        turn_id,
+        active=True,
+        status="Approval required",
+        approval_required=True,
+        approval_id=approval_id,
+        approval_requested_at=pending.created_at,
+        approval_items=approval_items,
+        approval_decision="",
+        approval_decided_at="",
+    )
+    _turns_append(
+        session_id,
+        turn_id,
+        kind="approval_request",
+        title="Approval required",
+        detail=f"User approval required for {len(approval_items)} tool call(s).",
+        level="info",
+        active=True,
+        status="Approval required",
+    )
+    return {
+        "session": _build_session_record(session_id).to_dict(),
+        "message": "",
+        "final_output": "",
+        "messages": load_messages(session_id),
+        "turn_id": turn_id,
+        "approval_required": True,
+        "approval": pending.to_payload(),
+    }
+
+
+def _finalize_completed_run(
+    *,
+    session_id: str,
+    turn_id: str,
+    context: ResearchContext,
+    final_output: str,
+) -> dict[str, Any]:
+    _turns_update(
+        session_id,
+        turn_id,
+        active=False,
+        status="Completed",
+        final_output=final_output,
+        error="",
+        approval_required=False,
+        approval_id="",
+        approval_requested_at="",
+        approval_decided_at=_utc_now(),
+        approval_decision="approved",
+        approval_items=[],
+    )
+    context.save()
+    _export_history_json(context)
+    return _build_final_response(session_id, turn_id, final_output=final_output)
+
+
+def _finalize_denied_run(
+    *,
+    session_id: str,
+    turn_id: str,
+    context: ResearchContext,
+    reason: str,
+) -> dict[str, Any]:
+    _turns_update(
+        session_id,
+        turn_id,
+        active=False,
+        status="Approval denied",
+        final_output="",
+        error=reason,
+        approval_required=False,
+        approval_id="",
+        approval_requested_at="",
+        approval_decided_at=_utc_now(),
+        approval_decision="denied",
+        approval_items=[],
+    )
+    _turns_append(
+        session_id,
+        turn_id,
+        kind="approval_denied",
+        title="Approval denied",
+        detail=reason,
+        level="error",
+        active=False,
+        status="Approval denied",
+    )
+    context.save()
+    _export_history_json(context)
+    messages = load_messages(session_id)
+    record = _build_session_record(session_id)
+    return {
+        "session": record.to_dict(),
+        "message": "",
+        "final_output": "",
+        "messages": messages,
+        "turn_id": turn_id,
+        "approval_required": False,
+        "approval": None,
+    }
+
+
+def _run_with_explicit_approval(
+    *,
+    session_id: str,
+    turn_id: str,
+    context: ResearchContext,
+    agent,
+    history,
+    hooks,
+    prompt: str,
+    result,
+) -> dict[str, Any]:
+    interruptions = list(getattr(result, "interruptions", []) or [])
+    if interruptions:
+        return _queue_approval_request(
+            session_id=session_id,
+            turn_id=turn_id,
+            context=context,
+            agent=agent,
+            history=history,
+            hooks=hooks,
+            prompt=prompt,
+            result=result,
+        )
+
+    final_output = str(getattr(result, "final_output", "") or "").strip()
+    return _finalize_completed_run(
+        session_id=session_id,
+        turn_id=turn_id,
+        context=context,
+        final_output=final_output,
+    )
+
+
+def _resume_pending_approval(approval_id: str, decision: str) -> dict[str, Any]:
+    pending = _approval_requests_pop(approval_id)
+    if pending is None:
+        raise FileNotFoundError(f"Approval request '{approval_id}' not found.")
+    if pending.state is None:
+        raise RuntimeError("Approval state is unavailable for this request.")
+
+    if decision == "deny":
+        for item in pending.interruptions:
+            try:
+                pending.state.reject(item, rejection_message="User rejected the tool call.")
+            except Exception:
+                pass
+        return _finalize_denied_run(
+            session_id=pending.session_id,
+            turn_id=pending.turn_id,
+            context=pending.context,
+            reason="User rejected the tool call.",
+        )
+
+    for item in pending.interruptions:
+        pending.state.approve(item)
+
+    pending.hooks.agent_start_label = f"Agent resumed after tool call approval: {getattr(pending.agent, 'name', 'assistant')}"
+    result = Runner.run_sync(pending.agent, pending.state, session=pending.history, hooks=pending.hooks)
+    while getattr(result, "interruptions", None):
+        return _queue_approval_request(
+            session_id=pending.session_id,
+            turn_id=pending.turn_id,
+            context=pending.context,
+            agent=pending.agent,
+            history=pending.history,
+            hooks=pending.hooks,
+            prompt=pending.prompt,
+            result=result,
+        )
+
+    final_output = str(getattr(result, "final_output", "") or "").strip()
+    return _finalize_completed_run(
+        session_id=pending.session_id,
+        turn_id=pending.turn_id,
+        context=pending.context,
+        final_output=final_output,
+    )
 
 
 def run_chat_message(
@@ -1073,7 +1535,7 @@ def run_chat_message(
     session_id = _normalize_session_id(session_id)
     settings = settings or WebSettings.load()
     context = _create_research_context(session_id)
-    agent = build_agent(model_name=settings.model, client=_client_from_settings(settings))
+    agent = build_agent(model_name=settings.active_model(), client=_client_from_settings(settings))
     turn_id = str(turn_id or _generate_session_id())
     history = SQLiteSession(
         session_id=context.history_session_id,
@@ -1092,47 +1554,16 @@ def run_chat_message(
     )
     try:
         result = Runner.run_sync(agent, prompt, context=context, session=history, hooks=hooks)
-        while getattr(result, "interruptions", None):
-            result = _handle_interruptions(result, agent, history, hooks=hooks)
-            _turns_append(
-                session_id,
-                turn_id,
-                kind="approval",
-                title="Approval granted",
-                detail="Continuing after the interruption was approved.",
-                status="Resuming the run",
-            )
-        final_output = str(getattr(result, "final_output", "") or "").strip()
-        response_text = final_output
-        _turns_update(
-            session_id,
-            turn_id,
-            active=False,
-            status="Completed",
-            final_output=response_text,
-            error="",
+        return _run_with_explicit_approval(
+            session_id=session_id,
+            turn_id=turn_id,
+            context=context,
+            agent=agent,
+            history=history,
+            hooks=hooks,
+            prompt=prompt,
+            result=result,
         )
-        _turns_append(
-            session_id,
-            turn_id,
-            kind="complete",
-            title="Assistant response ready",
-            detail=_truncate_text(response_text, 300),
-            level="success",
-            active=False,
-            status="Completed",
-        )
-        messages = load_messages(session_id)
-        assistant_message = next((item for item in reversed(messages) if item["role"] == "assistant"), None)
-        response_text = assistant_message["content"] if assistant_message and assistant_message.get("content") else final_output
-        record = _build_session_record(session_id)
-        return {
-            "session": record.to_dict(),
-            "message": response_text,
-            "final_output": final_output,
-            "messages": messages,
-            "turn_id": turn_id,
-        }
     except Exception as exc:
         _turns_update(
             session_id,
@@ -1157,10 +1588,13 @@ def run_chat_message(
         _export_history_json(context)
 
 
-def _available_models(settings: WebSettings) -> list[str]:
-    url = settings.base_url.rstrip("/") + "/models"
+def _available_models(base_url: str, api_key: str | None = None) -> list[str]:
+    url = base_url.rstrip("/") + "/models"
+    request = Request(url)
+    if api_key:
+        request.add_header("Authorization", f"Bearer {api_key}")
     try:
-        with urlopen(url, timeout=5) as response:
+        with urlopen(request, timeout=5) as response:
             raw = response.read()
     except (URLError, OSError):  # noqa: PERF203
         return []
@@ -1181,14 +1615,36 @@ def _available_models(settings: WebSettings) -> list[str]:
     return models
 
 
-def test_settings_connection(settings: WebSettings | None = None) -> dict[str, Any]:
-    settings = settings or WebSettings.load()
-    models = _available_models(settings)
+def _available_models_for_settings(settings: WebSettings) -> dict[str, list[str]]:
     return {
-        "ok": bool(models) or settings.backend.strip().lower() != "ollama",
-        "backend": settings.backend,
-        "base_url": settings.base_url,
-        "model": settings.model,
+        "ollama_available_models": _available_models(settings.ollama_base_url or DEFAULT_OLLAMA_BASE_URL, api_key=None),
+        "api_available_models": _available_models(
+            settings.api_base_url or DEFAULT_BASE_URL,
+            api_key=settings.api_key.strip() or _first_env("OPENAI_API_KEY", "TRITON_API_KEY"),
+        ),
+    }
+
+
+def test_settings_connection(
+    settings: WebSettings | None = None,
+    payload: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    settings = WebSettings.from_payload(payload, settings or WebSettings.load()) if payload else (settings or WebSettings.load())
+    backend = _normalize_backend(settings.backend)
+    if backend == "ollama":
+        base_url = settings.ollama_base_url or DEFAULT_OLLAMA_BASE_URL
+        api_key = None
+        model = settings.ollama_model
+    else:
+        base_url = settings.api_base_url or DEFAULT_BASE_URL
+        api_key = settings.api_key.strip() or _first_env("OPENAI_API_KEY", "TRITON_API_KEY")
+        model = settings.api_model
+    models = _available_models(base_url, api_key=api_key)
+    return {
+        "ok": bool(models),
+        "backend": backend,
+        "base_url": base_url,
+        "model": model,
         "available_models": models,
     }
 
@@ -1196,17 +1652,22 @@ def test_settings_connection(settings: WebSettings | None = None) -> dict[str, A
 def read_settings() -> dict[str, Any]:
     settings = WebSettings.load()
     data = dataclasses.asdict(settings)
-    data["available_models"] = _available_models(settings)
+    data["base_url"] = settings.active_base_url()
+    data["model"] = settings.active_model()
+    data["active_backend"] = settings.backend
+    data.update(_available_models_for_settings(settings))
+    data["available_models"] = (
+        data["ollama_available_models"]
+        if settings.backend == "ollama"
+        else data["api_available_models"]
+    )
     data["connection"] = test_settings_connection(settings)
     return data
 
 
 def update_settings(payload: dict[str, Any]) -> dict[str, Any]:
     current = WebSettings.load()
-    backend = str(payload.get("backend") or current.backend).strip().lower()
-    base_url = str(payload.get("base_url") or current.base_url).strip()
-    model = str(payload.get("model") or current.model).strip()
-    updated = WebSettings(backend=backend, base_url=base_url, model=model)
+    updated = WebSettings.from_payload(payload, current)
     updated.save()
     return read_settings()
 
@@ -1310,7 +1771,8 @@ class WebRequestHandler(BaseHTTPRequestHandler):
                 _json_response(self, HTTPStatus.OK, self.store.update_settings(body))
                 return
             if path == "/api/settings/test" and method == "POST":
-                _json_response(self, HTTPStatus.OK, self.store.test_settings_connection())
+                body = _read_json_body(self)
+                _json_response(self, HTTPStatus.OK, self.store.test_settings_connection(body))
                 return
             _text_response(self, HTTPStatus.NOT_FOUND, "Not found")
         except ValueError as exc:
@@ -1365,6 +1827,15 @@ class WebRequestHandler(BaseHTTPRequestHandler):
             except Exception:
                 progress = _progress_default_state(session_id)
             _json_response(self, HTTPStatus.OK, {"progress": progress})
+            return
+        if len(parts) == 5 and parts[3] == "approvals" and method == "POST":
+            approval_id = unquote(parts[4])
+            body = _read_json_body(self)
+            action = str(body.get("action") or "").strip().lower()
+            if action not in {"approve", "deny"}:
+                raise ValueError("Approval action must be either 'approve' or 'deny'.")
+            result = self.store.respond_to_approval(session_id, approval_id, action)
+            _json_response(self, HTTPStatus.OK, result)
             return
         if len(parts) == 3 and method == "GET":
             record = self.store.get_session(session_id)
@@ -1425,6 +1896,15 @@ class WebAppStore:
     def run_chat_message(self, session_id: str, prompt: str, turn_id: str | None = None) -> dict[str, Any]:
         return run_chat_message(session_id, prompt, turn_id=turn_id)
 
+    def respond_to_approval(self, session_id: str, approval_id: str, action: str) -> dict[str, Any]:
+        session_id = _normalize_session_id(session_id)
+        pending = _approval_requests_get(approval_id)
+        if pending is None:
+            raise FileNotFoundError(f"Approval request '{approval_id}' not found.")
+        if pending.session_id != session_id:
+            raise FileNotFoundError(f"Approval request '{approval_id}' not found for session '{session_id}'.")
+        return _resume_pending_approval(approval_id, action)
+
     def read_settings(self) -> dict[str, Any]:
         with self.settings_lock:
             return read_settings()
@@ -1433,9 +1913,9 @@ class WebAppStore:
         with self.settings_lock:
             return update_settings(payload)
 
-    def test_settings_connection(self) -> dict[str, Any]:
+    def test_settings_connection(self, payload: dict[str, Any] | None = None) -> dict[str, Any]:
         with self.settings_lock:
-            return test_settings_connection()
+            return test_settings_connection(payload=payload)
 
 
 def run_web_app(host: str = "127.0.0.1", port: int = 8000) -> None:

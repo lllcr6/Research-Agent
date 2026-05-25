@@ -2,7 +2,18 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import requests
+try:
+    import requests
+except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
+    class _RequestsFallback:
+        Timeout = OSError
+        HTTPError = OSError
+        RequestException = OSError
+
+        def get(self, *args, **kwargs):  # noqa: ANN001, ARG002
+            raise ModuleNotFoundError("The requests package is required for PDF downloads.")
+
+    requests = _RequestsFallback()  # type: ignore[assignment]
 
 from .models import DownloadResult, Paper
 
@@ -64,4 +75,3 @@ def download_pdf(paper: Paper, directory: Path) -> DownloadResult:
 
 def download_pdfs(papers: list[Paper], directory: Path) -> list[DownloadResult]:
     return [download_pdf(paper, directory) for paper in papers]
-

@@ -34,11 +34,14 @@ const PLACEHOLDER_SESSIONS = [
 const state = {
   sessions: [],
   settings: null,
+  settingsTab: "ollama",
   activeSessionId: loadActiveSessionId(),
   messagesBySession: {},
   menuSessionId: null,
   renameSessionId: null,
   pendingBySession: {},
+  approvalBySession: {},
+  activeApprovalSessionId: null,
   progressOpenById: {},
   loading: false,
 };
@@ -54,19 +57,34 @@ const els = {
   composerBanner: document.getElementById("composer-banner"),
   chatTitle: document.getElementById("chat-title"),
   chatSubtitle: document.getElementById("chat-subtitle"),
-  modelPill: document.getElementById("model-pill"),
-  sessionPill: document.getElementById("session-pill"),
+  sidebarModelStatus: document.getElementById("sidebar-model-status"),
+  settingsBtn: document.getElementById("settings-btn"),
   contextMenu: document.getElementById("context-menu"),
   renameModal: document.getElementById("rename-modal"),
   renameForm: document.getElementById("rename-form"),
   renameInput: document.getElementById("rename-input"),
   renameCancelBtn: document.getElementById("rename-cancel-btn"),
-  toastRegion: document.getElementById("toast-region"),
-  baseUrlInput: document.getElementById("base-url-input"),
-  modelSelect: document.getElementById("model-select"),
-  saveSettingsBtn: document.getElementById("save-settings-btn"),
-  testConnectionBtn: document.getElementById("test-connection-btn"),
+  settingsModal: document.getElementById("settings-modal"),
+  approvalModal: document.getElementById("approval-modal"),
+  settingsCloseBtn: document.getElementById("settings-close-btn"),
+  settingsSaveBtn: document.getElementById("settings-save-btn"),
+  settingsTestBtn: document.getElementById("settings-test-btn"),
   settingsStatus: document.getElementById("settings-status"),
+  settingsTabButtons: Array.from(document.querySelectorAll("[data-settings-tab]")),
+  settingsPanelOllama: document.getElementById("settings-panel-ollama"),
+  settingsPanelLlmApi: document.getElementById("settings-panel-llm-api"),
+  ollamaBaseUrlInput: document.getElementById("ollama-base-url-input"),
+  ollamaModelInput: document.getElementById("ollama-model-input"),
+  apiBaseUrlInput: document.getElementById("api-base-url-input"),
+  apiModelInput: document.getElementById("api-model-input"),
+  apiKeyInput: document.getElementById("api-key-input"),
+  approvalSessionLabel: document.getElementById("approval-session-label"),
+  approvalStatus: document.getElementById("approval-status"),
+  approvalRequestedAt: document.getElementById("approval-requested-at"),
+  approvalRequestList: document.getElementById("approval-request-list"),
+  approvalApproveBtn: document.getElementById("approval-approve-btn"),
+  approvalDenyBtn: document.getElementById("approval-deny-btn"),
+  toastRegion: document.getElementById("toast-region"),
   sendBtn: document.getElementById("send-btn"),
 };
 
@@ -86,11 +104,13 @@ const progressManager = createProgressManager({
   state,
   getPendingSession: getPendingSessionForSession,
   setPendingSession: setPendingSessionForSession,
+  setProgressIsOpen: setProgressIsOpenForSession,
   updateProgressMessage,
   renderMessages,
   updateHeader,
   refreshComposerState,
   toast,
+  onApprovalRequired: handleApprovalRequired,
 });
 
 function setLoading(flag, label = "Loading") {
@@ -123,6 +143,92 @@ function updateHeader() {
     getSessionMessagesForSession,
     refreshComposerState
   );
+}
+
+function getCurrentApproval() {
+  if (
+    state.activeApprovalSessionId &&
+    state.approvalBySession[state.activeApprovalSessionId]
+  ) {
+    return {
+      sessionId: state.activeApprovalSessionId,
+      approval: state.approvalBySession[state.activeApprovalSessionId],
+    };
+  }
+  const [sessionId, approval] = Object.entries(state.approvalBySession)[0] || [];
+  if (!sessionId || !approval) {
+    return null;
+  }
+  return { sessionId, approval };
+}
+
+function renderApprovalModal() {
+  const current = getCurrentApproval();
+  if (!current) {
+    els.approvalModal.hidden = true;
+    return;
+  }
+
+  const session = state.sessions.find((item) => item.id === current.sessionId) || null;
+  const approval = current.approval || {};
+  const approvalItems = Array.isArray(approval.items) ? approval.items : [];
+
+  els.approvalModal.hidden = false;
+  els.approvalSessionLabel.textContent = sessionLabel(session);
+  els.approvalStatus.textContent = approval.status || "Approval required";
+  els.approvalRequestedAt.textContent = approval.created_at ? `Requested ${formatTimestamp(approval.created_at)}` : "";
+  els.approvalRequestList.innerHTML = approvalItems.length
+    ? approvalItems
+        .map((item) => {
+          const argumentsBlock = item.arguments
+            ? `<pre class="approval-item__arguments">${escapeHtml(item.arguments)}</pre>`
+            : '<div class="approval-item__arguments approval-item__arguments--empty">No arguments</div>';
+          return `
+            <article class="approval-item">
+              <div class="approval-item__title">${escapeHtml(item.title || item.tool_name || "Tool call")}</div>
+              ${argumentsBlock}
+            </article>
+          `;
+        })
+        .join("")
+    : '<div class="approval-empty">No tool calls were captured for this request.</div>';
+  els.approvalApproveBtn.disabled = false;
+  els.approvalDenyBtn.disabled = false;
+}
+
+function setApprovalRequest(sessionId, approval) {
+  if (!approval) {
+    const next = { ...state.approvalBySession };
+    delete next[sessionId];
+    state.approvalBySession = next;
+    if (state.activeApprovalSessionId === sessionId) {
+      state.activeApprovalSessionId = Object.keys(next)[0] || null;
+    }
+    renderApprovalModal();
+    return;
+  }
+  state.approvalBySession = {
+    ...state.approvalBySession,
+    [sessionId]: approval,
+  };
+  state.activeApprovalSessionId = sessionId;
+  renderApprovalModal();
+}
+
+function clearApprovalRequest(sessionId) {
+  setApprovalRequest(sessionId, null);
+}
+
+function handleApprovalRequired(sessionId, progress) {
+  if (!progress?.approval_required) {
+    return;
+  }
+  setApprovalRequest(sessionId, {
+    approval_id: progress.approval_id || "",
+    created_at: progress.approval_requested_at || progress.updated_at || "",
+    status: progress.status || "Approval required",
+    items: Array.isArray(progress.approval_items) ? progress.approval_items : [],
+  });
 }
 
 function renderSessions() {
@@ -159,6 +265,9 @@ actions = createActions({
   appendSessionMessage: appendSessionMessageForSession,
   setPendingSession: setPendingSessionForSession,
   setProgressIsOpen: setProgressIsOpenForSession,
+  setApprovalRequest,
+  clearApprovalRequest,
+  getCurrentApproval,
   sessionLabel,
   getActiveSession,
   renderModelOptions,
@@ -188,6 +297,26 @@ function loadSessions() {
 
 function loadSettings() {
   return actions.loadSettings();
+}
+
+function openSettingsModal() {
+  return actions.openSettingsModal();
+}
+
+function closeSettingsModal() {
+  return actions.closeSettingsModal();
+}
+
+function setSettingsTab(tab) {
+  return actions.setSettingsTab(tab);
+}
+
+function approveApproval() {
+  return actions.approvePendingApproval();
+}
+
+function denyApproval() {
+  return actions.denyPendingApproval();
 }
 
 function loadMessages(sessionId) {
@@ -236,8 +365,15 @@ els.renameForm.addEventListener("submit", (event) => {
   renameActiveSession(els.renameInput.value.trim());
 });
 els.renameCancelBtn.addEventListener("click", closeRenameModal);
-els.saveSettingsBtn.addEventListener("click", saveSettings);
-els.testConnectionBtn.addEventListener("click", testConnection);
+els.settingsBtn.addEventListener("click", openSettingsModal);
+els.settingsCloseBtn.addEventListener("click", closeSettingsModal);
+els.settingsSaveBtn.addEventListener("click", saveSettings);
+els.settingsTestBtn.addEventListener("click", testConnection);
+els.approvalApproveBtn.addEventListener("click", approveApproval);
+els.approvalDenyBtn.addEventListener("click", denyApproval);
+for (const button of els.settingsTabButtons) {
+  button.addEventListener("click", () => setSettingsTab(button.dataset.settingsTab));
+}
 
 els.contextMenu.addEventListener("click", async (event) => {
   const action = event.target.closest("button")?.dataset.action;
@@ -262,12 +398,19 @@ document.addEventListener("click", (event) => {
   if (event.target === els.renameModal.querySelector(".modal__backdrop")) {
     closeRenameModal();
   }
+  if (event.target === els.settingsModal.querySelector(".modal__backdrop")) {
+    closeSettingsModal();
+  }
 });
 
 document.addEventListener("keydown", (event) => {
+  if (!els.approvalModal.hidden) {
+    return;
+  }
   if (event.key === "Escape") {
     closeContextMenu();
     closeRenameModal();
+    closeSettingsModal();
   }
 });
 

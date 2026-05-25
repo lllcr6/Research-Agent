@@ -3,11 +3,13 @@ export function createProgressManager({
   state,
   getPendingSession,
   setPendingSession,
+  setProgressIsOpen,
   updateProgressMessage,
   renderMessages,
   updateHeader,
   refreshComposerState,
   toast,
+  onApprovalRequired,
 }) {
   const progressTimers = {};
 
@@ -56,12 +58,15 @@ export function createProgressManager({
         return serverProgress;
       }
 
-      updateProgressMessage(sessionId, pending.progressId, {
-        ...serverProgress,
-        active: Boolean(serverProgress.active),
-      });
-      refreshVisibleSession(sessionId);
+      if (serverProgress.approval_required) {
+        onApprovalRequired?.(sessionId, serverProgress);
+      }
       if (serverProgress.active) {
+        updateProgressMessage(sessionId, pending.progressId, {
+          ...serverProgress,
+          active: true,
+        });
+        refreshVisibleSession(sessionId);
         setPendingSession(sessionId, {
           ...pending,
           status: serverProgress.status || "Working",
@@ -70,6 +75,11 @@ export function createProgressManager({
         return serverProgress;
       }
 
+      setProgressIsOpen(pending.progressId, false);
+      updateProgressMessage(sessionId, pending.progressId, {
+        ...serverProgress,
+        active: false,
+      });
       setPendingSession(sessionId, null);
       refreshVisibleSession(sessionId);
       stopProgressPolling(sessionId);
@@ -89,7 +99,7 @@ export function createProgressManager({
     stopProgressPolling(sessionId);
     const poll = async () => {
       const progress = await refreshProgress(sessionId);
-      if (!getPendingSession(sessionId) && (!progress || !progress.active)) {
+      if (!getPendingSession(sessionId) && (!progress || (!progress.active && !progress.approval_required))) {
         stopProgressPolling(sessionId);
       }
     };

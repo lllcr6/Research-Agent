@@ -10,11 +10,16 @@
     <div class="app-shell">
       <aside class="sidebar">
         <div class="sidebar__hero">
-          <div>
-            <div class="eyebrow">Paper Research</div>
-            <h1>Research chats that keep their paper trail.</h1>
+          <p class="sidebar__slogan">Your paper research assistant</p>
+          <div class="sidebar__hero-actions sidebar__hero-actions--primary">
+            <button id="new-chat-btn" class="primary-btn">New Chat</button>
           </div>
-          <button id="new-chat-btn" class="primary-btn">New Chat</button>
+          <div class="sidebar__hero-status-row">
+            <div id="sidebar-model-status" class="sidebar__model-status">Model: -</div>
+            <button id="settings-btn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">
+              ⚙
+            </button>
+          </div>
         </div>
 
         <section class="sidebar-section">
@@ -25,30 +30,6 @@
           <div id="session-list" class="session-list" aria-label="Chat sessions"></div>
         </section>
 
-        <section class="sidebar-section settings-panel">
-          <div class="section-header">
-            <span>Settings</span>
-            <span id="settings-status" class="status-pill">Idle</span>
-          </div>
-
-          <label class="field">
-            <span>Ollama base URL</span>
-            <input id="base-url-input" type="text" spellcheck="false" />
-          </label>
-
-          <div class="field field--row">
-            <span>Local model</span>
-            <div class="select-wrap">
-              <select id="model-select"></select>
-              <span class="select-wrap__icon" aria-hidden="true">⌄</span>
-            </div>
-          </div>
-
-          <div class="settings-actions">
-            <button id="test-connection-btn" class="secondary-btn">Test Connection</button>
-            <button id="save-settings-btn" class="primary-btn">Save Settings</button>
-          </div>
-        </section>
       </aside>
 
       <main class="chat-panel">
@@ -56,10 +37,6 @@
           <div>
             <div id="chat-title" class="chat-title">No session selected</div>
             <div id="chat-subtitle" class="chat-subtitle">Choose a chat to continue or start a new one.</div>
-          </div>
-          <div class="chat-header__meta">
-            <span id="model-pill" class="pill">Model</span>
-            <span id="session-pill" class="pill pill--subtle">Session</span>
           </div>
         </header>
 
@@ -102,6 +79,137 @@
             <button class="primary-btn" type="submit">Save</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <div id="settings-modal" class="modal" hidden>
+      <div class="modal__backdrop"></div>
+      <div class="modal__card settings-modal__card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="settings-modal__header">
+          <div>
+            <h2 id="settings-title">Settings</h2>
+            <p>Choose which backend powers new chats.</p>
+          </div>
+          <span id="settings-status" class="status-pill">Idle</span>
+        </div>
+
+        <div class="settings-tabs" role="tablist" aria-label="Settings categories">
+          <button
+            id="settings-tab-ollama"
+            class="settings-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-settings-tab="ollama"
+          >
+            Ollama
+          </button>
+          <button
+            id="settings-tab-llm-api"
+            class="settings-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-settings-tab="llm_api"
+          >
+            LLM API
+          </button>
+        </div>
+
+        <div class="settings-tabpanels">
+          <section id="settings-panel-ollama" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-ollama">
+            <label class="field">
+              <span>Ollama base URL</span>
+              <input id="ollama-base-url-input" type="text" spellcheck="false" />
+            </label>
+
+            <label class="field">
+              <span>Ollama model name</span>
+              <div class="select-wrap">
+                <select id="ollama-model-input"></select>
+                <svg
+                  class="select-wrap__icon"
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 20 20"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                </svg>
+              </div>
+            </label>
+          </section>
+
+          <section
+            id="settings-panel-llm-api"
+            class="settings-panel"
+            role="tabpanel"
+            aria-labelledby="settings-tab-llm-api"
+            hidden
+          >
+            <label class="field">
+              <span>API base URL</span>
+              <input id="api-base-url-input" type="text" spellcheck="false" />
+            </label>
+
+            <label class="field">
+              <span>Model name</span>
+              <div class="select-wrap">
+                <select id="api-model-input"></select>
+                <svg
+                  class="select-wrap__icon"
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 20 20"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                </svg>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>API key</span>
+              <input id="api-key-input" type="password" autocomplete="off" spellcheck="false" />
+            </label>
+          </section>
+        </div>
+
+        <div class="settings-modal__actions">
+          <button id="settings-close-btn" class="secondary-btn" type="button">Close</button>
+          <div class="settings-modal__actions-group">
+            <button id="settings-test-btn" class="secondary-btn" type="button">Test Connection</button>
+            <button id="settings-save-btn" class="primary-btn" type="button">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="approval-modal" class="modal" hidden>
+      <div class="modal__backdrop"></div>
+      <div class="modal__card approval-modal__card" role="dialog" aria-modal="true" aria-labelledby="approval-title">
+        <div class="approval-modal__header">
+          <div>
+            <h2 id="approval-title">Approval required</h2>
+            <p>The assistant wants to run a gated tool call. Please approve or deny it to continue.</p>
+          </div>
+          <div class="approval-modal__meta">
+            <span id="approval-session-label" class="status-pill">Session</span>
+            <span id="approval-status" class="badge">Pending</span>
+          </div>
+        </div>
+
+        <div class="approval-modal__body">
+          <div id="approval-requested-at" class="approval-modal__requested-at"></div>
+          <div id="approval-request-list" class="approval-request-list" aria-label="Requested tool calls"></div>
+        </div>
+
+        <div class="modal__actions approval-modal__actions">
+          <button id="approval-deny-btn" class="secondary-btn" type="button">Deny</button>
+          <button id="approval-approve-btn" class="primary-btn" type="button">Approve</button>
+        </div>
       </div>
     </div>
 

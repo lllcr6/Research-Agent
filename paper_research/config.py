@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import os
 
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
+    def load_dotenv(*args, **kwargs):  # type: ignore[no-redef]
+        return False
+
 try:
     from openai import AsyncOpenAI
 except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
