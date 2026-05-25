@@ -96,6 +96,29 @@ Interactive commands:
 - `:reset` clears the selected-paper list.
 - `:quit` or `:exit` leaves the interactive session.
 
+### Run the browser UI
+
+The project also includes a browser interface for session-based research chats. It keeps the same session state as the CLI, but adds a sidebar for switching chats, renaming or deleting sessions, and a per-turn progress panel that shows visible tool and model activity while a turn is running.
+
+Launch it with:
+
+```bash
+python paper_research_agent.py --web
+```
+
+You can optionally override the host and port:
+
+```bash
+python paper_research_agent.py --web --host 127.0.0.1 --port 8000
+```
+
+The web UI uses the same model settings as the CLI. For local Ollama usage, it defaults to:
+
+- `OLLAMA_BASE_URL=http://localhost:11434/v1`
+- a dropdown of available local models discovered from Ollama
+
+The browser UI stores each session under `agent_sessions/<session-id>/` and persists turn progress there as well, so reloading the page restores the current chat history and the latest progress state.
+
 ### Run the evaluation harness
 
 Run multiple trials for one model:
