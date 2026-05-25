@@ -1280,15 +1280,17 @@ class WebRequestHandler(BaseHTTPRequestHandler):
             if path == "/":
                 _serve_static_file(self, self.store.web_dir / "index.html")
                 return
-            if path.startswith("/assets/") or path in {"/styles.css", "/app.js"}:
-                relative_path = path.removeprefix("/assets/") if path.startswith("/assets/") else path.removeprefix("/")
-                asset_path = (self.store.web_dir / relative_path).resolve()
-                web_root = self.store.web_dir.resolve()
-                if web_root not in asset_path.parents and asset_path != web_root:
-                    _text_response(self, HTTPStatus.FORBIDDEN, "Forbidden")
-                    return
-                _serve_static_file(self, asset_path)
-                return
+            if method == "GET" and not path.startswith("/api/"):
+                relative_path = path.removeprefix("/")
+                if relative_path:
+                    asset_path = (self.store.web_dir / relative_path).resolve()
+                    web_root = self.store.web_dir.resolve()
+                    if web_root not in asset_path.parents and asset_path != web_root:
+                        _text_response(self, HTTPStatus.FORBIDDEN, "Forbidden")
+                        return
+                    if asset_path.exists() and asset_path.is_file():
+                        _serve_static_file(self, asset_path)
+                        return
             if path == "/api/sessions" and method == "GET":
                 _json_response(self, HTTPStatus.OK, {"sessions": [record.to_dict() for record in self.store.list_sessions()]})
                 return

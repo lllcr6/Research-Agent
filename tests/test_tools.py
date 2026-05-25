@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import asyncio
+import datetime as dt
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from agents.tool_context import ToolContext
 from paper_research.bibliography import remove_bibliography_entry as remove_bibliography_entry_file
@@ -15,6 +17,7 @@ from paper_research.tools import select_papers
 from paper_research.tools import unselect_paper
 from paper_research.tools import write_bibliography_tool
 from paper_research.session import ResearchSession
+from paper_research.arxiv import arxiv_query
 
 
 class WriteBibliographyToolTests(unittest.TestCase):
@@ -33,7 +36,8 @@ class WriteBibliographyToolTests(unittest.TestCase):
     def test_search_arxiv_schema_restricts_sort_by_values(self) -> None:
         from paper_research.tools import search_arxiv
 
-        sort_by = search_arxiv.params_json_schema["properties"]["sort_by"]
+        properties = search_arxiv.params_json_schema["properties"]
+        sort_by = properties["sort_by"]
         self.assertEqual(sort_by["enum"], ["relevance", "recent"])
 
     def test_overwrite_replaces_existing_bibliography_contents(self) -> None:
@@ -190,6 +194,89 @@ class RemoveBibliographyEntryToolTests(unittest.TestCase):
             self.assertIn("Keep paper", text)
 
 
+class ArxivRetryTests(unittest.TestCase):
+    def test_arxiv_query_retries_after_429_before_succeeding(self) -> None:
+        response_429 = _fake_response(
+            status_code=429,
+            text="",
+            headers={"Retry-After": "1"},
+        )
+        response_ok = _fake_response(
+            status_code=200,
+            text=(
+                "<?xml version='1.0' encoding='utf-8'?>"
+                "<feed xmlns='http://www.w3.org/2005/Atom'>"
+                "<entry>"
+                "<id>http://arxiv.org/abs/2601.00001v1</id>"
+                "<title>Retry paper</title>"
+                "<summary>Summary</summary>"
+                "<published>2026-01-01T00:00:00Z</published>"
+                "<updated>2026-01-01T00:00:00Z</updated>"
+                "<author><name>Test Author</name></author>"
+                "<category term='cs.AI' />"
+                "</entry>"
+                "</feed>"
+            ),
+            headers={},
+        )
+
+        with (
+            patch("paper_research.arxiv.requests.get", side_effect=[response_429, response_ok]) as mock_get,
+            patch("paper_research.arxiv.time.sleep") as mock_sleep,
+            patch("paper_research.arxiv.dt.date") as mock_date,
+        ):
+            mock_date.today.return_value = dt.date(2026, 5, 19)
+            papers = arxiv_query("retry test", max_results=1)
+
+        self.assertEqual(mock_get.call_count, 2)
+        mock_sleep.assert_called_once_with(1.0)
+        self.assertEqual([paper.title for paper in papers], ["Retry paper"])
+
+    def test_arxiv_query_pushes_year_and_category_filters_into_search_query(self) -> None:
+        response_ok = _fake_response(
+            status_code=200,
+            text="<?xml version='1.0' encoding='utf-8'?><feed xmlns='http://www.w3.org/2005/Atom'></feed>",
+            headers={},
+        )
+
+        with (
+            patch("paper_research.arxiv.requests.get", return_value=response_ok) as mock_get,
+            patch("paper_research.arxiv.dt.date") as mock_date,
+        ):
+            mock_date.today.return_value = dt.date(2026, 5, 19)
+            arxiv_query(
+                "RAG",
+                max_results=3,
+                categories=["cs.CL", "not-a-real-category"],
+                year_min=2024,
+                year_max=2025,
+            )
+
+        params = mock_get.call_args.kwargs["params"]
+        self.assertEqual(params["max_results"], 3)
+        self.assertIn("all:RAG", params["search_query"])
+        self.assertIn("cat:cs.CL", params["search_query"])
+        self.assertNotIn("not-a-real-category", params["search_query"])
+        self.assertIn("submittedDate:[202401010000 TO 202512312359]", params["search_query"])
+
+    def test_arxiv_query_uses_recent_years_in_search_query(self) -> None:
+        response_ok = _fake_response(
+            status_code=200,
+            text="<?xml version='1.0' encoding='utf-8'?><feed xmlns='http://www.w3.org/2005/Atom'></feed>",
+            headers={},
+        )
+
+        with (
+            patch("paper_research.arxiv.requests.get", return_value=response_ok) as mock_get,
+            patch("paper_research.arxiv.dt.date") as mock_date,
+        ):
+            mock_date.today.return_value = dt.date(2026, 5, 19)
+            arxiv_query("RAG", max_results=5, recent_years=2)
+
+        params = mock_get.call_args.kwargs["params"]
+        self.assertIn("submittedDate:[202501010000 TO 202612312359]", params["search_query"])
+
+
 def _paper(arxiv_id: str, title: str) -> Paper:
     return Paper(
         arxiv_id=arxiv_id,
@@ -202,6 +289,20 @@ def _paper(arxiv_id: str, title: str) -> Paper:
         abs_url=f"https://arxiv.org/abs/{arxiv_id}",
         pdf_url=f"https://arxiv.org/pdf/{arxiv_id}.pdf",
     )
+
+
+def _fake_response(*, status_code: int, text: str, headers: dict[str, str]) -> object:
+    class _Response:
+        def __init__(self) -> None:
+            self.status_code = status_code
+            self.text = text
+            self.headers = headers
+
+        def raise_for_status(self) -> None:
+            if self.status_code >= 400:
+                raise RuntimeError(f"HTTP {self.status_code}")
+
+    return _Response()
 
 
 if __name__ == "__main__":
