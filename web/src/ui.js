@@ -17,11 +17,21 @@ export function setLoading(state, els, refreshComposerState, flag, label = "Load
   els.composerStatus.className = flag ? "composer-status spinner" : "composer-status";
   refreshComposerState();
   els.newChatBtn.disabled = flag;
-  els.saveSettingsBtn.disabled = flag;
-  els.testConnectionBtn.disabled = flag;
+  if (els.settingsBtn) {
+    els.settingsBtn.disabled = flag;
+  }
+  if (els.settingsSaveBtn) {
+    els.settingsSaveBtn.disabled = flag;
+  }
+  if (els.settingsTestBtn) {
+    els.settingsTestBtn.disabled = flag;
+  }
 }
 
 export function renderModelOptions(els, models, selectedModel = "") {
+  if (!els.modelSelect) {
+    return;
+  }
   const existingSelection = selectedModel || els.modelSelect.value;
   els.modelSelect.innerHTML = "";
   if (!models.length) {
@@ -77,8 +87,9 @@ export function updateHeader(
           getSessionMessages(session.id).filter((message) => message.type !== "progress").length === 1 ? "" : "s"
         }`
     : "Choose a chat to continue or start a new one.";
-  els.sessionPill.textContent = session ? session.id : "Session";
-  els.modelPill.textContent = state.settings?.model ? `Model: ${state.settings.model}` : "Model";
+  if (els.sidebarModelStatus) {
+    els.sidebarModelStatus.textContent = state.settings?.model ? `Model: ${state.settings.model}` : "Model: -";
+  }
   els.composerBanner.textContent = session
     ? pending
       ? `You are chatting in ${sessionLabel(session)}. The assistant is still working, but you can switch sessions anytime.`
@@ -185,10 +196,6 @@ export function renderMessages(
             .join("")}</ul>`
         : "";
       const errorBlock = message.error ? `<div class="progress-error">${escapeHtml(message.error)}</div>` : "";
-      const finalOutputBlock =
-        message.final_output && message.active === false
-          ? `<div class="progress-final"><strong>Final output</strong><div>${escapeHtml(message.final_output)}</div></div>`
-          : "";
       const card = document.createElement("article");
       card.className = `message message--assistant message--progress${message.active ? " message--progress--live" : ""}`;
       const summaryLabel = detailsOpen ? "expanded" : "collapsed";
@@ -202,7 +209,6 @@ export function renderMessages(
             <div class="progress-status">${escapeHtml(message.status || (message.active ? "Working" : "Completed"))}</div>
             ${errorBlock}
             ${eventItems}
-            ${finalOutputBlock}
           </div>
         </details>
       `;
@@ -210,6 +216,10 @@ export function renderMessages(
       if (details) {
         details.addEventListener("toggle", () => {
           setProgressIsOpen(message.id, details.open);
+          const summaryState = card.querySelector(".progress-summary");
+          if (summaryState) {
+            summaryState.textContent = details.open ? "expanded" : "collapsed";
+          }
         });
       }
       els.messageList.appendChild(card);

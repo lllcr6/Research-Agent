@@ -14,12 +14,153 @@ export function createActions({
   appendSessionMessage,
   setPendingSession,
   setProgressIsOpen,
+  setApprovalRequest,
+  clearApprovalRequest,
+  getCurrentApproval,
   sessionLabel,
   getActiveSession,
-  renderModelOptions,
   progressManager,
   createMessageId,
 }) {
+  function setSettingsStatus(message, kind = "neutral") {
+    els.settingsStatus.textContent = message;
+    if (kind === "success") {
+      els.settingsStatus.style.color = "var(--accent)";
+    } else if (kind === "error") {
+      els.settingsStatus.style.color = "var(--danger)";
+    } else {
+      els.settingsStatus.style.color = "var(--muted)";
+    }
+  }
+
+  function getSettingsTab() {
+    return state.settingsTab || state.settings?.backend || "ollama";
+  }
+
+  function setSettingsTab(tab) {
+    const nextTab = tab === "ollama" ? "ollama" : "llm_api";
+    state.settingsTab = nextTab;
+    for (const button of els.settingsTabButtons) {
+      const isActive = button.dataset.settingsTab === nextTab;
+      button.setAttribute("aria-selected", String(isActive));
+    }
+    if (els.settingsPanelOllama) {
+      els.settingsPanelOllama.hidden = nextTab !== "ollama";
+    }
+    if (els.settingsPanelLlmApi) {
+      els.settingsPanelLlmApi.hidden = nextTab !== "llm_api";
+    }
+  }
+
+  function getSettingsPayload() {
+    const backend = getSettingsTab();
+    const payload = {
+      backend,
+      ollama_base_url: els.ollamaBaseUrlInput.value.trim(),
+      ollama_model: els.ollamaModelInput.value.trim(),
+      api_base_url: els.apiBaseUrlInput.value.trim(),
+      api_model: els.apiModelInput.value.trim(),
+      api_key: els.apiKeyInput.value.trim(),
+    };
+    if (backend === "ollama") {
+      payload.base_url = payload.ollama_base_url;
+      payload.model = payload.ollama_model;
+    } else {
+      payload.base_url = payload.api_base_url;
+      payload.model = payload.api_model;
+    }
+    return payload;
+  }
+
+  function populateModelSelect(select, models, selectedModel, { fallbackWhenEmpty = false } = {}) {
+    const availableModels = Array.isArray(models) ? models.map((item) => String(item).trim()).filter(Boolean) : [];
+    const currentSelection = String(selectedModel || select.value || "").trim();
+    const options = availableModels.slice();
+    if (!options.length && fallbackWhenEmpty && currentSelection) {
+      options.push(currentSelection);
+    }
+
+    select.innerHTML = "";
+    if (!options.length) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = "";
+      option.selected = true;
+      select.appendChild(option);
+      select.disabled = false;
+      return;
+    }
+
+    select.disabled = false;
+    for (const modelName of options) {
+      const option = document.createElement("option");
+      option.value = modelName;
+      option.textContent = modelName;
+      select.appendChild(option);
+    }
+
+    select.value = currentSelection && options.includes(currentSelection) ? currentSelection : options[0];
+  }
+
+  function populateSettingsForm(data) {
+    const settings = data || {};
+    const activeBackend = settings.active_backend || settings.backend || "ollama";
+    els.ollamaBaseUrlInput.value = settings.ollama_base_url || settings.base_url || "";
+    populateModelSelect(
+      els.ollamaModelInput,
+      settings.ollama_available_models || (activeBackend === "ollama" ? settings.available_models || [] : []),
+      settings.ollama_model || (activeBackend === "ollama" ? settings.model : "") || "",
+      { fallbackWhenEmpty: false }
+    );
+    els.apiBaseUrlInput.value = settings.api_base_url || "";
+    populateModelSelect(
+      els.apiModelInput,
+      settings.api_available_models || (activeBackend === "llm_api" ? settings.available_models || [] : []),
+      settings.api_model || (activeBackend === "llm_api" ? settings.model : "") || "",
+      { fallbackWhenEmpty: true }
+    );
+    els.apiKeyInput.value = settings.api_key || "";
+    setSettingsTab(settings.backend || "ollama");
+    setSettingsStatus(
+      settings.connection?.ok ? "Connected" : settings.connection ? "Needs attention" : "Idle",
+      settings.connection?.ok ? "success" : settings.connection ? "error" : "neutral"
+    );
+  }
+
+  function focusSettingsField() {
+    const tab = getSettingsTab();
+    const input = tab === "ollama" ? els.ollamaBaseUrlInput : els.apiBaseUrlInput;
+    window.setTimeout(() => input.focus(), 0);
+  }
+
+  function openSettingsModal() {
+    populateSettingsForm(state.settings || {});
+    els.settingsModal.hidden = false;
+    focusSettingsField();
+  }
+
+  function closeSettingsModal() {
+    els.settingsModal.hidden = true;
+    state.settingsTab = state.settings?.backend || state.settingsTab || "ollama";
+  }
+
+  function syncSessionFromResponse(sessionId, data) {
+    if (Array.isArray(data.messages)) {
+      setSessionMessages(sessionId, data.messages);
+    }
+    if (data.session) {
+      state.sessions = state.sessions.map((session) => (session.id === sessionId ? data.session : session));
+    }
+    renderSessions();
+    renderMessages();
+    updateHeader();
+    if (data.approval_required && data.approval) {
+      setApprovalRequest(sessionId, data.approval);
+    } else {
+      clearApprovalRequest(sessionId);
+    }
+  }
+
   function openContextMenu(sessionId, x, y) {
     state.menuSessionId = sessionId;
     els.contextMenu.hidden = false;
@@ -60,10 +201,7 @@ export function createActions({
   async function loadSettings() {
     const data = await api("/api/settings");
     state.settings = data;
-    els.baseUrlInput.value = data.base_url || "";
-    renderModelOptions(data.available_models || [], data.model || "");
-    els.settingsStatus.textContent = data.connection?.ok ? "Connected" : "Needs attention";
-    els.settingsStatus.style.color = data.connection?.ok ? "var(--accent)" : "var(--danger)";
+    populateSettingsForm(data);
     renderSessions();
     updateHeader();
     return data;
@@ -78,7 +216,60 @@ export function createActions({
     renderSessions();
     renderMessages();
     updateHeader();
+    const activeProgress = [...(data.messages || [])]
+      .reverse()
+      .find((message) => message.type === "progress" && (message.active || message.approval_required));
+    if (activeProgress) {
+      setPendingSession(sessionId, {
+        progressId: activeProgress.id,
+        turnId: activeProgress.turn_id,
+        status: activeProgress.status || "Working",
+      });
+      if (activeProgress.approval_required && activeProgress.approval_id) {
+        setApprovalRequest(sessionId, {
+          approval_id: activeProgress.approval_id,
+          created_at: activeProgress.approval_requested_at || activeProgress.updated_at || "",
+          status: activeProgress.status || "Approval required",
+          items: Array.isArray(activeProgress.approval_items) ? activeProgress.approval_items : [],
+        });
+      } else {
+        clearApprovalRequest(sessionId);
+      }
+      progressManager.startProgressPolling(sessionId);
+    }
     await progressManager.refreshProgress(sessionId);
+  }
+
+  async function respondToApproval(action) {
+    const currentApproval = getCurrentApproval();
+    if (!currentApproval) {
+      toast("No approval request is open.", "error");
+      return;
+    }
+
+    const { sessionId, approval } = currentApproval;
+    if (!approval?.approval_id) {
+      toast("Approval request is missing its identifier.", "error");
+      return;
+    }
+
+    setLoading(true, action === "approve" ? "Approving tool call" : "Denying tool call");
+    try {
+      const data = await api(
+        `/api/sessions/${encodeURIComponent(sessionId)}/approvals/${encodeURIComponent(approval.approval_id)}`,
+        {
+          method: "POST",
+          body: JSON.stringify({ action }),
+        }
+      );
+      syncSessionFromResponse(sessionId, data);
+      await progressManager.refreshProgress(sessionId);
+      toast(action === "approve" ? "Tool call approved" : "Tool call denied", "success");
+    } catch (error) {
+      toast(error.message, "error");
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function selectSession(sessionId) {
@@ -166,6 +357,7 @@ export function createActions({
         method: "DELETE",
       });
       setPendingSession(sessionId, null);
+      clearApprovalRequest(sessionId);
       setSessionMessages(sessionId, []);
       delete state.messagesBySession[sessionId];
       progressManager.stopProgressPolling(sessionId);
@@ -245,40 +437,33 @@ export function createActions({
     refreshComposerState();
 
     progressManager.startProgressPolling(session.id);
+    let approvalRequired = false;
     try {
       const data = await api(`/api/sessions/${encodeURIComponent(session.id)}/messages`, {
         method: "POST",
         body: JSON.stringify({ content: outgoing, turn_id: turnId }),
       });
-      setSessionMessages(session.id, data.messages || []);
-      state.sessions = state.sessions.map((item) => (item.id === session.id ? data.session : item));
-      renderSessions();
-      updateHeader();
+      approvalRequired = Boolean(data.approval_required);
+      syncSessionFromResponse(session.id, data);
       await progressManager.refreshProgress(session.id);
-      toast("Response ready");
+      if (!approvalRequired) {
+        toast("Response ready");
+      }
     } catch (error) {
       toast(error.message, "error");
-    } finally {
-      setPendingSession(session.id, null);
-      await progressManager.refreshProgress(session.id);
-      progressManager.stopProgressPolling(session.id);
     }
   }
 
   async function saveSettings() {
     setLoading(true, "Saving settings");
     try {
+      const payload = getSettingsPayload();
       const data = await api("/api/settings", {
         method: "PUT",
-        body: JSON.stringify({
-          base_url: els.baseUrlInput.value.trim(),
-          model: els.modelSelect.value.trim(),
-        }),
+        body: JSON.stringify(payload),
       });
       state.settings = data;
-      els.settingsStatus.textContent = data.connection?.ok ? "Connected" : "Saved";
-      els.settingsStatus.style.color = data.connection?.ok ? "var(--accent)" : "var(--muted)";
-      renderModelOptions(data.available_models || [], data.model || els.modelSelect.value);
+      populateSettingsForm(data);
       renderSessions();
       updateHeader();
       toast("Settings saved");
@@ -292,12 +477,20 @@ export function createActions({
   async function testConnection() {
     setLoading(true, "Testing connection");
     try {
-      const data = await api("/api/settings/test", { method: "POST" });
-      state.settings = { ...state.settings, ...data };
-      els.settingsStatus.textContent = data.ok ? "Connected" : "Unreachable";
-      els.settingsStatus.style.color = data.ok ? "var(--accent)" : "var(--danger)";
-      renderModelOptions(data.available_models || [], data.model || els.modelSelect.value);
-      renderSessions();
+      const data = await api("/api/settings/test", {
+        method: "POST",
+        body: JSON.stringify(getSettingsPayload()),
+      });
+      const backend = data.backend || getSettingsTab();
+      state.settings = {
+        ...(state.settings || {}),
+        ...data,
+        ...(backend === "ollama"
+          ? { ollama_available_models: data.available_models || [] }
+          : { api_available_models: data.available_models || [] }),
+      };
+      setSettingsStatus(data.ok ? "Connected" : "Unreachable", data.ok ? "success" : "error");
+      populateSettingsForm(state.settings);
       toast(data.ok ? "Connection looks good" : "Connection could not be verified", data.ok ? "success" : "error");
     } catch (error) {
       toast(error.message, "error");
@@ -318,9 +511,14 @@ export function createActions({
     sendMessage,
     saveSettings,
     testConnection,
+    openSettingsModal,
+    closeSettingsModal,
+    setSettingsTab,
     openContextMenu,
     closeContextMenu,
     openRenameModal,
     closeRenameModal,
+    approvePendingApproval: () => respondToApproval("approve"),
+    denyPendingApproval: () => respondToApproval("deny"),
   };
 }

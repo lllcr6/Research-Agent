@@ -6,7 +6,14 @@ import time
 import xml.etree.ElementTree as ET
 from typing import Iterable, Literal
 
-import requests
+try:
+    import requests
+except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
+    class _RequestsFallback:
+        def get(self, *args, **kwargs):  # noqa: ANN001, ARG002
+            raise ModuleNotFoundError("The requests package is required for arXiv queries.")
+
+    requests = _RequestsFallback()  # type: ignore[assignment]
 
 from .models import Paper, normalize_arxiv_id
 
