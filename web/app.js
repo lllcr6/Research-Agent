@@ -26,11 +26,6 @@ import {
   updateHeader as updateHeaderUI,
 } from "./src/ui.js";
 
-const PLACEHOLDER_SESSIONS = [
-  { id: "chat_1", name: "chat_1", message_count: 0, updated_at: "", placeholder: true },
-  { id: "chat_2", name: "chat_2", message_count: 0, updated_at: "", placeholder: true },
-];
-
 const state = {
   sessions: [],
   settings: null,
@@ -232,7 +227,7 @@ function handleApprovalRequired(sessionId, progress) {
 }
 
 function renderSessions() {
-  renderSessionsUI(state, els, PLACEHOLDER_SESSIONS, formatTimestamp, selectSession, openContextMenu);
+  renderSessionsUI(state, els, [], formatTimestamp, selectSession, openContextMenu);
 }
 
 function renderMessages() {
