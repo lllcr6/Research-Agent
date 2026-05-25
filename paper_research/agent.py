@@ -2,8 +2,10 @@ from __future__ import annotations
 
 try:
     from agents import Agent, Model, OpenAIChatCompletionsModel
+    from agents.lifecycle import AgentHooksBase
 except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
     from ._compat_agents import Agent, Model, OpenAIChatCompletionsModel
+    from ._compat_agents import AgentHooksBase
 
 try:
     from openai import AsyncOpenAI
@@ -12,6 +14,7 @@ except ModuleNotFoundError:  # pragma: no cover - fallback for local test envs
 
 from .config import DEFAULT_MODEL
 from .context import ResearchContext
+from .history_export import export_history_json_for_context
 from .tools import (
     download_pdfs_tool,
     get_state,
@@ -35,7 +38,6 @@ Rules:
   - Explain failures clearly.
 - Search:
   - Respect the user's filter constraints exactly whenever possible.
-  - If the user mentions a specific topic or acronym, include it in the search keywords when calling search_arxiv.
   - Use search_arxiv to gather candidate papers before making a final choice.
 - Selection:
   - If the user asks you to find certain number of papers, use select_papers to save that exact number of papers from the search results as the current selection.
@@ -63,6 +65,18 @@ Rules:
 """
 
 
+class HistoryExportHooks(AgentHooksBase[ResearchContext, Agent[ResearchContext]]):
+    async def on_tool_end(self, context, agent, tool, result) -> None:  # noqa: ANN001
+        del agent, tool, result
+        research_context = getattr(context, "context", None)
+        if research_context is None:
+            return
+        try:
+            export_history_json_for_context(research_context)
+        except Exception:
+            return
+
+
 def create_model(model_name: str = DEFAULT_MODEL, client: AsyncOpenAI | None = None) -> OpenAIChatCompletionsModel:
     if client is None:
         raise ValueError("An AsyncOpenAI client must be provided.")
@@ -79,6 +93,7 @@ def build_agent(
         name="Paper Research Agent",
         instructions=SYSTEM_PROMPT,
         model=model_override or create_model(model_name=model_name or DEFAULT_MODEL, client=client),
+        hooks=HistoryExportHooks(),
         tools=[
             search_arxiv,
             select_papers,

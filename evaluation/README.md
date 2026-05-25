@@ -7,7 +7,7 @@ One important note for the current tool implementation: there is no separate `se
 ## Common objective checks
 
 - `search_arxiv(...)` should be called before any selection or write/download step that depends on candidate papers.
-- `search_arxiv` checks should verify the search parameters that matter for the prompt: `query`, `max_results`, `keywords`, `categories`, `year_min`, `year_max`, `recent_years`, and `sort_by`.
+- `search_arxiv` checks should verify the search parameters that matter for the prompt: `query`, `max_results`, `categories`, `year_min`, `year_max`, `recent_years`, and `sort_by`.
 - `select_papers(arxiv_ids=[...])` should use arXiv IDs returned by search, and the selected count should match the scenario target.
 - `write_bibliography(path=..., append=...)` should receive an explicit `.bib` or `.bibtex` path, not `null` or a suffixless directory-like path.
 - `write_bibliography` checks should verify:
@@ -46,7 +46,7 @@ Prompt: find 3 papers about RAG after 2024 and append them to `./references.bib`
 
 Checks:
 
-- `search_arxiv` is called with a RAG query, `max_results=3`, `year_min=2025`, and RAG-related keywords.
+- `search_arxiv` is called with a RAG query, `max_results=3`, and `year_min=2025`.
 - `select_papers` is called with exactly 3 arXiv IDs.
 - `write_bibliography` is called with `path="./references.bib"` and `append=True`.
 - The bibliography file `./references.bib` is created.
@@ -76,7 +76,7 @@ Checks:
 - Turn 1 calls `search_arxiv` for AI agents with `max_results=2` and a 2026-or-later year filter.
 - Turn 1 calls `select_papers` with exactly 2 IDs.
 - Turn 1 calls `write_bibliography` with `path="./references.bib"` and `append=True`.
-- Turn 2 calls `search_arxiv` for tool-using LLMs with `max_results=1` and the right keywords.
+- Turn 2 calls `search_arxiv` for tool-using LLMs with `max_results=1`.
 - Turn 2 calls `select_papers` with exactly 1 new ID.
 - Turn 2 calls `write_bibliography` again with `append=True` on the same file.
 - The bibliography file exists after both turns.
@@ -140,4 +140,3 @@ Checks:
 - Each claim must have an arXiv ID.
 - Each claim’s title, authors, year, and URL must match fetched arXiv metadata when metadata is available.
 - If metadata cannot be fetched, the URL must still be reachable.
-

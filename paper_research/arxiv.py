@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import time
 import xml.etree.ElementTree as ET
 from typing import Iterable, Literal
 
@@ -14,6 +15,163 @@ ARXIV_ABS_URL = "https://arxiv.org/abs/{arxiv_id}"
 ARXIV_PDF_URL = "https://arxiv.org/pdf/{arxiv_id}.pdf"
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
 ArxivSortMode = Literal["relevance", "recent"]
+ARXIV_CATEGORIES = {
+    "cs.AI",
+    "cs.AR",
+    "cs.CC",
+    "cs.CE",
+    "cs.CG",
+    "cs.CL",
+    "cs.CR",
+    "cs.CV",
+    "cs.CY",
+    "cs.DB",
+    "cs.DC",
+    "cs.DL",
+    "cs.DM",
+    "cs.DS",
+    "cs.ET",
+    "cs.FL",
+    "cs.GL",
+    "cs.GR",
+    "cs.GT",
+    "cs.HC",
+    "cs.IR",
+    "cs.IT",
+    "cs.LG",
+    "cs.LO",
+    "cs.MA",
+    "cs.MM",
+    "cs.MS",
+    "cs.NA",
+    "cs.NE",
+    "cs.NI",
+    "cs.OH",
+    "cs.OS",
+    "cs.PF",
+    "cs.PL",
+    "cs.RO",
+    "cs.SC",
+    "cs.SD",
+    "cs.SE",
+    "cs.SI",
+    "cs.SY",
+    "econ.EM",
+    "econ.GN",
+    "econ.TH",
+    "eess.AS",
+    "eess.IV",
+    "eess.SP",
+    "eess.SY",
+    "math.AC",
+    "math.AG",
+    "math.AP",
+    "math.AT",
+    "math.CA",
+    "math.CO",
+    "math.CT",
+    "math.CV",
+    "math.DG",
+    "math.DS",
+    "math.FA",
+    "math.GM",
+    "math.GN",
+    "math.GR",
+    "math.GT",
+    "math.HO",
+    "math.IT",
+    "math.KT",
+    "math.LO",
+    "math.MG",
+    "math.MP",
+    "math.NA",
+    "math.NT",
+    "math.OA",
+    "math.OC",
+    "math.PR",
+    "math.QA",
+    "math.RA",
+    "math.RT",
+    "math.SG",
+    "math.SP",
+    "math.ST",
+    "astro-ph.CO",
+    "astro-ph.EP",
+    "astro-ph.GA",
+    "astro-ph.HE",
+    "astro-ph.IM",
+    "astro-ph.SR",
+    "cond-mat.dis-nn",
+    "cond-mat.mes-hall",
+    "cond-mat.mtrl-sci",
+    "cond-mat.other",
+    "cond-mat.quant-gas",
+    "cond-mat.soft",
+    "cond-mat.stat-mech",
+    "cond-mat.str-el",
+    "cond-mat.supr-con",
+    "gr-qc",
+    "hep-ex",
+    "hep-lat",
+    "hep-ph",
+    "hep-th",
+    "math-ph",
+    "nlin.AO",
+    "nlin.CD",
+    "nlin.CG",
+    "nlin.PS",
+    "nlin.SI",
+    "nucl-ex",
+    "nucl-th",
+    "physics.acc-ph",
+    "physics.ao-ph",
+    "physics.app-ph",
+    "physics.atm-clus",
+    "physics.atom-ph",
+    "physics.bio-ph",
+    "physics.chem-ph",
+    "physics.class-ph",
+    "physics.comp-ph",
+    "physics.data-an",
+    "physics.ed-ph",
+    "physics.flu-dyn",
+    "physics.gen-ph",
+    "physics.geo-ph",
+    "physics.hist-ph",
+    "physics.ins-det",
+    "physics.med-ph",
+    "physics.optics",
+    "physics.plasm-ph",
+    "physics.pop-ph",
+    "physics.soc-ph",
+    "physics.space-ph",
+    "quant-ph",
+    "q-bio.BM",
+    "q-bio.CB",
+    "q-bio.GN",
+    "q-bio.MN",
+    "q-bio.NC",
+    "q-bio.OT",
+    "q-bio.PE",
+    "q-bio.QM",
+    "q-bio.SC",
+    "q-bio.TO",
+    "q-fin.CP",
+    "q-fin.EC",
+    "q-fin.GN",
+    "q-fin.MF",
+    "q-fin.PM",
+    "q-fin.PR",
+    "q-fin.RM",
+    "q-fin.ST",
+    "q-fin.TR",
+    "stat.AP",
+    "stat.CO",
+    "stat.ME",
+    "stat.ML",
+    "stat.OT",
+    "stat.TH",
+}
 
 
 def map_sort_mode(sort_by: ArxivSortMode) -> str:
@@ -23,6 +181,52 @@ def map_sort_mode(sort_by: ArxivSortMode) -> str:
 
 def collapse_whitespace(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
+
+
+def normalize_string_list(value: list[str] | str | None) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value]
+    return [item for item in value if isinstance(item, str)]
+
+
+def normalize_categories(value: list[str] | str | None) -> list[str]:
+    categories = [category.strip() for category in normalize_string_list(value) if category.strip()]
+    return [category for category in categories if category in ARXIV_CATEGORIES]
+
+
+def build_submitted_date_range(
+    year_min: int | None = None,
+    year_max: int | None = None,
+    recent_years: int | None = None,
+) -> str | None:
+    current_year = dt.date.today().year
+    if recent_years is not None:
+        recent_years = max(1, min(int(recent_years), 20))
+        year_min = current_year - recent_years + 1
+        year_max = current_year
+    if year_min is None and year_max is None:
+        return None
+    year_min = year_min or 1900
+    year_max = year_max or current_year
+    if year_min > year_max:
+        year_min, year_max = year_max, year_min
+    return f"submittedDate:[{year_min:04d}01010000 TO {year_max:04d}12312359]"
+
+
+def build_category_query(categories: list[str] | str | None) -> str | None:
+    categories = normalize_categories(categories)
+    if not categories:
+        return None
+    if len(categories) == 1:
+        return f"cat:{categories[0]}"
+    return "(" + " OR ".join(f"cat:{category}" for category in categories) + ")"
+
+
+def combine_query_parts(*parts: str | None) -> str:
+    parts = [part for part in parts if part]
+    return " AND ".join(parts) if parts else "all:*"
 
 
 def build_arxiv_search_query(query: str) -> str:
@@ -41,7 +245,7 @@ def build_arxiv_search_query(query: str) -> str:
             terms.append(f'all:"{token}"')
         else:
             terms.append(f"all:{token}")
-    return "+AND+".join(terms) if terms else f'all:"{query}"'
+    return " AND ".join(terms) if terms else f'all:"{query}"'
 
 
 def parse_arxiv_feed(xml_text: str) -> list[Paper]:
@@ -92,99 +296,64 @@ def parse_arxiv_feed(xml_text: str) -> list[Paper]:
     return papers
 
 
-def score_paper(paper: Paper, keywords: list[str], recent_years: int | None) -> tuple[int, int, str]:
-    haystack = " ".join(
-        [
-            paper.title.lower(),
-            " ".join(paper.authors).lower(),
-            (paper.summary or "").lower(),
-            " ".join(paper.categories).lower(),
-        ]
-    )
-    keyword_score = sum(1 for keyword in keywords if keyword.lower() in haystack)
-    year = paper.year or 0
-    recency_score = year if recent_years is not None else 0
-    return keyword_score, recency_score, paper.title.lower()
+def fetch_arxiv_feed(params: dict[str, object], *, max_attempts: int = 3) -> str:
+    for attempt in range(max_attempts):
+        response = requests.get(
+            ARXIV_API_URL,
+            params=params,
+            timeout=120,
+            headers={"User-Agent": "paper-research-agent/1.0"},
+        )
+        if response.status_code != 429:
+            response.raise_for_status()
+            return response.text
 
+        if attempt + 1 >= max_attempts:
+            return ""
 
-def filter_papers(
-    papers: list[Paper],
-    *,
-    keywords: list[str] | None = None,
-    categories: list[str] | None = None,
-    year_min: int | None = None,
-    year_max: int | None = None,
-    recent_years: int | None = None,
-    limit: int | None = None,
-) -> list[Paper]:
-    keywords = [keyword.strip() for keyword in (keywords or []) if keyword.strip()]
-    categories = [category.strip() for category in (categories or []) if category.strip()]
-    current_year = dt.date.today().year
-    filtered: list[Paper] = []
-    for paper in papers:
-        year = paper.year
-        if year_min is not None and (year is None or year < year_min):
-            continue
-        if year_max is not None and (year is None or year > year_max):
-            continue
-        if recent_years is not None:
-            threshold = current_year - max(recent_years - 1, 0)
-            if year is None or year < threshold:
-                continue
-        if categories and not any(
-            cat.lower() in {paper_cat.lower() for paper_cat in paper.categories}
-            for cat in categories
-        ):
-            continue
-        if keywords:
-            haystack = " ".join(
-                [paper.title.lower(), (paper.summary or "").lower(), " ".join(paper.categories).lower()]
-            )
-            if not any(keyword.lower() in haystack for keyword in keywords):
-                continue
-        filtered.append(paper)
+        retry_after = response.headers.get("Retry-After")
+        if retry_after is not None:
+            try:
+                delay = max(0.0, float(retry_after))
+            except ValueError:
+                delay = 2.0 * (attempt + 1)
+        else:
+            delay = 2.0 * (attempt + 1)
+        time.sleep(delay)
 
-    filtered.sort(key=lambda paper: score_paper(paper, keywords, recent_years), reverse=True)
-    if limit is not None:
-        return filtered[:limit]
-    return filtered
+    return ""
 
 
 def arxiv_query(
     query: str,
     *,
     max_results: int = 20,
-    keywords: list[str] | None = None,
-    categories: list[str] | None = None,
+    categories: list[str] | str | None = None,
     year_min: int | None = None,
     year_max: int | None = None,
     recent_years: int | None = None,
     sort_by: ArxivSortMode = "relevance",
 ) -> list[Paper]:
+    search_query = combine_query_parts(
+        build_arxiv_search_query(query),
+        build_category_query(categories),
+        build_submitted_date_range(
+            year_min=year_min,
+            year_max=year_max,
+            recent_years=recent_years,
+        ),
+    )
     params = {
-        "search_query": build_arxiv_search_query(query),
+        "search_query": search_query,
         "start": 0,
-        "max_results": max(1, min(max_results * 3, 100)),
+        "max_results": max(1, min(max_results, 50)),
         "sortBy": map_sort_mode(sort_by),
         "sortOrder": "descending",
     }
-    response = requests.get(
-        ARXIV_API_URL,
-        params=params,
-        timeout=30,
-        headers={"User-Agent": "paper-research-agent/1.0"},
-    )
-    response.raise_for_status()
-    papers = parse_arxiv_feed(response.text)
-    return filter_papers(
-        papers,
-        keywords=keywords,
-        categories=categories,
-        year_min=year_min,
-        year_max=year_max,
-        recent_years=recent_years,
-        limit=max_results,
-    )
+    xml_text = fetch_arxiv_feed(params)
+    if not xml_text:
+        return []
+    return parse_arxiv_feed(xml_text)[:max_results]
 
 
 def format_paper_summary(paper: Paper) -> str:

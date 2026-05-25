@@ -103,7 +103,7 @@ def paper_to_bibtex(paper: Paper) -> str:
     if paper.summary:
         fields.append(("abstract", bibtex_escape(paper.summary)))
     if paper.categories:
-        fields.append(("keywords", bibtex_escape(", ".join(paper.categories))))
+        fields.append(("categories", bibtex_escape(", ".join(paper.categories))))
 
     rendered = [f"@misc{{{paper.bib_key},"]
     for key, value in fields:

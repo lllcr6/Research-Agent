@@ -4,6 +4,7 @@ import json
 import sqlite3
 from pathlib import Path
 from typing import Any
+from typing import Any
 
 
 def _parse_message_data(raw_message_data: str) -> Any:
@@ -61,3 +62,12 @@ def export_history_sqlite_to_json(sqlite_path: Path, output_path: Path) -> None:
         "messages": messages,
     }
     output_path.write_text(json.dumps(history, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def export_history_json_for_context(context: Any) -> None:
+    sqlite_path = getattr(context, "history_db_path", None)
+    if sqlite_path is None:
+        return
+    if str(sqlite_path) == ":memory:":
+        return
+    export_history_sqlite_to_json(sqlite_path, sqlite_path.with_suffix(".json"))

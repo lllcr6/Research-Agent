@@ -5,6 +5,7 @@ import contextlib
 import json
 import os
 import re
+import datetime as dt
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,7 +21,7 @@ from openai.types.responses.response_output_message import ResponseOutputMessage
 from openai.types.responses.response_output_text import ResponseOutputText
 
 from paper_research.agent import build_agent
-from paper_research.arxiv import filter_papers, format_paper_summary, normalize_arxiv_id
+from paper_research.arxiv import format_paper_summary, normalize_arxiv_id, normalize_categories
 from paper_research.config import load_client, resolve_model_name
 from paper_research.context import ResearchContext
 from paper_research.models import DownloadResult, Paper
@@ -121,23 +122,40 @@ def _fixture_query(
     query: str,
     *,
     max_results: int = 20,
-    keywords: list[str] | None = None,
     categories: list[str] | None = None,
     year_min: int | None = None,
     year_max: int | None = None,
     recent_years: int | None = None,
     sort_by: str = "relevance",
 ) -> list[Paper]:
-    del query, sort_by
-    return filter_papers(
-        _CORPUS,
-        keywords=keywords,
-        categories=categories,
-        year_min=year_min,
-        year_max=year_max,
-        recent_years=recent_years,
-        limit=max_results,
-    )
+    del sort_by
+    current_year = dt.date.today().year
+    effective_year_min = year_min
+    effective_year_max = year_max
+    if recent_years is not None:
+        recent_years = max(1, min(int(recent_years), 20))
+        effective_year_min = current_year - recent_years + 1
+        effective_year_max = current_year
+    normalized_categories = normalize_categories(categories)
+    query_terms = [token.lower() for token in re.findall(r"[A-Za-z0-9.]+", query) if token]
+    filtered: list[Paper] = []
+    for paper in _CORPUS:
+        year = paper.year
+        if effective_year_min is not None and (year is None or year < effective_year_min):
+            continue
+        if effective_year_max is not None and (year is None or year > effective_year_max):
+            continue
+        if normalized_categories and not any(
+            cat.lower() in {paper_cat.lower() for paper_cat in paper.categories}
+            for cat in normalized_categories
+        ):
+            continue
+        if query_terms:
+            haystack = " ".join([paper.title, paper.summary or "", " ".join(paper.categories)]).lower()
+            if not any(term in haystack for term in query_terms):
+                continue
+        filtered.append(paper)
+    return filtered[:max_results]
 
 
 def _minimal_pdf_bytes(text: str) -> bytes:
@@ -325,7 +343,6 @@ class FixturePolicyModel(Model):
             return self._single_search_flow(
                 outputs,
                 query="AI agents",
-                keywords=["AI agents", "tool use", "autonomous agents"],
                 year_min=2026,
                 count=2,
                 final_answer=_SCENARIO_PROMPTS[scenario_id][0].final_answer,
@@ -334,7 +351,6 @@ class FixturePolicyModel(Model):
             return self._write_bib_flow(
                 outputs,
                 query="RAG",
-                keywords=["RAG", "retrieval augmented generation"],
                 year_min=2025,
                 count=3,
                 bib_path="./references.bib",
@@ -344,7 +360,6 @@ class FixturePolicyModel(Model):
             return self._single_search_flow(
                 outputs,
                 query="multimodal learning",
-                keywords=["multimodal learning", "multimodal"],
                 year_min=2026,
                 count=3,
                 final_answer=_SCENARIO_PROMPTS[scenario_id][0].final_answer,
@@ -354,7 +369,6 @@ class FixturePolicyModel(Model):
                 return self._write_bib_flow(
                     outputs,
                     query="AI agents",
-                    keywords=["AI agents", "autonomous agents"],
                     year_min=2026,
                     count=2,
                     bib_path="./references.bib",
@@ -367,7 +381,6 @@ class FixturePolicyModel(Model):
                         {
                             "query": "tool-using LLMs",
                             "max_results": 1,
-                            "keywords": ["tool-using LLMs", "tool use"],
                             "year_min": 2026,
                         },
                         call_id="tool-using-llms-search",
@@ -395,7 +408,6 @@ class FixturePolicyModel(Model):
                 return self._write_bib_flow(
                     outputs,
                     query="RAG",
-                    keywords=["RAG", "retrieval augmented generation"],
                     year_min=2025,
                     count=2,
                     bib_path="./references.bib",
@@ -409,7 +421,6 @@ class FixturePolicyModel(Model):
                 return self._write_bib_flow(
                     outputs,
                     query="RAG",
-                    keywords=["RAG", "retrieval augmented generation"],
                     year_min=2025,
                     count=2,
                     bib_path="./references.bib",
@@ -428,7 +439,6 @@ class FixturePolicyModel(Model):
             return self._write_bib_flow(
                 outputs,
                 query="AI agents",
-                keywords=["AI agents", "autonomous agents"],
                 year_min=2026,
                 count=2,
                 bib_path="./references.bib",
@@ -442,7 +452,6 @@ class FixturePolicyModel(Model):
                         {
                             "query": "reinforcement learning",
                             "max_results": 2,
-                            "keywords": ["reinforcement learning", "tool use"],
                             "year_min": 2026,
                         },
                         call_id="rl-search",
@@ -472,7 +481,6 @@ class FixturePolicyModel(Model):
         outputs: list[dict[str, Any]],
         *,
         query: str,
-        keywords: list[str],
         year_min: int,
         count: int,
         final_answer: str,
@@ -481,7 +489,7 @@ class FixturePolicyModel(Model):
             return [
                 _tool_call(
                     "search_arxiv",
-                    {"query": query, "max_results": count, "keywords": keywords, "year_min": year_min},
+                    {"query": query, "max_results": count, "year_min": year_min},
                     call_id=f"{normalize_arxiv_id(query) or 'search'}-search",
                 )
             ]
@@ -500,7 +508,6 @@ class FixturePolicyModel(Model):
         outputs: list[dict[str, Any]],
         *,
         query: str,
-        keywords: list[str],
         year_min: int,
         count: int,
         bib_path: str,
@@ -511,7 +518,7 @@ class FixturePolicyModel(Model):
             return [
                 _tool_call(
                     "search_arxiv",
-                    {"query": query, "max_results": count, "keywords": keywords, "year_min": year_min},
+                    {"query": query, "max_results": count, "year_min": year_min},
                     call_id=f"{normalize_arxiv_id(query) or 'search'}-search",
                 )
             ]

@@ -19,8 +19,7 @@ def search_arxiv(
     ctx: RunContextWrapper[ResearchContext],
     query: str,
     max_results: int = 10,
-    keywords: list[str] | None = None,
-    categories: list[str] | None = None,
+    categories: list[str] | str | None = None,
     year_min: int | None = None,
     year_max: int | None = None,
     recent_years: int | None = None,
@@ -29,7 +28,7 @@ def search_arxiv(
     """Search arXiv for candidate papers and store the results in session state.
 
     Use this when the user asks you to find papers matching a topic, year range,
-    category, or keyword constraint. This updates the session's `last_results`
+    or category constraint. This updates the session's `last_results`
     and paper index, but it does not mark any papers as selected yet.
 
     After you identify which returned papers should be kept for follow-up work
@@ -37,17 +36,19 @@ def search_arxiv(
     those choices explicitly.
 
     Parameters:
-    - `query`: Main search string sent to arXiv.
-    - `max_results`: Maximum number of papers to return.
-    - `keywords`, `categories`: Optional extra filters.
-    - `year_min`, `year_max`, `recent_years`: Optional time filters.
-    - `sort_by`: One of `relevance` or `recent`.
+    - query: Main search string sent to arXiv.
+    - max_results: Maximum number of papers to return.
+    - categories: Optional, use arXiv category codes only, e.g. cs.AI, cs.CL, cs.LG, cs.MA. Omit it if not sure. You can pass one code or a list.
+      Do NOT use natural-language categories such as "artificial intelligence", "machine learning", "computer science", or "arXiv".
+    - year_min: Optional lower publication year. Omit it unless specified.
+    - year_max: Optional upper publication year. Backend will use the current year so you can omit it unless specified.
+    - recent_years: Optional number of recent years. Use only if user asks for recent papers.
+    - sort_by: One of "relevance" or "recent".
     """
 
     papers = arxiv_query(
         query,
         max_results=max_results,
-        keywords=keywords,
         categories=categories,
         year_min=year_min,
         year_max=year_max,
