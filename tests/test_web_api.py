@@ -27,6 +27,10 @@ from paper_research.web_api import (
 
 
 class WebApiTests(unittest.TestCase):
+    def test_web_app_store_uses_bundled_web_assets(self) -> None:
+        store = WebAppStore()
+        self.assertTrue((store.web_dir / "index.html").exists())
+
     def test_web_settings_loads_legacy_schema(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             storage_dir = Path(tmpdir) / "agent_sessions"

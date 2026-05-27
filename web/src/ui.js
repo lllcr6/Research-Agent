@@ -64,6 +64,12 @@ export function refreshComposerState(state, els, activeSession, pendingSession) 
   const pending = active ? pendingSession(active.id) : null;
   const isBlocked = Boolean(state.loading || pending);
   els.sendBtn.disabled = isBlocked || !active;
+  if (els.findBibBtn) {
+    els.findBibBtn.disabled = Boolean(state.loading);
+  }
+  if (els.findFolderBtn) {
+    els.findFolderBtn.disabled = Boolean(state.loading);
+  }
   els.composerStatus.textContent = pending ? pending.status : state.loading ? "Loading" : "Ready";
   els.composerStatus.className = pending || state.loading ? "composer-status spinner" : "composer-status";
 }
@@ -79,14 +85,14 @@ export function updateHeader(
 ) {
   const session = activeSession();
   const pending = session ? pendingSession(session.id) : null;
-  els.chatTitle.textContent = session ? sessionLabel(session) : "No session selected";
+  els.chatTitle.textContent = session ? sessionLabel(session) : "No chat selected";
   els.chatSubtitle.textContent = session
     ? pending
       ? `Session ID ${session.id} · assistant is working`
       : `Session ID ${session.id} · ${getSessionMessages(session.id).filter((message) => message.type !== "progress").length} message${
           getSessionMessages(session.id).filter((message) => message.type !== "progress").length === 1 ? "" : "s"
         }`
-    : "Choose a chat to continue or start a new one.";
+    : "";
   if (els.sidebarModelStatus) {
     els.sidebarModelStatus.textContent = state.settings?.model ? `Model: ${state.settings.model}` : "Model: -";
   }
@@ -94,50 +100,45 @@ export function updateHeader(
     ? pending
       ? `You are chatting in ${sessionLabel(session)}. The assistant is still working, but you can switch sessions anytime.`
       : `You are chatting in ${sessionLabel(session)}. Right-click a session for rename, copy, and delete actions.`
-    : "Ask for papers, ask for follow-up edits, or request downloads.";
+    : "";
   refreshComposerState();
 }
 
 export function renderSessions(
   state,
   els,
-  placeholderSessions,
   formatTimestamp,
   selectSession,
   openContextMenu
 ) {
-  const sessions = state.sessions.length ? state.sessions : placeholderSessions;
   els.sessionCount.textContent = String(state.sessions.length);
   els.sessionList.innerHTML = "";
 
   if (!state.sessions.length) {
     const empty = document.createElement("div");
     empty.className = "session-empty";
-    empty.textContent = "No saved chats yet. Use New Chat to create the first session.";
+    empty.textContent = "No chats yet.";
     els.sessionList.appendChild(empty);
+    return;
   }
 
-  for (const session of sessions) {
+  for (const session of state.sessions) {
     const item = document.createElement("button");
     item.className = `session-card${session.id === state.activeSessionId ? " session-card--active" : ""}`;
     item.type = "button";
     item.dataset.sessionId = session.id;
-    if (session.placeholder) {
-      item.disabled = true;
-    }
     item.innerHTML = `
       <div class="session-card__title">
         <span>${session.name}</span>
       </div>
       <div class="session-card__meta">
-        <span>${session.placeholder ? "Placeholder" : session.id}</span>
-        <span>${session.placeholder ? "Use New Chat" : formatTimestamp(session.updated_at) || "No activity yet"}</span>
+        <span>${session.id}</span>
+        <span>${formatTimestamp(session.updated_at) || "No activity yet"}</span>
       </div>
     `;
     item.addEventListener("click", () => selectSession(session.id));
     item.addEventListener("contextmenu", (event) => {
       event.preventDefault();
-      if (session.placeholder) return;
       openContextMenu(session.id, event.clientX, event.clientY);
     });
     els.sessionList.appendChild(item);
@@ -160,7 +161,7 @@ export function renderMessages(
   if (!session) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.innerHTML = "<strong>Pick a session</strong><br />Messages will appear here as chat bubbles.";
+    empty.textContent = "No chat selected.";
     els.messageList.appendChild(empty);
     return;
   }
@@ -168,7 +169,7 @@ export function renderMessages(
   if (!messages.length) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.innerHTML = `<strong>${session.name || session.id}</strong><br />No messages yet. Send the first prompt to get started.`;
+    empty.textContent = "No messages yet.";
     els.messageList.appendChild(empty);
     return;
   }

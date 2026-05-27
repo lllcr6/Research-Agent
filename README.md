@@ -4,9 +4,47 @@
 
 This project is a paper research agent built with the OpenAI Agents SDK and an OpenAI-compatible API backend. It now works with either a remote endpoint or a local Ollama server. It searches arXiv, keeps conversational state across turns, lets users refine and curate a paper set, writes BibTeX entries, and can optionally download PDFs for the selected papers.
 
+## Installable app workflow
+
+The packaged app is meant to launch the browser UI directly, while still supporting both local Ollama and cloud/OpenAI-compatible APIs when you configure them in Settings. On macOS, the distributable build is a `.dmg` that contains the app bundle.
+
+1. Install the packaged app or run `pip install .` in this repository.
+2. Start the app with `paper-research-app`.
+3. The browser UI opens automatically on localhost.
+4. If you want local inference, install and start Ollama separately first. Ollama is not bundled with the app.
+5. Use the Settings panel to choose either Ollama or a cloud/OpenAI-compatible API backend.
+6. Your chats and session state stay on your machine in the app data directory.
+
+## Create the macOS DMG
+
+From a fresh checkout on macOS, you can build the distributable `.dmg` like this:
+
+```bash
+python3 -m pip install --upgrade ".[macos]"
+bash scripts/build_macos_dmg.sh
+```
+
+That creates a macOS app bundle and wraps it into `dist/Paper Research Agent.dmg`. You can mount that disk image and drag the app into `Applications`, or test the bundle directly from `dist/Paper Research Agent.app`.
+
+```bash
+open "dist/Paper Research Agent.dmg"
+```
+
+The same packaging setup still supports local Python installation for development:
+
+```bash
+python3 -m pip install .
+```
+
+After installing the package locally, start the app with:
+
+```bash
+paper-research-app
+```
+
 ## Repository structure
 
-- `paper_research_agent.py`: top-level CLI entrypoint for the research pipeline.
+- `paper_research_agent.py`: legacy CLI entrypoint for the research pipeline.
 - `paper_research/`: agent implementation, tools, session handling, and config.
 - `evaluation/`: evaluation harness and scenario runners.
 - `evaluation/artifacts/`: per-model evaluation outputs and summaries.
@@ -96,11 +134,11 @@ Interactive commands:
 - `:reset` clears the selected-paper list.
 - `:quit` or `:exit` leaves the interactive session.
 
-### Run the browser UI
+### Run the browser UI from source
 
 The project also includes a browser interface for session-based research chats. It keeps the same session state as the CLI, but adds a sidebar for switching chats, renaming or deleting sessions, and a per-turn progress panel that shows visible tool and model activity while a turn is running.
 
-Launch it with:
+Launch it from the source tree with:
 
 ```bash
 python paper_research_agent.py --web
@@ -117,7 +155,9 @@ The web UI uses the same model settings as the CLI. For local Ollama usage, it d
 - `OLLAMA_BASE_URL=http://localhost:11434/v1`
 - a dropdown of available local models discovered from Ollama
 
-The browser UI stores each session under `agent_sessions/<session-id>/` and persists turn progress there as well, so reloading the page restores the current chat history and the latest progress state.
+The browser UI stores each session under the app data directory in an `agent_sessions/<session-id>/` folder and persists turn progress there as well, so reloading the page restores the current chat history and the latest progress state.
+
+If you installed the packaged app instead of running from source, use `paper-research-app` to launch the same browser UI.
 
 ### Run the evaluation harness
 
@@ -233,4 +273,3 @@ Each scenario row aggregates the five trials for that scenario.
 ## AI transcripts
 
 AI conversation transcripts are stored in the [transcripts/](transcripts/) folder.
-
