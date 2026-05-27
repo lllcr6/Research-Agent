@@ -22,8 +22,8 @@ fi
 if ! python3 -m PyInstaller --version >/dev/null 2>&1; then
   cat >&2 <<'EOF'
 PyInstaller is not installed.
-Install the macOS build extra first:
-  python3 -m pip install --upgrade ".[macos]"
+Install PyInstaller first:
+  python3 -m pip install --upgrade pyinstaller
 EOF
   exit 1
 fi
@@ -39,8 +39,19 @@ python3 -m PyInstaller \
   --distpath "$DIST_DIR" \
   --workpath "$BUILD_DIR/pyinstaller-work" \
   --specpath "$BUILD_DIR" \
-  --add-data "paper_research/web:paper_research/web" \
+  --add-data "$PROJECT_ROOT/paper_research/web:paper_research/web" \
   "$PROJECT_ROOT/paper_research/launcher.py"
+
+AGENTS_PROMPTS_DIR="$(python3 - <<'PY'
+from pathlib import Path
+import agents
+
+print(Path(agents.__file__).resolve().parent / "sandbox" / "memory" / "prompts")
+PY
+)"
+
+mkdir -p "$APP_BUNDLE/Contents/Frameworks/agents/sandbox/memory/prompts"
+cp "$AGENTS_PROMPTS_DIR"/*.md "$APP_BUNDLE/Contents/Frameworks/agents/sandbox/memory/prompts/"
 
 mkdir -p "$STAGING_DIR"
 cp -R "$APP_BUNDLE" "$STAGING_DIR/"

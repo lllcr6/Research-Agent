@@ -35,17 +35,15 @@
       <main class="chat-panel">
         <header class="chat-header">
           <div>
-            <div id="chat-title" class="chat-title">No session selected</div>
-            <div id="chat-subtitle" class="chat-subtitle">Choose a chat to continue or start a new one.</div>
+            <div id="chat-title" class="chat-title">No chat selected</div>
+            <div id="chat-subtitle" class="chat-subtitle"></div>
           </div>
         </header>
 
         <section id="message-list" class="message-list" aria-live="polite"></section>
 
         <footer class="composer">
-          <div id="composer-banner" class="composer-banner">
-            Ask for papers, ask for follow-up edits, or request downloads.
-          </div>
+          <div id="composer-banner" class="composer-banner"></div>
           <form id="composer-form" class="composer-form">
             <textarea
               id="composer-input"
@@ -54,7 +52,11 @@
             ></textarea>
             <div class="composer-actions">
               <span id="composer-status" class="composer-status">Ready</span>
-              <button id="send-btn" class="primary-btn" type="submit">Send</button>
+              <div class="composer-actions__group">
+                <button id="find-bib-btn" class="secondary-btn composer-utility-btn" type="button">Find Bib File</button>
+                <button id="find-folder-btn" class="secondary-btn composer-utility-btn" type="button">Find Folder</button>
+                <button id="send-btn" class="primary-btn" type="submit">Send</button>
+              </div>
             </div>
           </form>
         </footer>
@@ -138,6 +140,7 @@
                   <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
                 </svg>
               </div>
+              <p class="field-help" id="ollama-model-help">Select a local model for Ollama.</p>
             </label>
           </section>
 
@@ -155,19 +158,9 @@
 
             <label class="field">
               <span>Model name</span>
-              <div class="select-wrap">
-                <select id="api-model-input"></select>
-                <svg
-                  class="select-wrap__icon"
-                  aria-hidden="true"
-                  focusable="false"
-                  viewBox="0 0 20 20"
-                  width="20"
-                  height="20"
-                >
-                  <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
-                </svg>
-              </div>
+              <input id="api-model-input" type="text" spellcheck="false" />
+              <div id="api-model-suggestions" class="model-suggestions" aria-label="Suggested models"></div>
+              <p class="field-help" id="api-model-help">You can type a model name manually if the list is empty.</p>
             </label>
 
             <label class="field">

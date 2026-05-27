@@ -33,6 +33,78 @@ export function createActions({
     }
   }
 
+  function populateModelOptions(listElement, models) {
+    if (!listElement) {
+      return;
+    }
+    const availableModels = Array.isArray(models) ? models.map((item) => String(item).trim()).filter(Boolean) : [];
+    listElement.innerHTML = "";
+    for (const modelName of availableModels) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "model-suggestion";
+      button.textContent = modelName;
+      button.addEventListener("click", () => {
+        els.apiModelInput.value = modelName;
+        els.apiModelInput.focus();
+      });
+      listElement.appendChild(button);
+    }
+  }
+
+  function setApiModelHelp(message) {
+    if (!els.apiModelHelp) {
+      return;
+    }
+    els.apiModelHelp.textContent = message || "You can type a model name manually if the list is empty.";
+  }
+
+  function setOllamaModelHelp(message) {
+    if (!els.ollamaModelHelp) {
+      return;
+    }
+    els.ollamaModelHelp.textContent = message || "Select a local model for Ollama.";
+  }
+
+  function appendComposerText(text) {
+    const current = els.composerInput.value;
+    const separator = current && !/\s$/.test(current) ? " " : "";
+    els.composerInput.value = `${current}${separator}${text}`;
+    els.composerInput.focus();
+    const end = els.composerInput.value.length;
+    els.composerInput.setSelectionRange(end, end);
+  }
+
+  function populateModelSelect(select, models, selectedModel) {
+    if (!select) {
+      return;
+    }
+    const availableModels = Array.isArray(models) ? models.map((item) => String(item).trim()).filter(Boolean) : [];
+    const currentSelection = String(selectedModel || select.value || "").trim();
+    const options = availableModels.slice();
+
+    select.innerHTML = "";
+    if (!options.length) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = "";
+      option.selected = true;
+      select.appendChild(option);
+      select.disabled = false;
+      return;
+    }
+
+    select.disabled = false;
+    for (const modelName of options) {
+      const option = document.createElement("option");
+      option.value = modelName;
+      option.textContent = modelName;
+      select.appendChild(option);
+    }
+
+    select.value = currentSelection && options.includes(currentSelection) ? currentSelection : options[0];
+  }
+
   function getSettingsTab() {
     return state.settingsTab || state.settings?.backend || "ollama";
   }
@@ -72,59 +144,42 @@ export function createActions({
     return payload;
   }
 
-  function populateModelSelect(select, models, selectedModel, { fallbackWhenEmpty = false } = {}) {
-    const availableModels = Array.isArray(models) ? models.map((item) => String(item).trim()).filter(Boolean) : [];
-    const currentSelection = String(selectedModel || select.value || "").trim();
-    const options = availableModels.slice();
-    if (!options.length && fallbackWhenEmpty && currentSelection) {
-      options.push(currentSelection);
-    }
-
-    select.innerHTML = "";
-    if (!options.length) {
-      const option = document.createElement("option");
-      option.value = "";
-      option.textContent = "";
-      option.selected = true;
-      select.appendChild(option);
-      select.disabled = false;
-      return;
-    }
-
-    select.disabled = false;
-    for (const modelName of options) {
-      const option = document.createElement("option");
-      option.value = modelName;
-      option.textContent = modelName;
-      select.appendChild(option);
-    }
-
-    select.value = currentSelection && options.includes(currentSelection) ? currentSelection : options[0];
-  }
-
   function populateSettingsForm(data) {
     const settings = data || {};
     const activeBackend = settings.active_backend || settings.backend || "ollama";
     els.ollamaBaseUrlInput.value = settings.ollama_base_url || settings.base_url || "";
+    const ollamaModels = settings.ollama_available_models || (activeBackend === "ollama" ? settings.available_models || [] : []);
     populateModelSelect(
       els.ollamaModelInput,
-      settings.ollama_available_models || (activeBackend === "ollama" ? settings.available_models || [] : []),
-      settings.ollama_model || (activeBackend === "ollama" ? settings.model : "") || "",
-      { fallbackWhenEmpty: false }
+      ollamaModels,
+      settings.ollama_model || (activeBackend === "ollama" ? settings.model : "") || ""
     );
     els.apiBaseUrlInput.value = settings.api_base_url || "";
-    populateModelSelect(
-      els.apiModelInput,
-      settings.api_available_models || (activeBackend === "llm_api" ? settings.available_models || [] : []),
-      settings.api_model || (activeBackend === "llm_api" ? settings.model : "") || "",
-      { fallbackWhenEmpty: true }
-    );
+    const apiModels = settings.api_available_models || (activeBackend === "llm_api" ? settings.available_models || [] : []);
+    populateModelOptions(els.apiModelSuggestions, apiModels);
+    els.apiModelInput.value = settings.api_model || (activeBackend === "llm_api" ? settings.model : "") || "";
     els.apiKeyInput.value = settings.api_key || "";
     setSettingsTab(settings.backend || "ollama");
-    setSettingsStatus(
-      settings.connection?.ok ? "Connected" : settings.connection ? "Needs attention" : "Idle",
-      settings.connection?.ok ? "success" : settings.connection ? "error" : "neutral"
-    );
+    const connection = settings.connection || null;
+    if (connection?.ok) {
+      setSettingsStatus("Connected", "success");
+    } else if (connection?.message) {
+      setSettingsStatus(connection.message, "error");
+    } else if (connection) {
+      setSettingsStatus("Needs attention", "error");
+    } else {
+      setSettingsStatus("Idle", "neutral");
+    }
+    if (apiModels.length) {
+      setApiModelHelp(`Loaded ${apiModels.length} model${apiModels.length === 1 ? "" : "s"}. You can still type a model name manually.`);
+    } else {
+      setApiModelHelp("No models available. Check api_base_url and api_key, or type a model name manually.");
+    }
+    if (ollamaModels.length) {
+      setOllamaModelHelp(`Loaded ${ollamaModels.length} local model${ollamaModels.length === 1 ? "" : "s"}.`);
+    } else {
+      setOllamaModelHelp("No local Ollama models available. Check ollama_base_url and make sure you have pulled a model locally.");
+    }
   }
 
   function focusSettingsField() {
@@ -188,6 +243,25 @@ export function createActions({
   function closeRenameModal() {
     state.renameSessionId = null;
     els.renameModal.hidden = true;
+  }
+
+  async function pickComposerPath(kind) {
+    if (state.loading) {
+      return;
+    }
+    const label = kind === "folder" ? "folder" : ".bib file";
+    try {
+      const data = await api("/api/file-picker", {
+        method: "POST",
+        body: JSON.stringify({ kind }),
+      });
+      if (!data?.path) {
+        return;
+      }
+      appendComposerText(data.path);
+    } catch (error) {
+      toast(`Could not select ${label}: ${error.message}`, "error");
+    }
   }
 
   async function loadSessions() {
@@ -454,6 +528,14 @@ export function createActions({
     }
   }
 
+  async function findBibFile() {
+    await pickComposerPath("bib");
+  }
+
+  async function findFolder() {
+    await pickComposerPath("folder");
+  }
+
   async function saveSettings() {
     setLoading(true, "Saving settings");
     try {
@@ -489,7 +571,7 @@ export function createActions({
           ? { ollama_available_models: data.available_models || [] }
           : { api_available_models: data.available_models || [] }),
       };
-      setSettingsStatus(data.ok ? "Connected" : "Unreachable", data.ok ? "success" : "error");
+      setSettingsStatus(data.message || (data.ok ? "Connected" : "Unreachable"), data.ok ? "success" : "error");
       populateSettingsForm(state.settings);
       toast(data.ok ? "Connection looks good" : "Connection could not be verified", data.ok ? "success" : "error");
     } catch (error) {
@@ -509,6 +591,8 @@ export function createActions({
     copySessionId,
     deleteChat,
     sendMessage,
+    findBibFile,
+    findFolder,
     saveSettings,
     testConnection,
     openSettingsModal,

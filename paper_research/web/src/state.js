@@ -56,7 +56,7 @@ export function activeSession(state) {
 }
 
 export function sessionLabel(session) {
-  if (!session) return "No session selected";
+  if (!session) return "No chat selected";
   return session.name || session.id;
 }
 

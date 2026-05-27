@@ -5,14 +5,16 @@ import json
 import re
 import sqlite3
 import shutil
+import subprocess
 import threading
+import sys
 import webbrowser
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlparse, unquote
 from urllib.request import Request, urlopen
 try:
@@ -297,7 +299,7 @@ class WebSettings:
         if api_key is None:
             api_key = current.api_key
         else:
-            api_key = str(api_key).strip() or current.api_key
+            api_key = str(api_key).strip()
         return cls(
             backend=backend,
             ollama_base_url=ollama_base_url,
@@ -1590,7 +1592,7 @@ def run_chat_message(
         _export_history_json(context)
 
 
-def _available_models(base_url: str, api_key: str | None = None) -> list[str]:
+def _available_models_with_status(base_url: str, api_key: str | None = None) -> tuple[list[str], str | None]:
     url = base_url.rstrip("/") + "/models"
     request = Request(url)
     if api_key:
@@ -1598,13 +1600,17 @@ def _available_models(base_url: str, api_key: str | None = None) -> list[str]:
     try:
         with urlopen(request, timeout=5) as response:
             raw = response.read()
+    except HTTPError as exc:
+        if exc.code in {401, 403}:
+            return [], f"Authentication failed for {url}. Check api_base_url and api_key."
+        return [], f"Could not load models ({exc.code})."
     except (URLError, OSError):  # noqa: PERF203
-        return []
+        return [], f"Could not reach {url}. Check api_base_url."
 
     try:
         data = json.loads(raw.decode("utf-8"))
     except ValueError:
-        return []
+        return [], "Model list response was not valid JSON."
 
     models: list[str] = []
     for item in data.get("data", []):
@@ -1614,16 +1620,30 @@ def _available_models(base_url: str, api_key: str | None = None) -> list[str]:
         if name:
             models.append(str(name))
     models.sort()
+    if not models:
+        return [], "No models were returned by the endpoint."
+    return models, None
+
+
+def _available_models(base_url: str, api_key: str | None = None) -> list[str]:
+    models, _ = _available_models_with_status(base_url, api_key=api_key)
     return models
 
 
-def _available_models_for_settings(settings: WebSettings) -> dict[str, list[str]]:
+def _available_models_for_settings(settings: WebSettings) -> dict[str, Any]:
+    ollama_models, ollama_message = _available_models_with_status(
+        settings.ollama_base_url or DEFAULT_OLLAMA_BASE_URL,
+        api_key=None,
+    )
+    api_models, api_message = _available_models_with_status(
+        settings.api_base_url or DEFAULT_BASE_URL,
+        api_key=settings.api_key.strip() or _first_env("OPENAI_API_KEY", "TRITON_API_KEY"),
+    )
     return {
-        "ollama_available_models": _available_models(settings.ollama_base_url or DEFAULT_OLLAMA_BASE_URL, api_key=None),
-        "api_available_models": _available_models(
-            settings.api_base_url or DEFAULT_BASE_URL,
-            api_key=settings.api_key.strip() or _first_env("OPENAI_API_KEY", "TRITON_API_KEY"),
-        ),
+        "ollama_available_models": ollama_models,
+        "api_available_models": api_models,
+        "ollama_models_message": ollama_message,
+        "api_models_message": api_message,
     }
 
 
@@ -1641,13 +1661,17 @@ def test_settings_connection(
         base_url = settings.api_base_url or DEFAULT_BASE_URL
         api_key = settings.api_key.strip() or _first_env("OPENAI_API_KEY", "TRITON_API_KEY")
         model = settings.api_model
-    models = _available_models(base_url, api_key=api_key)
+    models, message = _available_models_with_status(base_url, api_key=api_key)
+    models_message = message or ("Connected" if models else "No models available.")
+    message_key = "ollama_models_message" if backend == "ollama" else "api_models_message"
     return {
         "ok": bool(models),
         "backend": backend,
         "base_url": base_url,
         "model": model,
         "available_models": models,
+        "message": models_message,
+        message_key: models_message,
     }
 
 
@@ -1726,6 +1750,66 @@ def _serve_static_file(handler: BaseHTTPRequestHandler, path: Path) -> None:
     _text_response(handler, HTTPStatus.OK, path.read_text(encoding="utf-8"), content_type=content_type)
 
 
+def _dialog_cancelled(stderr: str) -> bool:
+    lowered = stderr.strip().lower()
+    return "user canceled" in lowered or "user cancelled" in lowered
+
+
+def _normalize_selected_path(raw_path: str) -> str:
+    selected = Path(raw_path.strip()).expanduser()
+    if not selected.is_absolute():
+        selected = selected.resolve()
+    return str(selected)
+
+
+def _pick_composer_path(kind: str) -> dict[str, Any]:
+    if kind not in {"bib", "folder"}:
+        raise ValueError("File picker kind must be 'bib' or 'folder'.")
+
+    if sys.platform == "darwin":
+        if kind == "bib":
+            script = 'set selectedFile to choose file with prompt "Select a .bib file"\nPOSIX path of selectedFile'
+        else:
+            script = 'set selectedFolder to choose folder with prompt "Select a folder"\nPOSIX path of selectedFolder'
+        result = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+        if result.returncode != 0:
+            stderr = (result.stderr or "").strip()
+            if _dialog_cancelled(stderr):
+                return {"canceled": True, "path": None}
+            raise RuntimeError(stderr or "Could not open the file picker.")
+        selected_path = result.stdout.strip()
+    else:
+        try:
+            import tkinter as tk
+            from tkinter import filedialog
+        except Exception as exc:  # noqa: BLE001
+            raise RuntimeError("File selection is not available on this platform.") from exc
+
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            if kind == "bib":
+                selected_path = filedialog.askopenfilename(
+                    title="Select a .bib file",
+                    filetypes=[("BibTeX files", "*.bib"), ("All files", "*.*")],
+                )
+            else:
+                selected_path = filedialog.askdirectory(title="Select a folder")
+        finally:
+            root.destroy()
+
+        if not selected_path:
+            return {"canceled": True, "path": None}
+
+    normalized_path = _normalize_selected_path(selected_path)
+    selected = Path(normalized_path)
+    if kind == "bib" and selected.suffix.lower() != ".bib":
+        raise ValueError("Please choose a .bib file.")
+    if kind == "folder" and not selected.is_dir():
+        raise ValueError("Please choose a folder.")
+    return {"canceled": False, "path": normalized_path}
+
+
 class WebRequestHandler(BaseHTTPRequestHandler):
     server_version = "PaperResearchWeb/1.0"
 
@@ -1775,6 +1859,11 @@ class WebRequestHandler(BaseHTTPRequestHandler):
             if path == "/api/settings/test" and method == "POST":
                 body = _read_json_body(self)
                 _json_response(self, HTTPStatus.OK, self.store.test_settings_connection(body))
+                return
+            if path == "/api/file-picker" and method == "POST":
+                body = _read_json_body(self)
+                kind = str(body.get("kind") or "").strip().lower()
+                _json_response(self, HTTPStatus.OK, _pick_composer_path(kind))
                 return
             _text_response(self, HTTPStatus.NOT_FOUND, "Not found")
         except ValueError as exc:
@@ -1924,14 +2013,15 @@ def run_web_app(host: str = "127.0.0.1", port: int = 8000, *, open_browser: bool
     set_tracing_disabled(True)
     SESSION_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer((host, port), WebRequestHandler)
+    actual_port = server.server_address[1]
     server.store = WebAppStore()  # type: ignore[attr-defined]
     if open_browser:
         browser_host = "127.0.0.1" if host in {"0.0.0.0", "::"} else host
-        browser_url = f"http://{browser_host}:{port}"
+        browser_url = f"http://{browser_host}:{actual_port}"
         browser_timer = threading.Timer(0.5, webbrowser.open, args=(browser_url,), kwargs={"new": 1})
         browser_timer.daemon = True
         browser_timer.start()
-    print(f"Paper Research web UI running at http://{host}:{port}")
+    print(f"Paper Research web UI running at http://{host}:{actual_port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -26,11 +26,6 @@ import {
   updateHeader as updateHeaderUI,
 } from "./src/ui.js";
 
-const PLACEHOLDER_SESSIONS = [
-  { id: "chat_1", name: "chat_1", message_count: 0, updated_at: "", placeholder: true },
-  { id: "chat_2", name: "chat_2", message_count: 0, updated_at: "", placeholder: true },
-];
-
 const state = {
   sessions: [],
   settings: null,
@@ -75,8 +70,11 @@ const els = {
   settingsPanelLlmApi: document.getElementById("settings-panel-llm-api"),
   ollamaBaseUrlInput: document.getElementById("ollama-base-url-input"),
   ollamaModelInput: document.getElementById("ollama-model-input"),
+  ollamaModelHelp: document.getElementById("ollama-model-help"),
   apiBaseUrlInput: document.getElementById("api-base-url-input"),
   apiModelInput: document.getElementById("api-model-input"),
+  apiModelSuggestions: document.getElementById("api-model-suggestions"),
+  apiModelHelp: document.getElementById("api-model-help"),
   apiKeyInput: document.getElementById("api-key-input"),
   approvalSessionLabel: document.getElementById("approval-session-label"),
   approvalStatus: document.getElementById("approval-status"),
@@ -85,6 +83,8 @@ const els = {
   approvalApproveBtn: document.getElementById("approval-approve-btn"),
   approvalDenyBtn: document.getElementById("approval-deny-btn"),
   toastRegion: document.getElementById("toast-region"),
+  findBibBtn: document.getElementById("find-bib-btn"),
+  findFolderBtn: document.getElementById("find-folder-btn"),
   sendBtn: document.getElementById("send-btn"),
 };
 
@@ -232,7 +232,7 @@ function handleApprovalRequired(sessionId, progress) {
 }
 
 function renderSessions() {
-  renderSessionsUI(state, els, PLACEHOLDER_SESSIONS, formatTimestamp, selectSession, openContextMenu);
+  renderSessionsUI(state, els, formatTimestamp, selectSession, openContextMenu);
 }
 
 function renderMessages() {
@@ -347,6 +347,14 @@ function sendMessage(content) {
   return actions.sendMessage(content);
 }
 
+function findBibFile() {
+  return actions.findBibFile();
+}
+
+function findFolder() {
+  return actions.findFolder();
+}
+
 function saveSettings() {
   return actions.saveSettings();
 }
@@ -356,6 +364,8 @@ function testConnection() {
 }
 
 els.newChatBtn.addEventListener("click", createSession);
+els.findBibBtn.addEventListener("click", findBibFile);
+els.findFolderBtn.addEventListener("click", findFolder);
 els.composerForm.addEventListener("submit", (event) => {
   event.preventDefault();
   sendMessage(els.composerInput.value);
