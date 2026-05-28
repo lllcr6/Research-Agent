@@ -1,983 +1,163 @@
 {
-  "message_count": 61,
+  "message_count": 9,
   "messages": [
     {
-      "created_at": "2026-05-16 05:03:16",
+      "created_at": "2026-05-27 21:28:10",
       "id": 1,
       "message": {
-        "content": "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+        "content": "Find exactly 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
         "role": "user"
       },
-      "raw_message_data": "{\"content\": \"Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
+      "raw_message_data": "{\"content\": \"Find exactly 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.\", \"role\": \"user\"}",
       "session_id": "baseline-rag_grounding-attempt-1"
     },
     {
-      "created_at": "2026-05-16 05:03:17",
+      "created_at": "2026-05-27 21:28:11",
       "id": 2,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-9d398f32409245b0"
+          "response_id": "chatcmpl-ab86e73face0fb67"
         },
         "summary": [
           {
-            "text": "We need to search arXiv for recent papers about retrieval-augmented generation (RAG) from 2024 or later. Use search_arxiv. query \"retrieval-augmented generation\". max_results maybe 10. year_min 2024. sort_by recent. Then we will get results. Then select 3 papers. Then present each line. Also need to ensure we have correct data; we will get from tool.",
+            "text": "We need to search arXiv for retrieval-augmented generation, recent (2024 or later), exactly 3 papers. Use search_arxiv with query \"retrieval-augmented generation\". Set recent_years maybe 2 (2024+?). Since it's 2026 now, recent_years 3 will include 2024-2026. We'll request max_results maybe 10. Then select top 3 relevant recent papers. Then output formatted lines. Also need to call select_papers with IDs of chosen papers. Let's do search.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need to search arXiv for recent papers about retrieval-augmented generation (RAG) from 2024 or later. Use search_arxiv. query \\\"retrieval-augmented generation\\\". max_results maybe 10. year_min 2024. sort_by recent. Then we will get results. Then select 3 papers. Then present each line. Also need to ensure we have correct data; we will get from tool.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9d398f32409245b0\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need to search arXiv for retrieval-augmented generation, recent (2024 or later), exactly 3 papers. Use search_arxiv with query \\\"retrieval-augmented generation\\\". Set recent_years maybe 2 (2024+?). Since it's 2026 now, recent_years 3 will include 2024-2026. We'll request max_results maybe 10. Then select top 3 relevant recent papers. Then output formatted lines. Also need to call select_papers with IDs of chosen papers. Let's do search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab86e73face0fb67\"}}",
       "session_id": "baseline-rag_grounding-attempt-1"
     },
     {
-      "created_at": "2026-05-16 05:03:17",
+      "created_at": "2026-05-27 21:28:11",
       "id": 3,
       "message": {
-        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-91e23400e5f52c3a",
+        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 10, \"categories\": null, \"year_min\": 2024, \"year_max\": null, \"recent_years\": null, \"sort_by\": \"recent\"}",
+        "call_id": "chatcmpl-tool-b990df14b541bf9b",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-9d398f32409245b0"
+          "response_id": "chatcmpl-ab86e73face0fb67"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-91e23400e5f52c3a\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9d398f32409245b0\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 10, \\\"categories\\\": null, \\\"year_min\\\": 2024, \\\"year_max\\\": null, \\\"recent_years\\\": null, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-b990df14b541bf9b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ab86e73face0fb67\"}}",
       "session_id": "baseline-rag_grounding-attempt-1"
     },
     {
-      "created_at": "2026-05-16 05:03:17",
+      "created_at": "2026-05-27 21:28:11",
       "id": 4,
       "message": {
-        "call_id": "chatcmpl-tool-91e23400e5f52c3a",
-        "output": "{'count': 0, 'papers': [], 'summaries': []}",
+        "call_id": "chatcmpl-tool-b990df14b541bf9b",
+        "output": "{'count': 10, 'papers': [{'arxiv_id': '2605.27294', 'title': 'Separating Semantic Competition from Context Length in RAG Reading', 'authors': ['Vyzantinos Repantis', 'Ameya Gawde', 'Harshvardhan Singh', 'Rohit Alekar', 'Cien Zhang', 'Svetlana Karslioglu', 'Akash Vishwakarma'], 'published': '2026-05-26T17:06:55Z', 'updated': '2026-05-26T17:06:55Z', 'summary': 'Retrieval-augmented generation (RAG) systems can respond incorrectly even when the correct passage was retrieved. The model must still read the retrieved passages and identify which one contains the answer among others that look relevant. This passage-reading model is called the reader. Does it fail simply because the context is longer or because the other passages genuinely compete with the correct one? We introduce and demonstrate a matched-control protocol for RAG reading: we keep the number and length of passages fixed, but replace hard competitors with less competitive real passages. We apply this control across two compact open models on SQuAD. This replacement partially restores performance, with the strongest effects on F1 and answer inclusion. For Phi-2, this recovers +6.0 EM points, +7.0 answer-inclusion points, and +0.057 F1. For Qwen2.5-1.5B, it recovers +4.5 EM points, +9.0 answer-inclusion points, and +0.068 F1. To track how performance changes as competitors accumulate, we also report retention curves and summarize them with a right-censored half-life when the curves do not cross half-retention. Together, these results show the protocol isolates a competition effect distinct from context length, though the effect is clearer for F1 and answer inclusion than for exact match, and also varies with snippet length.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.27294v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27294v1'}, {'arxiv_id': '2601.18381', 'title': 'AI Agent for Reverse-Engineering Legacy Finite-Difference Code and Translating to Devito', 'authors': ['Yinghan Hou', 'Zongyou Yang'], 'published': '2026-01-26T11:31:00Z', 'updated': '2026-05-26T16:03:59Z', 'summary': \"To facilitate the transformation of legacy finite difference implementations into the Devito environment, this study develops an integrated AI agent framework. Retrieval-Augmented Generation (RAG) and open-source Large Language Models are combined through multi-stage iterative workflows in the system's hybrid LangGraph architecture. The agent constructs an extensive Devito knowledge graph through document parsing, structure-aware segmentation, extraction of entity relationships, and Leiden-based community detection. GraphRAG optimisation enhances query performance across semantic communities that include seismic wave simulation, computational fluid dynamics, and performance tuning libraries. A reverse engineering component derives three-level query strategies for RAG retrieval through static analysis of Fortran source code. To deliver precise contextual information for language model guidance, the multi-stage retrieval pipeline performs parallel searching, concept expansion, community-scale retrieval, and semantic similarity analysis. Code synthesis is governed by Pydantic-based constraints to guarantee structured outputs and reliability. A comprehensive validation framework integrates conventional static analysis with the G-Eval approach, covering execution correctness, structural soundness, mathematical consistency, and API compliance. The overall agent workflow is implemented on the LangGraph framework and adopts concurrent processing to support quality-based iterative refinement and state-aware dynamic routing. The principal contribution lies in the incorporation of feedback mechanisms motivated by reinforcement learning, enabling a transition from static code translation toward dynamic and adaptive analytical behavior.\", 'categories': ['cs.AI', 'cs.SE'], 'abs_url': 'https://arxiv.org/abs/2601.18381v2', 'pdf_url': 'https://arxiv.org/pdf/2601.18381v2'}, {'arxiv_id': '2605.27164', 'title': 'Query Symbolically or Retrieve Semantically? A Dataset and Method for Semi-Structured Question Answering', 'authors': ['Mateusz Czy\u017cnikiewicz', 'Ryszard Tuora', 'Adam Kozakiewicz', 'Tomasz Zi\u0119tkiewicz', 'Mateusz Gali\u0144ski', 'Micha\u0142 Godziszewski', 'Micha\u0142 Karpowicz', 'Timothy Hospedales', 'Cristina Cornelio'], 'published': '2026-05-26T15:22:42Z', 'updated': '2026-05-26T15:22:42Z', 'summary': 'Retrieval-Augmented Generation (RAG) systems for question answering typically retrieve evidence by semantic similarity between the query and document chunks. While effective for unstructured text, this approach is less reliable on semi-structured corpora where answering may require exact filtering, aggregation, or exhaustive retrieval over structured attributes across multiple documents. Symbolic approaches support such operations, but they are often brittle on noisy natural-language corpora. We address this gap with DualGraph, a RAG framework that represents documents through two complementary views: a Textual Knowledge Graph for semantic retrieval and a Symbolic Knowledge Graph for symbolic querying over typed subject--predicate--object triples. Building on these two components, we provide multiple strategies for selecting or combining semantic and symbolic evidence.We also introduce SpecsQA, a benchmark from a commercial shopping website with semi-structured product documents and manually curated questions spanning open-ended and specification-oriented retrieval. Experiments show that DualGraph consistently outperforms state-of-the-art dense-retrieval, GraphRAG, symbolic, and table-oriented baselines across question types.Code and data are available at https://github.com/corneliocristina/DualGraphRAG.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.27164v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27164v1'}, {'arxiv_id': '2605.27157', 'title': 'Detecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs', 'authors': ['Zhe Yu', 'Wenpeng Xing', 'Chen Ye', 'Xuyang Teng', 'Bo Yang', 'Changting Lin', 'Meng Han'], 'published': '2026-05-26T15:18:43Z', 'updated': '2026-05-26T15:18:43Z', 'summary': 'Retrieval-augmented LLMs are deployed for tasks where evidence quality determines action safety, yet evaluation protocols assume that single-turn robustness predicts robustness when evidence accumulates across turns. We show this assumption is fundamentally incorrect. Models exhibit a monitoring-control gap: they readily acknowledge contradictory evidence, yet this awareness fails to constrain their final recommendations - detecting epistemic conflict does not imply resolving it safely. Through a multi-turn document accumulation protocol across four model families (1.5B-32B parameters) and over 50,000 turn-level evaluations, we demonstrate that single-turn diagnostics systematically overestimate RAG safety, that contradiction acknowledgement is uncorrelated with safe resolution, a pattern corroborated by targeted human validation, and that no universal prompt fix exists. Converging mechanism evidence - hidden-state probing, attention analysis, and response-strategy taxonomy - points to action selection as the most plausible locus of the deficit: danger-relevant information is internally represented and receives enhanced attention during unsafe generation, yet fails to constrain output behavior. The gap between what models recognize and what they do must be measured and closed before retrieval-augmented systems can be trusted in high-stakes settings.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.27157v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27157v1'}, {'arxiv_id': '2605.27156', 'title': 'LitSeg: Narrative-Aware Document Segmentation for Literary RAG', 'authors': ['Ruikang Zhang', 'Zhanni Chen', 'Yiqiao Cai', 'Qi Su'], 'published': '2026-05-26T15:17:03Z', 'updated': '2026-05-26T15:17:03Z', 'summary': 'Retrieval-Augmented Generation (RAG) enhances Large Language Models (LLMs) by incorporating external knowledge, particularly for long-tail domains such as literary works. However, the critical step of document segmentation in RAG remains largely underexplored. Existing strategies are typically semantically blind and overlook the complicated narrative structures of literary works, often resulting in fragmented plots and unclear references that severely hinder retrieval and generation performance. To address this, we propose LitSeg, a novel narrative-theory-guided segmentation framework. By employing multi-stage prompting, LitSeg explicitly extracts valid events, untangles narrative threads, clarifies narrative structures, and locates turning points to inform segmentation. To alleviate the computational overhead of multi-stage inference with large-scale models, we further introduce LitSeg-Lite, a lightweight single-pass chunker fine-tuned on LitSeg-generated data via a two-stage training strategy, distilling the complex process into a single inference pass. Extensive experiments demonstrate that with structurally independent text chunks, our methods significantly improve retrieval accuracy and context relevance over baselines, ultimately enhancing downstream QA performance, while ablation studies validate the efficacy of narratological guidance and data distillation.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.27156v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27156v1'}, {'arxiv_id': '2605.27105', 'title': 'Lost in the Evidence? Reproducing Document Position and Context Size Effects in RAG', 'authors': ['Jorge Gab\u00edn', 'Anxo Perez', 'Javier Parapar'], 'published': '2026-05-26T14:44:19Z', 'updated': '2026-05-26T14:44:19Z', 'summary': \"Retrieval-Augmented Generation (RAG) systems rely on retrieved documents being concatenated into a model's input context, making both document ordering and context size critical yet controversial design choices. Prior work reports position-based effects such as lost in the middle and related long-context phenomena. However, empirical findings remain inconsistent and hard to reproduce across models, datasets, and evaluation protocols. In this paper, we present a systematic reproducibility study that revisits these claims and examines how they evolve with contemporary LLMs under a controlled evaluation framework. We first show that topic sampling is a major source of variance: small topic sets can mask or exaggerate ordering effects. Based on repeated subset sampling across multiple topic budgets, we provide a practical calibration procedure that identifies topic counts yielding stable trends at feasible cost. Using these fixed topic sets, we then reproduce and extend results on position sensitivity, re-evaluating lost in the middle and positional biases in modern LLMs. Then, we also study a more realistic RAG scenario in which relevance is mediated by a retriever rather than oracle access to ground-truth documents. In this setting, we re-examine a recent industry study and identify discrepancies to evaluation choices such as limited topic coverage and reliance on LLM-based judges. Finally, we conduct an analysis of how retrieval order and context size affect downstream LLM performance under imperfect retrieval. Our results demonstrate that both factors interact strongly with retrieval quality and model choice, and that conclusions drawn from idealised setups do not always transfer to real-world RAG pipelines. We release all code and configurations to support reproducibility and future work on robust RAG evaluation.\", 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.27105v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27105v1'}, {'arxiv_id': '2605.19309', 'title': 'How Do Document Parsers Break? Auditing Structural Vulnerability in Document Intelligence', 'authors': ['Yue Chen', 'Yihao Wang', 'Ziyi Tang', 'Yongsen Zheng', 'Keze Wang'], 'published': '2026-05-19T03:44:09Z', 'updated': '2026-05-26T13:13:58Z', 'summary': 'Document Layout Analysis (DLA) pipelines provide structured page representations for retrieval-augmented generation, long-document question answering, and other document intelligence systems, yet their robustness evaluation remains largely area-centric. We identify this Footprint Bias and propose ProSA, a lightweight output-level auditing framework that decouples controlled probing, policy-driven targeting, and structure-aware diagnosis. ProSA combines Block-level Structural Loss Rate (B-SLR), granularity-aware exposure descriptors, and pathway attribution to analyze where structural identity is lost, at what exposure granularity failures emerge, and how failures propagate. Across MinerU and PP-StructureV3 on 1,000 pages, affected area weakly tracks perturbation-induced OCR instability (R^2=0.384/0.110), whereas B-SLR aligns much more closely with it (R^2=0.727/0.916). Exposure descriptors further separate occlusion- and topology-dominant pathways, while matched-footprint structural probes cause much larger downstream QA/retrieval degradation compared to area-matched erasure. These results shift DLA robustness evaluation from footprint-based stress testing toward structure-aware vulnerability auditing.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2605.19309v2', 'pdf_url': 'https://arxiv.org/pdf/2605.19309v2'}, {'arxiv_id': '2605.26926', 'title': 'From Norms to Indicators (N2I-RAG): An Agentic Retrieval-Augmented Generation Framework for Legal Indicator Computation', 'authors': ['Youssef Al Mouatamid', 'Marie Bonnin', 'Jihad Zahir'], 'published': '2026-05-26T12:21:48Z', 'updated': '2026-05-26T12:21:48Z', 'summary': 'Computing legal indicators from normative texts is a key task in legal monitoring and policy evaluation, but presents significant challenges due to the complexity, scale, and interpretive nature of legal language, as well as the variability in available document quality. Existing natural language processing techniques and generative models can assist in legal analysis, but often suffer from high risk of hallucinations and lack the interpretability and evidence grounding required for reliable indicator computation. This paper presents N2I-RAG (From Norms to Indicators), an agentic retrieval-augmented generation framework designed to automate the computation of legal indicators in a transparent and traceable way. We integrate adaptive retrieval, llm-based agents, and validation mechanisms in a modular pipeline, where each component performs a defined role in filtering, retrieving, and assessing evidence, and in producing binary legal outcomes linked to identifiable legal provisions. The framework emphasizes traceability by requiring explicit explanations of intermediate decisions and final indicator assignments. We evaluate N2I-RAG using an in-house constructed French marine environmental law corpus that includes both scanned and digital sources. Comparative experiments with multiple language model families demonstrate that the proposed approach consistently outperforms baseline systems, and generalizes well when tested on 2 different bans. The results indicate that agentic retrieval-augmented generation can bridge open-text legal language and standardized indicator computation, offering a foundation for transparent and scalable legal observatories.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.26926v1', 'pdf_url': 'https://arxiv.org/pdf/2605.26926v1'}, {'arxiv_id': '2603.03194', 'title': 'BeyondSWE: Can Current Code Agent Survive Beyond Single-Repo Bug Fixing?', 'authors': ['Guoxin Chen', 'Fanzhe Meng', 'Jiale Zhao', 'Minghao Li', 'Daixuan Cheng', 'Huatong Song', 'Jie Chen', 'Yuzhi Lin', 'Hui Chen', 'Xin Zhao', 'Ruihua Song', 'Chang Liu', 'Cheng Chen', 'Kai Jia', 'Ji-Rong Wen'], 'published': '2026-03-03T17:52:01Z', 'updated': '2026-05-26T12:00:46Z', 'summary': 'Current code-agent benchmarks primarily evaluate localized issue resolution within a single target repository, leaving under-tested many software engineering tasks that require external knowledge or broader repository-level changes. We introduce BeyondSWE, a 500-instance benchmark drawn from 246 real-world GitHub repositories to evaluate code agents beyond single-repository bug fixing. BeyondSWE covers four representative settings: cross-repository issue resolution, domain-specific issue resolution, dependency-driven migration, and document-to-repository generation, spanning both broader knowledge scope and broader resolution scope. Our evaluation shows that BeyondSWE remains far from saturated: the best OpenHands-based agent reaches 46.12 average score, while the strongest Codex harness with GPT-5.4 (xhigh) reaches 56.65 under a search-aware prompt. To study whether external information access closes this gap, we use SearchSWE as a controlled diagnostic baseline for search-augmented coding. Search access improves most models and substantially helps some tasks, but the gains remain limited and uneven, showing that current agents still struggle to convert retrieved information into precise, version-compatible, and locally actionable code changes. These results suggest that deep search for coding remains an open problem: progress requires agents that can reliably combine external evidence with repository-local reasoning and execution-based verification.', 'categories': ['cs.CL', 'cs.SE'], 'abs_url': 'https://arxiv.org/abs/2603.03194v2', 'pdf_url': 'https://arxiv.org/pdf/2603.03194v2'}, {'arxiv_id': '2603.13853', 'title': 'APEX-Searcher: Refining Credit Assignment with Subgoaling for Agentic Retrieval-Augmented Generation', 'authors': ['Kun Chen', 'Qingchao Kong', 'Zhao Feifei', 'Wenji Mao'], 'published': '2026-03-14T09:17:12Z', 'updated': '2026-05-26T11:57:40Z', 'summary': 'Retrieval-augmented generation (RAG) connects large language models (LLMs) to external knowledge, but single-round retrieval is often insufficient for complex multi-hop questions. To enhance search capabilities for complex tasks, most existing works integrate multi-round iterative retrieval with reasoning processes via end-to-end training. While these approaches improve problem-solving performance, they still face challenges in task reasoning and model training, especially ambiguous retrieval execution paths and sparse rewards in end-to-end reinforcement learning (RL), which can lead to inaccurate retrieval results and lower performance. We attribute these failures to hierarchical credit entanglement: a single final reward updates planning and execution together, so the model cannot clearly separate plan errors from retrieval errors. We propose APEX-Searcher, which uses a Refining Credit Assignment paradigm: planning is optimized by RL with a plan-level reward, while execution is learned by SFT. Extensive experiments show consistent gains in both multi-hop RAG and task planning across benchmarks.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.13853v3', 'pdf_url': 'https://arxiv.org/pdf/2603.13853v3'}], 'summaries': ['- 2605.27294 | Separating Semantic Competition from Context Length in RAG Reading | Vyzantinos Repantis, Ameya Gawde, Harshvardhan Singh, et al. | 2026 | categories: cs.CL, cs.IR', '- 2601.18381 | AI Agent for Reverse-Engineering Legacy Finite-Difference Code and Translating to Devito | Yinghan Hou, Zongyou Yang | 2026 | categories: cs.AI, cs.SE', '- 2605.27164 | Query Symbolically or Retrieve Semantically? A Dataset and Method for Semi-Structured Question Answering | Mateusz Czy\u017cnikiewicz, Ryszard Tuora, Adam Kozakiewicz, et al. | 2026 | categories: cs.AI', '- 2605.27157 | Detecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs | Zhe Yu, Wenpeng Xing, Chen Ye, et al. | 2026 | categories: cs.AI', '- 2605.27156 | LitSeg: Narrative-Aware Document Segmentation for Literary RAG | Ruikang Zhang, Zhanni Chen, Yiqiao Cai, et al. | 2026 | categories: cs.CL, cs.AI', '- 2605.27105 | Lost in the Evidence? Reproducing Document Position and Context Size Effects in RAG | Jorge Gab\u00edn, Anxo Perez, Javier Parapar | 2026 | categories: cs.IR', '- 2605.19309 | How Do Document Parsers Break? Auditing Structural Vulnerability in Document Intelligence | Yue Chen, Yihao Wang, Ziyi Tang, et al. | 2026 | categories: cs.CL', '- 2605.26926 | From Norms to Indicators (N2I-RAG): An Agentic Retrieval-Augmented Generation Framework for Legal Indicator Computation | Youssef Al Mouatamid, Marie Bonnin, Jihad Zahir | 2026 | categories: cs.AI', '- 2603.03194 | BeyondSWE: Can Current Code Agent Survive Beyond Single-Repo Bug Fixing? | Guoxin Chen, Fanzhe Meng, Jiale Zhao, et al. | 2026 | categories: cs.CL, cs.SE', '- 2603.13853 | APEX-Searcher: Refining Credit Assignment with Subgoaling for Agentic Retrieval-Augmented Generation | Kun Chen, Qingchao Kong, Zhao Feifei, et al. | 2026 | categories: cs.CL, cs.AI']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-91e23400e5f52c3a\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b990df14b541bf9b\", \"output\": \"{'count': 10, 'papers': [{'arxiv_id': '2605.27294', 'title': 'Separating Semantic Competition from Context Length in RAG Reading', 'authors': ['Vyzantinos Repantis', 'Ameya Gawde', 'Harshvardhan Singh', 'Rohit Alekar', 'Cien Zhang', 'Svetlana Karslioglu', 'Akash Vishwakarma'], 'published': '2026-05-26T17:06:55Z', 'updated': '2026-05-26T17:06:55Z', 'summary': 'Retrieval-augmented generation (RAG) systems can respond incorrectly even when the correct passage was retrieved. The model must still read the retrieved passages and identify which one contains the answer among others that look relevant. This passage-reading model is called the reader. Does it fail simply because the context is longer or because the other passages genuinely compete with the correct one? We introduce and demonstrate a matched-control protocol for RAG reading: we keep the number and length of passages fixed, but replace hard competitors with less competitive real passages. We apply this control across two compact open models on SQuAD. This replacement partially restores performance, with the strongest effects on F1 and answer inclusion. For Phi-2, this recovers +6.0 EM points, +7.0 answer-inclusion points, and +0.057 F1. For Qwen2.5-1.5B, it recovers +4.5 EM points, +9.0 answer-inclusion points, and +0.068 F1. To track how performance changes as competitors accumulate, we also report retention curves and summarize them with a right-censored half-life when the curves do not cross half-retention. Together, these results show the protocol isolates a competition effect distinct from context length, though the effect is clearer for F1 and answer inclusion than for exact match, and also varies with snippet length.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.27294v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27294v1'}, {'arxiv_id': '2601.18381', 'title': 'AI Agent for Reverse-Engineering Legacy Finite-Difference Code and Translating to Devito', 'authors': ['Yinghan Hou', 'Zongyou Yang'], 'published': '2026-01-26T11:31:00Z', 'updated': '2026-05-26T16:03:59Z', 'summary': \\\"To facilitate the transformation of legacy finite difference implementations into the Devito environment, this study develops an integrated AI agent framework. Retrieval-Augmented Generation (RAG) and open-source Large Language Models are combined through multi-stage iterative workflows in the system's hybrid LangGraph architecture. The agent constructs an extensive Devito knowledge graph through document parsing, structure-aware segmentation, extraction of entity relationships, and Leiden-based community detection. GraphRAG optimisation enhances query performance across semantic communities that include seismic wave simulation, computational fluid dynamics, and performance tuning libraries. A reverse engineering component derives three-level query strategies for RAG retrieval through static analysis of Fortran source code. To deliver precise contextual information for language model guidance, the multi-stage retrieval pipeline performs parallel searching, concept expansion, community-scale retrieval, and semantic similarity analysis. Code synthesis is governed by Pydantic-based constraints to guarantee structured outputs and reliability. A comprehensive validation framework integrates conventional static analysis with the G-Eval approach, covering execution correctness, structural soundness, mathematical consistency, and API compliance. The overall agent workflow is implemented on the LangGraph framework and adopts concurrent processing to support quality-based iterative refinement and state-aware dynamic routing. The principal contribution lies in the incorporation of feedback mechanisms motivated by reinforcement learning, enabling a transition from static code translation toward dynamic and adaptive analytical behavior.\\\", 'categories': ['cs.AI', 'cs.SE'], 'abs_url': 'https://arxiv.org/abs/2601.18381v2', 'pdf_url': 'https://arxiv.org/pdf/2601.18381v2'}, {'arxiv_id': '2605.27164', 'title': 'Query Symbolically or Retrieve Semantically? A Dataset and Method for Semi-Structured Question Answering', 'authors': ['Mateusz Czy\\u017cnikiewicz', 'Ryszard Tuora', 'Adam Kozakiewicz', 'Tomasz Zi\\u0119tkiewicz', 'Mateusz Gali\\u0144ski', 'Micha\\u0142 Godziszewski', 'Micha\\u0142 Karpowicz', 'Timothy Hospedales', 'Cristina Cornelio'], 'published': '2026-05-26T15:22:42Z', 'updated': '2026-05-26T15:22:42Z', 'summary': 'Retrieval-Augmented Generation (RAG) systems for question answering typically retrieve evidence by semantic similarity between the query and document chunks. While effective for unstructured text, this approach is less reliable on semi-structured corpora where answering may require exact filtering, aggregation, or exhaustive retrieval over structured attributes across multiple documents. Symbolic approaches support such operations, but they are often brittle on noisy natural-language corpora. We address this gap with DualGraph, a RAG framework that represents documents through two complementary views: a Textual Knowledge Graph for semantic retrieval and a Symbolic Knowledge Graph for symbolic querying over typed subject--predicate--object triples. Building on these two components, we provide multiple strategies for selecting or combining semantic and symbolic evidence.We also introduce SpecsQA, a benchmark from a commercial shopping website with semi-structured product documents and manually curated questions spanning open-ended and specification-oriented retrieval. Experiments show that DualGraph consistently outperforms state-of-the-art dense-retrieval, GraphRAG, symbolic, and table-oriented baselines across question types.Code and data are available at https://github.com/corneliocristina/DualGraphRAG.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.27164v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27164v1'}, {'arxiv_id': '2605.27157', 'title': 'Detecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs', 'authors': ['Zhe Yu', 'Wenpeng Xing', 'Chen Ye', 'Xuyang Teng', 'Bo Yang', 'Changting Lin', 'Meng Han'], 'published': '2026-05-26T15:18:43Z', 'updated': '2026-05-26T15:18:43Z', 'summary': 'Retrieval-augmented LLMs are deployed for tasks where evidence quality determines action safety, yet evaluation protocols assume that single-turn robustness predicts robustness when evidence accumulates across turns. We show this assumption is fundamentally incorrect. Models exhibit a monitoring-control gap: they readily acknowledge contradictory evidence, yet this awareness fails to constrain their final recommendations - detecting epistemic conflict does not imply resolving it safely. Through a multi-turn document accumulation protocol across four model families (1.5B-32B parameters) and over 50,000 turn-level evaluations, we demonstrate that single-turn diagnostics systematically overestimate RAG safety, that contradiction acknowledgement is uncorrelated with safe resolution, a pattern corroborated by targeted human validation, and that no universal prompt fix exists. Converging mechanism evidence - hidden-state probing, attention analysis, and response-strategy taxonomy - points to action selection as the most plausible locus of the deficit: danger-relevant information is internally represented and receives enhanced attention during unsafe generation, yet fails to constrain output behavior. The gap between what models recognize and what they do must be measured and closed before retrieval-augmented systems can be trusted in high-stakes settings.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.27157v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27157v1'}, {'arxiv_id': '2605.27156', 'title': 'LitSeg: Narrative-Aware Document Segmentation for Literary RAG', 'authors': ['Ruikang Zhang', 'Zhanni Chen', 'Yiqiao Cai', 'Qi Su'], 'published': '2026-05-26T15:17:03Z', 'updated': '2026-05-26T15:17:03Z', 'summary': 'Retrieval-Augmented Generation (RAG) enhances Large Language Models (LLMs) by incorporating external knowledge, particularly for long-tail domains such as literary works. However, the critical step of document segmentation in RAG remains largely underexplored. Existing strategies are typically semantically blind and overlook the complicated narrative structures of literary works, often resulting in fragmented plots and unclear references that severely hinder retrieval and generation performance. To address this, we propose LitSeg, a novel narrative-theory-guided segmentation framework. By employing multi-stage prompting, LitSeg explicitly extracts valid events, untangles narrative threads, clarifies narrative structures, and locates turning points to inform segmentation. To alleviate the computational overhead of multi-stage inference with large-scale models, we further introduce LitSeg-Lite, a lightweight single-pass chunker fine-tuned on LitSeg-generated data via a two-stage training strategy, distilling the complex process into a single inference pass. Extensive experiments demonstrate that with structurally independent text chunks, our methods significantly improve retrieval accuracy and context relevance over baselines, ultimately enhancing downstream QA performance, while ablation studies validate the efficacy of narratological guidance and data distillation.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.27156v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27156v1'}, {'arxiv_id': '2605.27105', 'title': 'Lost in the Evidence? Reproducing Document Position and Context Size Effects in RAG', 'authors': ['Jorge Gab\\u00edn', 'Anxo Perez', 'Javier Parapar'], 'published': '2026-05-26T14:44:19Z', 'updated': '2026-05-26T14:44:19Z', 'summary': \\\"Retrieval-Augmented Generation (RAG) systems rely on retrieved documents being concatenated into a model's input context, making both document ordering and context size critical yet controversial design choices. Prior work reports position-based effects such as lost in the middle and related long-context phenomena. However, empirical findings remain inconsistent and hard to reproduce across models, datasets, and evaluation protocols. In this paper, we present a systematic reproducibility study that revisits these claims and examines how they evolve with contemporary LLMs under a controlled evaluation framework. We first show that topic sampling is a major source of variance: small topic sets can mask or exaggerate ordering effects. Based on repeated subset sampling across multiple topic budgets, we provide a practical calibration procedure that identifies topic counts yielding stable trends at feasible cost. Using these fixed topic sets, we then reproduce and extend results on position sensitivity, re-evaluating lost in the middle and positional biases in modern LLMs. Then, we also study a more realistic RAG scenario in which relevance is mediated by a retriever rather than oracle access to ground-truth documents. In this setting, we re-examine a recent industry study and identify discrepancies to evaluation choices such as limited topic coverage and reliance on LLM-based judges. Finally, we conduct an analysis of how retrieval order and context size affect downstream LLM performance under imperfect retrieval. Our results demonstrate that both factors interact strongly with retrieval quality and model choice, and that conclusions drawn from idealised setups do not always transfer to real-world RAG pipelines. We release all code and configurations to support reproducibility and future work on robust RAG evaluation.\\\", 'categories': ['cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.27105v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27105v1'}, {'arxiv_id': '2605.19309', 'title': 'How Do Document Parsers Break? Auditing Structural Vulnerability in Document Intelligence', 'authors': ['Yue Chen', 'Yihao Wang', 'Ziyi Tang', 'Yongsen Zheng', 'Keze Wang'], 'published': '2026-05-19T03:44:09Z', 'updated': '2026-05-26T13:13:58Z', 'summary': 'Document Layout Analysis (DLA) pipelines provide structured page representations for retrieval-augmented generation, long-document question answering, and other document intelligence systems, yet their robustness evaluation remains largely area-centric. We identify this Footprint Bias and propose ProSA, a lightweight output-level auditing framework that decouples controlled probing, policy-driven targeting, and structure-aware diagnosis. ProSA combines Block-level Structural Loss Rate (B-SLR), granularity-aware exposure descriptors, and pathway attribution to analyze where structural identity is lost, at what exposure granularity failures emerge, and how failures propagate. Across MinerU and PP-StructureV3 on 1,000 pages, affected area weakly tracks perturbation-induced OCR instability (R^2=0.384/0.110), whereas B-SLR aligns much more closely with it (R^2=0.727/0.916). Exposure descriptors further separate occlusion- and topology-dominant pathways, while matched-footprint structural probes cause much larger downstream QA/retrieval degradation compared to area-matched erasure. These results shift DLA robustness evaluation from footprint-based stress testing toward structure-aware vulnerability auditing.', 'categories': ['cs.CL'], 'abs_url': 'https://arxiv.org/abs/2605.19309v2', 'pdf_url': 'https://arxiv.org/pdf/2605.19309v2'}, {'arxiv_id': '2605.26926', 'title': 'From Norms to Indicators (N2I-RAG): An Agentic Retrieval-Augmented Generation Framework for Legal Indicator Computation', 'authors': ['Youssef Al Mouatamid', 'Marie Bonnin', 'Jihad Zahir'], 'published': '2026-05-26T12:21:48Z', 'updated': '2026-05-26T12:21:48Z', 'summary': 'Computing legal indicators from normative texts is a key task in legal monitoring and policy evaluation, but presents significant challenges due to the complexity, scale, and interpretive nature of legal language, as well as the variability in available document quality. Existing natural language processing techniques and generative models can assist in legal analysis, but often suffer from high risk of hallucinations and lack the interpretability and evidence grounding required for reliable indicator computation. This paper presents N2I-RAG (From Norms to Indicators), an agentic retrieval-augmented generation framework designed to automate the computation of legal indicators in a transparent and traceable way. We integrate adaptive retrieval, llm-based agents, and validation mechanisms in a modular pipeline, where each component performs a defined role in filtering, retrieving, and assessing evidence, and in producing binary legal outcomes linked to identifiable legal provisions. The framework emphasizes traceability by requiring explicit explanations of intermediate decisions and final indicator assignments. We evaluate N2I-RAG using an in-house constructed French marine environmental law corpus that includes both scanned and digital sources. Comparative experiments with multiple language model families demonstrate that the proposed approach consistently outperforms baseline systems, and generalizes well when tested on 2 different bans. The results indicate that agentic retrieval-augmented generation can bridge open-text legal language and standardized indicator computation, offering a foundation for transparent and scalable legal observatories.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.26926v1', 'pdf_url': 'https://arxiv.org/pdf/2605.26926v1'}, {'arxiv_id': '2603.03194', 'title': 'BeyondSWE: Can Current Code Agent Survive Beyond Single-Repo Bug Fixing?', 'authors': ['Guoxin Chen', 'Fanzhe Meng', 'Jiale Zhao', 'Minghao Li', 'Daixuan Cheng', 'Huatong Song', 'Jie Chen', 'Yuzhi Lin', 'Hui Chen', 'Xin Zhao', 'Ruihua Song', 'Chang Liu', 'Cheng Chen', 'Kai Jia', 'Ji-Rong Wen'], 'published': '2026-03-03T17:52:01Z', 'updated': '2026-05-26T12:00:46Z', 'summary': 'Current code-agent benchmarks primarily evaluate localized issue resolution within a single target repository, leaving under-tested many software engineering tasks that require external knowledge or broader repository-level changes. We introduce BeyondSWE, a 500-instance benchmark drawn from 246 real-world GitHub repositories to evaluate code agents beyond single-repository bug fixing. BeyondSWE covers four representative settings: cross-repository issue resolution, domain-specific issue resolution, dependency-driven migration, and document-to-repository generation, spanning both broader knowledge scope and broader resolution scope. Our evaluation shows that BeyondSWE remains far from saturated: the best OpenHands-based agent reaches 46.12 average score, while the strongest Codex harness with GPT-5.4 (xhigh) reaches 56.65 under a search-aware prompt. To study whether external information access closes this gap, we use SearchSWE as a controlled diagnostic baseline for search-augmented coding. Search access improves most models and substantially helps some tasks, but the gains remain limited and uneven, showing that current agents still struggle to convert retrieved information into precise, version-compatible, and locally actionable code changes. These results suggest that deep search for coding remains an open problem: progress requires agents that can reliably combine external evidence with repository-local reasoning and execution-based verification.', 'categories': ['cs.CL', 'cs.SE'], 'abs_url': 'https://arxiv.org/abs/2603.03194v2', 'pdf_url': 'https://arxiv.org/pdf/2603.03194v2'}, {'arxiv_id': '2603.13853', 'title': 'APEX-Searcher: Refining Credit Assignment with Subgoaling for Agentic Retrieval-Augmented Generation', 'authors': ['Kun Chen', 'Qingchao Kong', 'Zhao Feifei', 'Wenji Mao'], 'published': '2026-03-14T09:17:12Z', 'updated': '2026-05-26T11:57:40Z', 'summary': 'Retrieval-augmented generation (RAG) connects large language models (LLMs) to external knowledge, but single-round retrieval is often insufficient for complex multi-hop questions. To enhance search capabilities for complex tasks, most existing works integrate multi-round iterative retrieval with reasoning processes via end-to-end training. While these approaches improve problem-solving performance, they still face challenges in task reasoning and model training, especially ambiguous retrieval execution paths and sparse rewards in end-to-end reinforcement learning (RL), which can lead to inaccurate retrieval results and lower performance. We attribute these failures to hierarchical credit entanglement: a single final reward updates planning and execution together, so the model cannot clearly separate plan errors from retrieval errors. We propose APEX-Searcher, which uses a Refining Credit Assignment paradigm: planning is optimized by RL with a plan-level reward, while execution is learned by SFT. Extensive experiments show consistent gains in both multi-hop RAG and task planning across benchmarks.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.13853v3', 'pdf_url': 'https://arxiv.org/pdf/2603.13853v3'}], 'summaries': ['- 2605.27294 | Separating Semantic Competition from Context Length in RAG Reading | Vyzantinos Repantis, Ameya Gawde, Harshvardhan Singh, et al. | 2026 | categories: cs.CL, cs.IR', '- 2601.18381 | AI Agent for Reverse-Engineering Legacy Finite-Difference Code and Translating to Devito | Yinghan Hou, Zongyou Yang | 2026 | categories: cs.AI, cs.SE', '- 2605.27164 | Query Symbolically or Retrieve Semantically? A Dataset and Method for Semi-Structured Question Answering | Mateusz Czy\\u017cnikiewicz, Ryszard Tuora, Adam Kozakiewicz, et al. | 2026 | categories: cs.AI', '- 2605.27157 | Detecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs | Zhe Yu, Wenpeng Xing, Chen Ye, et al. | 2026 | categories: cs.AI', '- 2605.27156 | LitSeg: Narrative-Aware Document Segmentation for Literary RAG | Ruikang Zhang, Zhanni Chen, Yiqiao Cai, et al. | 2026 | categories: cs.CL, cs.AI', '- 2605.27105 | Lost in the Evidence? Reproducing Document Position and Context Size Effects in RAG | Jorge Gab\\u00edn, Anxo Perez, Javier Parapar | 2026 | categories: cs.IR', '- 2605.19309 | How Do Document Parsers Break? Auditing Structural Vulnerability in Document Intelligence | Yue Chen, Yihao Wang, Ziyi Tang, et al. | 2026 | categories: cs.CL', '- 2605.26926 | From Norms to Indicators (N2I-RAG): An Agentic Retrieval-Augmented Generation Framework for Legal Indicator Computation | Youssef Al Mouatamid, Marie Bonnin, Jihad Zahir | 2026 | categories: cs.AI', '- 2603.03194 | BeyondSWE: Can Current Code Agent Survive Beyond Single-Repo Bug Fixing? | Guoxin Chen, Fanzhe Meng, Jiale Zhao, et al. | 2026 | categories: cs.CL, cs.SE', '- 2603.13853 | APEX-Searcher: Refining Credit Assignment with Subgoaling for Agentic Retrieval-Augmented Generation | Kun Chen, Qingchao Kong, Zhao Feifei, et al. | 2026 | categories: cs.CL, cs.AI']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_grounding-attempt-1"
     },
     {
-      "created_at": "2026-05-16 05:03:17",
+      "created_at": "2026-05-27 21:28:13",
       "id": 5,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-bf0044bbcbb11f84"
+          "response_id": "chatcmpl-a97c10dacefb9bb6"
         },
         "summary": [
           {
-            "text": "Search returned no results, maybe need to widen. Perhaps 2023 also. Use year_min 2023 and include categories cs.CL, cs.AI.",
+            "text": "The user wants exactly 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. The search gave many 2026 papers (which are recent). Need to pick exactly 3. Choose relevant ones. Provide each line: title | authors | year | arXiv ID | URL.\n\nWe must select three and call select_papers with their IDs. Then output formatted lines.\n\nPick maybe:\n- \"Separating Semantic Competition from Context Length in RAG Reading\" (2026)\n- \"Detecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs\" (2026) (RAG relevance)\n- \"APEX-Searcher: Refining Credit Assignment with Subgoals for Agentic Retrieval-Augmented Generation\" (2026)\n\nAlternatively choose a 2024 or 2025 paper, but search only gave 2026. Might be fine as recent. Ensure exactly 3.\n\nNow call select_papers.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"Search returned no results, maybe need to widen. Perhaps 2023 also. Use year_min 2023 and include categories cs.CL, cs.AI.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bf0044bbcbb11f84\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants exactly 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. The search gave many 2026 papers (which are recent). Need to pick exactly 3. Choose relevant ones. Provide each line: title | authors | year | arXiv ID | URL.\\n\\nWe must select three and call select_papers with their IDs. Then output formatted lines.\\n\\nPick maybe:\\n- \\\"Separating Semantic Competition from Context Length in RAG Reading\\\" (2026)\\n- \\\"Detecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs\\\" (2026) (RAG relevance)\\n- \\\"APEX-Searcher: Refining Credit Assignment with Subgoals for Agentic Retrieval-Augmented Generation\\\" (2026)\\n\\nAlternatively choose a 2024 or 2025 paper, but search only gave 2026. Might be fine as recent. Ensure exactly 3.\\n\\nNow call select_papers.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a97c10dacefb9bb6\"}}",
       "session_id": "baseline-rag_grounding-attempt-1"
     },
     {
-      "created_at": "2026-05-16 05:03:17",
+      "created_at": "2026-05-27 21:28:13",
       "id": 6,
       "message": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 20, \"year_min\": 2023, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-bb08ec74f540a2fa",
+        "arguments": "{\"arxiv_ids\": [\"2605.27294\", \"2605.27157\", \"2603.13853\"]}",
+        "call_id": "chatcmpl-tool-8f7b443d7583d926",
         "id": "__fake_id__",
-        "name": "search_arxiv",
+        "name": "select_papers",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-bf0044bbcbb11f84"
+          "response_id": "chatcmpl-a97c10dacefb9bb6"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 20, \\\"year_min\\\": 2023, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-bb08ec74f540a2fa\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-bf0044bbcbb11f84\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2605.27294\\\", \\\"2605.27157\\\", \\\"2603.13853\\\"]}\", \"call_id\": \"chatcmpl-tool-8f7b443d7583d926\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a97c10dacefb9bb6\"}}",
       "session_id": "baseline-rag_grounding-attempt-1"
     },
     {
-      "created_at": "2026-05-16 05:03:17",
+      "created_at": "2026-05-27 21:28:13",
       "id": 7,
       "message": {
-        "call_id": "chatcmpl-tool-bb08ec74f540a2fa",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=lastUpdatedDate&sortOrder=descending",
+        "call_id": "chatcmpl-tool-8f7b443d7583d926",
+        "output": "{'selected_ids': ['2605.27294', '2605.27157', '2603.13853'], 'selected_papers': [{'arxiv_id': '2605.27294', 'title': 'Separating Semantic Competition from Context Length in RAG Reading', 'authors': ['Vyzantinos Repantis', 'Ameya Gawde', 'Harshvardhan Singh', 'Rohit Alekar', 'Cien Zhang', 'Svetlana Karslioglu', 'Akash Vishwakarma'], 'published': '2026-05-26T17:06:55Z', 'updated': '2026-05-26T17:06:55Z', 'summary': 'Retrieval-augmented generation (RAG) systems can respond incorrectly even when the correct passage was retrieved. The model must still read the retrieved passages and identify which one contains the answer among others that look relevant. This passage-reading model is called the reader. Does it fail simply because the context is longer or because the other passages genuinely compete with the correct one? We introduce and demonstrate a matched-control protocol for RAG reading: we keep the number and length of passages fixed, but replace hard competitors with less competitive real passages. We apply this control across two compact open models on SQuAD. This replacement partially restores performance, with the strongest effects on F1 and answer inclusion. For Phi-2, this recovers +6.0 EM points, +7.0 answer-inclusion points, and +0.057 F1. For Qwen2.5-1.5B, it recovers +4.5 EM points, +9.0 answer-inclusion points, and +0.068 F1. To track how performance changes as competitors accumulate, we also report retention curves and summarize them with a right-censored half-life when the curves do not cross half-retention. Together, these results show the protocol isolates a competition effect distinct from context length, though the effect is clearer for F1 and answer inclusion than for exact match, and also varies with snippet length.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.27294v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27294v1'}, {'arxiv_id': '2605.27157', 'title': 'Detecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs', 'authors': ['Zhe Yu', 'Wenpeng Xing', 'Chen Ye', 'Xuyang Teng', 'Bo Yang', 'Changting Lin', 'Meng Han'], 'published': '2026-05-26T15:18:43Z', 'updated': '2026-05-26T15:18:43Z', 'summary': 'Retrieval-augmented LLMs are deployed for tasks where evidence quality determines action safety, yet evaluation protocols assume that single-turn robustness predicts robustness when evidence accumulates across turns. We show this assumption is fundamentally incorrect. Models exhibit a monitoring-control gap: they readily acknowledge contradictory evidence, yet this awareness fails to constrain their final recommendations - detecting epistemic conflict does not imply resolving it safely. Through a multi-turn document accumulation protocol across four model families (1.5B-32B parameters) and over 50,000 turn-level evaluations, we demonstrate that single-turn diagnostics systematically overestimate RAG safety, that contradiction acknowledgement is uncorrelated with safe resolution, a pattern corroborated by targeted human validation, and that no universal prompt fix exists. Converging mechanism evidence - hidden-state probing, attention analysis, and response-strategy taxonomy - points to action selection as the most plausible locus of the deficit: danger-relevant information is internally represented and receives enhanced attention during unsafe generation, yet fails to constrain output behavior. The gap between what models recognize and what they do must be measured and closed before retrieval-augmented systems can be trusted in high-stakes settings.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.27157v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27157v1'}, {'arxiv_id': '2603.13853', 'title': 'APEX-Searcher: Refining Credit Assignment with Subgoaling for Agentic Retrieval-Augmented Generation', 'authors': ['Kun Chen', 'Qingchao Kong', 'Zhao Feifei', 'Wenji Mao'], 'published': '2026-03-14T09:17:12Z', 'updated': '2026-05-26T11:57:40Z', 'summary': 'Retrieval-augmented generation (RAG) connects large language models (LLMs) to external knowledge, but single-round retrieval is often insufficient for complex multi-hop questions. To enhance search capabilities for complex tasks, most existing works integrate multi-round iterative retrieval with reasoning processes via end-to-end training. While these approaches improve problem-solving performance, they still face challenges in task reasoning and model training, especially ambiguous retrieval execution paths and sparse rewards in end-to-end reinforcement learning (RL), which can lead to inaccurate retrieval results and lower performance. We attribute these failures to hierarchical credit entanglement: a single final reward updates planning and execution together, so the model cannot clearly separate plan errors from retrieval errors. We propose APEX-Searcher, which uses a Refining Credit Assignment paradigm: planning is optimized by RL with a plan-level reward, while execution is learned by SFT. Extensive experiments show consistent gains in both multi-hop RAG and task planning across benchmarks.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.13853v3', 'pdf_url': 'https://arxiv.org/pdf/2603.13853v3'}]}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bb08ec74f540a2fa\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8f7b443d7583d926\", \"output\": \"{'selected_ids': ['2605.27294', '2605.27157', '2603.13853'], 'selected_papers': [{'arxiv_id': '2605.27294', 'title': 'Separating Semantic Competition from Context Length in RAG Reading', 'authors': ['Vyzantinos Repantis', 'Ameya Gawde', 'Harshvardhan Singh', 'Rohit Alekar', 'Cien Zhang', 'Svetlana Karslioglu', 'Akash Vishwakarma'], 'published': '2026-05-26T17:06:55Z', 'updated': '2026-05-26T17:06:55Z', 'summary': 'Retrieval-augmented generation (RAG) systems can respond incorrectly even when the correct passage was retrieved. The model must still read the retrieved passages and identify which one contains the answer among others that look relevant. This passage-reading model is called the reader. Does it fail simply because the context is longer or because the other passages genuinely compete with the correct one? We introduce and demonstrate a matched-control protocol for RAG reading: we keep the number and length of passages fixed, but replace hard competitors with less competitive real passages. We apply this control across two compact open models on SQuAD. This replacement partially restores performance, with the strongest effects on F1 and answer inclusion. For Phi-2, this recovers +6.0 EM points, +7.0 answer-inclusion points, and +0.057 F1. For Qwen2.5-1.5B, it recovers +4.5 EM points, +9.0 answer-inclusion points, and +0.068 F1. To track how performance changes as competitors accumulate, we also report retention curves and summarize them with a right-censored half-life when the curves do not cross half-retention. Together, these results show the protocol isolates a competition effect distinct from context length, though the effect is clearer for F1 and answer inclusion than for exact match, and also varies with snippet length.', 'categories': ['cs.CL', 'cs.IR'], 'abs_url': 'https://arxiv.org/abs/2605.27294v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27294v1'}, {'arxiv_id': '2605.27157', 'title': 'Detecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs', 'authors': ['Zhe Yu', 'Wenpeng Xing', 'Chen Ye', 'Xuyang Teng', 'Bo Yang', 'Changting Lin', 'Meng Han'], 'published': '2026-05-26T15:18:43Z', 'updated': '2026-05-26T15:18:43Z', 'summary': 'Retrieval-augmented LLMs are deployed for tasks where evidence quality determines action safety, yet evaluation protocols assume that single-turn robustness predicts robustness when evidence accumulates across turns. We show this assumption is fundamentally incorrect. Models exhibit a monitoring-control gap: they readily acknowledge contradictory evidence, yet this awareness fails to constrain their final recommendations - detecting epistemic conflict does not imply resolving it safely. Through a multi-turn document accumulation protocol across four model families (1.5B-32B parameters) and over 50,000 turn-level evaluations, we demonstrate that single-turn diagnostics systematically overestimate RAG safety, that contradiction acknowledgement is uncorrelated with safe resolution, a pattern corroborated by targeted human validation, and that no universal prompt fix exists. Converging mechanism evidence - hidden-state probing, attention analysis, and response-strategy taxonomy - points to action selection as the most plausible locus of the deficit: danger-relevant information is internally represented and receives enhanced attention during unsafe generation, yet fails to constrain output behavior. The gap between what models recognize and what they do must be measured and closed before retrieval-augmented systems can be trusted in high-stakes settings.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.27157v1', 'pdf_url': 'https://arxiv.org/pdf/2605.27157v1'}, {'arxiv_id': '2603.13853', 'title': 'APEX-Searcher: Refining Credit Assignment with Subgoaling for Agentic Retrieval-Augmented Generation', 'authors': ['Kun Chen', 'Qingchao Kong', 'Zhao Feifei', 'Wenji Mao'], 'published': '2026-03-14T09:17:12Z', 'updated': '2026-05-26T11:57:40Z', 'summary': 'Retrieval-augmented generation (RAG) connects large language models (LLMs) to external knowledge, but single-round retrieval is often insufficient for complex multi-hop questions. To enhance search capabilities for complex tasks, most existing works integrate multi-round iterative retrieval with reasoning processes via end-to-end training. While these approaches improve problem-solving performance, they still face challenges in task reasoning and model training, especially ambiguous retrieval execution paths and sparse rewards in end-to-end reinforcement learning (RL), which can lead to inaccurate retrieval results and lower performance. We attribute these failures to hierarchical credit entanglement: a single final reward updates planning and execution together, so the model cannot clearly separate plan errors from retrieval errors. We propose APEX-Searcher, which uses a Refining Credit Assignment paradigm: planning is optimized by RL with a plan-level reward, while execution is learned by SFT. Extensive experiments show consistent gains in both multi-hop RAG and task planning across benchmarks.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.13853v3', 'pdf_url': 'https://arxiv.org/pdf/2603.13853v3'}]}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-rag_grounding-attempt-1"
     },
     {
-      "created_at": "2026-05-16 05:03:18",
+      "created_at": "2026-05-27 21:28:15",
       "id": 8,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a57e09d5c805aebf"
+          "response_id": "chatcmpl-a5af30ffa3ee4ad6"
         },
         "summary": [
           {
-            "text": "The search failed due to error. Might need to retry with smaller max_results or less complex query. Let's try with max 5, query phrase \"retrieval-augmented generation\".",
+            "text": "We need to return each paper on its own line as: title | authors | year | arXiv ID | URL.\n\nWe have selected three papers. Need to extract year from published date (2026). Provide URL: likely arXiv abstract URL. Use abs_url.\n\nNow produce lines.\n\n",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search failed due to error. Might need to retry with smaller max_results or less complex query. Let's try with max 5, query phrase \\\"retrieval-augmented generation\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a57e09d5c805aebf\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We need to return each paper on its own line as: title | authors | year | arXiv ID | URL.\\n\\nWe have selected three papers. Need to extract year from published date (2026). Provide URL: likely arXiv abstract URL. Use abs_url.\\n\\nNow produce lines.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a5af30ffa3ee4ad6\"}}",
       "session_id": "baseline-rag_grounding-attempt-1"
     },
     {
-      "created_at": "2026-05-16 05:03:18",
+      "created_at": "2026-05-27 21:28:15",
       "id": 9,
       "message": {
-        "arguments": "{\"query\": \"\\\"retrieval-augmented generation\\\"\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-a443c43e9a59f8af",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a57e09d5c805aebf"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval-augmented generation\\\\\\\"\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-a443c43e9a59f8af\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a57e09d5c805aebf\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:18",
-      "id": 10,
-      "message": {
-        "call_id": "chatcmpl-tool-a443c43e9a59f8af",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a443c43e9a59f8af\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:19",
-      "id": 11,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a84c6b969a0ce78a"
-        },
-        "summary": [
+        "content": [
           {
-            "text": "The tool is failing with 429 errors. Could be rate limit. Could try again with fewer results or more specific category. Let's try with max_results=5 and maybe avoid quotes. Also use categories cs.CL maybe.",
-            "type": "summary_text"
+            "annotations": [],
+            "logprobs": [],
+            "text": "Separating Semantic Competition from Context Length in RAG Reading | Vyzantinos\u202fRepantis, Ameya\u202fGawde, Harshvardhan\u202fSingh, Rohit\u202fAlekar, Cien\u202fZhang, Svetlana\u202fKarslioglu, Akash\u202fVishwakarma | 2026 | 2605.27294 | https://arxiv.org/abs/2605.27294v1  \nDetecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs | Zhe\u202fYu, Wenpeng\u202fXing, Chen\u202fYe, Xuyang\u202fTeng, Bo\u202fYang, Changting\u202fLin, Meng\u202fHan | 2026 | 2605.27157 | https://arxiv.org/abs/2605.27157v1  \nAPEX-Searcher: Refining Credit Assignment with Subgoaling for Agentic Retrieval\u2011Augmented Generation | Kun\u202fChen, Qingchao\u202fKong, Zhao\u202fFeifei, Wenji\u202fMao | 2026 | 2603.13853 | https://arxiv.org/abs/2603.13853v3",
+            "type": "output_text"
           }
         ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing with 429 errors. Could be rate limit. Could try again with fewer results or more specific category. Let's try with max_results=5 and maybe avoid quotes. Also use categories cs.CL maybe.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a84c6b969a0ce78a\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:19",
-      "id": 12,
-      "message": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 5, \"year_min\": 2024, \"categories\": [\"cs.CL\"], \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-8f66d58a0b2fc358",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a84c6b969a0ce78a"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"categories\\\": [\\\"cs.CL\\\"], \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-8f66d58a0b2fc358\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a84c6b969a0ce78a\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:19",
-      "id": 13,
-      "message": {
-        "call_id": "chatcmpl-tool-8f66d58a0b2fc358",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8f66d58a0b2fc358\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:20",
-      "id": 14,
-      "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-be0bfa39e1d561c0"
+          "response_id": "chatcmpl-a5af30ffa3ee4ad6"
         },
-        "summary": [
-          {
-            "text": "All calls to search_arxiv failing with 429. Possibly need to reduce max_results or avoid too many filters. Let's try minimal query without year filter, then filter ourselves.",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"All calls to search_arxiv failing with 429. Possibly need to reduce max_results or avoid too many filters. Let's try minimal query without year filter, then filter ourselves.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-be0bfa39e1d561c0\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:20",
-      "id": 15,
-      "message": {
-        "arguments": "{\"query\": \"retrieval-augmented generation\", \"max_results\": 20, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-821f91b176927f84",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-be0bfa39e1d561c0"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval-augmented generation\\\", \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-821f91b176927f84\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-be0bfa39e1d561c0\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:20",
-      "id": 16,
-      "message": {
-        "call_id": "chatcmpl-tool-821f91b176927f84",
-        "output": "{'count': 0, 'papers': [], 'summaries': []}",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-821f91b176927f84\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:21",
-      "id": 17,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a0422d0f4ace755e"
-        },
-        "summary": [
-          {
-            "text": "The tool is repeatedly failing due to rate limits or errors. Could try adjusting parameters, maybe fewer results, or use different query. Let's try a generic search for \"RAG\" and \"retrieval augmented generation\". Also maybe specifying categories.\n\n",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is repeatedly failing due to rate limits or errors. Could try adjusting parameters, maybe fewer results, or use different query. Let's try a generic search for \\\"RAG\\\" and \\\"retrieval augmented generation\\\". Also maybe specifying categories.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a0422d0f4ace755e\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:21",
-      "id": 18,
-      "message": {
-        "arguments": "{\"query\": \"RAG retrieval augmented generation\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-994a4502fbe717a1",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a0422d0f4ace755e"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"RAG retrieval augmented generation\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-994a4502fbe717a1\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a0422d0f4ace755e\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:21",
-      "id": 19,
-      "message": {
-        "call_id": "chatcmpl-tool-994a4502fbe717a1",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-994a4502fbe717a1\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=30&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:21",
-      "id": 20,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-87ac4d5c455ef423"
-        },
-        "summary": [
-          {
-            "text": "All attempts to query arXiv fail due to 429 errors. Might be a rate limit; need to space out or try different query? Could reduce max_results and year filter. Also perhaps using less complex query. Let's try a simple query \"retrieval augmented generation\" but with fewer results.",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"All attempts to query arXiv fail due to 429 errors. Might be a rate limit; need to space out or try different query? Could reduce max_results and year filter. Also perhaps using less complex query. Let's try a simple query \\\"retrieval augmented generation\\\" but with fewer results.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-87ac4d5c455ef423\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:21",
-      "id": 21,
-      "message": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-88471785c1c9fe41",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-87ac4d5c455ef423"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-88471785c1c9fe41\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-87ac4d5c455ef423\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:21",
-      "id": 22,
-      "message": {
-        "call_id": "chatcmpl-tool-88471785c1c9fe41",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-88471785c1c9fe41\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:23",
-      "id": 23,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a65af55e893bc968"
-        },
-        "summary": [
-          {
-            "text": "The tool is failing with 429 errors. Could be rate limit. Maybe need to wait? Or try smaller queries. Also can try different syntax: use just \"RAG\" and \"retrieval\" maybe. Let's try search for just \"retrieval-augmented generation\" but maybe need to URL-encode differently? The tool likely handles query string. Could try limited results: max_results: 3. Also maybe avoid \"year_min\": causing error? Let's try without year filter, then filter manually.\n\n",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing with 429 errors. Could be rate limit. Maybe need to wait? Or try smaller queries. Also can try different syntax: use just \\\"RAG\\\" and \\\"retrieval\\\" maybe. Let's try search for just \\\"retrieval-augmented generation\\\" but maybe need to URL-encode differently? The tool likely handles query string. Could try limited results: max_results: 3. Also maybe avoid \\\"year_min\\\": causing error? Let's try without year filter, then filter manually.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a65af55e893bc968\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:23",
-      "id": 24,
-      "message": {
-        "arguments": "{\"query\": \"\\\"retrieval-augmented generation\\\"\", \"max_results\": 10, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-af9d7afee71faea2",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a65af55e893bc968"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval-augmented generation\\\\\\\"\\\", \\\"max_results\\\": 10, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-af9d7afee71faea2\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a65af55e893bc968\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:23",
-      "id": 25,
-      "message": {
-        "call_id": "chatcmpl-tool-af9d7afee71faea2",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22&start=0&max_results=30&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-af9d7afee71faea2\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval-augmented+generation%22&start=0&max_results=30&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:23",
-      "id": 26,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-8ccd756ba1388cdd"
-        },
-        "summary": [
-          {
-            "text": "The tool repeatedly fails with 429 errors. Possibly due to too many requests or rate limiting. Could try a different approach: maybe lower max_results and avoid year filter. Already tried. Could also use different queries like \"RAG\" \"retrieval augmented generation\".\n\nTry search with fewer results and no year filter.",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool repeatedly fails with 429 errors. Possibly due to too many requests or rate limiting. Could try a different approach: maybe lower max_results and avoid year filter. Already tried. Could also use different queries like \\\"RAG\\\" \\\"retrieval augmented generation\\\".\\n\\nTry search with fewer results and no year filter.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8ccd756ba1388cdd\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:23",
-      "id": 27,
-      "message": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 3, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-935d04b67e33afa9",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-8ccd756ba1388cdd"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 3, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-935d04b67e33afa9\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8ccd756ba1388cdd\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:23",
-      "id": 28,
-      "message": {
-        "call_id": "chatcmpl-tool-935d04b67e33afa9",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-935d04b67e33afa9\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:25",
-      "id": 29,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a0b2506b5580ccb6"
-        },
-        "summary": [
-          {
-            "text": "The tool is repeatedly failing due to 429. Possibly the service is rate-limited; maybe we need to be more specific or reduce request size. Could try different query syntax, maybe use \"RAG\" alone but with extra filter.\n\nWe need 3 recent papers 2024+. Could consider searching with broader term \"retrieval-augmented generation\" but perhaps the API doesn't understand hyphen. Could try \"retrieval augmented generation\" again but with a larger max_results and include year filters? Already did.\n\nMaybe there is a temporary limit; we could try to get fewer results (max_results 2). Already using 3 leads to error. Let's try max_results 1 to see if works.\n\n",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is repeatedly failing due to 429. Possibly the service is rate-limited; maybe we need to be more specific or reduce request size. Could try different query syntax, maybe use \\\"RAG\\\" alone but with extra filter.\\n\\nWe need 3 recent papers 2024+. Could consider searching with broader term \\\"retrieval-augmented generation\\\" but perhaps the API doesn't understand hyphen. Could try \\\"retrieval augmented generation\\\" again but with a larger max_results and include year filters? Already did.\\n\\nMaybe there is a temporary limit; we could try to get fewer results (max_results 2). Already using 3 leads to error. Let's try max_results 1 to see if works.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a0b2506b5580ccb6\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:25",
-      "id": 30,
-      "message": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 1, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-b4614bde246d8037",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a0b2506b5580ccb6"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 1, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-b4614bde246d8037\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a0b2506b5580ccb6\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:25",
-      "id": 31,
-      "message": {
-        "call_id": "chatcmpl-tool-b4614bde246d8037",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=3&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b4614bde246d8037\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=3&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:26",
-      "id": 32,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-9ffa8fb0984ad9ef"
-        },
-        "summary": [
-          {
-            "text": "All attempts to use search_arxiv are failing with 429 unknown error. Perhaps need to reduce request load? Or the tool might be overloaded. Could try different query without spaces? maybe use plus sign? Or more generic \"RAG\". Let's try simple query \"RAG\" but that is ambiguous. try \"retrieval augmented\" only.\n\n",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"All attempts to use search_arxiv are failing with 429 unknown error. Perhaps need to reduce request load? Or the tool might be overloaded. Could try different query without spaces? maybe use plus sign? Or more generic \\\"RAG\\\". Let's try simple query \\\"RAG\\\" but that is ambiguous. try \\\"retrieval augmented\\\" only.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9ffa8fb0984ad9ef\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:26",
-      "id": 33,
-      "message": {
-        "arguments": "{\"query\": \"retrieval augmented\", \"max_results\": 10, \"year_min\": 2024, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-9b4412493cadfdd3",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-9ffa8fb0984ad9ef"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented\\\", \\\"max_results\\\": 10, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-9b4412493cadfdd3\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-9ffa8fb0984ad9ef\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:26",
-      "id": 34,
-      "message": {
-        "call_id": "chatcmpl-tool-9b4412493cadfdd3",
-        "output": "{'count': 0, 'papers': [], 'summaries': []}",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9b4412493cadfdd3\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:27",
-      "id": 35,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a2ed4aa44ede25e5"
-        },
-        "summary": [
-          {
-            "text": "It seems the search tool is failing due to 429 errors. Perhaps need to reduce queries? Could be that query format causing issues. Try a simpler query: \"RAG\" plus retrieval? Let's try \"RAG language model retrieval\"",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"It seems the search tool is failing due to 429 errors. Perhaps need to reduce queries? Could be that query format causing issues. Try a simpler query: \\\"RAG\\\" plus retrieval? Let's try \\\"RAG language model retrieval\\\"\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a2ed4aa44ede25e5\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:27",
-      "id": 36,
-      "message": {
-        "arguments": "{\"query\": \"RAG language model retrieval\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-97f4a839c52beaac",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a2ed4aa44ede25e5"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"RAG language model retrieval\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-97f4a839c52beaac\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a2ed4aa44ede25e5\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:27",
-      "id": 37,
-      "message": {
-        "call_id": "chatcmpl-tool-97f4a839c52beaac",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Alanguage%2BAND%2Ball%3Amodel%2BAND%2Ball%3Aretrieval&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-97f4a839c52beaac\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Alanguage%2BAND%2Ball%3Amodel%2BAND%2Ball%3Aretrieval&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:28",
-      "id": 38,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-81908bb7552e73ad"
-        },
-        "summary": [
-          {
-            "text": "We are hitting 429 errors, perhaps due to rate limiting. Could try smaller queries or alternative approach. Maybe we need to add more specific filters? Could search with category cs.CL and then query. Try query \"RAG\" alone? Probably many irrelevant. Let's try a less heavy query: \"retrieval augmented generation\" with lower max results and year_min=2023.\n\n",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"We are hitting 429 errors, perhaps due to rate limiting. Could try smaller queries or alternative approach. Maybe we need to add more specific filters? Could search with category cs.CL and then query. Try query \\\"RAG\\\" alone? Probably many irrelevant. Let's try a less heavy query: \\\"retrieval augmented generation\\\" with lower max results and year_min=2023.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-81908bb7552e73ad\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:28",
-      "id": 39,
-      "message": {
-        "arguments": "{\"query\": \"\\\"retrieval augmented generation\\\" cs.CL\", \"max_results\": 5, \"year_min\": 2023, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-af5d7c278bf1cc66",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-81908bb7552e73ad"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval augmented generation\\\\\\\" cs.CL\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2023, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-af5d7c278bf1cc66\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-81908bb7552e73ad\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:28",
-      "id": 40,
-      "message": {
-        "call_id": "chatcmpl-tool-af5d7c278bf1cc66",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22%2BAND%2Ball%3Acs.CL&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-af5d7c278bf1cc66\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22%2BAND%2Ball%3Acs.CL&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:29",
-      "id": 41,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-8e4f46b275408b7d"
-        },
-        "summary": [
-          {
-            "text": "The tool is failing repeatedly due to rate limit or something. Perhaps need to reduce query complexity or number of results. Let's try a broad search with less constraints: just query \"retrieval augmented generation\" and smaller max_results.",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing repeatedly due to rate limit or something. Perhaps need to reduce query complexity or number of results. Let's try a broad search with less constraints: just query \\\"retrieval augmented generation\\\" and smaller max_results.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8e4f46b275408b7d\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:29",
-      "id": 42,
-      "message": {
-        "arguments": "{\"query\": \"\\\"retrieval augmented generation\\\" \", \"max_results\": 3, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-b6fadf8d5bc3105b",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-8e4f46b275408b7d"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"\\\\\\\"retrieval augmented generation\\\\\\\" \\\", \\\"max_results\\\": 3, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-b6fadf8d5bc3105b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-8e4f46b275408b7d\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:29",
-      "id": 43,
-      "message": {
-        "call_id": "chatcmpl-tool-b6fadf8d5bc3105b",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=9&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b6fadf8d5bc3105b\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3A%22retrieval+augmented+generation%22&start=0&max_results=9&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:30",
-      "id": 44,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a10eae9723fa35a3"
-        },
-        "summary": [
-          {
-            "text": "The tool keeps failing with 429 unknown error. Possibly need to reduce query complexity or use fewer results. The tool might have rate limit; we can try a simpler query like \"RAG\".",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool keeps failing with 429 unknown error. Possibly need to reduce query complexity or use fewer results. The tool might have rate limit; we can try a simpler query like \\\"RAG\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a10eae9723fa35a3\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:30",
-      "id": 45,
-      "message": {
-        "arguments": "{\"query\": \"RAG retrieval\", \"max_results\": 5, \"year_min\": 2024, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-8d72a3ef59d4777e",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-a10eae9723fa35a3"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"RAG retrieval\\\", \\\"max_results\\\": 5, \\\"year_min\\\": 2024, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-8d72a3ef59d4777e\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a10eae9723fa35a3\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:30",
-      "id": 46,
-      "message": {
-        "call_id": "chatcmpl-tool-8d72a3ef59d4777e",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Aretrieval&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8d72a3ef59d4777e\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3ARAG%2BAND%2Ball%3Aretrieval&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:31",
-      "id": 47,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-ad44dbcdf620d8a8"
-        },
-        "summary": [
-          {
-            "text": "The search tool keeps failing with 429. Possibly the API is rate limiting. Might need to retry with more specific query or fewer results. The user wants 3 recent papers about retrieval-augmented generation (RAG) 2024+. I can attempt to use other synonyms like \"retrieval augmented generation\" without hyphen. Already tried. Could be there's limited matches; maybe need to broaden search without year filter to get results then filter manually. Let's try search without year_min, just recent, with max 20.",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool keeps failing with 429. Possibly the API is rate limiting. Might need to retry with more specific query or fewer results. The user wants 3 recent papers about retrieval-augmented generation (RAG) 2024+. I can attempt to use other synonyms like \\\"retrieval augmented generation\\\" without hyphen. Already tried. Could be there's limited matches; maybe need to broaden search without year filter to get results then filter manually. Let's try search without year_min, just recent, with max 20.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ad44dbcdf620d8a8\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:31",
-      "id": 48,
-      "message": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 20, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-a7ace9088984a0a3",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-ad44dbcdf620d8a8"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 20, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-a7ace9088984a0a3\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-ad44dbcdf620d8a8\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:31",
-      "id": 49,
-      "message": {
-        "call_id": "chatcmpl-tool-a7ace9088984a0a3",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a7ace9088984a0a3\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=60&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:32",
-      "id": 50,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-aaa677066cc70d62"
-        },
-        "summary": [
-          {
-            "text": "The tool is consistently failing due to 429. Possibly need to wait or try alternative query formats, maybe limit results lower? Already low. Could be hitting rate limit. We could attempt a different approach: use categories like cs.IR. Let's try a simple search for \"retrieval augmented generation\" but with fewer results maybe 3.",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is consistently failing due to 429. Possibly need to wait or try alternative query formats, maybe limit results lower? Already low. Could be hitting rate limit. We could attempt a different approach: use categories like cs.IR. Let's try a simple search for \\\"retrieval augmented generation\\\" but with fewer results maybe 3.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-aaa677066cc70d62\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:32",
-      "id": 51,
-      "message": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 3, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-beb03beb669eebc2",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-aaa677066cc70d62"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 3, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-beb03beb669eebc2\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-aaa677066cc70d62\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:32",
-      "id": 52,
-      "message": {
-        "call_id": "chatcmpl-tool-beb03beb669eebc2",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-beb03beb669eebc2\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Aaugmented%2BAND%2Ball%3Ageneration&start=0&max_results=9&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:34",
-      "id": 53,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-936a4c91ad9a2f59"
-        },
-        "summary": [
-          {
-            "text": "The tool is failing with 429 errors, possibly due to rate limiting or malformed query. We need to keep trying perhaps with simpler queries or different parameters.\n\nWe could try just searching for \"RAG\" but that might be ambiguous. Could also search using category cs.AI with phrase.\n\nTry query: \"retrieval-augmented generation\" with lower max_results maybe 5. Already tried. Could use wildcard? Maybe arxiv not handling dash well. Could try \"retrieval augmented generation\" with quotes removed.\n\nBut many attempts gave error. Could be that the API is currently rate limited; maybe we need to wait? Not possible.\n\nAlternative: Use different query: \"retrieval augmented language model\" ?\n\nLet's try a different approach: Use categories like \"cs.CL\" and query \"retrieval augmented generation\" without quotes.\n\n",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing with 429 errors, possibly due to rate limiting or malformed query. We need to keep trying perhaps with simpler queries or different parameters.\\n\\nWe could try just searching for \\\"RAG\\\" but that might be ambiguous. Could also search using category cs.AI with phrase.\\n\\nTry query: \\\"retrieval-augmented generation\\\" with lower max_results maybe 5. Already tried. Could use wildcard? Maybe arxiv not handling dash well. Could try \\\"retrieval augmented generation\\\" with quotes removed.\\n\\nBut many attempts gave error. Could be that the API is currently rate limited; maybe we need to wait? Not possible.\\n\\nAlternative: Use different query: \\\"retrieval augmented language model\\\" ?\\n\\nLet's try a different approach: Use categories like \\\"cs.CL\\\" and query \\\"retrieval augmented generation\\\" without quotes.\\n\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-936a4c91ad9a2f59\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:34",
-      "id": 54,
-      "message": {
-        "arguments": "{\"query\": \"retrieval augmented generation\", \"max_results\": 10, \"categories\": [\"cs.CL\"], \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-9e8e435079f4ef2f",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-936a4c91ad9a2f59"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval augmented generation\\\", \\\"max_results\\\": 10, \\\"categories\\\": [\\\"cs.CL\\\"], \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-9e8e435079f4ef2f\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-936a4c91ad9a2f59\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:34",
-      "id": 55,
-      "message": {
-        "call_id": "chatcmpl-tool-9e8e435079f4ef2f",
-        "output": "{'count': 0, 'papers': [], 'summaries': []}",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9e8e435079f4ef2f\", \"output\": \"{'count': 0, 'papers': [], 'summaries': []}\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:35",
-      "id": 56,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b194b3b0faf71cf0"
-        },
-        "summary": [
-          {
-            "text": "The tool is failing constantly with 429 errors. Maybe we need to adjust query to be less extensive. Maybe include author name? Could try \"RAG\" alone but that gave errors. Perhaps the API is rate-limited. Could attempt fewer results and perhaps no year filter? Already did. Could try with shorter query \"retrieval generation\".",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The tool is failing constantly with 429 errors. Maybe we need to adjust query to be less extensive. Maybe include author name? Could try \\\"RAG\\\" alone but that gave errors. Perhaps the API is rate-limited. Could attempt fewer results and perhaps no year filter? Already did. Could try with shorter query \\\"retrieval generation\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b194b3b0faf71cf0\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:35",
-      "id": 57,
-      "message": {
-        "arguments": "{\"query\": \"retrieval generation\", \"max_results\": 5, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-a2671889a1a72d26",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b194b3b0faf71cf0"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"retrieval generation\\\", \\\"max_results\\\": 5, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-a2671889a1a72d26\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b194b3b0faf71cf0\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:35",
-      "id": 58,
-      "message": {
-        "call_id": "chatcmpl-tool-a2671889a1a72d26",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a2671889a1a72d26\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aretrieval%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:36",
-      "id": 59,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b3f7921073d30e8d"
-        },
-        "summary": [
-          {
-            "text": "The search tool repeatedly errors (429). Possibly rate-limited. Need to adjust maybe less results? Already using small. Could be that query syntax causing issue. Might need to encode differently? The tool expects parameters: query string, max_results, etc. Maybe need to use simple keywords like \"RAG\" is ambiguous. Let's try a generic search for \"retrieval augmented generation\" without quotes, but earlier gave error. Possibly the API is down; we might need to fallback: inform user of failure and ask to try again later. But we can try one more with different combination: \"retrieval-augmented generation\" maybe hyphen causing issue. Could try \"augmented generation retrieval\". Let's try small query \"RAG\" but that's ambiguous, many results. Let's try \"knowledge retrieval generation\".",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search tool repeatedly errors (429). Possibly rate-limited. Need to adjust maybe less results? Already using small. Could be that query syntax causing issue. Might need to encode differently? The tool expects parameters: query string, max_results, etc. Maybe need to use simple keywords like \\\"RAG\\\" is ambiguous. Let's try a generic search for \\\"retrieval augmented generation\\\" without quotes, but earlier gave error. Possibly the API is down; we might need to fallback: inform user of failure and ask to try again later. But we can try one more with different combination: \\\"retrieval-augmented generation\\\" maybe hyphen causing issue. Could try \\\"augmented generation retrieval\\\". Let's try small query \\\"RAG\\\" but that's ambiguous, many results. Let's try \\\"knowledge retrieval generation\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b3f7921073d30e8d\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:36",
-      "id": 60,
-      "message": {
-        "arguments": "{\"query\": \"knowledge retrieval generation\", \"max_results\": 5, \"sort_by\": \"recent\"}",
-        "call_id": "chatcmpl-tool-97297e1164730c4e",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gpt-oss-120b",
-          "response_id": "chatcmpl-b3f7921073d30e8d"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"query\\\": \\\"knowledge retrieval generation\\\", \\\"max_results\\\": 5, \\\"sort_by\\\": \\\"recent\\\"}\", \"call_id\": \"chatcmpl-tool-97297e1164730c4e\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-b3f7921073d30e8d\"}}",
-      "session_id": "baseline-rag_grounding-attempt-1"
-    },
-    {
-      "created_at": "2026-05-16 05:03:36",
-      "id": 61,
-      "message": {
-        "call_id": "chatcmpl-tool-97297e1164730c4e",
-        "output": "An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aknowledge%2BAND%2Ball%3Aretrieval%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-97297e1164730c4e\", \"output\": \"An error occurred while running the tool. Please try again. Error: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3Aknowledge%2BAND%2Ball%3Aretrieval%2BAND%2Ball%3Ageneration&start=0&max_results=15&sortBy=lastUpdatedDate&sortOrder=descending\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"Separating Semantic Competition from Context Length in RAG Reading | Vyzantinos\\u202fRepantis, Ameya\\u202fGawde, Harshvardhan\\u202fSingh, Rohit\\u202fAlekar, Cien\\u202fZhang, Svetlana\\u202fKarslioglu, Akash\\u202fVishwakarma | 2026 | 2605.27294 | https://arxiv.org/abs/2605.27294v1  \\nDetecting Is Not Resolving: The Monitoring Control Gap in Retrieval Augmented LLMs | Zhe\\u202fYu, Wenpeng\\u202fXing, Chen\\u202fYe, Xuyang\\u202fTeng, Bo\\u202fYang, Changting\\u202fLin, Meng\\u202fHan | 2026 | 2605.27157 | https://arxiv.org/abs/2605.27157v1  \\nAPEX-Searcher: Refining Credit Assignment with Subgoaling for Agentic Retrieval\\u2011Augmented Generation | Kun\\u202fChen, Qingchao\\u202fKong, Zhao\\u202fFeifei, Wenji\\u202fMao | 2026 | 2603.13853 | https://arxiv.org/abs/2603.13853v3\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gpt-oss-120b\", \"response_id\": \"chatcmpl-a5af30ffa3ee4ad6\"}}",
       "session_id": "baseline-rag_grounding-attempt-1"
     }
   ],
   "session_count": 1,
   "sessions": [
     {
-      "created_at": "2026-05-16 05:03:16",
+      "created_at": "2026-05-27 21:28:10",
       "session_id": "baseline-rag_grounding-attempt-1",
-      "updated_at": "2026-05-16 05:03:36"
+      "updated_at": "2026-05-27 21:28:15"
     }
   ],
   "sqlite_path": "evaluation/artifacts/api-gpt-oss-120b/rag_grounding/trial-04/history.sqlite"

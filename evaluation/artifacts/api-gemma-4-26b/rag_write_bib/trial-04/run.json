@@ -1,6 +1,6 @@
 {
   "checks": [],
-  "duration_seconds": 3.6161676670017187,
+  "duration_seconds": 5.588827957981266,
   "execution_mode": "agent_static",
   "normalized_score": 0.875,
   "passed": false,
@@ -13,12 +13,12 @@
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 3.6161676670017187,
-      "final_answer": "I have found 3 papers about RAG from 2025 and appended them to `./references.bib`.\n\n**Papers added:**\n1. **Retrieval-Augmented Generation for Enterprise QA** (2509.10001)\n2. **RAG with Structured Knowledge Graphs** (2508.10002)\n3. **RAG Evaluation Without Human Labels** (2507.10003)",
+      "duration_seconds": 5.588827957981266,
+      "final_answer": "I have found 3 papers about \"Retrieval-Augmented Generation\" published in 2025 and appended them to `./references.bib`.\n\n**Selected Papers:**\n1. **Retrieval-Augmented Generation for Enterprise QA** (2509.10001)\n2. **RAG with Structured Knowledge Graphs** (2508.10002)\n3. **RAG Evaluation Without Human Labels** (2507.10003)",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
-      "prompt": "Find 3 papers about RAG after 2024 and append them to ./references.bib.",
+      "prompt": "Search arXiv for exactly 3 papers about RAG published in 2025 or later, select exactly those 3 papers, and append them to `./references.bib`.",
       "selected_ids": [
         "2509.10001",
         "2508.10002",
@@ -27,25 +27,28 @@
       "tool_calls": [
         {
           "arguments": {
-            "categories": "",
-            "keywords": "RAG",
-            "max_results": 10,
+            "categories": [],
+            "max_results": 3,
             "query": "RAG",
+            "recent_years": 1,
             "sort_by": "recent",
+            "year_max": 2026,
             "year_min": 2025
           },
           "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='RAG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
+          "output": {
+            "count": 0,
+            "papers": [],
+            "summaries": []
+          }
         },
         {
           "arguments": {
             "categories": [],
-            "keywords": [
-              "RAG"
-            ],
-            "max_results": 10,
-            "query": "RAG",
+            "max_results": 3,
+            "query": "Retrieval-Augmented Generation",
             "sort_by": "recent",
+            "year_max": 2026,
             "year_min": 2025
           },
           "name": "search_arxiv",
@@ -209,21 +212,21 @@
         }
       ],
       "usage": {
-        "input_tokens": 14132,
-        "output_tokens": 952,
+        "input_tokens": 14053,
+        "output_tokens": 1595,
         "requests": 5,
-        "total_tokens": 15084
+        "total_tokens": 15648
       }
     }
   ],
   "usage": {
-    "input_tokens": 14132,
-    "output_tokens": 952,
+    "input_tokens": 14053,
+    "output_tokens": 1595,
     "requests": 5,
-    "total_tokens": 15084
+    "total_tokens": 15648
   },
   "validation_notes": [
-    "search_arxiv should request exactly 3 papers"
+    "search_arxiv arguments did not match the RAG bibliography prompt"
   ],
   "variant": {
     "model": "api-gemma-4-26b",

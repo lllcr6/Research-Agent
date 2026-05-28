@@ -182,6 +182,9 @@ def _evaluate_live_scenario(
     trial_dir: Path,
     bibliography_path: Path | None = None,
     max_turns: int = 20,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
     retries_on_rate_limit: int = 2,
     retry_delay_seconds: float = 0.5,
 ) -> dict[str, Any]:
@@ -198,7 +201,7 @@ def _evaluate_live_scenario(
         session_key = f"{_slug(variant.name)}-{spec.scenario_id}-attempt-{attempt + 1}"
         agent = build_agent(
             model_name=resolve_model_name(variant.model or None),
-            client=load_client(),
+            client=load_client(backend=backend, backend_url=backend_url, api_key=api_key),
         )
         session = SQLiteSession(
             session_id=session_key,
@@ -370,6 +373,9 @@ def evaluate_live_scenario(
     output_dir: Path,
     bibliography_path: Path | None = None,
     max_turns: int = 20,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
 ) -> dict[str, Any]:
     trial_dir = output_dir / _variant_artifact_slug(variant) / spec.scenario_id / f"trial-{trial:02d}"
     artifact = _evaluate_live_scenario(
@@ -379,6 +385,9 @@ def evaluate_live_scenario(
         trial_dir=trial_dir,
         bibliography_path=bibliography_path,
         max_turns=max_turns,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
     )
     return artifact
 
@@ -391,6 +400,9 @@ def evaluate_suite(
     output_dir: Path,
     bibliography_path: Path | None = None,
     max_turns: int = 20,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
     progress: EvaluationProgress | None = None,
     write_comparison: bool = True,
 ) -> dict[str, Any]:
@@ -411,6 +423,9 @@ def evaluate_suite(
                     output_dir=output_dir,
                     bibliography_path=bibliography_path,
                     max_turns=max_turns,
+                    backend=backend,
+                    backend_url=backend_url,
+                    api_key=api_key,
                 )
                 trial_artifacts.append(artifact)
                 if progress is not None:
@@ -437,6 +452,22 @@ def evaluate_suite(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run the live grounded evaluation against the real agent")
     parser.add_argument("--output-dir", default="evaluation/live-runs", help="Directory for live artifacts")
+    parser.add_argument(
+        "--backend",
+        choices=["openai", "ollama"],
+        default=None,
+        help="Model backend override",
+    )
+    parser.add_argument(
+        "--backend-url",
+        default=None,
+        help="Backend base URL override (used for either backend, otherwise falls back to .env)",
+    )
+    parser.add_argument(
+        "--api-key",
+        default=None,
+        help="Backend API key override (primarily for OpenAI-compatible backends)",
+    )
     parser.add_argument("--model", default=None, help="Optional Triton model override")
     parser.add_argument("--variant", default="live", help="Variant name to label the run")
     parser.add_argument("--trials", type=int, default=1, help="How many times to run each fixed live prompt")
@@ -455,5 +486,8 @@ def main(argv: list[str] | None = None) -> None:
         trials=args.trials,
         output_dir=Path(args.output_dir),
         bibliography_path=Path(args.bibliography).expanduser() if args.bibliography else None,
+        backend=args.backend,
+        backend_url=args.backend_url,
+        api_key=args.api_key,
     )
     print(json.dumps(report, indent=2, sort_keys=True))

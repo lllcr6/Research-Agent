@@ -1,425 +1,397 @@
 {
-  "message_count": 26,
+  "message_count": 24,
   "messages": [
     {
-      "created_at": "2026-05-16 04:51:53",
+      "created_at": "2026-05-27 21:03:44",
       "id": 1,
       "message": {
-        "content": "Find 2 papers about AI agents and append them to ./references.bib.",
+        "content": "Search arXiv for exactly 2 papers about AI agents published in 2026 or later, select exactly those 2 papers, and append them to `./references.bib`.",
         "role": "user"
       },
-      "raw_message_data": "{\"content\": \"Find 2 papers about AI agents and append them to ./references.bib.\", \"role\": \"user\"}",
+      "raw_message_data": "{\"content\": \"Search arXiv for exactly 2 papers about AI agents published in 2026 or later, select exactly those 2 papers, and append them to `./references.bib`.\", \"role\": \"user\"}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:54",
+      "created_at": "2026-05-27 21:03:46",
       "id": 2,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-beb30bf7e18743f3"
+          "response_id": "chatcmpl-85cc301c5e3f171f"
         },
         "summary": [
           {
-            "text": "The user wants to find 2 papers about \"AI agents\" and then append them to a bibliography file named `./references.bib`.\n\nFirst, I need to search for papers about \"AI agents\". I'll use `search_arxiv` for this. I'll specify `max_results=5` to have a few options to choose from, and I'll set `query=\"AI agents\"`. I don't have specific categories, years, or sort orders, so I'll use defaults/reasonable values.\n\nSecond, once I get the results, I will select 2 papers using `select_papers`.\n\nThird, I will append these selected papers to `./references.bib` using `write_bibliography` with `append=True`.\n\nLet's start with the search.",
+            "text": "The user wants to:\n1. Search arXiv for exactly 2 papers about \"AI agents\" published in 2026 or later.\n2. Select those 2 papers.\n3. Append them to `./references.bib`.\n\nFirst, I need to perform the search.\n- `query`: \"AI agents\"\n- `max_results`: 2 (user specified \"exactly 2\")\n- `year_min`: 2026\n- `sort_by`: \"relevance\" (or \"recent\", but relevance is standard)\n\nWait, 2026 is in the future. arXiv might not have papers from 2026 yet. I should try searching with `year_min=2026`. If it returns nothing, I'll explain that.\n\nWait, the `search_arxiv` tool parameters:\n`query`, `max_results`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`.\nNote that `categories` is required by the tool definition according to the schema, but it says \"Optional\" in the description. I'll check the tool definition. `categories` is in `properties` but is it in `required`?\nThe `required` list for `search_arxiv` is `[query, max_results, categories, year_min, year_max, recent_years, sort_by]`.\nThis is strange. Usually, optional parameters aren't in the `required` list.\nIf I MUST provide all of them:\n- `categories`: I'll try to find a relevant category or just pass an empty list if allowed, or a general one like `cs.AI`.\n- `year_min`: 2026\n- `year_max`: (I'll use a large number or whatever is appropriate, but since 2026 is the start, maybe 2030)\n- `recent_years`: (I'll set to 1 or something, though `year_min` covers it)\n- `sort_by`: \"relevance\"\n\nActually, I'll try to call it with the parameters requested.\nWait, I'll check if I can find any papers. If I can't find any papers from 2026, I'll have to tell the user.\n\nLet's construct the tool call.\n`search_arxiv(query=\"AI agents\", max_results=2, categories=[\"cs.AI\"], year_min=2026, year_max=2030, recent_years=1, sort_by=\"relevance\")`\nWait, `categories` is a list of strings.\nThe prompt says \"exactly 2 papers about AI agents published in 2026 or later\".\n\nStep 1: `search_arxiv`\nStep 2: `select_papers`\nStep 3: `write_bibliography` with `append=true` and `path=\"./references.bib\"`\n\nLet's start with the search.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find 2 papers about \\\"AI agents\\\" and then append them to a bibliography file named `./references.bib`.\\n\\nFirst, I need to search for papers about \\\"AI agents\\\". I'll use `search_arxiv` for this. I'll specify `max_results=5` to have a few options to choose from, and I'll set `query=\\\"AI agents\\\"`. I don't have specific categories, years, or sort orders, so I'll use defaults/reasonable values.\\n\\nSecond, once I get the results, I will select 2 papers using `select_papers`.\\n\\nThird, I will append these selected papers to `./references.bib` using `write_bibliography` with `append=True`.\\n\\nLet's start with the search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-beb30bf7e18743f3\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to:\\n1. Search arXiv for exactly 2 papers about \\\"AI agents\\\" published in 2026 or later.\\n2. Select those 2 papers.\\n3. Append them to `./references.bib`.\\n\\nFirst, I need to perform the search.\\n- `query`: \\\"AI agents\\\"\\n- `max_results`: 2 (user specified \\\"exactly 2\\\")\\n- `year_min`: 2026\\n- `sort_by`: \\\"relevance\\\" (or \\\"recent\\\", but relevance is standard)\\n\\nWait, 2026 is in the future. arXiv might not have papers from 2026 yet. I should try searching with `year_min=2026`. If it returns nothing, I'll explain that.\\n\\nWait, the `search_arxiv` tool parameters:\\n`query`, `max_results`, `categories`, `year_min`, `year_max`, `recent_years`, `sort_by`.\\nNote that `categories` is required by the tool definition according to the schema, but it says \\\"Optional\\\" in the description. I'll check the tool definition. `categories` is in `properties` but is it in `required`?\\nThe `required` list for `search_arxiv` is `[query, max_results, categories, year_min, year_max, recent_years, sort_by]`.\\nThis is strange. Usually, optional parameters aren't in the `required` list.\\nIf I MUST provide all of them:\\n- `categories`: I'll try to find a relevant category or just pass an empty list if allowed, or a general one like `cs.AI`.\\n- `year_min`: 2026\\n- `year_max`: (I'll use a large number or whatever is appropriate, but since 2026 is the start, maybe 2030)\\n- `recent_years`: (I'll set to 1 or something, though `year_min` covers it)\\n- `sort_by`: \\\"relevance\\\"\\n\\nActually, I'll try to call it with the parameters requested.\\nWait, I'll check if I can find any papers. If I can't find any papers from 2026, I'll have to tell the user.\\n\\nLet's construct the tool call.\\n`search_arxiv(query=\\\"AI agents\\\", max_results=2, categories=[\\\"cs.AI\\\"], year_min=2026, year_max=2030, recent_years=1, sort_by=\\\"relevance\\\")`\\nWait, `categories` is a list of strings.\\nThe prompt says \\\"exactly 2 papers about AI agents published in 2026 or later\\\".\\n\\nStep 1: `search_arxiv`\\nStep 2: `select_papers`\\nStep 3: `write_bibliography` with `append=true` and `path=\\\"./references.bib\\\"`\\n\\nLet's start with the search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-85cc301c5e3f171f\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:54",
+      "created_at": "2026-05-27 21:03:46",
       "id": 3,
       "message": {
-        "arguments": "{\"categories\": \"cs.AI,cs.LG\", \"keywords\": \"AI agents\", \"max_results\": 5, \"query\": \"AI agents\", \"sort_by\": \"relevance\"}",
-        "call_id": "chatcmpl-tool-b23d680b0b33fc92",
+        "arguments": "{\"categories\": [\"cs.AI\"], \"max_results\": 2, \"query\": \"AI agents\", \"recent_years\": 1, \"sort_by\": \"relevance\", \"year_max\": 2030, \"year_min\": 2026}",
+        "call_id": "chatcmpl-tool-9846a3408980f982",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-beb30bf7e18743f3"
+          "response_id": "chatcmpl-85cc301c5e3f171f"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": \\\"cs.AI,cs.LG\\\", \\\"keywords\\\": \\\"AI agents\\\", \\\"max_results\\\": 5, \\\"query\\\": \\\"AI agents\\\", \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-b23d680b0b33fc92\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-beb30bf7e18743f3\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.AI\\\"], \\\"max_results\\\": 2, \\\"query\\\": \\\"AI agents\\\", \\\"recent_years\\\": 1, \\\"sort_by\\\": \\\"relevance\\\", \\\"year_max\\\": 2030, \\\"year_min\\\": 2026}\", \"call_id\": \"chatcmpl-tool-9846a3408980f982\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-85cc301c5e3f171f\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:54",
+      "created_at": "2026-05-27 21:03:46",
       "id": 4,
       "message": {
-        "call_id": "chatcmpl-tool-b23d680b0b33fc92",
-        "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.AI,cs.LG', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+        "call_id": "chatcmpl-tool-9846a3408980f982",
+        "output": "{'count': 2, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b23d680b0b33fc92\", \"output\": \"An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 2 validation errors for search_arxiv_args\\nkeywords\\n  Input should be a valid list [type=list_type, input_value='AI agents', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\\ncategories\\n  Input should be a valid list [type=list_type, input_value='cs.AI,cs.LG', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9846a3408980f982\", \"output\": \"{'count': 2, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:54",
+      "created_at": "2026-05-27 21:03:46",
       "id": 5,
       "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-ac70e173fe808d87"
-        },
-        "summary": [
-          {
-            "text": "The previous tool call failed because `keywords` and `categories` were passed as strings instead of lists. I need to fix the arguments for `search_arxiv`.\n\nUser request: \"Find 2 papers about AI agents and append them to ./references.bib.\"\n\nPlan:\n1. Search for papers about \"AI agents\" using correct list formats for `keywords` and `categories`.\n2. Select 2 papers.\n3. Append them to `./references.bib`.",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous tool call failed because `keywords` and `categories` were passed as strings instead of lists. I need to fix the arguments for `search_arxiv`.\\n\\nUser request: \\\"Find 2 papers about AI agents and append them to ./references.bib.\\\"\\n\\nPlan:\\n1. Search for papers about \\\"AI agents\\\" using correct list formats for `keywords` and `categories`.\\n2. Select 2 papers.\\n3. Append them to `./references.bib`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-ac70e173fe808d87\"}}",
-      "session_id": "baseline-ai_agents_append-trial-2"
-    },
-    {
-      "created_at": "2026-05-16 04:51:54",
-      "id": 6,
-      "message": {
-        "arguments": "{\"categories\": [\"cs.AI\", \"cs.LG\"], \"keywords\": [\"AI agents\"], \"max_results\": 5, \"query\": \"AI agents\", \"sort_by\": \"relevance\"}",
-        "call_id": "chatcmpl-tool-8b454c74bfdd86da",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-ac70e173fe808d87"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.AI\\\", \\\"cs.LG\\\"], \\\"keywords\\\": [\\\"AI agents\\\"], \\\"max_results\\\": 5, \\\"query\\\": \\\"AI agents\\\", \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-8b454c74bfdd86da\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-ac70e173fe808d87\"}}",
-      "session_id": "baseline-ai_agents_append-trial-2"
-    },
-    {
-      "created_at": "2026-05-16 04:51:54",
-      "id": 7,
-      "message": {
-        "call_id": "chatcmpl-tool-8b454c74bfdd86da",
-        "output": "{'count': 1, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8b454c74bfdd86da\", \"output\": \"{'count': 1, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-ai_agents_append-trial-2"
-    },
-    {
-      "created_at": "2026-05-16 04:51:55",
-      "id": 8,
-      "message": {
-        "id": "__fake_id__",
-        "provider_data": {
-          "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-9877734d14e26aa3"
-        },
-        "summary": [
-          {
-            "text": "The previous search only returned one paper: \"A Survey of AI Agents for Scientific Workflows\". The user asked for 2 papers. I should try searching again, perhaps with a broader query or without the specific categories to find more results, or just try to find another one. Actually, the `count` was 1, which might mean there weren't many relevant papers found with those specific constraints, or the search was too restrictive.\n\nWait, the `count` is 1. I need 2. I'll try a broader search.",
-            "type": "summary_text"
-          }
-        ],
-        "type": "reasoning"
-      },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The previous search only returned one paper: \\\"A Survey of AI Agents for Scientific Workflows\\\". The user asked for 2 papers. I should try searching again, perhaps with a broader query or without the specific categories to find more results, or just try to find another one. Actually, the `count` was 1, which might mean there weren't many relevant papers found with those specific constraints, or the search was too restrictive.\\n\\nWait, the `count` is 1. I need 2. I'll try a broader search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-9877734d14e26aa3\"}}",
-      "session_id": "baseline-ai_agents_append-trial-2"
-    },
-    {
-      "created_at": "2026-05-16 04:51:55",
-      "id": 9,
-      "message": {
-        "arguments": "{\"categories\": [\"cs.AI\", \"cs.LG\", \"cs.CL\"], \"keywords\": [\"agent\"], \"max_results\": 10, \"query\": \"AI agents\", \"sort_by\": \"relevance\"}",
-        "call_id": "chatcmpl-tool-80447d6ad765360b",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-9877734d14e26aa3"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.AI\\\", \\\"cs.LG\\\", \\\"cs.CL\\\"], \\\"keywords\\\": [\\\"agent\\\"], \\\"max_results\\\": 10, \\\"query\\\": \\\"AI agents\\\", \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-80447d6ad765360b\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-9877734d14e26aa3\"}}",
-      "session_id": "baseline-ai_agents_append-trial-2"
-    },
-    {
-      "created_at": "2026-05-16 04:51:55",
-      "id": 10,
-      "message": {
-        "call_id": "chatcmpl-tool-80447d6ad765360b",
-        "output": "{'count': 3, 'papers': [{'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-80447d6ad765360b\", \"output\": \"{'count': 3, 'papers': [{'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-ai_agents_append-trial-2"
-    },
-    {
-      "created_at": "2026-05-16 04:51:55",
-      "id": 11,
-      "message": {
-        "arguments": "{\"arxiv_ids\": [\"2601.00002v1\", \"2603.30002v1\"]}",
-        "call_id": "chatcmpl-tool-893f37b9bc3c244a",
+        "arguments": "{\"arxiv_ids\": [\"2601.00001v1\", \"2601.00002v1\"]}",
+        "call_id": "chatcmpl-tool-9376bde31b71727f",
         "id": "__fake_id__",
         "name": "select_papers",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-b26e8e39e97e0f1c"
+          "response_id": "chatcmpl-addbf2f5706e77bd"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2601.00002v1\\\", \\\"2603.30002v1\\\"]}\", \"call_id\": \"chatcmpl-tool-893f37b9bc3c244a\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b26e8e39e97e0f1c\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2601.00001v1\\\", \\\"2601.00002v1\\\"]}\", \"call_id\": \"chatcmpl-tool-9376bde31b71727f\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-addbf2f5706e77bd\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:55",
-      "id": 12,
+      "created_at": "2026-05-27 21:03:46",
+      "id": 6,
       "message": {
-        "call_id": "chatcmpl-tool-893f37b9bc3c244a",
-        "output": "{'selected_ids': ['2601.00002', '2603.30002'], 'selected_papers': [{'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}]}",
+        "call_id": "chatcmpl-tool-9376bde31b71727f",
+        "output": "{'selected_ids': ['2601.00001', '2601.00002'], 'selected_papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}]}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-893f37b9bc3c244a\", \"output\": \"{'selected_ids': ['2601.00002', '2603.30002'], 'selected_papers': [{'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}]}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9376bde31b71727f\", \"output\": \"{'selected_ids': ['2601.00001', '2601.00002'], 'selected_papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}]}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:55",
-      "id": 13,
+      "created_at": "2026-05-27 21:03:46",
+      "id": 7,
       "message": {
         "arguments": "{\"append\": true, \"path\": \"./references.bib\"}",
-        "call_id": "chatcmpl-tool-846fd93fd6f4ed61",
+        "call_id": "chatcmpl-tool-86578c3034aa70e8",
         "id": "__fake_id__",
         "name": "write_bibliography",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-82d61320e3f7054a"
+          "response_id": "chatcmpl-b35a4eba52563c9c"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"append\\\": true, \\\"path\\\": \\\"./references.bib\\\"}\", \"call_id\": \"chatcmpl-tool-846fd93fd6f4ed61\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-82d61320e3f7054a\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"append\\\": true, \\\"path\\\": \\\"./references.bib\\\"}\", \"call_id\": \"chatcmpl-tool-86578c3034aa70e8\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b35a4eba52563c9c\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:55",
-      "id": 14,
+      "created_at": "2026-05-27 21:03:46",
+      "id": 8,
       "message": {
-        "call_id": "chatcmpl-tool-846fd93fd6f4ed61",
-        "output": "{'bibliography': {'path': 'references.bib', 'written_ids': ['2601.00002', '2603.30002'], 'skipped_ids': [], 'entry_count': 2}, 'selected_ids': ['2601.00002', '2603.30002']}",
+        "call_id": "chatcmpl-tool-86578c3034aa70e8",
+        "output": "{'bibliography': {'path': 'references.bib', 'written_ids': ['2601.00001', '2601.00002'], 'skipped_ids': [], 'entry_count': 2}, 'selected_ids': ['2601.00001', '2601.00002']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-846fd93fd6f4ed61\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2601.00002', '2603.30002'], 'skipped_ids': [], 'entry_count': 2}, 'selected_ids': ['2601.00002', '2603.30002']}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-86578c3034aa70e8\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2601.00001', '2601.00002'], 'skipped_ids': [], 'entry_count': 2}, 'selected_ids': ['2601.00001', '2601.00002']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:56",
-      "id": 15,
+      "created_at": "2026-05-27 21:03:47",
+      "id": 9,
       "message": {
         "content": [
           {
             "annotations": [],
             "logprobs": [],
-            "text": "I have found two papers about AI agents and appended them to `./references.bib`:\n\n1. **Planning with Autonomous Agents** (arXiv:2601.00002)\n2. **Offline Policy Optimization for Agents** (arXiv:2603.30002)",
+            "text": "I have searched for papers about AI agents published in 2026 or later, selected the two found papers, and appended them to `./references.bib`.\n\n**Selected Papers:**\n1. **A Survey of AI Agents for Scientific Workflows** (2601.00001v1)\n2. **Planning with Autonomous Agents** (2601.00002v1)",
             "type": "output_text"
           }
         ],
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-a54dcc2b998aafbe"
+          "response_id": "chatcmpl-a8aa461f3710cb0d"
         },
         "role": "assistant",
         "status": "completed",
         "type": "message"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have found two papers about AI agents and appended them to `./references.bib`:\\n\\n1. **Planning with Autonomous Agents** (arXiv:2601.00002)\\n2. **Offline Policy Optimization for Agents** (arXiv:2603.30002)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a54dcc2b998aafbe\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have searched for papers about AI agents published in 2026 or later, selected the two found papers, and appended them to `./references.bib`.\\n\\n**Selected Papers:**\\n1. **A Survey of AI Agents for Scientific Workflows** (2601.00001v1)\\n2. **Planning with Autonomous Agents** (2601.00002v1)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a8aa461f3710cb0d\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:56",
-      "id": 16,
+      "created_at": "2026-05-27 21:03:47",
+      "id": 10,
       "message": {
-        "content": "Add 1 more paper about tool-using LLMs and append it to the same bibliography.",
+        "content": "Search arXiv for exactly 1 additional paper about tool-using LLMs published in 2026 or later, select exactly that paper, and append it to the same bibliography file `./references.bib`.",
         "role": "user"
       },
-      "raw_message_data": "{\"content\": \"Add 1 more paper about tool-using LLMs and append it to the same bibliography.\", \"role\": \"user\"}",
+      "raw_message_data": "{\"content\": \"Search arXiv for exactly 1 additional paper about tool-using LLMs published in 2026 or later, select exactly that paper, and append it to the same bibliography file `./references.bib`.\", \"role\": \"user\"}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:56",
+      "created_at": "2026-05-27 21:03:48",
+      "id": 11,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-931393a3020c4381"
+        },
+        "summary": [
+          {
+            "text": "The user wants to find exactly 1 more paper about \"tool-using LLMs\" published in 2026 or later.\nAfter finding it, I need to select it and append it to the existing `./references.bib`.\n\n1.  **Search**: Use `search_arxiv` with `query=\"tool-using LLMs\"`, `max_results=1`, `year_min=2026`.\n2.  **Select**: Use `select_papers` with the ID of the found paper. Note that the user says \"additional\", and `select_papers` *replaces* the selection in session state based on the tool definition (\"Call this when you want the current working set of selected papers to match the provided arXiv IDs exactly\"). However, the goal is to append to the bibliography.\n    Wait, `write_bibliography` with `append=True` uses the *currently selected papers*.\n    If I call `select_papers` with only the *new* paper, `write_bibliography(append=True)` will only add that one paper to the `.bib` file. This is correct for \"appending\".\n3.  **Write Bibliography**: Call `write_bibliography` with `path=\"./references.bib\"` and `append=True`.\n\nLet's start by searching.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to find exactly 1 more paper about \\\"tool-using LLMs\\\" published in 2026 or later.\\nAfter finding it, I need to select it and append it to the existing `./references.bib`.\\n\\n1.  **Search**: Use `search_arxiv` with `query=\\\"tool-using LLMs\\\"`, `max_results=1`, `year_min=2026`.\\n2.  **Select**: Use `select_papers` with the ID of the found paper. Note that the user says \\\"additional\\\", and `select_papers` *replaces* the selection in session state based on the tool definition (\\\"Call this when you want the current working set of selected papers to match the provided arXiv IDs exactly\\\"). However, the goal is to append to the bibliography.\\n    Wait, `write_bibliography` with `append=True` uses the *currently selected papers*.\\n    If I call `select_papers` with only the *new* paper, `write_bibliography(append=True)` will only add that one paper to the `.bib` file. This is correct for \\\"appending\\\".\\n3.  **Write Bibliography**: Call `write_bibliography` with `path=\\\"./references.bib\\\"` and `append=True`.\\n\\nLet's start by searching.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-931393a3020c4381\"}}",
+      "session_id": "baseline-ai_agents_append-trial-2"
+    },
+    {
+      "created_at": "2026-05-27 21:03:48",
+      "id": 12,
+      "message": {
+        "arguments": "{\"max_results\": 1, \"query\": \"tool-using LLMs\", \"year_min\": 2026}",
+        "call_id": "chatcmpl-tool-9dfa0a9a04dd3c1a",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-931393a3020c4381"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"max_results\\\": 1, \\\"query\\\": \\\"tool-using LLMs\\\", \\\"year_min\\\": 2026}\", \"call_id\": \"chatcmpl-tool-9dfa0a9a04dd3c1a\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-931393a3020c4381\"}}",
+      "session_id": "baseline-ai_agents_append-trial-2"
+    },
+    {
+      "created_at": "2026-05-27 21:03:48",
+      "id": 13,
+      "message": {
+        "call_id": "chatcmpl-tool-9dfa0a9a04dd3c1a",
+        "output": "{'count': 1, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-9dfa0a9a04dd3c1a\", \"output\": \"{'count': 1, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL']}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_append-trial-2"
+    },
+    {
+      "created_at": "2026-05-27 21:03:50",
+      "id": 14,
+      "message": {
+        "id": "__fake_id__",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-aaae6571339a8c5c"
+        },
+        "summary": [
+          {
+            "text": "The search for \"tool-using LLMs\" returned the paper \"A Survey of AI Agents for Scientific Workflows\" (2601.00001v1), which is already in the selection. The user asked for *one additional paper*. However, the search only returned 1 paper total, and it's a duplicate. \n\nWait, I should check if I can find a different paper by being less specific or looking for something else, but the user's constraint is \"exactly 1 additional paper\". If the search result is just the same paper, I can't really fulfill \"additional\" if it's not a new paper. \n\nLooking at the search results: `count: 1`, and it's `2601.00001v1`.\nActually, looking closer at the search tool output, it seems it only returned one paper.\n\nLet me try to broaden the search slightly to see if I can find a *different* paper to satisfy the \"additional\" requirement, or if I should just report the failure. Actually, the search result says `count: 1`. If I search for `tool-using LLMs` with `max_results: 1` and it returns a paper already selected, then I haven't found an *additional* paper.\n\nHowever, the instruction is \"Search arXiv for exactly 1 additional paper...\". If the tool returns a paper that is already selected, I haven't found an *additional* one. \n\nLet me try one more search with a slightly different query to ensure I don't miss anything, or perhaps the tool's `count` of 1 refers to the total papers matching the criteria. \n\nActually, I'll try to search for `LLM tool use` to see if I get something else.",
+            "type": "summary_text"
+          }
+        ],
+        "type": "reasoning"
+      },
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The search for \\\"tool-using LLMs\\\" returned the paper \\\"A Survey of AI Agents for Scientific Workflows\\\" (2601.00001v1), which is already in the selection. The user asked for *one additional paper*. However, the search only returned 1 paper total, and it's a duplicate. \\n\\nWait, I should check if I can find a different paper by being less specific or looking for something else, but the user's constraint is \\\"exactly 1 additional paper\\\". If the search result is just the same paper, I can't really fulfill \\\"additional\\\" if it's not a new paper. \\n\\nLooking at the search results: `count: 1`, and it's `2601.00001v1`.\\nActually, looking closer at the search tool output, it seems it only returned one paper.\\n\\nLet me try to broaden the search slightly to see if I can find a *different* paper to satisfy the \\\"additional\\\" requirement, or if I should just report the failure. Actually, the search result says `count: 1`. If I search for `tool-using LLMs` with `max_results: 1` and it returns a paper already selected, then I haven't found an *additional* paper.\\n\\nHowever, the instruction is \\\"Search arXiv for exactly 1 additional paper...\\\". If the tool returns a paper that is already selected, I haven't found an *additional* one. \\n\\nLet me try one more search with a slightly different query to ensure I don't miss anything, or perhaps the tool's `count` of 1 refers to the total papers matching the criteria. \\n\\nActually, I'll try to search for `LLM tool use` to see if I get something else.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-aaae6571339a8c5c\"}}",
+      "session_id": "baseline-ai_agents_append-trial-2"
+    },
+    {
+      "created_at": "2026-05-27 21:03:50",
+      "id": 15,
+      "message": {
+        "arguments": "{\"max_results\": 5, \"query\": \"LLM tool use\", \"year_min\": 2026}",
+        "call_id": "chatcmpl-tool-a0c2d21d48bc9e04",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "provider_data": {
+          "model": "api-gemma-4-26b",
+          "response_id": "chatcmpl-aaae6571339a8c5c"
+        },
+        "type": "function_call"
+      },
+      "raw_message_data": "{\"arguments\": \"{\\\"max_results\\\": 5, \\\"query\\\": \\\"LLM tool use\\\", \\\"year_min\\\": 2026}\", \"call_id\": \"chatcmpl-tool-a0c2d21d48bc9e04\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-aaae6571339a8c5c\"}}",
+      "session_id": "baseline-ai_agents_append-trial-2"
+    },
+    {
+      "created_at": "2026-05-27 21:03:50",
+      "id": 16,
+      "message": {
+        "call_id": "chatcmpl-tool-a0c2d21d48bc9e04",
+        "output": "{'count': 4, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI']}",
+        "type": "function_call_output"
+      },
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a0c2d21d48bc9e04\", \"output\": \"{'count': 4, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI']}\", \"type\": \"function_call_output\"}",
+      "session_id": "baseline-ai_agents_append-trial-2"
+    },
+    {
+      "created_at": "2026-05-27 21:03:52",
       "id": 17,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-af55215b58bd23c5"
+          "response_id": "chatcmpl-b30713781c07085c"
         },
         "summary": [
           {
-            "text": "The user wants to add one more paper about \"tool-using LLMs\" to the existing `./references.bib` file.\n\nFirst, I need to search for papers matching the query \"tool-using LLMs\".\nThen, I will select one paper from the results.\nFinally, I will call `write_bibliography` with `append=true` and the path `./references.bib`.\n\nStep 1: Search for \"tool-using LLMs\".",
+            "text": "The user wants exactly one *additional* paper about \"tool-using LLMs\" published in 2026 or later.\nThe previous search for \"tool-using LLMs\" returned a paper that was already in the selection (`2601.00001v1`).\nA broader search for \"LLM tool use\" returned:\n- `2601.00001v1` (already selected)\n- `2601.00002v1` (already selected)\n- `2601.00003v1` (new)\n- `2603.30001v1` (new)\n\nThe user asked for \"exactly 1 additional paper\". I will pick `2601.00003v1` (which is the first one that matches the topic and is not already selected).\n\nSteps:\n1. Select `2601.00003v1`.\n2. Append it to `./references.bib`.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to add one more paper about \\\"tool-using LLMs\\\" to the existing `./references.bib` file.\\n\\nFirst, I need to search for papers matching the query \\\"tool-using LLMs\\\".\\nThen, I will select one paper from the results.\\nFinally, I will call `write_bibliography` with `append=true` and the path `./references.bib`.\\n\\nStep 1: Search for \\\"tool-using LLMs\\\".\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-af55215b58bd23c5\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants exactly one *additional* paper about \\\"tool-using LLMs\\\" published in 2026 or later.\\nThe previous search for \\\"tool-using LLMs\\\" returned a paper that was already in the selection (`2601.00001v1`).\\nA broader search for \\\"LLM tool use\\\" returned:\\n- `2601.00001v1` (already selected)\\n- `2601.00002v1` (already selected)\\n- `2601.00003v1` (new)\\n- `2603.30001v1` (new)\\n\\nThe user asked for \\\"exactly 1 additional paper\\\". I will pick `2601.00003v1` (which is the first one that matches the topic and is not already selected).\\n\\nSteps:\\n1. Select `2601.00003v1`.\\n2. Append it to `./references.bib`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b30713781c07085c\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:56",
+      "created_at": "2026-05-27 21:03:52",
       "id": 18,
       "message": {
-        "arguments": "{\"categories\": [\"cs.AI\", \"cs.CL\", \"cs.LG\"], \"keywords\": [\"tool-using LLMs\"], \"max_results\": 5, \"query\": \"tool-using LLMs\", \"sort_by\": \"relevance\"}",
-        "call_id": "chatcmpl-tool-8ffc5dc2260b864d",
-        "id": "__fake_id__",
-        "name": "search_arxiv",
-        "provider_data": {
-          "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-af55215b58bd23c5"
-        },
-        "type": "function_call"
-      },
-      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [\\\"cs.AI\\\", \\\"cs.CL\\\", \\\"cs.LG\\\"], \\\"keywords\\\": [\\\"tool-using LLMs\\\"], \\\"max_results\\\": 5, \\\"query\\\": \\\"tool-using LLMs\\\", \\\"sort_by\\\": \\\"relevance\\\"}\", \"call_id\": \"chatcmpl-tool-8ffc5dc2260b864d\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-af55215b58bd23c5\"}}",
-      "session_id": "baseline-ai_agents_append-trial-2"
-    },
-    {
-      "created_at": "2026-05-16 04:51:56",
-      "id": 19,
-      "message": {
-        "call_id": "chatcmpl-tool-8ffc5dc2260b864d",
-        "output": "{'count': 1, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI']}",
-        "type": "function_call_output"
-      },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-8ffc5dc2260b864d\", \"output\": \"{'count': 1, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI']}\", \"type\": \"function_call_output\"}",
-      "session_id": "baseline-ai_agents_append-trial-2"
-    },
-    {
-      "created_at": "2026-05-16 04:51:56",
-      "id": 20,
-      "message": {
         "arguments": "{\"arxiv_ids\": [\"2601.00003v1\"]}",
-        "call_id": "chatcmpl-tool-bd235e1103f0ddbe",
+        "call_id": "chatcmpl-tool-88ea71c1d7220220",
         "id": "__fake_id__",
         "name": "select_papers",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-962b7239a0fd015d"
+          "response_id": "chatcmpl-b30713781c07085c"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2601.00003v1\\\"]}\", \"call_id\": \"chatcmpl-tool-bd235e1103f0ddbe\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-962b7239a0fd015d\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2601.00003v1\\\"]}\", \"call_id\": \"chatcmpl-tool-88ea71c1d7220220\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b30713781c07085c\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:56",
-      "id": 21,
+      "created_at": "2026-05-27 21:03:52",
+      "id": 19,
       "message": {
-        "call_id": "chatcmpl-tool-bd235e1103f0ddbe",
+        "call_id": "chatcmpl-tool-88ea71c1d7220220",
         "output": "{'selected_ids': ['2601.00003'], 'selected_papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}]}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bd235e1103f0ddbe\", \"output\": \"{'selected_ids': ['2601.00003'], 'selected_papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}]}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-88ea71c1d7220220\", \"output\": \"{'selected_ids': ['2601.00003'], 'selected_papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}]}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:58",
-      "id": 22,
+      "created_at": "2026-05-27 21:03:55",
+      "id": 20,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-9b9ce82641e4812f"
+          "response_id": "chatcmpl-991dc7cbc50af2ae"
         },
         "summary": [
           {
-            "text": "The user wants to add \"1 more paper\" about tool-using LLMs to the *same* bibliography.\nThe current selection only contains the one new paper `2601.00003v1` because I called `select_papers` which overwrites the selection.\nWait, the instructions say: \"For follow-up requests that add more papers to an existing bibliography, first update the selected set with `select_papers`, then call `write_bibliography`.\"\nAnd `select_papers` \"save[s] chosen papers into the session's selected-paper list\". It replaces the previous selection.\nThe current selection is just `['2601.00003']`.\nThe user wants to *append* it to the bibliography.\n`write_bibliography` with `append=true` will add the *current selection* to the file.\nSo I should select the new paper, then call `write_bibliography(path='./references.bib', append=True)`.\nI have already called `select_papers` for the new paper.\nNow I need to call `write_bibliography`.",
+            "text": "The user wants to append one additional paper to the existing bibliography `./references.bib`.\nThe previous turn's search for \"tool-using LLMs\" returned several papers, and I have selected `2601.00003v1`.\nHowever, `select_papers` overwrote the previous selection (`2601.00001v1` and `2601.00002v1`) because I used it without including the old ones. \nWait, looking at the `select_papers` documentation: \"Save chosen papers into the session's selected-paper list by arXiv ID... This tool changes session state...\". \nUsually, in these tool-based environments, `select_papers` *replaces* the selection.\nLet's check the current state. The user wants to *append* the new paper to the *same* bibliography file.\nTo do this correctly with the `write_bibliography` tool, I need the *new* paper to be in the selection, and then call `write_bibliography(append=true)`.\nIf I only select the one new paper, `write_bibliography(append=true)` will add that one paper to the file.\nIf I were to select both the old and the new, `append=true` would duplicate the old ones.\nSo, the plan is:\n1. I have already called `select_papers` with the single new ID `2601.00003v1`.\n2. Now I need to call `write_bibliography(path='./references.bib', append=true)` to add this single new paper to the existing file.\n\nWait, I should check if I actually replaced the session selection. Yes, `select_papers` replaces the selection.\nThe user's intent for \"append them to the same bibliography file\" refers to the bibliography file content, not the session state selection.\nThe `write_bibliography` tool with `append=true` will take whatever is *currently* selected and append it to the file.\nSince the current selection is just the one new paper, calling `write_bibliography(append=true)` will append only that paper. This is exactly what's needed.\n\nWait, I'll double check.\nTurn 1: Selected `2601.00001v1`, `2601.00002v1`. Wrote to `./references.bib`.\nTurn 2: Search for new paper. Selected `2601.00003v1`. (This replaces the selection in session state).\nNow I call `write_bibliography(path='./references.bib', append=true)`. \nThis will add `2601.00003v1` to the file which already contains the first two.\nResult: File has 3 papers.\n\nThis is correct.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to add \\\"1 more paper\\\" about tool-using LLMs to the *same* bibliography.\\nThe current selection only contains the one new paper `2601.00003v1` because I called `select_papers` which overwrites the selection.\\nWait, the instructions say: \\\"For follow-up requests that add more papers to an existing bibliography, first update the selected set with `select_papers`, then call `write_bibliography`.\\\"\\nAnd `select_papers` \\\"save[s] chosen papers into the session's selected-paper list\\\". It replaces the previous selection.\\nThe current selection is just `['2601.00003']`.\\nThe user wants to *append* it to the bibliography.\\n`write_bibliography` with `append=true` will add the *current selection* to the file.\\nSo I should select the new paper, then call `write_bibliography(path='./references.bib', append=True)`.\\nI have already called `select_papers` for the new paper.\\nNow I need to call `write_bibliography`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-9b9ce82641e4812f\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to append one additional paper to the existing bibliography `./references.bib`.\\nThe previous turn's search for \\\"tool-using LLMs\\\" returned several papers, and I have selected `2601.00003v1`.\\nHowever, `select_papers` overwrote the previous selection (`2601.00001v1` and `2601.00002v1`) because I used it without including the old ones. \\nWait, looking at the `select_papers` documentation: \\\"Save chosen papers into the session's selected-paper list by arXiv ID... This tool changes session state...\\\". \\nUsually, in these tool-based environments, `select_papers` *replaces* the selection.\\nLet's check the current state. The user wants to *append* the new paper to the *same* bibliography file.\\nTo do this correctly with the `write_bibliography` tool, I need the *new* paper to be in the selection, and then call `write_bibliography(append=true)`.\\nIf I only select the one new paper, `write_bibliography(append=true)` will add that one paper to the file.\\nIf I were to select both the old and the new, `append=true` would duplicate the old ones.\\nSo, the plan is:\\n1. I have already called `select_papers` with the single new ID `2601.00003v1`.\\n2. Now I need to call `write_bibliography(path='./references.bib', append=true)` to add this single new paper to the existing file.\\n\\nWait, I should check if I actually replaced the session selection. Yes, `select_papers` replaces the selection.\\nThe user's intent for \\\"append them to the same bibliography file\\\" refers to the bibliography file content, not the session state selection.\\nThe `write_bibliography` tool with `append=true` will take whatever is *currently* selected and append it to the file.\\nSince the current selection is just the one new paper, calling `write_bibliography(append=true)` will append only that paper. This is exactly what's needed.\\n\\nWait, I'll double check.\\nTurn 1: Selected `2601.00001v1`, `2601.00002v1`. Wrote to `./references.bib`.\\nTurn 2: Search for new paper. Selected `2601.00003v1`. (This replaces the selection in session state).\\nNow I call `write_bibliography(path='./references.bib', append=true)`. \\nThis will add `2601.00003v1` to the file which already contains the first two.\\nResult: File has 3 papers.\\n\\nThis is correct.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-991dc7cbc50af2ae\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:58",
-      "id": 23,
+      "created_at": "2026-05-27 21:03:55",
+      "id": 21,
       "message": {
         "arguments": "{\"append\": true, \"path\": \"./references.bib\"}",
-        "call_id": "chatcmpl-tool-ac0f8849adbe898d",
+        "call_id": "chatcmpl-tool-bb6fc9c03ecbc115",
         "id": "__fake_id__",
         "name": "write_bibliography",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-9b9ce82641e4812f"
+          "response_id": "chatcmpl-991dc7cbc50af2ae"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"append\\\": true, \\\"path\\\": \\\"./references.bib\\\"}\", \"call_id\": \"chatcmpl-tool-ac0f8849adbe898d\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-9b9ce82641e4812f\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"append\\\": true, \\\"path\\\": \\\"./references.bib\\\"}\", \"call_id\": \"chatcmpl-tool-bb6fc9c03ecbc115\", \"name\": \"write_bibliography\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-991dc7cbc50af2ae\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:58",
-      "id": 24,
+      "created_at": "2026-05-27 21:03:55",
+      "id": 22,
       "message": {
-        "call_id": "chatcmpl-tool-ac0f8849adbe898d",
+        "call_id": "chatcmpl-tool-bb6fc9c03ecbc115",
         "output": "{'bibliography': {'path': 'references.bib', 'written_ids': ['2601.00003'], 'skipped_ids': [], 'entry_count': 1}, 'selected_ids': ['2601.00003']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-ac0f8849adbe898d\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2601.00003'], 'skipped_ids': [], 'entry_count': 1}, 'selected_ids': ['2601.00003']}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bb6fc9c03ecbc115\", \"output\": \"{'bibliography': {'path': 'references.bib', 'written_ids': ['2601.00003'], 'skipped_ids': [], 'entry_count': 1}, 'selected_ids': ['2601.00003']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:58",
-      "id": 25,
+      "created_at": "2026-05-27 21:03:57",
+      "id": 23,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-a365b6db0d72160f"
+          "response_id": "chatcmpl-b6873d452185ec32"
         },
         "summary": [
           {
-            "text": "The user wants to add 1 more paper about tool-using LLMs to the bibliography.\nI have already searched for \"tool-using LLMs\", found \"Tool-Using LLMs for Long-Horizon Control\" (2601.00003v1), selected it, and appended it to `./references.bib`.\nThe task is complete.\n",
+            "text": "The user wants to add 1 additional paper about tool-using LLMs to the same bibliography.\nI have:\n1. Searched for papers.\n2. Found a suitable paper: `2601.00003v1`.\n3. Selected it (which replaced the previous selection in session state via `select_papers`).\n4. Appended it to `./references.bib`.\n\nWait, a detail in the `select_papers` tool: \"Call this when you want the current working set of selected papers to match the provided arXiv IDs exactly.\"\nIn the previous turn, the user asked for \"exactly 1 *additional* paper\". \nMy previous action was:\n- `search_arxiv` -> found several, including `2601.00003v1`.\n- `select_papers(arxiv_ids=['2601.00003v1'])` -> This set the *current selection* to just that one paper.\n- `write_bibliography(append=true, path='./references.bib')` -> This appended the *current selection* to the file.\n\nSince I used `append=true`, the bibliography file now contains the first 2 papers plus this 1 new paper. Total 3. This matches the user's intent.\n\nThe user's request is satisfied. I should inform them.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to add 1 more paper about tool-using LLMs to the bibliography.\\nI have already searched for \\\"tool-using LLMs\\\", found \\\"Tool-Using LLMs for Long-Horizon Control\\\" (2601.00003v1), selected it, and appended it to `./references.bib`.\\nThe task is complete.\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a365b6db0d72160f\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to add 1 additional paper about tool-using LLMs to the same bibliography.\\nI have:\\n1. Searched for papers.\\n2. Found a suitable paper: `2601.00003v1`.\\n3. Selected it (which replaced the previous selection in session state via `select_papers`).\\n4. Appended it to `./references.bib`.\\n\\nWait, a detail in the `select_papers` tool: \\\"Call this when you want the current working set of selected papers to match the provided arXiv IDs exactly.\\\"\\nIn the previous turn, the user asked for \\\"exactly 1 *additional* paper\\\". \\nMy previous action was:\\n- `search_arxiv` -> found several, including `2601.00003v1`.\\n- `select_papers(arxiv_ids=['2601.00003v1'])` -> This set the *current selection* to just that one paper.\\n- `write_bibliography(append=true, path='./references.bib')` -> This appended the *current selection* to the file.\\n\\nSince I used `append=true`, the bibliography file now contains the first 2 papers plus this 1 new paper. Total 3. This matches the user's intent.\\n\\nThe user's request is satisfied. I should inform them.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b6873d452185ec32\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     },
     {
-      "created_at": "2026-05-16 04:51:58",
-      "id": 26,
+      "created_at": "2026-05-27 21:03:57",
+      "id": 24,
       "message": {
         "content": [
           {
             "annotations": [],
             "logprobs": [],
-            "text": "I have added one more paper about tool-using LLMs to your bibliography:\n\n3. **Tool-Using LLMs for Long-Horizon Control** (arXiv:2601.00003)",
+            "text": "I have searched for an additional paper about tool-using LLMs published in 2026 or later, selected the paper \"Tool-Using LLMs for Long-Horizon Control\" (2601.00003v1), and appended it to `./references.bib`.\n\n**Newly Added Paper:**\n* **Tool-Using LLMs for Long-Horizon Control** (2601.00003v1)",
             "type": "output_text"
           }
         ],
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-a365b6db0d72160f"
+          "response_id": "chatcmpl-b6873d452185ec32"
         },
         "role": "assistant",
         "status": "completed",
         "type": "message"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have added one more paper about tool-using LLMs to your bibliography:\\n\\n3. **Tool-Using LLMs for Long-Horizon Control** (arXiv:2601.00003)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-a365b6db0d72160f\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have searched for an additional paper about tool-using LLMs published in 2026 or later, selected the paper \\\"Tool-Using LLMs for Long-Horizon Control\\\" (2601.00003v1), and appended it to `./references.bib`.\\n\\n**Newly Added Paper:**\\n* **Tool-Using LLMs for Long-Horizon Control** (2601.00003v1)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-b6873d452185ec32\"}}",
       "session_id": "baseline-ai_agents_append-trial-2"
     }
   ],
   "session_count": 1,
   "sessions": [
     {
-      "created_at": "2026-05-16 04:51:53",
+      "created_at": "2026-05-27 21:03:44",
       "session_id": "baseline-ai_agents_append-trial-2",
-      "updated_at": "2026-05-16 04:51:58"
+      "updated_at": "2026-05-27 21:03:57"
     }
   ],
   "sqlite_path": "evaluation/artifacts/api-gemma-4-26b/ai_agents_append/trial-02/history.sqlite"

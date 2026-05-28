@@ -2,142 +2,142 @@
   "message_count": 8,
   "messages": [
     {
-      "created_at": "2026-05-16 04:48:40",
+      "created_at": "2026-05-27 21:00:10",
       "id": 1,
       "message": {
-        "content": "Find 2 papers about AI agents published after 2025.",
+        "content": "Search arXiv for exactly 2 recent papers about AI agents published in 2026 or later, select exactly those 2 papers, and leave them as the current selection.",
         "role": "user"
       },
-      "raw_message_data": "{\"content\": \"Find 2 papers about AI agents published after 2025.\", \"role\": \"user\"}",
+      "raw_message_data": "{\"content\": \"Search arXiv for exactly 2 recent papers about AI agents published in 2026 or later, select exactly those 2 papers, and leave them as the current selection.\", \"role\": \"user\"}",
       "session_id": "baseline-ai_agents_two-trial-1"
     },
     {
-      "created_at": "2026-05-16 04:48:44",
+      "created_at": "2026-05-27 21:00:11",
       "id": 2,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-8f0b8cb23ae6cc78"
+          "response_id": "chatcmpl-92c8f31977c116a4"
         },
         "summary": [
           {
-            "text": "The user is asking for 2 papers about \"AI agents\" published after 2025.\nFirst, I need to check the current date or the feasibility of this request.\nThe year 2025 is in the future relative to the training data (or at least, searching for papers *after* 2025 might return nothing if we are currently in 2024 or earlier).\nHowever, I should first attempt to search for papers using the `search_arxiv` tool.\nThe user wants \"after 2025\", which means `year_min` should be 2026? Or maybe they meant \"after 2023\" or something?\nWait, if the user asks for papers published \"after 2025\", and we are in 2024/2025, there might not be any.\nActually, the instructions say \"If the user mentions a specific topic or acronym, include it in the search keywords\".\nThe topic is \"AI agents\".\nConstraints:\n- `query`: \"AI agents\"\n- `max_results`: I'll aim for a few more than 2 to ensure I can select 2. Let's say 5.\n- `year_min`: 2026 (since \"after 2025\")\n- `year_max`: None (or a high number)\n\nWait, I should probably clarify if they meant 2023 or 2024, because 2026 is in the future.\nHowever, as a \"careful paper-research assistant\", I will try to search with the requested year first. If it returns nothing, I'll explain the failure.\nBut wait, looking at the tool definition, `year_min` is an integer.\nLet's try `query=\"AI agents\"`, `year_min=2026`, `max_results=5`.\n\nActually, let's check if I can provide any papers. If I search for `year_min=2026` and get nothing, I'll report it.\n\nWait, I should check if the user made a typo. \"after 2025\" is quite specific.\nI'll try searching for \"AI agents\" with `year_min=2025` first to see if there's anything recent, or just follow the instruction literally.\nActually, \"after 2025\" means 2026 onwards.\nI'll try the search. If it's empty, I'll inform the user.\n\nWait, if I search and get results, I must call `select_papers` to select 2.\n\nLet's refine the plan:\n1. Call `search_arxiv(query=\"AI agents\", max_results=5, year_min=2026)`.\n2. If results are found, call `select_papers` with the first 2 IDs.\n3. If no results are found, tell the user that no papers were found for that time range.\n\nWait, the prompt says \"Find 2 papers...\". I should search and then select.\n\nActually, looking at the current date... I don't know the current date from the prompt, but usually, AI models are aware of the current year. Let's assume for a moment that searching for papers after 2025 will likely fail unless they are pre-prints with future dates (unlikely to be indexed) or I'm in the future.\n\nActually, I'll just execute the search.",
+            "text": "The user wants to search for 2 recent papers about \"AI agents\" published in 2026 or later.\nI should use `search_arxiv` with:\n- `query`: \"AI agents\"\n- `max_results`: 2 (since they want exactly 2)\n- `year_min`: 2026\n- `sort_by`: \"recent\"\n\nWait, the user mentioned \"2026 or later\". Since the current year is 2025, searching for 2026 might return no results if the database isn't updated with future-dated preprints (which is unlikely, but possible in some systems, or maybe the user is testing me). However, I must follow the instructions.\n\nI will first call `search_arxiv`.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user is asking for 2 papers about \\\"AI agents\\\" published after 2025.\\nFirst, I need to check the current date or the feasibility of this request.\\nThe year 2025 is in the future relative to the training data (or at least, searching for papers *after* 2025 might return nothing if we are currently in 2024 or earlier).\\nHowever, I should first attempt to search for papers using the `search_arxiv` tool.\\nThe user wants \\\"after 2025\\\", which means `year_min` should be 2026? Or maybe they meant \\\"after 2023\\\" or something?\\nWait, if the user asks for papers published \\\"after 2025\\\", and we are in 2024/2025, there might not be any.\\nActually, the instructions say \\\"If the user mentions a specific topic or acronym, include it in the search keywords\\\".\\nThe topic is \\\"AI agents\\\".\\nConstraints:\\n- `query`: \\\"AI agents\\\"\\n- `max_results`: I'll aim for a few more than 2 to ensure I can select 2. Let's say 5.\\n- `year_min`: 2026 (since \\\"after 2025\\\")\\n- `year_max`: None (or a high number)\\n\\nWait, I should probably clarify if they meant 2023 or 2024, because 2026 is in the future.\\nHowever, as a \\\"careful paper-research assistant\\\", I will try to search with the requested year first. If it returns nothing, I'll explain the failure.\\nBut wait, looking at the tool definition, `year_min` is an integer.\\nLet's try `query=\\\"AI agents\\\"`, `year_min=2026`, `max_results=5`.\\n\\nActually, let's check if I can provide any papers. If I search for `year_min=2026` and get nothing, I'll report it.\\n\\nWait, I should check if the user made a typo. \\\"after 2025\\\" is quite specific.\\nI'll try searching for \\\"AI agents\\\" with `year_min=2025` first to see if there's anything recent, or just follow the instruction literally.\\nActually, \\\"after 2025\\\" means 2026 onwards.\\nI'll try the search. If it's empty, I'll inform the user.\\n\\nWait, if I search and get results, I must call `select_papers` to select 2.\\n\\nLet's refine the plan:\\n1. Call `search_arxiv(query=\\\"AI agents\\\", max_results=5, year_min=2026)`.\\n2. If results are found, call `select_papers` with the first 2 IDs.\\n3. If no results are found, tell the user that no papers were found for that time range.\\n\\nWait, the prompt says \\\"Find 2 papers...\\\". I should search and then select.\\n\\nActually, looking at the current date... I don't know the current date from the prompt, but usually, AI models are aware of the current year. Let's assume for a moment that searching for papers after 2025 will likely fail unless they are pre-prints with future dates (unlikely to be indexed) or I'm in the future.\\n\\nActually, I'll just execute the search.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8f0b8cb23ae6cc78\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to search for 2 recent papers about \\\"AI agents\\\" published in 2026 or later.\\nI should use `search_arxiv` with:\\n- `query`: \\\"AI agents\\\"\\n- `max_results`: 2 (since they want exactly 2)\\n- `year_min`: 2026\\n- `sort_by`: \\\"recent\\\"\\n\\nWait, the user mentioned \\\"2026 or later\\\". Since the current year is 2025, searching for 2026 might return no results if the database isn't updated with future-dated preprints (which is unlikely, but possible in some systems, or maybe the user is testing me). However, I must follow the instructions.\\n\\nI will first call `search_arxiv`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-92c8f31977c116a4\"}}",
       "session_id": "baseline-ai_agents_two-trial-1"
     },
     {
-      "created_at": "2026-05-16 04:48:44",
+      "created_at": "2026-05-27 21:00:11",
       "id": 3,
       "message": {
-        "arguments": "{\"categories\": [], \"keywords\": [], \"max_results\": 5, \"query\": \"AI agents\", \"sort_by\": \"relevance\", \"year_min\": 2026}",
-        "call_id": "chatcmpl-tool-b6b8d8cbb0d8dd87",
+        "arguments": "{\"max_results\": 2, \"query\": \"AI agents\", \"sort_by\": \"recent\", \"year_min\": 2026}",
+        "call_id": "chatcmpl-tool-a2f9563859d4378a",
         "id": "__fake_id__",
         "name": "search_arxiv",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-8f0b8cb23ae6cc78"
+          "response_id": "chatcmpl-92c8f31977c116a4"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"categories\\\": [], \\\"keywords\\\": [], \\\"max_results\\\": 5, \\\"query\\\": \\\"AI agents\\\", \\\"sort_by\\\": \\\"relevance\\\", \\\"year_min\\\": 2026}\", \"call_id\": \"chatcmpl-tool-b6b8d8cbb0d8dd87\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-8f0b8cb23ae6cc78\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"max_results\\\": 2, \\\"query\\\": \\\"AI agents\\\", \\\"sort_by\\\": \\\"recent\\\", \\\"year_min\\\": 2026}\", \"call_id\": \"chatcmpl-tool-a2f9563859d4378a\", \"name\": \"search_arxiv\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-92c8f31977c116a4\"}}",
       "session_id": "baseline-ai_agents_two-trial-1"
     },
     {
-      "created_at": "2026-05-16 04:48:44",
+      "created_at": "2026-05-27 21:00:11",
       "id": 4,
       "message": {
-        "call_id": "chatcmpl-tool-b6b8d8cbb0d8dd87",
-        "output": "{'count': 5, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2602.20001v1', 'title': 'Multimodal Learning with Shared Memory', 'authors': ['Sophie Lee'], 'published': '2026-04-05T00:00:00Z', 'updated': '2026-04-07T00:00:00Z', 'summary': 'Multimodal learning systems that share a compact memory across modalities.', 'categories': ['cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2602.20001v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20001v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG']}",
+        "call_id": "chatcmpl-tool-a2f9563859d4378a",
+        "output": "{'count': 2, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI']}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-b6b8d8cbb0d8dd87\", \"output\": \"{'count': 5, 'papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}, {'arxiv_id': '2603.30002v1', 'title': 'Offline Policy Optimization for Agents', 'authors': ['Liam Garcia'], 'published': '2026-05-03T00:00:00Z', 'updated': '2026-05-04T00:00:00Z', 'summary': 'Offline reinforcement learning for agentic policies.', 'categories': ['cs.LG'], 'abs_url': 'https://arxiv.org/abs/2603.30002v1', 'pdf_url': None}, {'arxiv_id': '2602.20001v1', 'title': 'Multimodal Learning with Shared Memory', 'authors': ['Sophie Lee'], 'published': '2026-04-05T00:00:00Z', 'updated': '2026-04-07T00:00:00Z', 'summary': 'Multimodal learning systems that share a compact memory across modalities.', 'categories': ['cs.CV', 'cs.LG'], 'abs_url': 'https://arxiv.org/abs/2602.20001v1', 'pdf_url': 'https://arxiv.org/pdf/2602.20001v1.pdf'}], 'summaries': ['- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI', '- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI', '- 2603.30002v1 | Offline Policy Optimization for Agents | Liam Garcia | 2026 | categories: cs.LG', '- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG']}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-a2f9563859d4378a\", \"output\": \"{'count': 2, 'papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}], 'summaries': ['- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL', '- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI']}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-ai_agents_two-trial-1"
     },
     {
-      "created_at": "2026-05-16 04:48:44",
+      "created_at": "2026-05-27 21:00:11",
       "id": 5,
       "message": {
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-aee67f86c785330f"
+          "response_id": "chatcmpl-84a5c2b1b55d63f1"
         },
         "summary": [
           {
-            "text": "The user wants 2 papers about \"AI agents\" published after 2025.\nI have searched for these and found 5 candidates.\nI will now select the first 2 papers as requested.\nThe first two are:\n1. `2601.00003v1` - Tool-Using LLMs for Long-Horizon Control\n2. `2603.30001v1` - Reinforcement Learning for Tool Use\n",
+            "text": "The user wants to select exactly the two papers found in the search. I will use `select_papers` with the IDs `2601.00001v1` and `2601.00002v1`.",
             "type": "summary_text"
           }
         ],
         "type": "reasoning"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants 2 papers about \\\"AI agents\\\" published after 2025.\\nI have searched for these and found 5 candidates.\\nI will now select the first 2 papers as requested.\\nThe first two are:\\n1. `2601.00003v1` - Tool-Using LLMs for Long-Horizon Control\\n2. `2603.30001v1` - Reinforcement Learning for Tool Use\\n\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-aee67f86c785330f\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"summary\": [{\"text\": \"The user wants to select exactly the two papers found in the search. I will use `select_papers` with the IDs `2601.00001v1` and `2601.00002v1`.\", \"type\": \"summary_text\"}], \"type\": \"reasoning\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-84a5c2b1b55d63f1\"}}",
       "session_id": "baseline-ai_agents_two-trial-1"
     },
     {
-      "created_at": "2026-05-16 04:48:44",
+      "created_at": "2026-05-27 21:00:11",
       "id": 6,
       "message": {
-        "arguments": "{\"arxiv_ids\": [\"2601.00003v1\", \"2603.30001v1\"]}",
-        "call_id": "chatcmpl-tool-84911d27b94cf985",
+        "arguments": "{\"arxiv_ids\": [\"2601.00001v1\", \"2601.00002v1\"]}",
+        "call_id": "chatcmpl-tool-bc5e814836ca7302",
         "id": "__fake_id__",
         "name": "select_papers",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-aee67f86c785330f"
+          "response_id": "chatcmpl-84a5c2b1b55d63f1"
         },
         "type": "function_call"
       },
-      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2601.00003v1\\\", \\\"2603.30001v1\\\"]}\", \"call_id\": \"chatcmpl-tool-84911d27b94cf985\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-aee67f86c785330f\"}}",
+      "raw_message_data": "{\"arguments\": \"{\\\"arxiv_ids\\\": [\\\"2601.00001v1\\\", \\\"2601.00002v1\\\"]}\", \"call_id\": \"chatcmpl-tool-bc5e814836ca7302\", \"name\": \"select_papers\", \"type\": \"function_call\", \"id\": \"__fake_id__\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-84a5c2b1b55d63f1\"}}",
       "session_id": "baseline-ai_agents_two-trial-1"
     },
     {
-      "created_at": "2026-05-16 04:48:44",
+      "created_at": "2026-05-27 21:00:11",
       "id": 7,
       "message": {
-        "call_id": "chatcmpl-tool-84911d27b94cf985",
-        "output": "{'selected_ids': ['2601.00003', '2603.30001'], 'selected_papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}]}",
+        "call_id": "chatcmpl-tool-bc5e814836ca7302",
+        "output": "{'selected_ids': ['2601.00001', '2601.00002'], 'selected_papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}]}",
         "type": "function_call_output"
       },
-      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-84911d27b94cf985\", \"output\": \"{'selected_ids': ['2601.00003', '2603.30001'], 'selected_papers': [{'arxiv_id': '2601.00003v1', 'title': 'Tool-Using LLMs for Long-Horizon Control', 'authors': ['Alan Turing', 'Joan Clarke'], 'published': '2026-03-01T00:00:00Z', 'updated': '2026-03-02T00:00:00Z', 'summary': 'Tool-using LLMs that preserve state across multiple reasoning steps.', 'categories': ['cs.CL', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00003v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00003v1.pdf'}, {'arxiv_id': '2603.30001v1', 'title': 'Reinforcement Learning for Tool Use', 'authors': ['Rita Chen'], 'published': '2026-05-01T00:00:00Z', 'updated': '2026-05-02T00:00:00Z', 'summary': 'Reinforcement learning policies that decide when to invoke tools.', 'categories': ['cs.LG', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2603.30001v1', 'pdf_url': 'https://arxiv.org/pdf/2603.30001v1.pdf'}]}\", \"type\": \"function_call_output\"}",
+      "raw_message_data": "{\"call_id\": \"chatcmpl-tool-bc5e814836ca7302\", \"output\": \"{'selected_ids': ['2601.00001', '2601.00002'], 'selected_papers': [{'arxiv_id': '2601.00001v1', 'title': 'A Survey of AI Agents for Scientific Workflows', 'authors': ['Ada Lovelace', 'Grace Hopper'], 'published': '2026-01-10T00:00:00Z', 'updated': '2026-01-12T00:00:00Z', 'summary': 'A survey of AI agents that coordinate tools, memory, and planning.', 'categories': ['cs.AI', 'cs.CL'], 'abs_url': 'https://arxiv.org/abs/2601.00001v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00001v1.pdf'}, {'arxiv_id': '2601.00002v1', 'title': 'Planning with Autonomous Agents', 'authors': ['Katherine Johnson'], 'published': '2026-02-14T00:00:00Z', 'updated': '2026-02-20T00:00:00Z', 'summary': 'Autonomous agents that plan over long horizons with external tools.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2601.00002v1', 'pdf_url': 'https://arxiv.org/pdf/2601.00002v1.pdf'}]}\", \"type\": \"function_call_output\"}",
       "session_id": "baseline-ai_agents_two-trial-1"
     },
     {
-      "created_at": "2026-05-16 04:48:44",
+      "created_at": "2026-05-27 21:00:12",
       "id": 8,
       "message": {
         "content": [
           {
             "annotations": [],
             "logprobs": [],
-            "text": "I have found 2 papers about AI agents published after 2025:\n\n1. **Tool-Using LLMs for Long-Horizon Control** by Alan Turing and Joan Clarke (2026)\n2. **Reinforcement Learning for Tool Use** by Rita Chen (2026)",
+            "text": "I have found and selected the following two papers published in 2026 about AI agents:\n\n1.  **A Survey of AI Agents for Scientific Workflows** by Ada Lovelace and Grace Hopper (2601.00001v1)\n2.  **Planning with Autonomous Agents** by Katherine Johnson (2601.00002v1)",
             "type": "output_text"
           }
         ],
         "id": "__fake_id__",
         "provider_data": {
           "model": "api-gemma-4-26b",
-          "response_id": "chatcmpl-adaee45a13900031"
+          "response_id": "chatcmpl-93e94aaeeea0dbdb"
         },
         "role": "assistant",
         "status": "completed",
         "type": "message"
       },
-      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have found 2 papers about AI agents published after 2025:\\n\\n1. **Tool-Using LLMs for Long-Horizon Control** by Alan Turing and Joan Clarke (2026)\\n2. **Reinforcement Learning for Tool Use** by Rita Chen (2026)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-adaee45a13900031\"}}",
+      "raw_message_data": "{\"id\": \"__fake_id__\", \"content\": [{\"annotations\": [], \"text\": \"I have found and selected the following two papers published in 2026 about AI agents:\\n\\n1.  **A Survey of AI Agents for Scientific Workflows** by Ada Lovelace and Grace Hopper (2601.00001v1)\\n2.  **Planning with Autonomous Agents** by Katherine Johnson (2601.00002v1)\", \"type\": \"output_text\", \"logprobs\": []}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"provider_data\": {\"model\": \"api-gemma-4-26b\", \"response_id\": \"chatcmpl-93e94aaeeea0dbdb\"}}",
       "session_id": "baseline-ai_agents_two-trial-1"
     }
   ],
   "session_count": 1,
   "sessions": [
     {
-      "created_at": "2026-05-16 04:48:40",
+      "created_at": "2026-05-27 21:00:10",
       "session_id": "baseline-ai_agents_two-trial-1",
-      "updated_at": "2026-05-16 04:48:44"
+      "updated_at": "2026-05-27 21:00:12"
     }
   ],
   "sqlite_path": "evaluation/artifacts/api-gemma-4-26b/ai_agents_two/trial-01/history.sqlite"

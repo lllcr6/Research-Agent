@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 9.723398415997508,
+  "duration_seconds": 3.241234666958917,
   "execution_mode": "agent_static",
-  "normalized_score": 0.7142857142857143,
+  "normalized_score": 0.8571428571428571,
   "passed": false,
-  "passed_checks": 5,
+  "passed_checks": 6,
   "scenario_id": "duplicate_bib",
   "scenario_title": "Skip duplicate BibTeX entries",
   "total_checks": 7,
@@ -13,12 +13,12 @@
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 7.1831862079998245,
-      "final_answer": "I have found two papers about RAG and appended them to `./references.bib`:\n\n1. **Retrieval-Augmented Generation for Enterprise QA** (arXiv:2509.10001v1)\n2. **RAG with Structured Knowledge Graphs** (arXiv:2508.10002v1)",
+      "duration_seconds": 1.3767159169656225,
+      "final_answer": "I have searched for RAG papers published in 2025 or later, selected the first two results, and appended them to `./references.bib`.\n\n**Selected Papers:**\n1. **Retrieval-Augmented Generation for Enterprise QA** (2509.10001v1)\n2. **RAG with Structured Knowledge Graphs** (2508.10002v1)",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
-      "prompt": "Find 2 papers about RAG and append them to ./references.bib.",
+      "prompt": "Search arXiv for exactly 2 papers about RAG published in 2025 or later, select exactly those 2 papers, and append them to `./references.bib`.",
       "selected_ids": [
         "2509.10001",
         "2508.10002"
@@ -26,90 +26,15 @@
       "tool_calls": [
         {
           "arguments": {
-            "categories": "cs.CL,cs.AI",
-            "keywords": "Retrieval-Augmented Generation",
-            "max_results": 5,
-            "query": "Retrieval-Augmented Generation",
-            "recent_years": "",
-            "sort_by": "relevance",
-            "year_max": "2024",
-            "year_min": "2020"
-          },
-          "name": "search_arxiv",
-          "output": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool search_arxiv: 3 validation errors for search_arxiv_args\nkeywords\n  Input should be a valid list [type=list_type, input_value='Retrieval-Augmented Generation', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\ncategories\n  Input should be a valid list [type=list_type, input_value='cs.CL,cs.AI', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\nrecent_years\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing"
-        },
-        {
-          "arguments": {
-            "categories": [
-              "cs.CL",
-              "cs.AI"
-            ],
-            "keywords": [
-              "Retrieval-Augmented Generation"
-            ],
-            "max_results": 5,
-            "query": "Retrieval-Augmented Generation",
-            "recent_years": 5,
-            "sort_by": "relevance",
-            "year_max": 2024,
-            "year_min": 2020
+            "max_results": 10,
+            "query": "RAG",
+            "sort_by": "recent",
+            "year_min": "2025"
           },
           "name": "search_arxiv",
           "output": {
-            "count": 0,
-            "papers": [],
-            "summaries": []
-          }
-        },
-        {
-          "arguments": {
-            "categories": [
-              "cs.CL",
-              "cs.AI"
-            ],
-            "keywords": [
-              "RAG"
-            ],
-            "max_results": 5,
-            "query": "Retrieval-Augmented Generation",
-            "sort_by": "relevance",
-            "year_max": 2024,
-            "year_min": 2020
-          },
-          "name": "search_arxiv",
-          "output": {
-            "count": 0,
-            "papers": [],
-            "summaries": []
-          }
-        },
-        {
-          "arguments": {
-            "max_results": 5,
-            "query": "Retrieval-Augmented Generation",
-            "sort_by": "relevance"
-          },
-          "name": "search_arxiv",
-          "output": {
-            "count": 5,
+            "count": 3,
             "papers": [
-              {
-                "abs_url": "https://arxiv.org/abs/2601.00003v1",
-                "arxiv_id": "2601.00003v1",
-                "authors": [
-                  "Alan Turing",
-                  "Joan Clarke"
-                ],
-                "categories": [
-                  "cs.CL",
-                  "cs.AI"
-                ],
-                "pdf_url": "https://arxiv.org/pdf/2601.00003v1.pdf",
-                "published": "2026-03-01T00:00:00Z",
-                "summary": "Tool-using LLMs that preserve state across multiple reasoning steps.",
-                "title": "Tool-Using LLMs for Long-Horizon Control",
-                "updated": "2026-03-02T00:00:00Z"
-              },
               {
                 "abs_url": "https://arxiv.org/abs/2509.10001v1",
                 "arxiv_id": "2509.10001v1",
@@ -126,22 +51,6 @@
                 "summary": "RAG systems for enterprise question answering and document grounding.",
                 "title": "Retrieval-Augmented Generation for Enterprise QA",
                 "updated": "2025-09-08T00:00:00Z"
-              },
-              {
-                "abs_url": "https://arxiv.org/abs/2603.30001v1",
-                "arxiv_id": "2603.30001v1",
-                "authors": [
-                  "Rita Chen"
-                ],
-                "categories": [
-                  "cs.LG",
-                  "cs.AI"
-                ],
-                "pdf_url": "https://arxiv.org/pdf/2603.30001v1.pdf",
-                "published": "2026-05-01T00:00:00Z",
-                "summary": "Reinforcement learning policies that decide when to invoke tools.",
-                "title": "Reinforcement Learning for Tool Use",
-                "updated": "2026-05-02T00:00:00Z"
               },
               {
                 "abs_url": "https://arxiv.org/abs/2508.10002v1",
@@ -176,9 +85,7 @@
               }
             ],
             "summaries": [
-              "- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI",
               "- 2509.10001v1 | Retrieval-Augmented Generation for Enterprise QA | Alex Kim, Priya Patel | 2025 | categories: cs.CL, cs.IR",
-              "- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI",
               "- 2508.10002v1 | RAG with Structured Knowledge Graphs | Mina Park | 2025 | categories: cs.CL, cs.IR",
               "- 2507.10003v1 | RAG Evaluation Without Human Labels | Iris Chen | 2025 | categories: cs.CL"
             ]
@@ -265,21 +172,21 @@
         }
       ],
       "usage": {
-        "input_tokens": 20914,
-        "output_tokens": 2090,
-        "requests": 7,
-        "total_tokens": 23004
+        "input_tokens": 11237,
+        "output_tokens": 339,
+        "requests": 4,
+        "total_tokens": 11576
       }
     },
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 2.5402122079976834,
-      "final_answer": "The papers were already present in `./references.bib`, so they were not added again to avoid creating duplicate entries in your bibliography.",
+      "duration_seconds": 1.8645187499932945,
+      "final_answer": "The attempt to append the papers to `./references.bib` was completed, but the entries were skipped because they are already present in the file. The system prevents duplicate entries to maintain a clean bibliography.",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
-      "prompt": "Append the same selected papers to ./references.bib again.",
+      "prompt": "Append the same currently selected papers to `./references.bib` again without searching for new papers.",
       "selected_ids": [
         "2509.10001",
         "2508.10002"
@@ -316,21 +223,20 @@
         }
       ],
       "usage": {
-        "input_tokens": 8653,
-        "output_tokens": 624,
+        "input_tokens": 6939,
+        "output_tokens": 507,
         "requests": 2,
-        "total_tokens": 9277
+        "total_tokens": 7446
       }
     }
   ],
   "usage": {
-    "input_tokens": 29567,
-    "output_tokens": 2714,
-    "requests": 9,
-    "total_tokens": 32281
+    "input_tokens": 18176,
+    "output_tokens": 846,
+    "requests": 6,
+    "total_tokens": 19022
   },
   "validation_notes": [
-    "first-turn search_arxiv arguments did not match the RAG prompt",
     "first turn should request exactly 2 papers"
   ],
   "variant": {
