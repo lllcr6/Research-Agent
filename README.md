@@ -1,5 +1,9 @@
 # Paper Research Agent
+<p align="center">
 
+  <img src="icon.png" alt="Paper Research Agent icon" width="160" />
+
+</p>
 Paper Research Agent is a local paper research chat app. It can work with either:
 
 - Ollama for local inference
