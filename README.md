@@ -30,7 +30,7 @@ ollama pull qwen3.5:2b
 1. Open `Paper Research Agent.app`.
 2. Click `Settings`.
 3. Choose one backend:
-   - Ollama
+   - `Ollama`
    - `LLM API`
 4. Fill in the settings for that backend.
    - `Ollama`: set the local Ollama base URL and pick a pulled local model.
@@ -51,7 +51,7 @@ For build instructions, see [BUILD_DMG.md](BUILD_DMG.md).
 
 ## Demo video
 
-YouTube unlisted link: `https://www.youtube.com/watch?v=k-pLyCm3fco`
+YouTube unlisted link: `https://youtu.be/hiqeEphghYE`
 
 
 ## AI transcripts
@@ -103,7 +103,7 @@ Each scenario row aggregates the five trials for that scenario.
 | `ai_agents_grounding` | 196.84 | 0.8431 | 0.6667 | 1.0000 | 78,885 | 7,221 |
 | `rag_grounding` | 9.46 | 1.0000 | 1.0000 | 1.0000 | 81,137 | 7,057 |
 
-### `gemma4-e2b`
+### `gemma4:e2b`
 
 This run uses the Ollama model [`gemma4:e2b`](https://ollama.com/library/gemma4:e2b).
 
@@ -120,7 +120,7 @@ This run uses the Ollama model [`gemma4:e2b`](https://ollama.com/library/gemma4:
 | `ai_agents_grounding` | 17.94 | 0.7333 | 0.3333 | 1.0000 | 25,361 | 3,526 |
 | `rag_grounding` | 27.88 | 0.8265 | 0.7500 | 0.9412 | 33,639 | 5,154 |
 
-### `qwen3-5-2b`
+### `qwen3.5:2b`
 
 This run uses the Ollama model [`qwen3.5:2b`](https://ollama.com/library/qwen3.5:2b).
 
@@ -143,5 +143,5 @@ This run uses the Ollama model [`qwen3.5:2b`](https://ollama.com/library/qwen3.5
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `api-gpt-oss-120b` | 0.8174 | 0.7200 | 0.8681 | 4.77 | 661,876 | 37,373 |
 | `api-gemma-4-26b` | 0.8924 | 0.6749 | 0.9750 | 26.20 | 741,010 | 73,134 |
-| `gemma4-e2b` | 0.8215 | 0.5458 | 0.9491 | 28.17 | 541,308 | 57,125 |
-| `qwen3-5-2b` | 0.6673 | 0.4227 | 0.8412 | 172.17 | 969,285 | 107,472 |
+| `gemma4:e2b` | 0.8215 | 0.5458 | 0.9491 | 28.17 | 541,308 | 57,125 |
+| `qwen3.5:2b` | 0.6673 | 0.4227 | 0.8412 | 172.17 | 969,285 | 107,472 |
