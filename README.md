@@ -33,17 +33,7 @@ ollama pull qwen3.5:2b
 5. Click `Save Settings`.
 6. Click `New Chat` and start talking to the agent.
 
-## Local Session Storage
-
-Chats are saved locally under:
-
-```text
-~/Library/Application Support/paper-research-agent/agent_sessions
-```
-
-Each session gets its own folder inside `agent_sessions/`.
-
-## Development Notes
+### Run from source
 
 If you are working from source and want to launch the web UI directly:
 
