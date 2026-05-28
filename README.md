@@ -22,6 +22,7 @@ ollama pull qwen3.5:2b
 
 ## How To Run
 
+### Run the app built from .dmg
 1. Open `Paper Research Agent.app`.
 2. Click `Settings`.
 3. Choose one backend:
