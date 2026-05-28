@@ -2,7 +2,7 @@
 
 Paper Research Agent is a local paper research chat app. It can work with either:
 
-- [Ollama](https://ollama.com/) for local inference
+- Ollama for local inference
 - an `OpenAI-compatible` API such as the UCSD Triton endpoint
 
 The packaged app launches a browser UI and stores chat sessions locally on your machine.
@@ -25,7 +25,7 @@ ollama pull qwen3.5:2b
 1. Open `Paper Research Agent.app`.
 2. Click `Settings`.
 3. Choose one backend:
-   - [Ollama](https://ollama.com/)
+   - Ollama
    - `LLM API`
 4. Fill in the settings for that backend.
    - `Ollama`: set the local Ollama base URL and pick a pulled local model.
