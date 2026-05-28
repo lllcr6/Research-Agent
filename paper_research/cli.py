@@ -39,6 +39,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=None,
         help="Model backend override",
     )
+    parser.add_argument(
+        "--backend-url",
+        default=None,
+        help="Backend base URL override (used for either backend, otherwise falls back to .env)",
+    )
+    parser.add_argument(
+        "--api-key",
+        default=None,
+        help="Backend API key override (primarily for OpenAI-compatible backends)",
+    )
     parser.add_argument("--model", default=None, help="Model name override")
     parser.add_argument(
         "--session-id",
@@ -206,6 +216,8 @@ def run_with_interruptions(
     prompt: str,
     model_name: str | None,
     backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
 ) -> str:
     resolved_model_name = (
         resolve_model_name(model_name, backend=backend)
@@ -214,7 +226,7 @@ def run_with_interruptions(
     )
     agent = build_agent(
         model_name=resolved_model_name,
-        client=load_client(backend=backend) if backend is not None else load_client(),
+        client=load_client(backend=backend, backend_url=backend_url, api_key=api_key),
     )
     history = SQLiteSession(
         session_id=context.history_session_id,
@@ -239,7 +251,13 @@ def run_with_interruptions(
         _flush_history_artifacts(context)
 
 
-def run_interactive(context: ResearchContext, model_name: str | None, backend: str | None) -> None:
+def run_interactive(
+    context: ResearchContext,
+    model_name: str | None,
+    backend: str | None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> None:
     print(
         f"Paper research agent ready. Session ID: {context.session_id}. "
         "Type a request, or ':state', ':reset', ':quit'."
@@ -251,7 +269,7 @@ def run_interactive(context: ResearchContext, model_name: str | None, backend: s
     )
     agent = build_agent(
         model_name=resolved_model_name,
-        client=load_client(backend=backend) if backend is not None else load_client(),
+        client=load_client(backend=backend, backend_url=backend_url, api_key=api_key),
     )
     history = SQLiteSession(
         session_id=context.history_session_id,
@@ -308,6 +326,6 @@ def main() -> None:
     context = load_context(args)
     prompt = " ".join(args.prompt).strip()
     if args.interactive or not prompt:
-        run_interactive(context, args.model, args.backend)
+        run_interactive(context, args.model, args.backend, args.backend_url, args.api_key)
         return
-    print(run_with_interruptions(context, prompt, args.model, args.backend))
+    print(run_with_interruptions(context, prompt, args.model, args.backend, args.backend_url, args.api_key))

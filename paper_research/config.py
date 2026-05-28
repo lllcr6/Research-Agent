@@ -55,18 +55,45 @@ def resolve_model_name(explicit: str | None = None, backend: str | None = None) 
     return _first_env("OPENAI_MODEL", "TRITON_MODEL") or DEFAULT_MODEL
 
 
-def load_client(backend: str | None = None) -> AsyncOpenAI:
+def resolve_backend_url(explicit: str | None = None, backend: str | None = None) -> str:
+    load_dotenv()
+    if explicit:
+        return explicit
+
+    if resolve_model_backend(backend) == "ollama":
+        return _first_env("OLLAMA_BASE_URL") or DEFAULT_OLLAMA_BASE_URL
+
+    return _first_env("OPENAI_BASE_URL", "TRITON_BASE_URL") or DEFAULT_BASE_URL
+
+
+def resolve_api_key(explicit: str | None = None, backend: str | None = None) -> str | None:
+    load_dotenv()
+    if explicit:
+        return explicit
+
+    if resolve_model_backend(backend) == "ollama":
+        return _first_env("OLLAMA_API_KEY") or DEFAULT_OLLAMA_API_KEY
+
+    return _first_env("OPENAI_API_KEY", "TRITON_API_KEY")
+
+
+def load_client(
+    backend: str | None = None,
+    *,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> AsyncOpenAI:
     load_dotenv()
     resolved_backend = resolve_model_backend(backend)
     if resolved_backend == "ollama":
-        api_key = _first_env("OLLAMA_API_KEY", "OPENAI_API_KEY", "TRITON_API_KEY") or DEFAULT_OLLAMA_API_KEY
-        base_url = _first_env("OLLAMA_BASE_URL", "OPENAI_BASE_URL", "TRITON_BASE_URL") or DEFAULT_OLLAMA_BASE_URL
-        return AsyncOpenAI(base_url=base_url, api_key=api_key)
+        resolved_api_key = resolve_api_key(api_key, backend=resolved_backend) or DEFAULT_OLLAMA_API_KEY
+        resolved_base_url = resolve_backend_url(backend_url, backend=resolved_backend)
+        return AsyncOpenAI(base_url=resolved_base_url, api_key=resolved_api_key)
 
-    api_key = _first_env("OPENAI_API_KEY", "TRITON_API_KEY")
-    if not api_key:
+    resolved_api_key = resolve_api_key(api_key, backend=resolved_backend)
+    if not resolved_api_key:
         raise RuntimeError(
             "OPENAI_API_KEY or TRITON_API_KEY must be set in your environment or .env file."
         )
-    base_url = _first_env("OPENAI_BASE_URL", "TRITON_BASE_URL") or DEFAULT_BASE_URL
-    return AsyncOpenAI(base_url=base_url, api_key=api_key)
+    resolved_base_url = resolve_backend_url(backend_url, backend=resolved_backend)
+    return AsyncOpenAI(base_url=resolved_base_url, api_key=resolved_api_key)
