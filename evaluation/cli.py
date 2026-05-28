@@ -19,6 +19,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Model backend override",
     )
     parser.add_argument(
+        "--backend-url",
+        default=None,
+        help="Backend base URL override (used for either backend, otherwise falls back to .env)",
+    )
+    parser.add_argument(
+        "--api-key",
+        default=None,
+        help="Backend API key override (primarily for OpenAI-compatible backends)",
+    )
+    parser.add_argument(
         "--artifacts-dir",
         default="evaluation/artifacts",
         help="Directory for per-scenario run artifacts and intermediate suite reports",
@@ -43,5 +53,8 @@ def main(argv: list[str] | None = None) -> None:
         artifacts_dir=Path(args.artifacts_dir),
         bibliography_path=Path(args.bibliography).expanduser() if args.bibliography else None,
         max_turns=args.max_turns,
+        backend=args.backend,
+        backend_url=args.backend_url,
+        api_key=args.api_key,
     )
     print(json.dumps(summary, indent=2, sort_keys=True))

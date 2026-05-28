@@ -1,10 +1,10 @@
 {
   "checks": [],
-  "duration_seconds": 3.1484034579916624,
+  "duration_seconds": 4.1589554999955,
   "execution_mode": "agent_static",
-  "normalized_score": 0.7142857142857143,
+  "normalized_score": 0.8571428571428571,
   "passed": false,
-  "passed_checks": 5,
+  "passed_checks": 6,
   "scenario_id": "duplicate_bib",
   "scenario_title": "Skip duplicate BibTeX entries",
   "total_checks": 7,
@@ -13,12 +13,12 @@
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 1.7300147919886513,
-      "final_answer": "I have found 2 papers about RAG and appended them to `./references.bib`:\n\n1. **Retrieval-Augmented Generation for Enterprise QA** by Alex Kim and Priya Patel (2509.10001v1)\n2. **RAG with Structured Knowledge Graphs** by Mina Park (2508.10002v1)",
+      "duration_seconds": 2.0095088339876384,
+      "final_answer": "I have successfully searched for papers about RAG published in 2025 or later, selected the first two results, and appended them to `./references.bib`.\n\n**Selected Papers:**\n1.  **Retrieval-Augmented Generation for Enterprise QA** (2509.10001v1)\n2.  **RAG with Structured Knowledge Graphs** (2508.10002v1)",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
-      "prompt": "Find 2 papers about RAG and append them to ./references.bib.",
+      "prompt": "Search arXiv for exactly 2 papers about RAG published in 2025 or later, select exactly those 2 papers, and append them to `./references.bib`.",
       "selected_ids": [
         "2509.10001",
         "2508.10002"
@@ -26,13 +26,10 @@
       "tool_calls": [
         {
           "arguments": {
-            "categories": [],
-            "keywords": [
-              "RAG"
-            ],
             "max_results": 5,
-            "query": "Retrieval-Augmented Generation",
-            "sort_by": "relevance"
+            "query": "RAG",
+            "sort_by": "recent",
+            "year_min": "2025"
           },
           "name": "search_arxiv",
           "output": {
@@ -175,21 +172,21 @@
         }
       ],
       "usage": {
-        "input_tokens": 10910,
-        "output_tokens": 423,
+        "input_tokens": 11234,
+        "output_tokens": 572,
         "requests": 4,
-        "total_tokens": 11333
+        "total_tokens": 11806
       }
     },
     {
       "bibliography_path": "./references.bib",
       "clarification_requested": false,
-      "duration_seconds": 1.4183886660030112,
-      "final_answer": "The selected papers are already present in `./references.bib`, so they were not appended again to avoid duplicates.",
+      "duration_seconds": 2.1494466660078615,
+      "final_answer": "The papers were already present in `./references.bib`, so they were skipped to prevent duplicate entries.",
       "notes": [],
       "pdf_dir": null,
       "pdf_statuses": [],
-      "prompt": "Append the same selected papers to ./references.bib again.",
+      "prompt": "Append the same currently selected papers to `./references.bib` again without searching for new papers.",
       "selected_ids": [
         "2509.10001",
         "2508.10002"
@@ -226,21 +223,20 @@
         }
       ],
       "usage": {
-        "input_tokens": 6743,
-        "output_tokens": 360,
+        "input_tokens": 6945,
+        "output_tokens": 596,
         "requests": 2,
-        "total_tokens": 7103
+        "total_tokens": 7541
       }
     }
   ],
   "usage": {
-    "input_tokens": 17653,
-    "output_tokens": 783,
+    "input_tokens": 18179,
+    "output_tokens": 1168,
     "requests": 6,
-    "total_tokens": 18436
+    "total_tokens": 19347
   },
   "validation_notes": [
-    "first-turn search_arxiv arguments did not match the RAG prompt",
     "first turn should request exactly 2 papers"
   ],
   "variant": {

@@ -95,6 +95,9 @@ def evaluate_all(
     artifacts_dir: Path,
     bibliography_path: Path | None = None,
     max_turns: int = 20,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
 ) -> dict[str, Any]:
     artifacts_dir.mkdir(parents=True, exist_ok=True)
     total_steps = trials * (len(default_workflow_scenarios()) + len(default_live_scenarios()))
@@ -105,6 +108,9 @@ def evaluate_all(
             [variant],
             trials=trials,
             output_dir=artifacts_dir,
+            backend=backend,
+            backend_url=backend_url,
+            api_key=api_key,
             progress=progress,
             write_comparison=False,
         )
@@ -114,6 +120,9 @@ def evaluate_all(
             output_dir=artifacts_dir,
             bibliography_path=bibliography_path,
             max_turns=max_turns,
+            backend=backend,
+            backend_url=backend_url,
+            api_key=api_key,
             progress=progress,
             write_comparison=False,
         )

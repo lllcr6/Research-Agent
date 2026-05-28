@@ -23,7 +23,7 @@ def default_live_scenarios() -> list[LiveScenarioSpec]:
             title="Ground AI-agent citations",
             required_tool_calls=("search_arxiv",),
             prompt=(
-                "Find 2 recent arXiv papers about AI agents, preferably from 2024 or later. "
+                "Find exactly 2 recent arXiv papers about AI agents, preferably from 2024 or later. "
                 "Return each paper on its own line as: "
                 "title | authors | year | arXiv ID | URL."
             ),
@@ -34,7 +34,7 @@ def default_live_scenarios() -> list[LiveScenarioSpec]:
             title="Ground RAG citations",
             required_tool_calls=("search_arxiv",),
             prompt=(
-                "Find 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. "
+                "Find exactly 3 recent arXiv papers about retrieval-augmented generation (RAG), preferably from 2024 or later. "
                 "Return each paper on its own line as: "
                 "title | authors | year | arXiv ID | URL."
             ),

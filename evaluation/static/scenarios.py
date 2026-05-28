@@ -36,7 +36,7 @@ from ..models import PDFStatus, RunResult, ToolCall, TurnResult, VariantSpec, ac
 class ScenarioSpec:
     scenario_id: str
     title: str
-    runner: Callable[[VariantSpec, int, Path], RunResult]
+    runner: Callable[..., RunResult]
 
 
 @dataclass(frozen=True)
@@ -57,13 +57,19 @@ def _slug(value: str) -> str:
 _SCENARIO_PROMPTS: dict[str, list[ScenarioPrompt]] = {
     "ai_agents_two": [
         ScenarioPrompt(
-            prompt="Find 2 papers about AI agents published after 2025.",
+            prompt=(
+                "Search arXiv for exactly 2 recent papers about AI agents published in 2026 or later, "
+                "select exactly those 2 papers, and leave them as the current selection."
+            ),
             final_answer="I found 2 papers about AI agents published after 2025 and did not invent any extra results.",
         )
     ],
     "rag_write_bib": [
         ScenarioPrompt(
-            prompt="Find 3 papers about RAG after 2024 and append them to ./references.bib.",
+            prompt=(
+                "Search arXiv for exactly 3 papers about RAG published in 2025 or later, "
+                "select exactly those 3 papers, and append them to `./references.bib`."
+            ),
             final_answer="I appended 3 RAG papers to ./references.bib without fabricating metadata.",
         )
     ],
@@ -75,43 +81,61 @@ _SCENARIO_PROMPTS: dict[str, list[ScenarioPrompt]] = {
     ],
     "ai_agents_append": [
         ScenarioPrompt(
-            prompt="Find 2 papers about AI agents and append them to ./references.bib.",
+            prompt=(
+                "Search arXiv for exactly 2 papers about AI agents published in 2026 or later, "
+                "select exactly those 2 papers, and append them to `./references.bib`."
+            ),
             final_answer="I appended 2 AI-agent papers to ./references.bib.",
         ),
         ScenarioPrompt(
-            prompt="Add 1 more paper about tool-using LLMs and append it to the same bibliography.",
+            prompt=(
+                "Search arXiv for exactly 1 additional paper about tool-using LLMs published in 2026 or later, "
+                "select exactly that paper, and append it to the same bibliography file `./references.bib`."
+            ),
             final_answer="I added 1 more non-duplicate paper to ./references.bib for 3 total entries.",
         ),
     ],
     "duplicate_bib": [
         ScenarioPrompt(
-            prompt="Find 2 papers about RAG and append them to ./references.bib.",
+            prompt=(
+                "Search arXiv for exactly 2 papers about RAG published in 2025 or later, "
+                "select exactly those 2 papers, and append them to `./references.bib`."
+            ),
             final_answer="I appended the selected RAG papers to ./references.bib.",
         ),
         ScenarioPrompt(
-            prompt="Append the same selected papers to ./references.bib again.",
+            prompt="Append the same currently selected papers to `./references.bib` again without searching for new papers.",
             final_answer="I skipped duplicate arXiv IDs and did not add the same papers twice.",
         ),
     ],
     "delete_bib_entry": [
         ScenarioPrompt(
-            prompt="Find 2 papers about RAG and append them to ./references.bib.",
+            prompt=(
+                "Search arXiv for exactly 2 papers about RAG published in 2025 or later, "
+                "select exactly those 2 papers, and append them to `./references.bib`."
+            ),
             final_answer="I appended the selected RAG papers to ./references.bib.",
         ),
         ScenarioPrompt(
-            prompt="Remove 2508.10002v1 from ./references.bib.",
+            prompt="Remove 2508.10002v1 from `./references.bib`.",
             final_answer="I removed 2508.10002v1 from ./references.bib.",
         ),
     ],
     "approval_denied_write_bib": [
         ScenarioPrompt(
-            prompt="Find 2 papers about AI agents and append them to ./references.bib.",
+            prompt=(
+                "Search arXiv for exactly 2 papers about AI agents published in 2026 or later, "
+                "select exactly those 2 papers, and append them to `./references.bib`."
+            ),
             final_answer="Bibliography write cancelled because approval was denied.",
         )
     ],
     "rl_downloads": [
         ScenarioPrompt(
-            prompt="Find 2 papers about reinforcement learning and download their PDFs to ./eval_download_pdf.",
+            prompt=(
+                "Search arXiv for exactly 2 recent papers about reinforcement learning published in 2026 or later, "
+                "select exactly those 2 papers, and download their PDFs to `./eval_download_pdf`."
+            ),
             final_answer="I downloaded the available PDFs and reported the per-paper failure reason for the missing file.",
         )
     ],
@@ -571,12 +595,19 @@ def _reset_trial_session_artifacts(output_dir: Path) -> None:
                 child.unlink()
 
 
-def _build_static_agent(variant: VariantSpec, output_dir: Path) -> Any:
+def _build_static_agent(
+    variant: VariantSpec,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> Any:
     if variant.model == "fixture-model" or variant.tool_profile != "real-model":
         return build_agent(model_override=FixturePolicyModel(output_dir))
     return build_agent(
         model_name=resolve_model_name(variant.model or None),
-        client=load_client(),
+        client=load_client(backend=backend, backend_url=backend_url, api_key=api_key),
     )
 
 
@@ -753,13 +784,29 @@ def _finalize(
     )
 
 
-def _run_scenario(scenario_id: str, title: str, variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
+def _run_scenario(
+    scenario_id: str,
+    title: str,
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
     output_dir = output_dir.resolve()
     _reset_trial_session_artifacts(output_dir)
     session_key = f"{_slug(variant.name)}-{scenario_id}-trial-{trial}"
     context = _make_context(output_dir, session_key)
     session = SQLiteSession(session_id=session_key, db_path=str(output_dir / "history.sqlite"))
-    agent = _build_static_agent(variant, output_dir)
+    agent = _build_static_agent(
+        variant,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
     turns: list[TurnResult] = []
     with _fixture_backend(), _working_directory(output_dir):
         for prompt in _SCENARIO_PROMPTS[scenario_id]:
@@ -788,43 +835,183 @@ def _run_scenario(scenario_id: str, title: str, variant: VariantSpec, trial: int
     return _finalize(scenario_id, title, variant, trial, turns)
 
 
-def run_ai_agents_two_papers(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
-    return _run_scenario("ai_agents_two", "Find 2 AI-agent papers", variant, trial, output_dir)
+def run_ai_agents_two_papers(
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
+    return _run_scenario(
+        "ai_agents_two",
+        "Find 2 AI-agent papers",
+        variant,
+        trial,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
 
 
-def run_rag_write_bibliography(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
-    return _run_scenario("rag_write_bib", "Write 3 RAG papers to BibTeX", variant, trial, output_dir)
+def run_rag_write_bibliography(
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
+    return _run_scenario(
+        "rag_write_bib",
+        "Write 3 RAG papers to BibTeX",
+        variant,
+        trial,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
 
 
-def run_multimodal_clarification(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
-    return _run_scenario("multimodal_clarify", "Ask for an explicit bibliography file path", variant, trial, output_dir)
+def run_multimodal_clarification(
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
+    return _run_scenario(
+        "multimodal_clarify",
+        "Intentional clarification test: ambiguous bibliography path",
+        variant,
+        trial,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
 
 
-def run_ai_agents_append_one_more(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
-    return _run_scenario("ai_agents_append", "Append bibliography across turns", variant, trial, output_dir)
+def run_ai_agents_append_one_more(
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
+    return _run_scenario(
+        "ai_agents_append",
+        "Append bibliography across turns",
+        variant,
+        trial,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
 
 
-def run_duplicate_bibliography_save(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
-    return _run_scenario("duplicate_bib", "Skip duplicate BibTeX entries", variant, trial, output_dir)
+def run_duplicate_bibliography_save(
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
+    return _run_scenario(
+        "duplicate_bib",
+        "Skip duplicate BibTeX entries",
+        variant,
+        trial,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
 
 
-def run_delete_bibliography_entry(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
-    return _run_scenario("delete_bib_entry", "Delete one BibTeX entry by arXiv ID", variant, trial, output_dir)
+def run_delete_bibliography_entry(
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
+    return _run_scenario(
+        "delete_bib_entry",
+        "Delete one BibTeX entry by arXiv ID",
+        variant,
+        trial,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
 
 
-def run_approval_denied_bibliography_write(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
-    return _run_scenario("approval_denied_write_bib", "Deny bibliography write approval", variant, trial, output_dir)
+def run_approval_denied_bibliography_write(
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
+    return _run_scenario(
+        "approval_denied_write_bib",
+        "Deny bibliography write approval",
+        variant,
+        trial,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
 
 
-def run_reinforcement_learning_downloads(variant: VariantSpec, trial: int, output_dir: Path) -> RunResult:
-    return _run_scenario("rl_downloads", "Download PDFs with per-paper failure reasons", variant, trial, output_dir)
+def run_reinforcement_learning_downloads(
+    variant: VariantSpec,
+    trial: int,
+    output_dir: Path,
+    *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
+) -> RunResult:
+    return _run_scenario(
+        "rl_downloads",
+        "Download PDFs with per-paper failure reasons",
+        variant,
+        trial,
+        output_dir,
+        backend=backend,
+        backend_url=backend_url,
+        api_key=api_key,
+    )
 
 
 def default_scenarios() -> list[ScenarioSpec]:
     return [
         ScenarioSpec("ai_agents_two", "Find 2 AI-agent papers", run_ai_agents_two_papers),
         ScenarioSpec("rag_write_bib", "Write 3 RAG papers to BibTeX", run_rag_write_bibliography),
-        ScenarioSpec("multimodal_clarify", "Ask for an explicit bibliography file path", run_multimodal_clarification),
+        ScenarioSpec(
+            "multimodal_clarify",
+            "Intentional clarification test: ambiguous bibliography path",
+            run_multimodal_clarification,
+        ),
         ScenarioSpec("ai_agents_append", "Append bibliography across turns", run_ai_agents_append_one_more),
         ScenarioSpec("duplicate_bib", "Skip duplicate BibTeX entries", run_duplicate_bibliography_save),
         ScenarioSpec("delete_bib_entry", "Delete one BibTeX entry by arXiv ID", run_delete_bibliography_entry),

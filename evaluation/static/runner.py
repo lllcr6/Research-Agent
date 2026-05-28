@@ -351,7 +351,7 @@ def _validate_result(
                 notes.append("second turn should remove from the requested bibliography path")
             if _tool_call_argument(second_remove, "arxiv_id") != "2508.10002v1":
                 notes.append("second turn should remove the requested arXiv ID")
-            remove_output = getattr(second_remove, "output", {}) or {}
+            remove_output = _bib_output(getattr(second_remove, "output", {}) or {})
             if remove_output.get("status") != "removed":
                 notes.append("expected remove_bibliography_entry to report status=removed")
             if remove_output.get("removed_ids") != ["2508.10002"]:
@@ -466,6 +466,9 @@ def evaluate_scenario(
     trial: int,
     output_dir: Path,
     *,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
     retries_on_max_turns: int = 4,
     retry_delay_seconds: float = 0.5,
 ) -> RunResult:
@@ -475,7 +478,14 @@ def evaluate_scenario(
     last_error: str | None = None
     for attempt in range(retries_on_max_turns + 1):
         try:
-            result = spec.runner(variant, trial, trial_dir)
+            result = spec.runner(
+                variant,
+                trial,
+                trial_dir,
+                backend=backend,
+                backend_url=backend_url,
+                api_key=api_key,
+            )
             break
         except MaxTurnsExceeded as exc:
             last_error = f"max turns exceeded on attempt {attempt + 1}: {exc}"
@@ -517,6 +527,9 @@ def evaluate_suite(
     *,
     trials: int = 1,
     output_dir: Path,
+    backend: str | None = None,
+    backend_url: str | None = None,
+    api_key: str | None = None,
     progress: EvaluationProgress | None = None,
     write_comparison: bool = True,
 ) -> dict[str, object]:
@@ -530,7 +543,15 @@ def evaluate_suite(
         for spec in scenario_list:
             trial_artifacts: list[dict[str, object]] = []
             for trial in range(1, trials + 1):
-                result = evaluate_scenario(spec, variant, trial, output_dir)
+                result = evaluate_scenario(
+                    spec,
+                    variant,
+                    trial,
+                    output_dir,
+                    backend=backend,
+                    backend_url=backend_url,
+                    api_key=api_key,
+                )
                 trial_artifacts.append(to_jsonable(result))
                 if progress is not None:
                     progress.update(f"workflow:{variant.name}:{spec.scenario_id}:trial-{trial:02d}")
