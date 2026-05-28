@@ -9,7 +9,7 @@ The packaged app launches a browser UI and stores chat sessions locally on your 
 
 ## Setup
 
-1. Download the latest `.dmg` release.
+1. Download the latest [`.dmg` release](dist/Paper%20Research%20Agent.dmg).
 2. Open the mounted disk image and drag `Paper Research Agent.app` into `Applications`.
 3. Launch the app from `Applications`.
 4. If you want local Ollama support, install [Ollama](https://ollama.com/) separately and pull at least one model first.
@@ -63,7 +63,7 @@ YouTube unlisted link: `https://www.youtube.com/watch?v=k-pLyCm3fco`
 
 AI conversation transcripts are stored in the [transcripts/](transcripts/) folder.
 
-### Run the evaluation harness
+## Run the evaluation harness
 
 See [evaluation/README.md](evaluation/README.md) for the evaluation command, CLI arguments, and output layout.
 
