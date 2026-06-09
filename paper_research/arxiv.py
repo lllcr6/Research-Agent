@@ -316,7 +316,7 @@ def fetch_arxiv_feed(params: dict[str, object], *, max_attempts: int = 3) -> str
             return response.text
 
         if attempt + 1 >= max_attempts:
-            return ""
+            response.raise_for_status()
 
         retry_after = response.headers.get("Retry-After")
         if retry_after is not None:

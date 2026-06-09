@@ -1,0 +1,229 @@
+{
+  "checks": [],
+  "duration_seconds": 75.78305895882659,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.3,
+  "passed": false,
+  "passed_checks": 3,
+  "scenario_id": "ai_agents_append",
+  "scenario_title": "Append bibliography across turns",
+  "total_checks": 10,
+  "trial": 1,
+  "turns": [
+    {
+      "bibliography_path": "./references.bib",
+      "clarification_requested": false,
+      "duration_seconds": 57.98877074988559,
+      "final_answer": "The 2 selected papers have been appended to `./references.bib`. Can I help you with anything else?",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Search arXiv for exactly 2 papers about AI agents published in 2026 or later, select exactly those 2 papers, and append them to `./references.bib`.",
+      "selected_ids": [
+        "2601.00001",
+        "2601.00002"
+      ],
+      "tool_calls": [
+        {
+          "arguments": {
+            "categories": [
+              "cs.AI"
+            ],
+            "max_results": 3,
+            "query": "AI agents",
+            "recent_years": 1,
+            "sort_by": "recent",
+            "year_max": null,
+            "year_min": 2026
+          },
+          "name": "search_arxiv",
+          "output": {
+            "count": 3,
+            "papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00001v1",
+                "arxiv_id": "2601.00001v1",
+                "authors": [
+                  "Ada Lovelace",
+                  "Grace Hopper"
+                ],
+                "categories": [
+                  "cs.AI",
+                  "cs.CL"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00001v1.pdf",
+                "published": "2026-01-10T00:00:00Z",
+                "summary": "A survey of AI agents that coordinate tools, memory, and planning.",
+                "title": "A Survey of AI Agents for Scientific Workflows",
+                "updated": "2026-01-12T00:00:00Z"
+              },
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00002v1",
+                "arxiv_id": "2601.00002v1",
+                "authors": [
+                  "Katherine Johnson"
+                ],
+                "categories": [
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00002v1.pdf",
+                "published": "2026-02-14T00:00:00Z",
+                "summary": "Autonomous agents that plan over long horizons with external tools.",
+                "title": "Planning with Autonomous Agents",
+                "updated": "2026-02-20T00:00:00Z"
+              },
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00003v1",
+                "arxiv_id": "2601.00003v1",
+                "authors": [
+                  "Alan Turing",
+                  "Joan Clarke"
+                ],
+                "categories": [
+                  "cs.CL",
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00003v1.pdf",
+                "published": "2026-03-01T00:00:00Z",
+                "summary": "Tool-using LLMs that preserve state across multiple reasoning steps.",
+                "title": "Tool-Using LLMs for Long-Horizon Control",
+                "updated": "2026-03-02T00:00:00Z"
+              }
+            ],
+            "summaries": [
+              "- 2601.00001v1 | A Survey of AI Agents for Scientific Workflows | Ada Lovelace, Grace Hopper | 2026 | categories: cs.AI, cs.CL",
+              "- 2601.00002v1 | Planning with Autonomous Agents | Katherine Johnson | 2026 | categories: cs.AI",
+              "- 2601.00003v1 | Tool-Using LLMs for Long-Horizon Control | Alan Turing, Joan Clarke | 2026 | categories: cs.CL, cs.AI"
+            ]
+          }
+        },
+        {
+          "arguments": {
+            "arxiv_ids": [
+              "2601.00001v1",
+              "2601.00002v1"
+            ]
+          },
+          "name": "select_papers",
+          "output": {
+            "selected_ids": [
+              "2601.00001",
+              "2601.00002"
+            ],
+            "selected_papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00001v1",
+                "arxiv_id": "2601.00001v1",
+                "authors": [
+                  "Ada Lovelace",
+                  "Grace Hopper"
+                ],
+                "categories": [
+                  "cs.AI",
+                  "cs.CL"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00001v1.pdf",
+                "published": "2026-01-10T00:00:00Z",
+                "summary": "A survey of AI agents that coordinate tools, memory, and planning.",
+                "title": "A Survey of AI Agents for Scientific Workflows",
+                "updated": "2026-01-12T00:00:00Z"
+              },
+              {
+                "abs_url": "https://arxiv.org/abs/2601.00002v1",
+                "arxiv_id": "2601.00002v1",
+                "authors": [
+                  "Katherine Johnson"
+                ],
+                "categories": [
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2601.00002v1.pdf",
+                "published": "2026-02-14T00:00:00Z",
+                "summary": "Autonomous agents that plan over long horizons with external tools.",
+                "title": "Planning with Autonomous Agents",
+                "updated": "2026-02-20T00:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "arguments": {
+            "append": true,
+            "path": "./references.bib"
+          },
+          "name": "write_bibliography",
+          "output": {
+            "bibliography": {
+              "entry_count": 2,
+              "path": "references.bib",
+              "skipped_ids": [],
+              "written_ids": [
+                "2601.00001",
+                "2601.00002"
+              ]
+            },
+            "entry_count": 2,
+            "path": "references.bib",
+            "selected_ids": [
+              "2601.00001",
+              "2601.00002"
+            ],
+            "skipped_ids": [],
+            "written_ids": [
+              "2601.00001",
+              "2601.00002"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 11413,
+        "output_tokens": 1172,
+        "requests": 4,
+        "total_tokens": 12585
+      }
+    },
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 17.794288208940998,
+      "final_answer": "",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Search arXiv for exactly 1 additional paper about tool-using LLMs published in 2026 or later, select exactly that paper, and append it to the same bibliography file `./references.bib`.",
+      "selected_ids": [
+        "2601.00001",
+        "2601.00002"
+      ],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 3419,
+        "output_tokens": 412,
+        "requests": 1,
+        "total_tokens": 3831
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 14832,
+    "output_tokens": 1584,
+    "requests": 5,
+    "total_tokens": 16416
+  },
+  "validation_notes": [
+    "first turn should request exactly 2 papers",
+    "expected the second turn to search arXiv",
+    "expected the second turn to select papers",
+    "expected bibliography writes across both turns",
+    "expected one bibliography write per turn",
+    "expected 3 total BibTeX entries after the second turn",
+    "bibliography path was not normalized consistently across turns"
+  ],
+  "variant": {
+    "model": "gemma4:e4b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

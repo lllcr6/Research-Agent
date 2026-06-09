@@ -31,4 +31,6 @@ This produces:
 
 - The build script bundles the web UI assets into the app.
 - The build script also copies the prompt assets required by `agents`.
+- The build script uses `./icon.png` to generate the app icon and DMG volume icon.
+- `icon.png` should be a square PNG.
 - If you update the packaged UI or backend, rebuild the DMG before distributing it.

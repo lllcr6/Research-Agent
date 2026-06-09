@@ -10,6 +10,8 @@ from paper_research.config import (
     DEFAULT_OLLAMA_BASE_URL,
     DEFAULT_OLLAMA_MODEL,
     load_client,
+    resolve_api_key,
+    resolve_backend_url,
     resolve_model_backend,
     resolve_model_name,
 )
@@ -71,6 +73,18 @@ class ConfigTests(unittest.TestCase):
         del load_dotenv
         with patch.dict(os.environ, {}, clear=True):
             self.assertEqual(resolve_model_name(), DEFAULT_MODEL)
+
+    @patch("paper_research.config.load_dotenv")
+    def test_resolve_backend_url_prefers_explicit_argument(self, load_dotenv) -> None:
+        del load_dotenv
+        with patch.dict(os.environ, {"OPENAI_BASE_URL": "https://example.com/v1"}, clear=True):
+            self.assertEqual(resolve_backend_url("https://cli.example/v1"), "https://cli.example/v1")
+
+    @patch("paper_research.config.load_dotenv")
+    def test_resolve_api_key_prefers_explicit_argument(self, load_dotenv) -> None:
+        del load_dotenv
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "env-key"}, clear=True):
+            self.assertEqual(resolve_api_key("cli-key"), "cli-key")
 
     @patch("paper_research.config.AsyncOpenAI")
     @patch("paper_research.config.load_dotenv")
@@ -159,6 +173,46 @@ class ConfigTests(unittest.TestCase):
         async_openai.assert_called_once_with(
             base_url="http://127.0.0.1:11434/v1",
             api_key="ollama-key",
+        )
+
+    @patch("paper_research.config.AsyncOpenAI")
+    @patch("paper_research.config.load_dotenv")
+    def test_load_client_prefers_explicit_backend_url_and_api_key(self, load_dotenv, async_openai) -> None:
+        del load_dotenv
+        with patch.dict(
+            os.environ,
+            {
+                "MODEL_BACKEND": "openai",
+                "OPENAI_API_KEY": "env-key",
+                "OPENAI_BASE_URL": "https://env.example/v1",
+            },
+            clear=True,
+        ):
+            load_client(backend="openai", backend_url="https://cli.example/v1", api_key="cli-key")
+
+        async_openai.assert_called_once_with(
+            base_url="https://cli.example/v1",
+            api_key="cli-key",
+        )
+
+    @patch("paper_research.config.AsyncOpenAI")
+    @patch("paper_research.config.load_dotenv")
+    def test_load_client_prefers_explicit_ollama_backend_url_and_api_key(self, load_dotenv, async_openai) -> None:
+        del load_dotenv
+        with patch.dict(
+            os.environ,
+            {
+                "MODEL_BACKEND": "ollama",
+                "OLLAMA_API_KEY": "env-ollama-key",
+                "OLLAMA_BASE_URL": "http://env.example:11434/v1",
+            },
+            clear=True,
+        ):
+            load_client(backend="ollama", backend_url="http://cli.example:11434/v1", api_key="cli-ollama-key")
+
+        async_openai.assert_called_once_with(
+            base_url="http://cli.example:11434/v1",
+            api_key="cli-ollama-key",
         )
 
     @patch("paper_research.config.AsyncOpenAI")

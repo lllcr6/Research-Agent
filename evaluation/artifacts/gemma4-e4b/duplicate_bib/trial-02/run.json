@@ -1,0 +1,91 @@
+{
+  "checks": [],
+  "duration_seconds": 77.57066991599277,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.0,
+  "passed": false,
+  "passed_checks": 0,
+  "scenario_id": "duplicate_bib",
+  "scenario_title": "Skip duplicate BibTeX entries",
+  "total_checks": 7,
+  "trial": 2,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 34.90675295796245,
+      "final_answer": "",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Search arXiv for exactly 2 papers about RAG published in 2025 or later, select exactly those 2 papers, and append them to `./references.bib`.",
+      "selected_ids": [],
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 2048,
+        "output_tokens": 886,
+        "requests": 1,
+        "total_tokens": 2934
+      }
+    },
+    {
+      "bibliography_path": "./references.bib",
+      "clarification_requested": false,
+      "duration_seconds": 42.66391695803031,
+      "final_answer": "I failed to append the papers because no papers were selected in the current session.\n\nPlease perform a search and select the papers first before asking me to write the bibliography.",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Append the same currently selected papers to `./references.bib` again without searching for new papers.",
+      "selected_ids": [],
+      "tool_calls": [
+        {
+          "arguments": {
+            "append": true,
+            "path": "./references.bib"
+          },
+          "name": "write_bibliography",
+          "output": "An error occurred while running the tool. Please try again. Error: No papers are currently selected."
+        },
+        {
+          "arguments": {},
+          "name": "get_state",
+          "output": {
+            "last_results": [],
+            "pdf_dir": null,
+            "selected_ids": [],
+            "selected_papers": [],
+            "session_id": "baseline-duplicate_bib-trial-2"
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 6387,
+        "output_tokens": 1061,
+        "requests": 3,
+        "total_tokens": 7448
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 8435,
+    "output_tokens": 1947,
+    "requests": 4,
+    "total_tokens": 10382
+  },
+  "validation_notes": [
+    "expected the first turn to search arXiv",
+    "expected the first turn to select papers",
+    "expected a bibliography write in turn one",
+    "first write should add the selected papers",
+    "duplicate IDs were not skipped on the second write",
+    "second write should not add new entries",
+    "bibliography file was not written"
+  ],
+  "variant": {
+    "model": "gemma4:e4b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

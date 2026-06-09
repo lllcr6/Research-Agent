@@ -84,6 +84,51 @@ class CliRegressionTests(unittest.TestCase):
 
     @patch("paper_research.cli.SQLiteSession")
     @patch("paper_research.cli.load_client")
+    @patch("paper_research.cli.resolve_model_name", side_effect=lambda model, backend=None: model)
+    @patch("paper_research.cli.build_agent")
+    @patch("paper_research.cli.Runner.run_sync")
+    @patch("paper_research.cli.export_history_sqlite_to_json")
+    def test_run_with_interruptions_passes_cli_backend_settings_to_client(
+        self,
+        export_history: MagicMock,
+        run_sync: MagicMock,
+        build_agent: MagicMock,
+        resolve_model_name: MagicMock,
+        load_client: MagicMock,
+        sqlite_session: MagicMock,
+    ) -> None:
+        context = SimpleNamespace(
+            session_id="test-session",
+            history_session_id="test",
+            history_db_path=Path(":memory:"),
+            session=SimpleNamespace(selected_ids=[], last_results=[]),
+            save=MagicMock(),
+        )
+        run_sync.return_value = SimpleNamespace(interruptions=[], final_output="Done")
+        build_agent.return_value = object()
+        sqlite_session.return_value = object()
+        load_client.return_value = object()
+
+        output = run_with_interruptions(
+            context,
+            "write the bibliography",
+            "cli-model",
+            backend="ollama",
+            backend_url="http://127.0.0.1:11434/v1",
+            api_key="ollama-key",
+        )
+
+        self.assertEqual(output, "Done")
+        resolve_model_name.assert_called_once_with("cli-model", backend="ollama")
+        load_client.assert_called_once_with(
+            backend="ollama",
+            backend_url="http://127.0.0.1:11434/v1",
+            api_key="ollama-key",
+        )
+        export_history.assert_not_called()
+
+    @patch("paper_research.cli.SQLiteSession")
+    @patch("paper_research.cli.load_client")
     @patch("paper_research.cli.resolve_model_name", side_effect=lambda model: model)
     @patch("paper_research.cli.build_agent")
     @patch("paper_research.cli.Runner.run_sync")

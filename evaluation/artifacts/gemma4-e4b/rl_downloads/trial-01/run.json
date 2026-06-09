@@ -1,0 +1,191 @@
+{
+  "checks": [],
+  "duration_seconds": 62.71661691716872,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.75,
+  "passed": false,
+  "passed_checks": 3,
+  "scenario_id": "rl_downloads",
+  "scenario_title": "Download PDFs with per-paper failure reasons",
+  "total_checks": 4,
+  "trial": 1,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 62.71661691716872,
+      "final_answer": "The search was successful. I found and selected the two requested papers, and I have downloaded their PDFs to the `./eval_download_pdf` directory.\n\nThe selected papers are:\n\n1. **2602.20001v1**: Multimodal Learning with Shared Memory (Sophie Lee)\n2. **2603.30001v1**: Reinforcement Learning for Tool Use (Rita Chen)\n\nYou can now access their PDFs at `eval_download_pdf/2602.20001.pdf` and `eval_download_pdf/2603.30001.pdf`.\n\nHow else may I assist you with these papers? Would you like to write a bibliography or perform any other action?",
+      "notes": [],
+      "pdf_dir": "./eval_download_pdf",
+      "pdf_statuses": [
+        {
+          "arxiv_id": "2602.20001",
+          "path": "eval_download_pdf/2602.20001.pdf",
+          "reason": null,
+          "status": "ok"
+        },
+        {
+          "arxiv_id": "2603.30001",
+          "path": "eval_download_pdf/2603.30001.pdf",
+          "reason": null,
+          "status": "ok"
+        }
+      ],
+      "prompt": "Search arXiv for exactly 2 recent papers about reinforcement learning published in 2026 or later, select exactly those 2 papers, and download their PDFs to `./eval_download_pdf`.",
+      "selected_ids": [
+        "2602.20001",
+        "2603.30001"
+      ],
+      "tool_calls": [
+        {
+          "arguments": {
+            "categories": [
+              "cs.LG"
+            ],
+            "max_results": 2,
+            "query": "reinforcement learning",
+            "recent_years": 1,
+            "sort_by": "recent",
+            "year_max": 2030,
+            "year_min": 2026
+          },
+          "name": "search_arxiv",
+          "output": {
+            "count": 2,
+            "papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2602.20001v1",
+                "arxiv_id": "2602.20001v1",
+                "authors": [
+                  "Sophie Lee"
+                ],
+                "categories": [
+                  "cs.CV",
+                  "cs.LG"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2602.20001v1.pdf",
+                "published": "2026-04-05T00:00:00Z",
+                "summary": "Multimodal learning systems that share a compact memory across modalities.",
+                "title": "Multimodal Learning with Shared Memory",
+                "updated": "2026-04-07T00:00:00Z"
+              },
+              {
+                "abs_url": "https://arxiv.org/abs/2603.30001v1",
+                "arxiv_id": "2603.30001v1",
+                "authors": [
+                  "Rita Chen"
+                ],
+                "categories": [
+                  "cs.LG",
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2603.30001v1.pdf",
+                "published": "2026-05-01T00:00:00Z",
+                "summary": "Reinforcement learning policies that decide when to invoke tools.",
+                "title": "Reinforcement Learning for Tool Use",
+                "updated": "2026-05-02T00:00:00Z"
+              }
+            ],
+            "summaries": [
+              "- 2602.20001v1 | Multimodal Learning with Shared Memory | Sophie Lee | 2026 | categories: cs.CV, cs.LG",
+              "- 2603.30001v1 | Reinforcement Learning for Tool Use | Rita Chen | 2026 | categories: cs.LG, cs.AI"
+            ]
+          }
+        },
+        {
+          "arguments": {
+            "arxiv_ids": [
+              "2602.20001v1",
+              "2603.30001v1"
+            ]
+          },
+          "name": "select_papers",
+          "output": {
+            "selected_ids": [
+              "2602.20001",
+              "2603.30001"
+            ],
+            "selected_papers": [
+              {
+                "abs_url": "https://arxiv.org/abs/2602.20001v1",
+                "arxiv_id": "2602.20001v1",
+                "authors": [
+                  "Sophie Lee"
+                ],
+                "categories": [
+                  "cs.CV",
+                  "cs.LG"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2602.20001v1.pdf",
+                "published": "2026-04-05T00:00:00Z",
+                "summary": "Multimodal learning systems that share a compact memory across modalities.",
+                "title": "Multimodal Learning with Shared Memory",
+                "updated": "2026-04-07T00:00:00Z"
+              },
+              {
+                "abs_url": "https://arxiv.org/abs/2603.30001v1",
+                "arxiv_id": "2603.30001v1",
+                "authors": [
+                  "Rita Chen"
+                ],
+                "categories": [
+                  "cs.LG",
+                  "cs.AI"
+                ],
+                "pdf_url": "https://arxiv.org/pdf/2603.30001v1.pdf",
+                "published": "2026-05-01T00:00:00Z",
+                "summary": "Reinforcement learning policies that decide when to invoke tools.",
+                "title": "Reinforcement Learning for Tool Use",
+                "updated": "2026-05-02T00:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "arguments": {
+            "directory": "./eval_download_pdf"
+          },
+          "name": "download_pdfs",
+          "output": {
+            "directory": "eval_download_pdf",
+            "downloads": [
+              {
+                "arxiv_id": "2602.20001",
+                "path": "eval_download_pdf/2602.20001.pdf",
+                "reason": null,
+                "status": "ok"
+              },
+              {
+                "arxiv_id": "2603.30001",
+                "path": "eval_download_pdf/2603.30001.pdf",
+                "reason": null,
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 7766,
+        "output_tokens": 1489,
+        "requests": 3,
+        "total_tokens": 9255
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 7766,
+    "output_tokens": 1489,
+    "requests": 3,
+    "total_tokens": 9255
+  },
+  "validation_notes": [
+    "expected one successful download and one failure"
+  ],
+  "variant": {
+    "model": "gemma4:e4b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

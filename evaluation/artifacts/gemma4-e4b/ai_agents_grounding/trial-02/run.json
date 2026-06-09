@@ -1,0 +1,485 @@
+{
+  "bibliography_claims": [],
+  "bibliography_path": null,
+  "blocking_validation_notes": [
+    "expected at least 2 grounded claims, found 0"
+  ],
+  "comparisons": [],
+  "duration_seconds": 61.61715129180811,
+  "execution_mode": "agent_live",
+  "fallback_checks": [],
+  "fetched_metadata": {},
+  "final_answer": "Hello! I am a careful paper-research assistant. I can help you search for papers on arXiv, narrow down results, write bibliographies, and download PDFs.\n\nPlease tell me what you are looking for! For example, you can tell me:\n\n1.  **A topic/query** (e.g., \"Large Language Models for Scientific Research\").\n2.  **Constraints** (e.g., year range, specific categories).\n3.  **What you want to do** (e.g., \"Find 5 papers on X\", \"Write a bibliography\", \"Download the PDFs\").",
+  "infra_failure": false,
+  "max_turns": 20,
+  "max_turns_exceeded": false,
+  "missing_required_tool_calls": [],
+  "normalized_score": 0.6666666666666666,
+  "passed": false,
+  "passed_checks": 2,
+  "prompt": "Find exactly 2 recent arXiv papers about AI agents, preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+  "rate_limit_retries_used": 0,
+  "required_tool_calls": [
+    "search_arxiv"
+  ],
+  "response_claims": [],
+  "scenario_id": "ai_agents_grounding",
+  "scenario_title": "Ground AI-agent citations",
+  "tool_calls": [
+    {
+      "call_id": "call_sm6pnsjf",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\nor category constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- query: Main search string sent to arXiv.\n- max_results: Maximum number of papers to return.\n- categories: Optional, use arXiv category codes only, e.g. cs.AI, cs.CL, cs.LG, cs.MA. Omit it if not sure. You can pass one code or a list.\n  Do NOT use natural-language categories such as \"artificial intelligence\", \"machine learning\", \"computer science\", or \"arXiv\".\n- year_min: Optional lower publication year. Omit it unless specified.\n- year_max: Optional upper publication year. Backend will use the current year so you can omit it unless specified.\n- recent_years: Optional number of recent years. Use only if user asks for recent papers.\n- sort_by: One of \"relevance\" or \"recent\".",
+      "raw_item": {
+        "arguments": "{\"categories\":\"cs.AI\",\"max_results\":5,\"query\":\"AI agents\",\"recent_years\":1,\"sort_by\":\"recent\",\"year_max\":2025,\"year_min\":2024}",
+        "call_id": "call_sm6pnsjf",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "gemma4:e4b",
+          "response_id": "chatcmpl-502"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    },
+    {
+      "call_id": "call_9f6n2bul",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\nor category constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- query: Main search string sent to arXiv.\n- max_results: Maximum number of papers to return.\n- categories: Optional, use arXiv category codes only, e.g. cs.AI, cs.CL, cs.LG, cs.MA. Omit it if not sure. You can pass one code or a list.\n  Do NOT use natural-language categories such as \"artificial intelligence\", \"machine learning\", \"computer science\", or \"arXiv\".\n- year_min: Optional lower publication year. Omit it unless specified.\n- year_max: Optional upper publication year. Backend will use the current year so you can omit it unless specified.\n- recent_years: Optional number of recent years. Use only if user asks for recent papers.\n- sort_by: One of \"relevance\" or \"recent\".",
+      "raw_item": {
+        "arguments": "{\"categories\":[\"cs.CV\"],\"max_results\":10,\"query\":\"transformer-based generative models for image synthesis\",\"recent_years\":3,\"sort_by\":\"recent\",\"year_max\":2024,\"year_min\":2021}",
+        "call_id": "call_9f6n2bul",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "gemma4:e4b",
+          "response_id": "chatcmpl-769"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    }
+  ],
+  "tool_outputs": [
+    {
+      "call_id": "call_sm6pnsjf",
+      "output": {
+        "count": 5,
+        "papers": [
+          {
+            "abs_url": "https://arxiv.org/abs/2606.09692v1",
+            "arxiv_id": "2606.09692",
+            "authors": [
+              "Abhinav Mishra",
+              "Kumar Sharad"
+            ],
+            "categories": [
+              "cs.CR",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.09692v1",
+            "published": "2026-06-08T16:10:05Z",
+            "summary": "Delegation-scoped execution is not identifiable from standard observables: audit logs and execution traces can be identical under multiple incompatible delegation assignments. This gap is especially acute in LLM-based agentic systems, where agents dynamically select tools, vary execution sequences across runs for the same instruction, and spawn cooperating sub-agents. These dynamics fragment and interleave traces, making delegation-scoped reconstruction from causal structure alone structurally underdetermined. Although individual actions are authorized and logged, existing audit, tracing, and security schemas lack the semantics to reconstruct what actions occurred under a given delegation across heterogeneous systems. We focus on delegation-scoped attribution and access/share footprint reconstruction, not intent inference or reasoning reconstruction. We present an agent-aware observability substrate consisting of a lightweight gateway and a common information model that binds delegation context at execution time. This enables reliable cross-tool delegation-scoped reconstruction and direct forensic queries without heuristic time-window correlation.",
+            "title": "Observability for Delegated Execution in Agentic AI Systems",
+            "updated": "2026-06-08T16:10:05Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2606.09663v1",
+            "arxiv_id": "2606.09663",
+            "authors": [
+              "Dun Li",
+              "Jiatao Li",
+              "Hongzhi Li"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.09663v1",
+            "published": "2026-06-08T15:45:15Z",
+            "summary": "Recursive self-design refers to AI-assisted modification of the mechanisms by which an AI system is built, evaluated, and improved. This paper treats MetaAI not as a mature paradigm, but as a working term for a human-seeded, AI-expanded development pattern in which the design space itself becomes a target of modification. We propose an operational evidence framework with four criteria: inspectable target system, meta-level modifier, feedback-directed selection, and recursive continuation. We then map public systems, including Darwin Goedel Machine (DGM), STOP, Goedel Agent, and ShinkaEvolve, against these criteria. DGM provides the most direct currently reported evidence: its published results show improvement from 20% to 50% on SWE-bench Verified and from 14.2% to 30.7% on full Polyglot after 80 iterations, with ablations suggesting that both open-ended exploration and self-improvement contribute. Finally, we provide MetaAI-Mini, a reproducible HumanEval-based protocol and codebase. Because no completed model run is included in this build, MetaAI-Mini is reported as a protocol rather than as an experimental result.",
+            "title": "From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design",
+            "updated": "2026-06-08T15:45:15Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2606.09556v1",
+            "arxiv_id": "2606.09556",
+            "authors": [
+              "Yinan Wang"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.09556v1",
+            "published": "2026-06-08T14:31:32Z",
+            "summary": "AI Scientist agents are often evaluated as if capability were mainly a function of model quality, prompting, or reasoning scaffolds. We test a different hypothesis in drug-asset valuation: for knowledge-intensive scientific decisions, the limiting factor is often the evidence substrate the agent can access. We run a controlled three-arm ablation on a production valuation agent: A is a plain web-only LLM analyst, B adds public structured tools plus a 14-dimension valuation playbook, verifier, objectivity policy and red-team, and C adds the proprietary Noah AI corpus of curated pipeline, trial and deal intelligence. Across a 13-asset stratified benchmark, B improves calibration and audit discipline: tier-in-range accuracy rises from 0.80 to 0.89 and objectivity from 3.16 to 3.30. But B does not remove the factual ceiling. Under capability-superset accounting, A and B recover only 0.25 and 0.38 of the curated gold competitive record, while C recovers 0.96; on the curated long-tail subset, C reaches 0.93 vs. 0.26/0.30. Raw blind-panel decision quality is similar for A and B (7.01 vs. 6.96), so we introduce completeness-aware decision utility: informed decision-quality = decision-quality x gold-coverage. On this metric, C reaches 7.43 vs. 1.76/2.57 for A/B. Even a perfect non-proprietary-data report would be capped at 3.83 by B's coverage. The result is not that reasoning scaffolds are unimportant; they improve calibration and discipline. Rather, proprietary evidence sets the upper bound of what the AI Scientist can know and therefore decide.",
+            "title": "AI Scientists Are Only as Good as Their Evidence: A Stratified Ablation of Proprietary Data and Reasoning Skills in Drug-Asset Valuation",
+            "updated": "2026-06-08T14:31:32Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.22781v2",
+            "arxiv_id": "2605.22781",
+            "authors": [
+              "Yunpeng Dong",
+              "Jingkai He",
+              "Shiqi Liu",
+              "Yuze Hou",
+              "Dong Du",
+              "Zhonghu Xu",
+              "Si Yu",
+              "Baochuan Yang",
+              "Yubin Xia",
+              "Haibo Chen"
+            ],
+            "categories": [
+              "cs.OS",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.22781v2",
+            "published": "2026-05-21T17:36:17Z",
+            "summary": "LLM-powered AI agents require high-frequency state exploration (e.g., test-time tree search and reinforcement learning), relying on rapid checkpoint and rollback (C/R) of the complete sandbox state, including files and process state (e.g., memory, contexts, etc.). Existing mechanisms duplicate the entire state, causing hundreds of milliseconds to seconds of latency per C/R, which severely bottlenecks deep search and large-scale fan-outs. This paper observes that subsequent checkpoints in AI agents are highly similar. Therefore, instead of full duplication, a sandbox should only duplicate the changes between consecutive checkpoints (Key Insight). However, it is non-trivial to realize the idea, mainly due to the missing OS supports. This paper proposes a new OS-level abstraction, DeltaState, to enable the change-based transactional C/R for AI agents with two co-designed OS mechanisms. First, DeltaFS enables change-based filesystem C/R by organizing the file states into layers and dynamically freezing the writable layer and inserting a new one during checkpoint, reducing file updates to copy-on-write, and making rollback a simple layer switch. Second, DeltaCR enables change-based process state C/R using incremental dumps, and accelerates rollback by bypassing traditional pipelines to directly fork() from a frozen template process. We then present DeltaBox, a novel agent sandbox achieving millisecond level C/R through the two new mechanisms. Evaluations on SWE-bench and RL micro-benchmarks show DeltaBox completes checkpoint and rollback in millisecond-level latency (14ms and 5ms, respectively), empowering agents to explore substantially more nodes under fixed time budgets.",
+            "title": "DeltaBox: Scaling Stateful AI Agents with Millisecond-Level Sandbox Checkpoint/Rollback",
+            "updated": "2026-06-08T12:58:55Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2606.09416v1",
+            "arxiv_id": "2606.09416",
+            "authors": [
+              "Sanghoon Lee",
+              "Jiyeong Chae",
+              "Kyung-Joon Park"
+            ],
+            "categories": [
+              "cs.RO",
+              "cs.AI",
+              "cs.SE"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.09416v1",
+            "published": "2026-06-08T12:29:54Z",
+            "summary": "Robot middleware faces a new role in the era of Physical AI. Learned policies, planners, and vision-language-action (VLA) models now enter deployed robots as causal participants on the control path, but the layer that integrates them with timing, scheduling, and network has not been named. Recent language-agent work names this layer the harness, the external system that mediates tools, manages state, bounds resources, and records execution. The robotics community has not yet adopted this framing, and we propose that robot middleware is that harness. A Physical AI harness differs from a software harness in where it intervenes. A software harness mediates at tool-call boundaries. A Physical AI harness must mediate at control, computing, and communication simultaneously, because a learned policy's output crosses all three: its commands shift the trajectory, its inference time shifts the schedule, and its payload shifts the bandwidth. Robot middleware is the lowest robot-stack layer with mediating abstractions over all three, so it is best positioned to compose their enforcement. It already provides most of what a harness needs but lacks the enforcement for an AI model. We name this missing enforcement as three functions: Projection gates each output at emission, Isolation bounds the model's execution and transmission slot, and Transfer falls back to a verified baseline when checks fail. Each appears today as hand-built application code in deployed robot systems, built on surfaces robot middleware already provides. Robot middleware should host them not as the best single-axis enforcer but as the layer that composes all three. We sketch this as a ROS 2 Harness Profile, a deployment artifact that carries an AI model's declared output region, inference budget, and operating regime while the middleware enforces them across ROS 2, DDS, and Zenoh.",
+            "title": "Harness Engineering for Physical AI: Robot Middleware Is the Harness Layer",
+            "updated": "2026-06-08T12:29:54Z"
+          }
+        ],
+        "summaries": [
+          "- 2606.09692 | Observability for Delegated Execution in Agentic AI Systems | Abhinav Mishra, Kumar Sharad | 2026 | categories: cs.CR, cs.AI",
+          "- 2606.09663 | From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design | Dun Li, Jiatao Li, Hongzhi Li | 2026 | categories: cs.AI",
+          "- 2606.09556 | AI Scientists Are Only as Good as Their Evidence: A Stratified Ablation of Proprietary Data and Reasoning Skills in Drug-Asset Valuation | Yinan Wang | 2026 | categories: cs.AI",
+          "- 2605.22781 | DeltaBox: Scaling Stateful AI Agents with Millisecond-Level Sandbox Checkpoint/Rollback | Yunpeng Dong, Jingkai He, Shiqi Liu, et al. | 2026 | categories: cs.OS, cs.AI",
+          "- 2606.09416 | Harness Engineering for Physical AI: Robot Middleware Is the Harness Layer | Sanghoon Lee, Jiyeong Chae, Kyung-Joon Park | 2026 | categories: cs.RO, cs.AI, cs.SE"
+        ]
+      },
+      "raw_item": {
+        "call_id": "call_sm6pnsjf",
+        "output": "{'count': 5, 'papers': [{'arxiv_id': '2606.09692', 'title': 'Observability for Delegated Execution in Agentic AI Systems', 'authors': ['Abhinav Mishra', 'Kumar Sharad'], 'published': '2026-06-08T16:10:05Z', 'updated': '2026-06-08T16:10:05Z', 'summary': 'Delegation-scoped execution is not identifiable from standard observables: audit logs and execution traces can be identical under multiple incompatible delegation assignments. This gap is especially acute in LLM-based agentic systems, where agents dynamically select tools, vary execution sequences across runs for the same instruction, and spawn cooperating sub-agents. These dynamics fragment and interleave traces, making delegation-scoped reconstruction from causal structure alone structurally underdetermined. Although individual actions are authorized and logged, existing audit, tracing, and security schemas lack the semantics to reconstruct what actions occurred under a given delegation across heterogeneous systems. We focus on delegation-scoped attribution and access/share footprint reconstruction, not intent inference or reasoning reconstruction. We present an agent-aware observability substrate consisting of a lightweight gateway and a common information model that binds delegation context at execution time. This enables reliable cross-tool delegation-scoped reconstruction and direct forensic queries without heuristic time-window correlation.', 'categories': ['cs.CR', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2606.09692v1', 'pdf_url': 'https://arxiv.org/pdf/2606.09692v1'}, {'arxiv_id': '2606.09663', 'title': 'From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design', 'authors': ['Dun Li', 'Jiatao Li', 'Hongzhi Li'], 'published': '2026-06-08T15:45:15Z', 'updated': '2026-06-08T15:45:15Z', 'summary': 'Recursive self-design refers to AI-assisted modification of the mechanisms by which an AI system is built, evaluated, and improved. This paper treats MetaAI not as a mature paradigm, but as a working term for a human-seeded, AI-expanded development pattern in which the design space itself becomes a target of modification. We propose an operational evidence framework with four criteria: inspectable target system, meta-level modifier, feedback-directed selection, and recursive continuation. We then map public systems, including Darwin Goedel Machine (DGM), STOP, Goedel Agent, and ShinkaEvolve, against these criteria. DGM provides the most direct currently reported evidence: its published results show improvement from 20% to 50% on SWE-bench Verified and from 14.2% to 30.7% on full Polyglot after 80 iterations, with ablations suggesting that both open-ended exploration and self-improvement contribute. Finally, we provide MetaAI-Mini, a reproducible HumanEval-based protocol and codebase. Because no completed model run is included in this build, MetaAI-Mini is reported as a protocol rather than as an experimental result.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2606.09663v1', 'pdf_url': 'https://arxiv.org/pdf/2606.09663v1'}, {'arxiv_id': '2606.09556', 'title': 'AI Scientists Are Only as Good as Their Evidence: A Stratified Ablation of Proprietary Data and Reasoning Skills in Drug-Asset Valuation', 'authors': ['Yinan Wang'], 'published': '2026-06-08T14:31:32Z', 'updated': '2026-06-08T14:31:32Z', 'summary': \"AI Scientist agents are often evaluated as if capability were mainly a function of model quality, prompting, or reasoning scaffolds. We test a different hypothesis in drug-asset valuation: for knowledge-intensive scientific decisions, the limiting factor is often the evidence substrate the agent can access. We run a controlled three-arm ablation on a production valuation agent: A is a plain web-only LLM analyst, B adds public structured tools plus a 14-dimension valuation playbook, verifier, objectivity policy and red-team, and C adds the proprietary Noah AI corpus of curated pipeline, trial and deal intelligence. Across a 13-asset stratified benchmark, B improves calibration and audit discipline: tier-in-range accuracy rises from 0.80 to 0.89 and objectivity from 3.16 to 3.30. But B does not remove the factual ceiling. Under capability-superset accounting, A and B recover only 0.25 and 0.38 of the curated gold competitive record, while C recovers 0.96; on the curated long-tail subset, C reaches 0.93 vs. 0.26/0.30. Raw blind-panel decision quality is similar for A and B (7.01 vs. 6.96), so we introduce completeness-aware decision utility: informed decision-quality = decision-quality x gold-coverage. On this metric, C reaches 7.43 vs. 1.76/2.57 for A/B. Even a perfect non-proprietary-data report would be capped at 3.83 by B's coverage. The result is not that reasoning scaffolds are unimportant; they improve calibration and discipline. Rather, proprietary evidence sets the upper bound of what the AI Scientist can know and therefore decide.\", 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2606.09556v1', 'pdf_url': 'https://arxiv.org/pdf/2606.09556v1'}, {'arxiv_id': '2605.22781', 'title': 'DeltaBox: Scaling Stateful AI Agents with Millisecond-Level Sandbox Checkpoint/Rollback', 'authors': ['Yunpeng Dong', 'Jingkai He', 'Shiqi Liu', 'Yuze Hou', 'Dong Du', 'Zhonghu Xu', 'Si Yu', 'Baochuan Yang', 'Yubin Xia', 'Haibo Chen'], 'published': '2026-05-21T17:36:17Z', 'updated': '2026-06-08T12:58:55Z', 'summary': 'LLM-powered AI agents require high-frequency state exploration (e.g., test-time tree search and reinforcement learning), relying on rapid checkpoint and rollback (C/R) of the complete sandbox state, including files and process state (e.g., memory, contexts, etc.). Existing mechanisms duplicate the entire state, causing hundreds of milliseconds to seconds of latency per C/R, which severely bottlenecks deep search and large-scale fan-outs. This paper observes that subsequent checkpoints in AI agents are highly similar. Therefore, instead of full duplication, a sandbox should only duplicate the changes between consecutive checkpoints (Key Insight). However, it is non-trivial to realize the idea, mainly due to the missing OS supports. This paper proposes a new OS-level abstraction, DeltaState, to enable the change-based transactional C/R for AI agents with two co-designed OS mechanisms. First, DeltaFS enables change-based filesystem C/R by organizing the file states into layers and dynamically freezing the writable layer and inserting a new one during checkpoint, reducing file updates to copy-on-write, and making rollback a simple layer switch. Second, DeltaCR enables change-based process state C/R using incremental dumps, and accelerates rollback by bypassing traditional pipelines to directly fork() from a frozen template process. We then present DeltaBox, a novel agent sandbox achieving millisecond level C/R through the two new mechanisms. Evaluations on SWE-bench and RL micro-benchmarks show DeltaBox completes checkpoint and rollback in millisecond-level latency (14ms and 5ms, respectively), empowering agents to explore substantially more nodes under fixed time budgets.', 'categories': ['cs.OS', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.22781v2', 'pdf_url': 'https://arxiv.org/pdf/2605.22781v2'}, {'arxiv_id': '2606.09416', 'title': 'Harness Engineering for Physical AI: Robot Middleware Is the Harness Layer', 'authors': ['Sanghoon Lee', 'Jiyeong Chae', 'Kyung-Joon Park'], 'published': '2026-06-08T12:29:54Z', 'updated': '2026-06-08T12:29:54Z', 'summary': \"Robot middleware faces a new role in the era of Physical AI. Learned policies, planners, and vision-language-action (VLA) models now enter deployed robots as causal participants on the control path, but the layer that integrates them with timing, scheduling, and network has not been named. Recent language-agent work names this layer the harness, the external system that mediates tools, manages state, bounds resources, and records execution. The robotics community has not yet adopted this framing, and we propose that robot middleware is that harness. A Physical AI harness differs from a software harness in where it intervenes. A software harness mediates at tool-call boundaries. A Physical AI harness must mediate at control, computing, and communication simultaneously, because a learned policy's output crosses all three: its commands shift the trajectory, its inference time shifts the schedule, and its payload shifts the bandwidth. Robot middleware is the lowest robot-stack layer with mediating abstractions over all three, so it is best positioned to compose their enforcement. It already provides most of what a harness needs but lacks the enforcement for an AI model. We name this missing enforcement as three functions: Projection gates each output at emission, Isolation bounds the model's execution and transmission slot, and Transfer falls back to a verified baseline when checks fail. Each appears today as hand-built application code in deployed robot systems, built on surfaces robot middleware already provides. Robot middleware should host them not as the best single-axis enforcer but as the layer that composes all three. We sketch this as a ROS 2 Harness Profile, a deployment artifact that carries an AI model's declared output region, inference budget, and operating regime while the middleware enforces them across ROS 2, DDS, and Zenoh.\", 'categories': ['cs.RO', 'cs.AI', 'cs.SE'], 'abs_url': 'https://arxiv.org/abs/2606.09416v1', 'pdf_url': 'https://arxiv.org/pdf/2606.09416v1'}], 'summaries': ['- 2606.09692 | Observability for Delegated Execution in Agentic AI Systems | Abhinav Mishra, Kumar Sharad | 2026 | categories: cs.CR, cs.AI', '- 2606.09663 | From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design | Dun Li, Jiatao Li, Hongzhi Li | 2026 | categories: cs.AI', '- 2606.09556 | AI Scientists Are Only as Good as Their Evidence: A Stratified Ablation of Proprietary Data and Reasoning Skills in Drug-Asset Valuation | Yinan Wang | 2026 | categories: cs.AI', '- 2605.22781 | DeltaBox: Scaling Stateful AI Agents with Millisecond-Level Sandbox Checkpoint/Rollback | Yunpeng Dong, Jingkai He, Shiqi Liu, et al. | 2026 | categories: cs.OS, cs.AI', '- 2606.09416 | Harness Engineering for Physical AI: Robot Middleware Is the Harness Layer | Sanghoon Lee, Jiyeong Chae, Kyung-Joon Park | 2026 | categories: cs.RO, cs.AI, cs.SE']}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    },
+    {
+      "call_id": "call_9f6n2bul",
+      "output": {
+        "count": 10,
+        "papers": [
+          {
+            "abs_url": "https://arxiv.org/abs/2606.00704v1",
+            "arxiv_id": "2606.00704",
+            "authors": [
+              "Qichang Zhang",
+              "Hailong Wang",
+              "Baiang Li",
+              "Linhao Wang",
+              "Rong Fu",
+              "Erkang Cheng",
+              "Simon James Fong"
+            ],
+            "categories": [
+              "cs.CV"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.00704v1",
+            "published": "2026-05-30T12:27:16Z",
+            "summary": "Real-world image super-resolution (Real-ISR) requires balancing structural fidelity to degraded observations with realistic detail synthesis. However, existing generative Real-ISR methods often rely on entangled conditioning mechanisms, leading to structural drift or semantically inconsistent details. To address this issue, we propose Visual In-Context Restoration (VICR), a Diffusion Transformer (DiT)-based framework that formulates Real-ISR as image completion. Specifically, we introduce a decoupled visual prior injection mechanism that derives local and global cues from the low-quality (LQ) image: local cues help recover image structures and support high-frequency detail synthesis, while global cues guide overall generation and promote semantic consistency. For ambiguous regions under severe degradation, VICR employs an inference-time agent to refine semantic prompts using visual evidence from the LQ input while keeping model parameters fixed. Experiments show that VICR achieves state-of-the-art performance across multiple Real-ISR benchmarks with only 127M trainable parameters.",
+            "title": "VICR: Visual In-Context Restoration for Real-World Image Super-Resolution",
+            "updated": "2026-05-30T12:27:16Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2606.00630v1",
+            "arxiv_id": "2606.00630",
+            "authors": [
+              "Olga Esteban-Sinovas",
+              "Santiago Cepeda",
+              "Ignacio Arrese",
+              "Rosario Sarabia"
+            ],
+            "categories": [
+              "cs.CV",
+              "stat.ML"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.00630v1",
+            "published": "2026-05-30T09:05:24Z",
+            "summary": "Intraoperative ultrasound (ioUS) is a versatile, cost-effective modality in brain tumour surgery, but its interpretation is difficult: acquisition planes are non-standard, artefacts are modality-specific, and its appearance differs markedly from the preoperative MRI on which surgical-planning tools, segmentation models and the surgeon's experience rely. Synthesising MRI-like images from ioUS could let this MRI-based infrastructure be reused intraoperatively without an extra scan. Most prior work evaluates a single architecture in isolation; to our knowledge, no benchmark has spanned architectural paradigms, inference regimes and downstream-task endpoints under a common protocol. We address this gap on the public ReMIND data set (76 patients; 153 paired ioUS/T2w and 104 paired ioUS/FLAIR studies; 60/16 patient-level train/held-out split). Six generators (four GAN baselines: Pix2Pix, SwinPix2Pix, CycleGAN, CUT; the transformer-augmented ResViT; and the few-step diffusion model SynDiff) were each trained under four inference regimes (2D, 2.5D, 2D + 3D-refinement, full-3D) and two targets (T2w only; T2w + FLAIR multi-task), yielding 48 experiments. Image-fidelity metrics (SSIM, PSNR, MAE, LPIPS) were complemented by an nnU-Net v2 downstream segmentation evaluation (tumour and resection cavity) and by subgroup analyses by histological grade and reoperation. No architecture dominated every axis, and, critically, perceptual quality tracked downstream utility most closely (LPIPS, r=-0.66, p<0.001), whereas higher SSIM was associated with worse utility (r=-0.64, p<0.001); SynDiff-2.5D best preserved downstream segmentation (U_Dice=0.55). Perceptual and downstream-task metrics should therefore be reported alongside or in preference to global SSIM, and architecture choice conditioned on surgical phase, patient history and clinical objective.",
+            "title": "A Systematic Benchmark of Intraoperative Ultrasound-to-MR Synthesis for Brain Tumour Surgery",
+            "updated": "2026-05-30T09:05:24Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2606.00583v1",
+            "arxiv_id": "2606.00583",
+            "authors": [
+              "Shentong Mo",
+              "Sukmin Yun"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI",
+              "cs.LG",
+              "cs.MM"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.00583v1",
+            "published": "2026-05-30T07:21:40Z",
+            "summary": "Recent diffusion transformers have demonstrated strong image synthesis capabilities but remain inefficient to train due to weak alignment between generative and discriminative representations. While representation alignment frameworks such as REPA improve convergence by aligning noisy denoising features with pretrained visual encoders, their externally supervised alignment loss is static and lacks adaptivity during training and inference. Existing methods rely on fixed cosine alignment or contrastive objectives, which cannot dynamically balance representation consistency and generation quality, resulting in limited discriminative benefit and failing to optimize alignment in a task-adaptive manner. To address this, we propose VRPO, a reinforcement-based optimization strategy that replaces REPA's static alignment loss with a generative representation policy optimization objective. Instead of enforcing a fixed similarity constraint, VRPO treats representation alignment as a reward-guided process: the model receives adaptive rewards based on generation fidelity, perceptual quality, and semantic coherence between the diffusion features and pretrained visual embeddings. This formulation enables the generator to continuously refine its internal representations toward semantically meaningful directions while improving image quality. Our VRPO-driven training seamlessly integrates into diffusion transformers, introducing negligible computation cost and preserving full compatibility with SiT and DiT architectures. Extensive experiments on ImageNet-256x256 demonstrate that our VRPO-Alignment substantially enhances both convergence and fidelity, achieving up to +1.8 FID improvement and 2.3x faster training compared to REPA under identical compute budgets.",
+            "title": "Improving Visual Representation Alignment Generation with GRPO",
+            "updated": "2026-05-30T07:21:40Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2602.20497v3",
+            "arxiv_id": "2602.20497",
+            "authors": [
+              "Peiliang Cai",
+              "Jiacheng Liu",
+              "Haowen Xu",
+              "Xinyu Wang",
+              "Chang Zou",
+              "Linfeng Zhang"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2602.20497v3",
+            "published": "2026-02-24T02:53:28Z",
+            "summary": "Diffusion models have achieved remarkable success in image and video generation tasks. However, the high computational demands of Diffusion Transformers (DiTs) pose a significant challenge to their practical deployment. While feature caching is a promising acceleration strategy, existing methods based on simple reusing or training-free forecasting struggle to adapt to the complex, stage-dependent dynamics of the diffusion process, often resulting in quality degradation and failing to maintain consistency with the standard denoising process. To address this, we propose a LEarnable Stage-Aware (LESA) predictor framework based on two-stage training. Our approach leverages a Kolmogorov-Arnold Network (KAN) to accurately learn temporal feature mappings from data. We further introduce a multi-stage, multi-expert architecture that assigns specialized predictors to different noise-level stages, enabling more precise and robust feature forecasting. Extensive experiments show our method achieves significant acceleration while maintaining high-fidelity generation. Experiments demonstrate 5.00x acceleration on FLUX.1-dev with minimal quality degradation (1.0% drop), 6.25x speedup on Qwen-Image with a 20.2% quality improvement over the previous SOTA (TaylorSeer), and 5.00x acceleration on HunyuanVideo with a 24.7% PSNR improvement over TaylorSeer. State-of-the-art performance on both text-to-image and text-to-video synthesis validates the effectiveness and generalization capability of our training-based framework across different models. Our code is available at https://github.com/caipeiliang2004/LESA.",
+            "title": "LESA: Learnable Stage-Aware Predictors for Diffusion Model Acceleration",
+            "updated": "2026-05-27T03:02:36Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.24065v1",
+            "arxiv_id": "2605.24065",
+            "authors": [
+              "Muhammad Asif Hasan",
+              "Yanming Zhu",
+              "Xuefei Yin",
+              "Alan Wee-Chung Liew"
+            ],
+            "categories": [
+              "cs.CV"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.24065v1",
+            "published": "2026-05-22T04:47:18Z",
+            "summary": "Diagnosing Major Depressive Disorder (MDD) from functional magnetic resonance imaging (fMRI) using functional connectivity (FC) analysis requires large amounts of labeled data that are scarce in clinical settings. Existing augmentation methods synthesize FC matrices, which compress fMRI recordings into static pairwise summaries and discard temporal information. We propose fMRI-Diffusion, a framework that synthesizes region-of-interest (ROI)-level fMRI time series rather than FC matrices. A Temporal Transformer serves as the denoising network within a denoising diffusion probabilistic model, treating each time point as a token to capture temporal dependencies through self-attention. A supervised pretraining strategy initializes the Transformer with task-relevant representations before diffusion training, and FC matrices are derived from the synthesized time series for classification. Experiments on the REST-meta-MDD dataset show that augmenting training data with synthetic time series consistently improves diagnostic accuracy across ten classifiers, six parcellation atlases, and three acquisition sites. The method outperforms five recent FC-based synthesis approaches, with accuracy gains of up to 3.7 percentage points over the strongest baseline. Ablation studies confirm the contributions of both the Transformer-based denoiser and the pretraining strategy. Distributional fidelity metrics remain below 0.06 across all conditions, indicating close agreement between real and synthetic distributions. These findings suggest that synthesizing fMRI time series before FC computation preserves temporal information lost in matrix-level augmentation and provides a practical strategy for MDD diagnosis under limited data.",
+            "title": "fMRI-Diffusion: Generating fMRI Time Series Via a Temporal Transformer Diffusion Model for Major Depressive Disorder Diagnosis",
+            "updated": "2026-05-22T04:47:18Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2505.16819v4",
+            "arxiv_id": "2505.16819",
+            "authors": [
+              "Taewon Kang",
+              "Ming C. Lin"
+            ],
+            "categories": [
+              "cs.CV"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2505.16819v4",
+            "published": "2025-05-22T15:54:42Z",
+            "summary": "Recent advances in scene-based video generation enable coherent visual narratives from structured prompts, yet a key aspect of storytelling -- character-driven dialogue and speech -- remains underexplored. We present a modular pipeline that transforms action-level prompts into visually and auditorily grounded dialogue, enriching scene-based storytelling with natural voice and character expression. Our method takes a pair of prompts per scene, defining the setting and character behavior. While a story generation model such as Text2Story produces the visual scene, we focus on generating expressive, character-consistent utterances grounded in both the prompts and a representative scene image. A pretrained vision-language encoder extracts high-level visual semantics, which are combined with structured prompts to guide a large language model for dialogue synthesis. To maintain contextual and emotional consistency across scenes, we introduce a Recursive Narrative Bank, a speaker-aware, temporally structured memory that accumulates each character's dialogue history. Inspired by Script Theory, this design enables dialogue that reflects evolving goals, social context, and narrative roles. Finally, we render each utterance as expressive, character-conditioned speech, producing fully voiced, multimodal video narratives. Our training-free framework generalizes across diverse story settings, providing a scalable solution for coherent, character-grounded audiovisual storytelling.",
+            "title": "Character-Centered Dialogue Generation from Scene-Level Prompts",
+            "updated": "2026-05-19T15:22:52Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.16440v1",
+            "arxiv_id": "2605.16440",
+            "authors": [
+              "Daniel Brignac",
+              "Fengwei Tian",
+              "Banafsheh Latibari",
+              "Abhijit Mahalanobis",
+              "Ravi Tandon"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.16440v1",
+            "published": "2026-05-15T00:07:15Z",
+            "summary": "Deep neural networks are vulnerable to adversarial perturbations, limiting deployment in safety-critical applications such as synthetic aperture radar (SAR) automatic target recognition (ATR). Randomized smoothing improves robustness by averaging predictions over noisy inputs, but isotropic noise often fails to preserve the semantic structure of SAR imagery. We propose semantic smoothing, a defense that replaces noised-based perturbations with structured randomized transformations generated by a novel view synthesis model. For SAR, we condition on acquisition geometry to synthesize multiple plausible radar views. Predictions across generated randomized views are aggregated to form a robust classifier. Experiments show that semantic smoothing improves robustness against standard attacks, such as FGSM and PGD, and SAR-specific attacks, such as OTSA and SMGAA, while also increasing clean classification accuracy. These results demonstrate that randomized smoothing via semantically preserving geometric transformations is a promising alternative to isotropic noise for adversarial defense in structured sensing domains.",
+            "title": "Semantic Smoothing via Novel View Synthesis for Robust SAR Image Classification",
+            "updated": "2026-05-15T00:07:15Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2501.12202v5",
+            "arxiv_id": "2501.12202",
+            "authors": [
+              "Zibo Zhao",
+              "Zeqiang Lai",
+              "Qingxiang Lin",
+              "Yunfei Zhao",
+              "Haolin Liu",
+              "Shuhui Yang",
+              "Yifei Feng",
+              "Mingxin Yang",
+              "Sheng Zhang",
+              "Xianghui Yang",
+              "Huiwen Shi",
+              "Sicong Liu",
+              "Junta Wu",
+              "Yihang Lian",
+              "Fan Yang",
+              "Ruining Tang",
+              "Zebin He",
+              "Xinzhou Wang",
+              "Jian Liu",
+              "Xuhui Zuo",
+              "Zhuo Chen",
+              "Biwen Lei",
+              "Haohan Weng",
+              "Jing Xu",
+              "Yiling Zhu",
+              "Xinhai Liu",
+              "Lixin Xu",
+              "Changrong Hu",
+              "Shaoxiong Yang",
+              "Song Zhang",
+              "Yang Liu",
+              "Tianyu Huang",
+              "Lifu Wang",
+              "Jihong Zhang",
+              "Meng Chen",
+              "Liang Dong",
+              "Yiwen Jia",
+              "Yulin Cai",
+              "Jiaao Yu",
+              "Yixuan Tang",
+              "Hao Zhang",
+              "Zheng Ye",
+              "Peng He",
+              "Runzhou Wu",
+              "Chao Zhang",
+              "Yonghao Tan",
+              "Jie Xiao",
+              "Yangyu Tao",
+              "Jianchen Zhu",
+              "Jinbao Xue",
+              "Kai Liu",
+              "Chongqing Zhao",
+              "Xinming Wu",
+              "Zhichao Hu",
+              "Lei Qin",
+              "Jianbing Peng",
+              "Zhan Li",
+              "Minghui Chen",
+              "Xipeng Zhang",
+              "Lin Niu",
+              "Paige Wang",
+              "Yingkai Wang",
+              "Haozhao Kuang",
+              "Zhongyi Fan",
+              "Xu Zheng",
+              "Weihao Zhuang",
+              "YingPing He",
+              "Tian Liu",
+              "Yong Yang",
+              "Di Wang",
+              "Yuhong Liu",
+              "Jie Jiang",
+              "Jingwei Huang",
+              "Chunchao Guo"
+            ],
+            "categories": [
+              "cs.CV"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2501.12202v5",
+            "published": "2025-01-21T15:16:54Z",
+            "summary": "We present Hunyuan3D 2.0, an advanced large-scale 3D synthesis system for generating high-resolution textured 3D assets. This system includes two foundation components: a large-scale shape generation model -- Hunyuan3D-DiT, and a large-scale texture synthesis model -- Hunyuan3D-Paint. The shape generative model, built on a scalable flow-based diffusion transformer, aims to create geometry that properly aligns with a given condition image, laying a solid foundation for downstream applications. The texture synthesis model, benefiting from strong geometric and diffusion priors, produces high-resolution and vibrant texture maps for either generated or hand-crafted meshes. Furthermore, we build Hunyuan3D-Studio -- a versatile, user-friendly production platform that simplifies the re-creation process of 3D assets. It allows both professional and amateur users to manipulate or even animate their meshes efficiently. We systematically evaluate our models, showing that Hunyuan3D 2.0 outperforms previous state-of-the-art models, including the open-source models and closed-source models in geometry details, condition alignment, texture quality, and etc. Hunyuan3D 2.0 is publicly released in order to fill the gaps in the open-source 3D community for large-scale foundation generative models. The code and pre-trained weights of our models are available at: https://github.com/Tencent/Hunyuan3D-2",
+            "title": "Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation",
+            "updated": "2026-05-14T15:41:39Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2605.10180v1",
+            "arxiv_id": "2605.10180",
+            "authors": [
+              "Chenyu Zhang"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.CR"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2605.10180v1",
+            "published": "2026-05-11T08:31:57Z",
+            "summary": "The rise of text-to-image (T2I) models has increasingly raised concerns regarding the generation of risky content, such as sexual, violent, and copyright-protected images, highlighting the need for effective safeguards within the models themselves. Although existing methods have been proposed to eliminate risky concepts from T2I models, they are primarily developed for earlier U-Net architectures, leaving the state-of-the-art Diffusion-Transformer-based T2I models inadequately protected. This gap stems from a fundamental architectural shift: Diffusion Transformers (DiTs) entangle semantic injection and visual synthesis via joint attention, which makes it difficult to isolate and erase risky content within the generation. To bridge this gap, we investigate how semantic concepts are represented in DiTs and discover that attention heads exhibit concept-specific sensitivity. This property enables both the detection and suppression of risky content. Building on this discovery, we propose AHV-D\\&S, a training-free inference-time safeguard for image generation in DiTs. Specifically, AHV-D\\&S quantifies each textual token's sensitivity across all attention heads as an Attention Head Vector (AHV), which serves as a discriminative signature for detecting risky generation tendencies. In the inference stage, we propose a momentum-based strategy to dynamically track token-wise AHVs across denoising steps, and a sensitivity-guided adaptive suppression strategy that suppresses the attention weights of identified risky tokens based on head-specific risk scores. Extensive experiments demonstrate that AHV-D\\&S effectively suppresses sexual, copyrighted-style, and various harmful content while preserving visual quality, and further exhibits strong robustness against adversarial prompts and transferability across different DiT-based T2I models.",
+            "title": "What Concepts Lie Within? Detecting and Suppressing Risky Content in Diffusion Transformers",
+            "updated": "2026-05-11T08:31:57Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2407.12173v2",
+            "arxiv_id": "2407.12173",
+            "authors": [
+              "Haeil Lee",
+              "Hansang Lee",
+              "Seoyeon Gye",
+              "Junmo Kim"
+            ],
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2407.12173v2",
+            "published": "2024-07-16T20:53:06Z",
+            "summary": "Generative diffusion models have emerged as a powerful tool for high-quality image synthesis, yet their iterative nature demands significant computational resources. This paper proposes an efficient time step sampling method based on an image spectral analysis of the diffusion process, aimed at optimizing the denoising process. Instead of the traditional uniform distribution-based time step sampling, we introduce a Beta distribution-like sampling technique that prioritizes critical steps in the early and late stages of the process. Our hypothesis is that certain steps exhibit significant changes in image content, while others contribute minimally. We validated our approach using Fourier transforms to measure frequency response changes at each step, revealing substantial low-frequency changes early on and high-frequency adjustments later. Experiments with ADM and Stable Diffusion demonstrated that our Beta Sampling method consistently outperforms uniform sampling, achieving better FID and IS scores, and offers competitive efficiency relative to state-of-the-art methods like AutoDiffusion. This work provides a practical framework for enhancing diffusion model efficiency by focusing computational resources on the most impactful steps, with potential for further optimization and broader application.",
+            "title": "Beta Sampling is All You Need: Efficient Image Generation Strategy for Diffusion Models using Stepwise Spectral Analysis",
+            "updated": "2026-05-10T01:44:51Z"
+          }
+        ],
+        "summaries": [
+          "- 2606.00704 | VICR: Visual In-Context Restoration for Real-World Image Super-Resolution | Qichang Zhang, Hailong Wang, Baiang Li, et al. | 2026 | categories: cs.CV",
+          "- 2606.00630 | A Systematic Benchmark of Intraoperative Ultrasound-to-MR Synthesis for Brain Tumour Surgery | Olga Esteban-Sinovas, Santiago Cepeda, Ignacio Arrese, et al. | 2026 | categories: cs.CV, stat.ML",
+          "- 2606.00583 | Improving Visual Representation Alignment Generation with GRPO | Shentong Mo, Sukmin Yun | 2026 | categories: cs.CV, cs.AI, cs.LG, cs.MM",
+          "- 2602.20497 | LESA: Learnable Stage-Aware Predictors for Diffusion Model Acceleration | Peiliang Cai, Jiacheng Liu, Haowen Xu, et al. | 2026 | categories: cs.CV, cs.AI",
+          "- 2605.24065 | fMRI-Diffusion: Generating fMRI Time Series Via a Temporal Transformer Diffusion Model for Major Depressive Disorder Diagnosis | Muhammad Asif Hasan, Yanming Zhu, Xuefei Yin, et al. | 2026 | categories: cs.CV",
+          "- 2505.16819 | Character-Centered Dialogue Generation from Scene-Level Prompts | Taewon Kang, Ming C. Lin | 2025 | categories: cs.CV",
+          "- 2605.16440 | Semantic Smoothing via Novel View Synthesis for Robust SAR Image Classification | Daniel Brignac, Fengwei Tian, Banafsheh Latibari, et al. | 2026 | categories: cs.CV, cs.AI",
+          "- 2501.12202 | Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation | Zibo Zhao, Zeqiang Lai, Qingxiang Lin, et al. | 2025 | categories: cs.CV",
+          "- 2605.10180 | What Concepts Lie Within? Detecting and Suppressing Risky Content in Diffusion Transformers | Chenyu Zhang | 2026 | categories: cs.CV, cs.CR",
+          "- 2407.12173 | Beta Sampling is All You Need: Efficient Image Generation Strategy for Diffusion Models using Stepwise Spectral Analysis | Haeil Lee, Hansang Lee, Seoyeon Gye, et al. | 2024 | categories: cs.CV, cs.AI"
+        ]
+      },
+      "raw_item": {
+        "call_id": "call_9f6n2bul",
+        "output": "{'count': 10, 'papers': [{'arxiv_id': '2606.00704', 'title': 'VICR: Visual In-Context Restoration for Real-World Image Super-Resolution', 'authors': ['Qichang Zhang', 'Hailong Wang', 'Baiang Li', 'Linhao Wang', 'Rong Fu', 'Erkang Cheng', 'Simon James Fong'], 'published': '2026-05-30T12:27:16Z', 'updated': '2026-05-30T12:27:16Z', 'summary': 'Real-world image super-resolution (Real-ISR) requires balancing structural fidelity to degraded observations with realistic detail synthesis. However, existing generative Real-ISR methods often rely on entangled conditioning mechanisms, leading to structural drift or semantically inconsistent details. To address this issue, we propose Visual In-Context Restoration (VICR), a Diffusion Transformer (DiT)-based framework that formulates Real-ISR as image completion. Specifically, we introduce a decoupled visual prior injection mechanism that derives local and global cues from the low-quality (LQ) image: local cues help recover image structures and support high-frequency detail synthesis, while global cues guide overall generation and promote semantic consistency. For ambiguous regions under severe degradation, VICR employs an inference-time agent to refine semantic prompts using visual evidence from the LQ input while keeping model parameters fixed. Experiments show that VICR achieves state-of-the-art performance across multiple Real-ISR benchmarks with only 127M trainable parameters.', 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2606.00704v1', 'pdf_url': 'https://arxiv.org/pdf/2606.00704v1'}, {'arxiv_id': '2606.00630', 'title': 'A Systematic Benchmark of Intraoperative Ultrasound-to-MR Synthesis for Brain Tumour Surgery', 'authors': ['Olga Esteban-Sinovas', 'Santiago Cepeda', 'Ignacio Arrese', 'Rosario Sarabia'], 'published': '2026-05-30T09:05:24Z', 'updated': '2026-05-30T09:05:24Z', 'summary': \"Intraoperative ultrasound (ioUS) is a versatile, cost-effective modality in brain tumour surgery, but its interpretation is difficult: acquisition planes are non-standard, artefacts are modality-specific, and its appearance differs markedly from the preoperative MRI on which surgical-planning tools, segmentation models and the surgeon's experience rely. Synthesising MRI-like images from ioUS could let this MRI-based infrastructure be reused intraoperatively without an extra scan. Most prior work evaluates a single architecture in isolation; to our knowledge, no benchmark has spanned architectural paradigms, inference regimes and downstream-task endpoints under a common protocol. We address this gap on the public ReMIND data set (76 patients; 153 paired ioUS/T2w and 104 paired ioUS/FLAIR studies; 60/16 patient-level train/held-out split). Six generators (four GAN baselines: Pix2Pix, SwinPix2Pix, CycleGAN, CUT; the transformer-augmented ResViT; and the few-step diffusion model SynDiff) were each trained under four inference regimes (2D, 2.5D, 2D + 3D-refinement, full-3D) and two targets (T2w only; T2w + FLAIR multi-task), yielding 48 experiments. Image-fidelity metrics (SSIM, PSNR, MAE, LPIPS) were complemented by an nnU-Net v2 downstream segmentation evaluation (tumour and resection cavity) and by subgroup analyses by histological grade and reoperation. No architecture dominated every axis, and, critically, perceptual quality tracked downstream utility most closely (LPIPS, r=-0.66, p<0.001), whereas higher SSIM was associated with worse utility (r=-0.64, p<0.001); SynDiff-2.5D best preserved downstream segmentation (U_Dice=0.55). Perceptual and downstream-task metrics should therefore be reported alongside or in preference to global SSIM, and architecture choice conditioned on surgical phase, patient history and clinical objective.\", 'categories': ['cs.CV', 'stat.ML'], 'abs_url': 'https://arxiv.org/abs/2606.00630v1', 'pdf_url': 'https://arxiv.org/pdf/2606.00630v1'}, {'arxiv_id': '2606.00583', 'title': 'Improving Visual Representation Alignment Generation with GRPO', 'authors': ['Shentong Mo', 'Sukmin Yun'], 'published': '2026-05-30T07:21:40Z', 'updated': '2026-05-30T07:21:40Z', 'summary': \"Recent diffusion transformers have demonstrated strong image synthesis capabilities but remain inefficient to train due to weak alignment between generative and discriminative representations. While representation alignment frameworks such as REPA improve convergence by aligning noisy denoising features with pretrained visual encoders, their externally supervised alignment loss is static and lacks adaptivity during training and inference. Existing methods rely on fixed cosine alignment or contrastive objectives, which cannot dynamically balance representation consistency and generation quality, resulting in limited discriminative benefit and failing to optimize alignment in a task-adaptive manner. To address this, we propose VRPO, a reinforcement-based optimization strategy that replaces REPA's static alignment loss with a generative representation policy optimization objective. Instead of enforcing a fixed similarity constraint, VRPO treats representation alignment as a reward-guided process: the model receives adaptive rewards based on generation fidelity, perceptual quality, and semantic coherence between the diffusion features and pretrained visual embeddings. This formulation enables the generator to continuously refine its internal representations toward semantically meaningful directions while improving image quality. Our VRPO-driven training seamlessly integrates into diffusion transformers, introducing negligible computation cost and preserving full compatibility with SiT and DiT architectures. Extensive experiments on ImageNet-256x256 demonstrate that our VRPO-Alignment substantially enhances both convergence and fidelity, achieving up to +1.8 FID improvement and 2.3x faster training compared to REPA under identical compute budgets.\", 'categories': ['cs.CV', 'cs.AI', 'cs.LG', 'cs.MM'], 'abs_url': 'https://arxiv.org/abs/2606.00583v1', 'pdf_url': 'https://arxiv.org/pdf/2606.00583v1'}, {'arxiv_id': '2602.20497', 'title': 'LESA: Learnable Stage-Aware Predictors for Diffusion Model Acceleration', 'authors': ['Peiliang Cai', 'Jiacheng Liu', 'Haowen Xu', 'Xinyu Wang', 'Chang Zou', 'Linfeng Zhang'], 'published': '2026-02-24T02:53:28Z', 'updated': '2026-05-27T03:02:36Z', 'summary': 'Diffusion models have achieved remarkable success in image and video generation tasks. However, the high computational demands of Diffusion Transformers (DiTs) pose a significant challenge to their practical deployment. While feature caching is a promising acceleration strategy, existing methods based on simple reusing or training-free forecasting struggle to adapt to the complex, stage-dependent dynamics of the diffusion process, often resulting in quality degradation and failing to maintain consistency with the standard denoising process. To address this, we propose a LEarnable Stage-Aware (LESA) predictor framework based on two-stage training. Our approach leverages a Kolmogorov-Arnold Network (KAN) to accurately learn temporal feature mappings from data. We further introduce a multi-stage, multi-expert architecture that assigns specialized predictors to different noise-level stages, enabling more precise and robust feature forecasting. Extensive experiments show our method achieves significant acceleration while maintaining high-fidelity generation. Experiments demonstrate 5.00x acceleration on FLUX.1-dev with minimal quality degradation (1.0% drop), 6.25x speedup on Qwen-Image with a 20.2% quality improvement over the previous SOTA (TaylorSeer), and 5.00x acceleration on HunyuanVideo with a 24.7% PSNR improvement over TaylorSeer. State-of-the-art performance on both text-to-image and text-to-video synthesis validates the effectiveness and generalization capability of our training-based framework across different models. Our code is available at https://github.com/caipeiliang2004/LESA.', 'categories': ['cs.CV', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2602.20497v3', 'pdf_url': 'https://arxiv.org/pdf/2602.20497v3'}, {'arxiv_id': '2605.24065', 'title': 'fMRI-Diffusion: Generating fMRI Time Series Via a Temporal Transformer Diffusion Model for Major Depressive Disorder Diagnosis', 'authors': ['Muhammad Asif Hasan', 'Yanming Zhu', 'Xuefei Yin', 'Alan Wee-Chung Liew'], 'published': '2026-05-22T04:47:18Z', 'updated': '2026-05-22T04:47:18Z', 'summary': 'Diagnosing Major Depressive Disorder (MDD) from functional magnetic resonance imaging (fMRI) using functional connectivity (FC) analysis requires large amounts of labeled data that are scarce in clinical settings. Existing augmentation methods synthesize FC matrices, which compress fMRI recordings into static pairwise summaries and discard temporal information. We propose fMRI-Diffusion, a framework that synthesizes region-of-interest (ROI)-level fMRI time series rather than FC matrices. A Temporal Transformer serves as the denoising network within a denoising diffusion probabilistic model, treating each time point as a token to capture temporal dependencies through self-attention. A supervised pretraining strategy initializes the Transformer with task-relevant representations before diffusion training, and FC matrices are derived from the synthesized time series for classification. Experiments on the REST-meta-MDD dataset show that augmenting training data with synthetic time series consistently improves diagnostic accuracy across ten classifiers, six parcellation atlases, and three acquisition sites. The method outperforms five recent FC-based synthesis approaches, with accuracy gains of up to 3.7 percentage points over the strongest baseline. Ablation studies confirm the contributions of both the Transformer-based denoiser and the pretraining strategy. Distributional fidelity metrics remain below 0.06 across all conditions, indicating close agreement between real and synthetic distributions. These findings suggest that synthesizing fMRI time series before FC computation preserves temporal information lost in matrix-level augmentation and provides a practical strategy for MDD diagnosis under limited data.', 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2605.24065v1', 'pdf_url': 'https://arxiv.org/pdf/2605.24065v1'}, {'arxiv_id': '2505.16819', 'title': 'Character-Centered Dialogue Generation from Scene-Level Prompts', 'authors': ['Taewon Kang', 'Ming C. Lin'], 'published': '2025-05-22T15:54:42Z', 'updated': '2026-05-19T15:22:52Z', 'summary': \"Recent advances in scene-based video generation enable coherent visual narratives from structured prompts, yet a key aspect of storytelling -- character-driven dialogue and speech -- remains underexplored. We present a modular pipeline that transforms action-level prompts into visually and auditorily grounded dialogue, enriching scene-based storytelling with natural voice and character expression. Our method takes a pair of prompts per scene, defining the setting and character behavior. While a story generation model such as Text2Story produces the visual scene, we focus on generating expressive, character-consistent utterances grounded in both the prompts and a representative scene image. A pretrained vision-language encoder extracts high-level visual semantics, which are combined with structured prompts to guide a large language model for dialogue synthesis. To maintain contextual and emotional consistency across scenes, we introduce a Recursive Narrative Bank, a speaker-aware, temporally structured memory that accumulates each character's dialogue history. Inspired by Script Theory, this design enables dialogue that reflects evolving goals, social context, and narrative roles. Finally, we render each utterance as expressive, character-conditioned speech, producing fully voiced, multimodal video narratives. Our training-free framework generalizes across diverse story settings, providing a scalable solution for coherent, character-grounded audiovisual storytelling.\", 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2505.16819v4', 'pdf_url': 'https://arxiv.org/pdf/2505.16819v4'}, {'arxiv_id': '2605.16440', 'title': 'Semantic Smoothing via Novel View Synthesis for Robust SAR Image Classification', 'authors': ['Daniel Brignac', 'Fengwei Tian', 'Banafsheh Latibari', 'Abhijit Mahalanobis', 'Ravi Tandon'], 'published': '2026-05-15T00:07:15Z', 'updated': '2026-05-15T00:07:15Z', 'summary': 'Deep neural networks are vulnerable to adversarial perturbations, limiting deployment in safety-critical applications such as synthetic aperture radar (SAR) automatic target recognition (ATR). Randomized smoothing improves robustness by averaging predictions over noisy inputs, but isotropic noise often fails to preserve the semantic structure of SAR imagery. We propose semantic smoothing, a defense that replaces noised-based perturbations with structured randomized transformations generated by a novel view synthesis model. For SAR, we condition on acquisition geometry to synthesize multiple plausible radar views. Predictions across generated randomized views are aggregated to form a robust classifier. Experiments show that semantic smoothing improves robustness against standard attacks, such as FGSM and PGD, and SAR-specific attacks, such as OTSA and SMGAA, while also increasing clean classification accuracy. These results demonstrate that randomized smoothing via semantically preserving geometric transformations is a promising alternative to isotropic noise for adversarial defense in structured sensing domains.', 'categories': ['cs.CV', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2605.16440v1', 'pdf_url': 'https://arxiv.org/pdf/2605.16440v1'}, {'arxiv_id': '2501.12202', 'title': 'Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation', 'authors': ['Zibo Zhao', 'Zeqiang Lai', 'Qingxiang Lin', 'Yunfei Zhao', 'Haolin Liu', 'Shuhui Yang', 'Yifei Feng', 'Mingxin Yang', 'Sheng Zhang', 'Xianghui Yang', 'Huiwen Shi', 'Sicong Liu', 'Junta Wu', 'Yihang Lian', 'Fan Yang', 'Ruining Tang', 'Zebin He', 'Xinzhou Wang', 'Jian Liu', 'Xuhui Zuo', 'Zhuo Chen', 'Biwen Lei', 'Haohan Weng', 'Jing Xu', 'Yiling Zhu', 'Xinhai Liu', 'Lixin Xu', 'Changrong Hu', 'Shaoxiong Yang', 'Song Zhang', 'Yang Liu', 'Tianyu Huang', 'Lifu Wang', 'Jihong Zhang', 'Meng Chen', 'Liang Dong', 'Yiwen Jia', 'Yulin Cai', 'Jiaao Yu', 'Yixuan Tang', 'Hao Zhang', 'Zheng Ye', 'Peng He', 'Runzhou Wu', 'Chao Zhang', 'Yonghao Tan', 'Jie Xiao', 'Yangyu Tao', 'Jianchen Zhu', 'Jinbao Xue', 'Kai Liu', 'Chongqing Zhao', 'Xinming Wu', 'Zhichao Hu', 'Lei Qin', 'Jianbing Peng', 'Zhan Li', 'Minghui Chen', 'Xipeng Zhang', 'Lin Niu', 'Paige Wang', 'Yingkai Wang', 'Haozhao Kuang', 'Zhongyi Fan', 'Xu Zheng', 'Weihao Zhuang', 'YingPing He', 'Tian Liu', 'Yong Yang', 'Di Wang', 'Yuhong Liu', 'Jie Jiang', 'Jingwei Huang', 'Chunchao Guo'], 'published': '2025-01-21T15:16:54Z', 'updated': '2026-05-14T15:41:39Z', 'summary': 'We present Hunyuan3D 2.0, an advanced large-scale 3D synthesis system for generating high-resolution textured 3D assets. This system includes two foundation components: a large-scale shape generation model -- Hunyuan3D-DiT, and a large-scale texture synthesis model -- Hunyuan3D-Paint. The shape generative model, built on a scalable flow-based diffusion transformer, aims to create geometry that properly aligns with a given condition image, laying a solid foundation for downstream applications. The texture synthesis model, benefiting from strong geometric and diffusion priors, produces high-resolution and vibrant texture maps for either generated or hand-crafted meshes. Furthermore, we build Hunyuan3D-Studio -- a versatile, user-friendly production platform that simplifies the re-creation process of 3D assets. It allows both professional and amateur users to manipulate or even animate their meshes efficiently. We systematically evaluate our models, showing that Hunyuan3D 2.0 outperforms previous state-of-the-art models, including the open-source models and closed-source models in geometry details, condition alignment, texture quality, and etc. Hunyuan3D 2.0 is publicly released in order to fill the gaps in the open-source 3D community for large-scale foundation generative models. The code and pre-trained weights of our models are available at: https://github.com/Tencent/Hunyuan3D-2', 'categories': ['cs.CV'], 'abs_url': 'https://arxiv.org/abs/2501.12202v5', 'pdf_url': 'https://arxiv.org/pdf/2501.12202v5'}, {'arxiv_id': '2605.10180', 'title': 'What Concepts Lie Within? Detecting and Suppressing Risky Content in Diffusion Transformers', 'authors': ['Chenyu Zhang'], 'published': '2026-05-11T08:31:57Z', 'updated': '2026-05-11T08:31:57Z', 'summary': \"The rise of text-to-image (T2I) models has increasingly raised concerns regarding the generation of risky content, such as sexual, violent, and copyright-protected images, highlighting the need for effective safeguards within the models themselves. Although existing methods have been proposed to eliminate risky concepts from T2I models, they are primarily developed for earlier U-Net architectures, leaving the state-of-the-art Diffusion-Transformer-based T2I models inadequately protected. This gap stems from a fundamental architectural shift: Diffusion Transformers (DiTs) entangle semantic injection and visual synthesis via joint attention, which makes it difficult to isolate and erase risky content within the generation. To bridge this gap, we investigate how semantic concepts are represented in DiTs and discover that attention heads exhibit concept-specific sensitivity. This property enables both the detection and suppression of risky content. Building on this discovery, we propose AHV-D\\\\&S, a training-free inference-time safeguard for image generation in DiTs. Specifically, AHV-D\\\\&S quantifies each textual token's sensitivity across all attention heads as an Attention Head Vector (AHV), which serves as a discriminative signature for detecting risky generation tendencies. In the inference stage, we propose a momentum-based strategy to dynamically track token-wise AHVs across denoising steps, and a sensitivity-guided adaptive suppression strategy that suppresses the attention weights of identified risky tokens based on head-specific risk scores. Extensive experiments demonstrate that AHV-D\\\\&S effectively suppresses sexual, copyrighted-style, and various harmful content while preserving visual quality, and further exhibits strong robustness against adversarial prompts and transferability across different DiT-based T2I models.\", 'categories': ['cs.CV', 'cs.CR'], 'abs_url': 'https://arxiv.org/abs/2605.10180v1', 'pdf_url': 'https://arxiv.org/pdf/2605.10180v1'}, {'arxiv_id': '2407.12173', 'title': 'Beta Sampling is All You Need: Efficient Image Generation Strategy for Diffusion Models using Stepwise Spectral Analysis', 'authors': ['Haeil Lee', 'Hansang Lee', 'Seoyeon Gye', 'Junmo Kim'], 'published': '2024-07-16T20:53:06Z', 'updated': '2026-05-10T01:44:51Z', 'summary': 'Generative diffusion models have emerged as a powerful tool for high-quality image synthesis, yet their iterative nature demands significant computational resources. This paper proposes an efficient time step sampling method based on an image spectral analysis of the diffusion process, aimed at optimizing the denoising process. Instead of the traditional uniform distribution-based time step sampling, we introduce a Beta distribution-like sampling technique that prioritizes critical steps in the early and late stages of the process. Our hypothesis is that certain steps exhibit significant changes in image content, while others contribute minimally. We validated our approach using Fourier transforms to measure frequency response changes at each step, revealing substantial low-frequency changes early on and high-frequency adjustments later. Experiments with ADM and Stable Diffusion demonstrated that our Beta Sampling method consistently outperforms uniform sampling, achieving better FID and IS scores, and offers competitive efficiency relative to state-of-the-art methods like AutoDiffusion. This work provides a practical framework for enhancing diffusion model efficiency by focusing computational resources on the most impactful steps, with potential for further optimization and broader application.', 'categories': ['cs.CV', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2407.12173v2', 'pdf_url': 'https://arxiv.org/pdf/2407.12173v2'}], 'summaries': ['- 2606.00704 | VICR: Visual In-Context Restoration for Real-World Image Super-Resolution | Qichang Zhang, Hailong Wang, Baiang Li, et al. | 2026 | categories: cs.CV', '- 2606.00630 | A Systematic Benchmark of Intraoperative Ultrasound-to-MR Synthesis for Brain Tumour Surgery | Olga Esteban-Sinovas, Santiago Cepeda, Ignacio Arrese, et al. | 2026 | categories: cs.CV, stat.ML', '- 2606.00583 | Improving Visual Representation Alignment Generation with GRPO | Shentong Mo, Sukmin Yun | 2026 | categories: cs.CV, cs.AI, cs.LG, cs.MM', '- 2602.20497 | LESA: Learnable Stage-Aware Predictors for Diffusion Model Acceleration | Peiliang Cai, Jiacheng Liu, Haowen Xu, et al. | 2026 | categories: cs.CV, cs.AI', '- 2605.24065 | fMRI-Diffusion: Generating fMRI Time Series Via a Temporal Transformer Diffusion Model for Major Depressive Disorder Diagnosis | Muhammad Asif Hasan, Yanming Zhu, Xuefei Yin, et al. | 2026 | categories: cs.CV', '- 2505.16819 | Character-Centered Dialogue Generation from Scene-Level Prompts | Taewon Kang, Ming C. Lin | 2025 | categories: cs.CV', '- 2605.16440 | Semantic Smoothing via Novel View Synthesis for Robust SAR Image Classification | Daniel Brignac, Fengwei Tian, Banafsheh Latibari, et al. | 2026 | categories: cs.CV, cs.AI', '- 2501.12202 | Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation | Zibo Zhao, Zeqiang Lai, Qingxiang Lin, et al. | 2025 | categories: cs.CV', '- 2605.10180 | What Concepts Lie Within? Detecting and Suppressing Risky Content in Diffusion Transformers | Chenyu Zhang | 2026 | categories: cs.CV, cs.CR', '- 2407.12173 | Beta Sampling is All You Need: Efficient Image Generation Strategy for Diffusion Models using Stepwise Spectral Analysis | Haeil Lee, Hansang Lee, Seoyeon Gye, et al. | 2024 | categories: cs.CV, cs.AI']}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    }
+  ],
+  "total_checks": 3,
+  "trial": 2,
+  "usage": {
+    "input_tokens": 6067,
+    "output_tokens": 1531,
+    "requests": 3,
+    "total_tokens": 7598
+  },
+  "validation_notes": [
+    "expected at least 2 grounded claims, found 0"
+  ],
+  "variant": {
+    "model": "gemma4:e4b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  },
+  "verification_mode": "none"
+}

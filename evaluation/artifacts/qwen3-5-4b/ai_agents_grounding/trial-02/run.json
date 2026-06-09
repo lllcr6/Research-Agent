@@ -1,0 +1,167 @@
+{
+  "bibliography_claims": [],
+  "bibliography_path": null,
+  "blocking_validation_notes": [],
+  "comparisons": [],
+  "duration_seconds": 89.62976654199883,
+  "execution_mode": "agent_live",
+  "fallback_checks": [
+    {
+      "accessible": true,
+      "claim": {
+        "arxiv_id": "2026",
+        "authors": [
+          "Observability for Delegated Execution in Agentic AI Systems"
+        ],
+        "source": "response",
+        "title": "2606.09692",
+        "url": "https://arxiv.org/abs/2606.09692",
+        "year": null
+      },
+      "reason": null
+    },
+    {
+      "accessible": true,
+      "claim": {
+        "arxiv_id": "2026",
+        "authors": [
+          "From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design"
+        ],
+        "source": "response",
+        "title": "2606.09663",
+        "url": "https://arxiv.org/abs/2606.09663",
+        "year": null
+      },
+      "reason": null
+    }
+  ],
+  "fetched_metadata": {},
+  "final_answer": "2606.09692 | Observability for Delegated Execution in Agentic AI Systems | Abhinav Mishra, Kumar Sharad | 2026 | https://arxiv.org/abs/2606.09692\n\n2606.09663 | From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design | Dun Li, Jiatao Li, Hongzhi Li | 2026 | https://arxiv.org/abs/2606.09663",
+  "infra_failure": false,
+  "max_turns": 20,
+  "max_turns_exceeded": false,
+  "missing_required_tool_calls": [],
+  "normalized_score": 1.0,
+  "passed": true,
+  "passed_checks": 9,
+  "prompt": "Find exactly 2 recent arXiv papers about AI agents, preferably from 2024 or later. Return each paper on its own line as: title | authors | year | arXiv ID | URL.",
+  "rate_limit_retries_used": 0,
+  "required_tool_calls": [
+    "search_arxiv"
+  ],
+  "response_claims": [
+    {
+      "arxiv_id": "2026",
+      "authors": [
+        "Observability for Delegated Execution in Agentic AI Systems"
+      ],
+      "source": "response",
+      "title": "2606.09692",
+      "url": "https://arxiv.org/abs/2606.09692",
+      "year": null
+    },
+    {
+      "arxiv_id": "2026",
+      "authors": [
+        "From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design"
+      ],
+      "source": "response",
+      "title": "2606.09663",
+      "url": "https://arxiv.org/abs/2606.09663",
+      "year": null
+    }
+  ],
+  "scenario_id": "ai_agents_grounding",
+  "scenario_title": "Ground AI-agent citations",
+  "tool_calls": [
+    {
+      "call_id": "call_2x3bzq4u",
+      "description": "Search arXiv for candidate papers and store the results in session state.\n\nUse this when the user asks you to find papers matching a topic, year range,\nor category constraint. This updates the session's `last_results`\nand paper index, but it does not mark any papers as selected yet.\n\nAfter you identify which returned papers should be kept for follow-up work\nsuch as bibliography writing or PDF downloads, call `select_papers` to save\nthose choices explicitly.\n\nParameters:\n- query: Main search string sent to arXiv.\n- max_results: Maximum number of papers to return.\n- categories: Optional, use arXiv category codes only, e.g. cs.AI, cs.CL, cs.LG, cs.MA. Omit it if not sure. You can pass one code or a list.\n  Do NOT use natural-language categories such as \"artificial intelligence\", \"machine learning\", \"computer science\", or \"arXiv\".\n- year_min: Optional lower publication year. Omit it unless specified.\n- year_max: Optional upper publication year. Backend will use the current year so you can omit it unless specified.\n- recent_years: Optional number of recent years. Use only if user asks for recent papers.\n- sort_by: One of \"relevance\" or \"recent\".",
+      "raw_item": {
+        "arguments": "{\"query\":\"AI agents\",\"max_results\":2,\"categories\":\"cs.AI\",\"year_min\":2024,\"year_max\":2025,\"recent_years\":2,\"sort_by\":\"recent\"}",
+        "call_id": "call_2x3bzq4u",
+        "id": "__fake_id__",
+        "name": "search_arxiv",
+        "namespace": null,
+        "provider_data": {
+          "model": "qwen3.5:4b",
+          "response_id": "chatcmpl-112"
+        },
+        "status": null,
+        "type": "function_call"
+      },
+      "tool_name": "search_arxiv",
+      "type": "tool_call_item"
+    }
+  ],
+  "tool_outputs": [
+    {
+      "call_id": "call_2x3bzq4u",
+      "output": {
+        "count": 2,
+        "papers": [
+          {
+            "abs_url": "https://arxiv.org/abs/2606.09692v1",
+            "arxiv_id": "2606.09692",
+            "authors": [
+              "Abhinav Mishra",
+              "Kumar Sharad"
+            ],
+            "categories": [
+              "cs.CR",
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.09692v1",
+            "published": "2026-06-08T16:10:05Z",
+            "summary": "Delegation-scoped execution is not identifiable from standard observables: audit logs and execution traces can be identical under multiple incompatible delegation assignments. This gap is especially acute in LLM-based agentic systems, where agents dynamically select tools, vary execution sequences across runs for the same instruction, and spawn cooperating sub-agents. These dynamics fragment and interleave traces, making delegation-scoped reconstruction from causal structure alone structurally underdetermined. Although individual actions are authorized and logged, existing audit, tracing, and security schemas lack the semantics to reconstruct what actions occurred under a given delegation across heterogeneous systems. We focus on delegation-scoped attribution and access/share footprint reconstruction, not intent inference or reasoning reconstruction. We present an agent-aware observability substrate consisting of a lightweight gateway and a common information model that binds delegation context at execution time. This enables reliable cross-tool delegation-scoped reconstruction and direct forensic queries without heuristic time-window correlation.",
+            "title": "Observability for Delegated Execution in Agentic AI Systems",
+            "updated": "2026-06-08T16:10:05Z"
+          },
+          {
+            "abs_url": "https://arxiv.org/abs/2606.09663v1",
+            "arxiv_id": "2606.09663",
+            "authors": [
+              "Dun Li",
+              "Jiatao Li",
+              "Hongzhi Li"
+            ],
+            "categories": [
+              "cs.AI"
+            ],
+            "pdf_url": "https://arxiv.org/pdf/2606.09663v1",
+            "published": "2026-06-08T15:45:15Z",
+            "summary": "Recursive self-design refers to AI-assisted modification of the mechanisms by which an AI system is built, evaluated, and improved. This paper treats MetaAI not as a mature paradigm, but as a working term for a human-seeded, AI-expanded development pattern in which the design space itself becomes a target of modification. We propose an operational evidence framework with four criteria: inspectable target system, meta-level modifier, feedback-directed selection, and recursive continuation. We then map public systems, including Darwin Goedel Machine (DGM), STOP, Goedel Agent, and ShinkaEvolve, against these criteria. DGM provides the most direct currently reported evidence: its published results show improvement from 20% to 50% on SWE-bench Verified and from 14.2% to 30.7% on full Polyglot after 80 iterations, with ablations suggesting that both open-ended exploration and self-improvement contribute. Finally, we provide MetaAI-Mini, a reproducible HumanEval-based protocol and codebase. Because no completed model run is included in this build, MetaAI-Mini is reported as a protocol rather than as an experimental result.",
+            "title": "From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design",
+            "updated": "2026-06-08T15:45:15Z"
+          }
+        ],
+        "summaries": [
+          "- 2606.09692 | Observability for Delegated Execution in Agentic AI Systems | Abhinav Mishra, Kumar Sharad | 2026 | categories: cs.CR, cs.AI",
+          "- 2606.09663 | From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design | Dun Li, Jiatao Li, Hongzhi Li | 2026 | categories: cs.AI"
+        ]
+      },
+      "raw_item": {
+        "call_id": "call_2x3bzq4u",
+        "output": "{'count': 2, 'papers': [{'arxiv_id': '2606.09692', 'title': 'Observability for Delegated Execution in Agentic AI Systems', 'authors': ['Abhinav Mishra', 'Kumar Sharad'], 'published': '2026-06-08T16:10:05Z', 'updated': '2026-06-08T16:10:05Z', 'summary': 'Delegation-scoped execution is not identifiable from standard observables: audit logs and execution traces can be identical under multiple incompatible delegation assignments. This gap is especially acute in LLM-based agentic systems, where agents dynamically select tools, vary execution sequences across runs for the same instruction, and spawn cooperating sub-agents. These dynamics fragment and interleave traces, making delegation-scoped reconstruction from causal structure alone structurally underdetermined. Although individual actions are authorized and logged, existing audit, tracing, and security schemas lack the semantics to reconstruct what actions occurred under a given delegation across heterogeneous systems. We focus on delegation-scoped attribution and access/share footprint reconstruction, not intent inference or reasoning reconstruction. We present an agent-aware observability substrate consisting of a lightweight gateway and a common information model that binds delegation context at execution time. This enables reliable cross-tool delegation-scoped reconstruction and direct forensic queries without heuristic time-window correlation.', 'categories': ['cs.CR', 'cs.AI'], 'abs_url': 'https://arxiv.org/abs/2606.09692v1', 'pdf_url': 'https://arxiv.org/pdf/2606.09692v1'}, {'arxiv_id': '2606.09663', 'title': 'From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design', 'authors': ['Dun Li', 'Jiatao Li', 'Hongzhi Li'], 'published': '2026-06-08T15:45:15Z', 'updated': '2026-06-08T15:45:15Z', 'summary': 'Recursive self-design refers to AI-assisted modification of the mechanisms by which an AI system is built, evaluated, and improved. This paper treats MetaAI not as a mature paradigm, but as a working term for a human-seeded, AI-expanded development pattern in which the design space itself becomes a target of modification. We propose an operational evidence framework with four criteria: inspectable target system, meta-level modifier, feedback-directed selection, and recursive continuation. We then map public systems, including Darwin Goedel Machine (DGM), STOP, Goedel Agent, and ShinkaEvolve, against these criteria. DGM provides the most direct currently reported evidence: its published results show improvement from 20% to 50% on SWE-bench Verified and from 14.2% to 30.7% on full Polyglot after 80 iterations, with ablations suggesting that both open-ended exploration and self-improvement contribute. Finally, we provide MetaAI-Mini, a reproducible HumanEval-based protocol and codebase. Because no completed model run is included in this build, MetaAI-Mini is reported as a protocol rather than as an experimental result.', 'categories': ['cs.AI'], 'abs_url': 'https://arxiv.org/abs/2606.09663v1', 'pdf_url': 'https://arxiv.org/pdf/2606.09663v1'}], 'summaries': ['- 2606.09692 | Observability for Delegated Execution in Agentic AI Systems | Abhinav Mishra, Kumar Sharad | 2026 | categories: cs.CR, cs.AI', '- 2606.09663 | From 0-to-1 to 1-to-N: Reproducible Engineering Evidence for MetaAI Recursive Self-Design | Dun Li, Jiatao Li, Hongzhi Li | 2026 | categories: cs.AI']}",
+        "type": "function_call_output"
+      },
+      "type": "tool_call_output_item"
+    }
+  ],
+  "total_checks": 9,
+  "trial": 2,
+  "usage": {
+    "input_tokens": 5966,
+    "output_tokens": 1071,
+    "requests": 2,
+    "total_tokens": 7037
+  },
+  "validation_notes": [],
+  "variant": {
+    "model": "qwen3.5:4b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  },
+  "verification_mode": "url_fallback"
+}

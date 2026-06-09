@@ -1,0 +1,102 @@
+{
+  "checks": [],
+  "duration_seconds": 55.36138145881705,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.0,
+  "passed": false,
+  "passed_checks": 0,
+  "scenario_id": "duplicate_bib",
+  "scenario_title": "Skip duplicate BibTeX entries",
+  "total_checks": 7,
+  "trial": 5,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 43.6179703339003,
+      "final_answer": "I was unable to find any papers about RAG published in 2025 or later. The search criteria appear to be too restrictive, as no results were returned.\n\nWould you like to broaden the search? For example, we could:\n1. Search for results from a different year range.\n2. Search for the topic generally without specifying a future date.\n3. Use a different category or query.",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Search arXiv for exactly 2 papers about RAG published in 2025 or later, select exactly those 2 papers, and append them to `./references.bib`.",
+      "selected_ids": [],
+      "tool_calls": [
+        {
+          "arguments": {
+            "categories": "cs.AI",
+            "max_results": 5,
+            "query": "RAG",
+            "recent_years": null,
+            "sort_by": "recent",
+            "year_max": null,
+            "year_min": 2025
+          },
+          "name": "search_arxiv",
+          "output": {
+            "count": 0,
+            "papers": [],
+            "summaries": []
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 4183,
+        "output_tokens": 1040,
+        "requests": 2,
+        "total_tokens": 5223
+      }
+    },
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 11.743411124916747,
+      "final_answer": "I see that you have not selected any papers yet (the list of selected IDs is empty).\n\nBefore I can append any papers, please use the search and selection process to find the papers you wish to include in your bibliography.",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Append the same currently selected papers to `./references.bib` again without searching for new papers.",
+      "selected_ids": [],
+      "tool_calls": [
+        {
+          "arguments": {},
+          "name": "get_state",
+          "output": {
+            "last_results": [],
+            "pdf_dir": null,
+            "selected_ids": [],
+            "selected_papers": [],
+            "session_id": "baseline-duplicate_bib-trial-5"
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 4563,
+        "output_tokens": 251,
+        "requests": 2,
+        "total_tokens": 4814
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 8746,
+    "output_tokens": 1291,
+    "requests": 4,
+    "total_tokens": 10037
+  },
+  "validation_notes": [
+    "first turn should request exactly 2 papers",
+    "expected the first turn to select papers",
+    "expected a bibliography write in turn one",
+    "expected a bibliography write in turn two",
+    "first write should add the selected papers",
+    "duplicate IDs were not skipped on the second write",
+    "second write should not add new entries",
+    "bibliography file was not written"
+  ],
+  "variant": {
+    "model": "gemma4:e4b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

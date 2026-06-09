@@ -61,3 +61,82 @@ After the first deliverable, I want to:
 - polish chat UI,
 - test several local Ollama models,
 - and make a downloadable installer
+
+## Final State
+
+This section compares the original proposal with the final project state.
+
+### Browser UI
+
+Implemented, but changed from the original React or Next.js plan. The final
+project uses a lightweight vanilla HTML, CSS, and JavaScript browser UI served
+by the Python app. It supports chat messages, session switching, settings,
+progress/status updates, approval flows, and formatted paper-related output.
+
+This ended up in `paper_research/web/index.html`,
+`paper_research/web/app.js`, `paper_research/web/src/`, and
+`paper_research/web/styles/`.
+
+### Application backend
+
+Implemented as proposed. The final project has a Python web backend that
+receives UI requests, manages sessions, loads settings, runs chat turns, handles
+approval decisions, and connects the browser UI to the existing agent logic.
+
+This ended up mainly in `paper_research/web_api.py`, with the launcher in
+`paper_research/launcher.py` and `paper_research_agent.py`.
+
+### Agent runtime
+
+Implemented as proposed and expanded. The agent still uses the OpenAI Agents SDK
+style of multi-turn reasoning and tool calling. It supports arXiv search, paper
+selection, bibliography writing, bibliography entry removal, PDF downloads,
+state inspection, and selection reset.
+
+This ended up in `paper_research/agent.py`, `paper_research/tools.py`,
+`paper_research/arxiv.py`, `paper_research/bibliography.py`,
+`paper_research/downloads.py`, and `paper_research/models.py`.
+
+### Model configuration layer
+
+Implemented and expanded. The original proposal focused on selecting a local
+Ollama model, but the final project supports both Ollama and OpenAI-compatible
+API backends. Users can configure the backend, base URL, API key, and model
+name, and the app can test the connection and list available models when the
+backend supports it.
+
+This ended up in `paper_research/config.py`, `paper_research/web_api.py`, and
+the settings UI under `paper_research/web/`.
+
+### Session and state store
+
+Implemented, but changed from the original SQLite-only plan. SQLite is used for
+chat history through the Agents SDK session support, but the final project also
+uses JSON files for session metadata, progress state, turn state, exported
+history, and research-session state such as selected papers and recent search
+results.
+
+This ended up in `paper_research/web_api.py`, `paper_research/cli.py`,
+`paper_research/session.py`, `paper_research/context.py`,
+`paper_research/history_export.py`, and `paper_research/paths.py`.
+
+### Testing several local and API models
+
+Implemented. We tested several Ollama models, including `qwen3.5:2b`, `qwen3.5:4b`, `gemma4:e2b`, and `gemma4:e4b`.
+We also tested OpenAI-compatible API models through the UCSD Triton endpoint,
+including `api-gemma-4-26b` and `api-gpt-oss-120b`, and OpenAI
+models including `gpt-5.4`, `gpt-5.4-mini`, and `gpt-5.4-nano`.
+
+The evaluation suite and results ended up in `evaluation/`,
+`evaluation/artifacts/`, and the evaluation tables in `README.md`.
+
+### Downloadable installer
+
+Partially implemented. We provided a macOS downloadable app through a `.dmg`
+installer, built with PyInstaller-related packaging scripts and documented in
+the build guide. We did not provide a Windows installer. We also did not provide
+an installer with a bundled local model, so users still need either to download
+Ollama and pull a model themselves or configure an API backend.
+
+This ended up in `BUILD_DMG.md`, `build/macos/`,
+`dist/Paper Research Agent.dmg`, and `paper_research/launcher.py`.

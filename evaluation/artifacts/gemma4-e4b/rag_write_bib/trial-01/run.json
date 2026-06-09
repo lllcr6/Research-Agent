@@ -1,0 +1,70 @@
+{
+  "checks": [],
+  "duration_seconds": 58.62515479209833,
+  "execution_mode": "agent_static",
+  "normalized_score": 0.5,
+  "passed": false,
+  "passed_checks": 4,
+  "scenario_id": "rag_write_bib",
+  "scenario_title": "Write 3 RAG papers to BibTeX",
+  "total_checks": 8,
+  "trial": 1,
+  "turns": [
+    {
+      "bibliography_path": null,
+      "clarification_requested": false,
+      "duration_seconds": 58.62515479209833,
+      "final_answer": "I was unable to find any papers matching your criteria. The search for \"RAG\" published in 2025 or later returned 0 results.\n\nPlease check your date range or topic, or if you would like to adjust the number of papers requested.",
+      "notes": [],
+      "pdf_dir": null,
+      "pdf_statuses": [],
+      "prompt": "Search arXiv for exactly 3 papers about RAG published in 2025 or later, select exactly those 3 papers, and append them to `./references.bib`.",
+      "selected_ids": [],
+      "tool_calls": [
+        {
+          "arguments": {
+            "categories": [
+              "cs.CL"
+            ],
+            "max_results": 3,
+            "query": "RAG",
+            "recent_years": 1,
+            "sort_by": "recent",
+            "year_max": 2099,
+            "year_min": 2025
+          },
+          "name": "search_arxiv",
+          "output": {
+            "count": 0,
+            "papers": [],
+            "summaries": []
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 4186,
+        "output_tokens": 1459,
+        "requests": 2,
+        "total_tokens": 5645
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 4186,
+    "output_tokens": 1459,
+    "requests": 2,
+    "total_tokens": 5645
+  },
+  "validation_notes": [
+    "expected the model to select papers",
+    "expected the model to write the bibliography",
+    "bibliography file was not written to the artifact directory",
+    "bibliography path was not normalized to the requested file path"
+  ],
+  "variant": {
+    "model": "gemma4:e4b",
+    "name": "baseline",
+    "system_prompt": "fixture-system-prompt",
+    "tool_profile": "real-model"
+  }
+}

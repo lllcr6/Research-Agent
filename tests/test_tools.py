@@ -232,6 +232,23 @@ class ArxivRetryTests(unittest.TestCase):
         mock_sleep.assert_called_once_with(1.0)
         self.assertEqual([paper.title for paper in papers], ["Retry paper"])
 
+    def test_arxiv_query_raises_after_429_retries_are_exhausted(self) -> None:
+        response_429 = _fake_response(
+            status_code=429,
+            text="",
+            headers={"Retry-After": "1"},
+        )
+
+        with (
+            patch("paper_research.arxiv.requests.get", return_value=response_429) as mock_get,
+            patch("paper_research.arxiv.time.sleep") as mock_sleep,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "HTTP 429"):
+                arxiv_query("retry test", max_results=1)
+
+        self.assertEqual(mock_get.call_count, 3)
+        self.assertEqual(mock_sleep.call_count, 2)
+
     def test_arxiv_query_pushes_year_and_category_filters_into_search_query(self) -> None:
         response_ok = _fake_response(
             status_code=200,
