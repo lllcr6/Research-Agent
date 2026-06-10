@@ -55,7 +55,8 @@ For build instructions, see [BUILD_DMG.md](BUILD_DMG.md).
 
 ## Demo video
 
-YouTube unlisted link: `https://youtu.be/hiqeEphghYE`
+Initial demo link: `https://youtu.be/hiqeEphghYE`
+Final demo video : `https://youtu.be/fx-uyPVQg4g`
 
 
 ## AI transcripts
